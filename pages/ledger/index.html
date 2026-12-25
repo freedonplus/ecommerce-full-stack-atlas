@@ -1,0 +1,2139 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>电商经营账本与现金流图谱 2026</title>
+<meta name="description" content="面向零基础卖家的电商算账图谱：分清 GMV、实收、毛利、净利与现金，提供月度损益表、保本销量与定价反推、回款账期现金流缺口三个计算器，讲清三种路线的钱压在哪。">
+<link rel="preconnect" href="https://miaoda.feishu.cn">
+<link rel="stylesheet" href="https://miaoda.feishu.cn/fonts/css2?family=Noto+Sans+SC:wght@300;400;500;600;700&family=Noto+Serif+SC:wght@500;600;700;900&display=swap">
+<style>
+/* ===== 电商全链路新增两页共用样式：纸墨编辑风，对齐既有六张图谱 ===== */
+:root{
+  --ink:#0d1b28;
+  --ink-2:#142738;
+  --ink-3:#1c3448;
+  --paper:#f3eee4;
+  --paper-2:#fbf8f1;
+  --paper-3:#e9e2d4;
+  --line:rgba(13,27,40,.16);
+  --line-strong:rgba(13,27,40,.34);
+  --muted:#65717c;
+  --muted-2:#8b949c;
+  --orange:#df4e2c;
+  --orange-dark:#b83a1e;
+  --teal:#16756e;
+  --gold:#b5852a;
+  --blue:#255f89;
+  --plum:#744b95;
+  --rose:#a54868;
+  --white:#fffdf8;
+  --display:"Noto Serif SC","Songti SC","SimSun",serif;
+  --sans:"Noto Sans SC","PingFang SC","Microsoft YaHei",sans-serif;
+  --mono:ui-monospace,"SFMono-Regular",Menlo,Consolas,monospace;
+  --shadow:0 24px 70px rgba(10,25,38,.12);
+  --shadow-sm:0 8px 24px rgba(10,25,38,.08);
+  --radius:14px;
+}
+*{box-sizing:border-box;}
+html{scroll-behavior:smooth;}
+body{
+  margin:0;
+  background:var(--paper);
+  color:var(--ink);
+  font-family:var(--sans);
+  font-size:15px;
+  line-height:1.7;
+  -webkit-font-smoothing:antialiased;
+  position:relative;
+  overflow-x:hidden;
+}
+body::before{
+  content:"";
+  position:fixed;
+  inset:0;
+  pointer-events:none;
+  z-index:-1;
+  background-image:
+    linear-gradient(rgba(13,27,40,.032) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(13,27,40,.032) 1px, transparent 1px);
+  background-size:52px 52px;
+}
+a{color:inherit;}
+button,select,input{font:inherit;}
+button{color:inherit;}
+::selection{background:var(--orange);color:#fff;}
+.shell{width:min(1320px, calc(100% - 56px));margin:0 auto;}
+h1,h2,h3,h4{font-family:var(--display);line-height:1.28;margin:0;font-weight:700;}
+
+/* ===== 顶部墨色刊头 ===== */
+.masthead{
+  background:var(--ink);
+  color:var(--paper);
+  position:relative;
+  overflow:hidden;
+  border-bottom:1px solid rgba(255,255,255,.12);
+}
+.masthead::before{
+  content:"";
+  position:absolute;
+  right:-8vw;
+  top:-26vh;
+  width:64vw;
+  height:64vw;
+  border-radius:50%;
+  background:radial-gradient(circle, rgba(223,78,44,.20) 0%, rgba(223,78,44,.05) 42%, transparent 70%);
+  pointer-events:none;
+}
+.masthead::after{
+  content:"";
+  position:absolute;
+  inset:0;
+  pointer-events:none;
+  background-image:linear-gradient(90deg, transparent 49.8%, rgba(255,255,255,.06) 50%, transparent 50.2%);
+  background-size:25% 100%;
+}
+.mast-top{
+  position:relative;
+  z-index:2;
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:20px;
+  padding:18px 0;
+  border-bottom:1px solid rgba(255,255,255,.14);
+  font-size:12px;
+  letter-spacing:.1em;
+}
+.brandmark{
+  display:flex;
+  align-items:center;
+  gap:8px;
+  font-family:var(--mono);
+  font-size:12px;
+  letter-spacing:.08em;
+  color:var(--paper);
+  white-space:nowrap;
+}
+.brandmark i{
+  display:inline-block;
+  width:9px;
+  height:9px;
+  background:var(--orange);
+  box-shadow:9px 9px 0 rgba(223,78,44,.35);
+  margin-right:6px;
+  flex:none;
+}
+.mast-nav{display:flex;gap:20px;flex-wrap:wrap;align-items:center;}
+.mast-nav a{
+  text-decoration:none;
+  color:rgba(243,238,228,.68);
+  transition:color .2s;
+  font-size:12px;
+  white-space:nowrap;
+}
+.mast-nav a:hover{color:#fff;}
+.mast-nav a.is-out{
+  color:rgba(243,238,228,.88);
+  border-bottom:1px solid rgba(223,78,44,.6);
+  padding-bottom:2px;
+}
+.cutoff{font-family:var(--mono);color:rgba(243,238,228,.62);white-space:nowrap;font-size:11px;letter-spacing:.06em;}
+
+.hero{
+  position:relative;
+  z-index:2;
+  display:grid;
+  grid-template-columns:minmax(0,1.25fr) minmax(300px,.75fr);
+  gap:44px;
+  padding:52px 0 46px;
+  align-items:center;
+}
+.eyebrow{
+  margin:0 0 16px;
+  font-family:var(--mono);
+  font-size:11px;
+  letter-spacing:.16em;
+  color:rgba(243,238,228,.62);
+  text-transform:uppercase;
+}
+.hero h1{
+  font-size:clamp(32px, 4.3vw, 52px);
+  letter-spacing:-.01em;
+  color:var(--white);
+  margin-bottom:18px;
+}
+.hero h1 em{font-style:normal;color:var(--orange);}
+.hero-lead{
+  margin:0;
+  max-width:70ch;
+  color:rgba(243,238,228,.8);
+  font-size:15.5px;
+  line-height:1.85;
+}
+.hero-actions{display:flex;gap:10px;flex-wrap:wrap;margin-top:22px;}
+.btn{
+  display:inline-flex;
+  align-items:center;
+  justify-content:center;
+  gap:6px;
+  padding:10px 16px;
+  border:1px solid var(--line-strong);
+  background:transparent;
+  color:inherit;
+  text-decoration:none;
+  cursor:pointer;
+  font-size:13px;
+  line-height:1.2;
+  border-radius:2px;
+  transition:background .18s, color .18s, border-color .18s, transform .18s;
+  white-space:nowrap;
+}
+.btn:hover{border-color:var(--orange);color:var(--orange);}
+.btn-primary{background:var(--orange);border-color:var(--orange);color:#fff;}
+.btn-primary:hover{background:var(--orange-dark);border-color:var(--orange-dark);color:#fff;}
+.btn-paper{background:var(--paper);border-color:var(--paper);color:var(--ink);}
+.btn-paper:hover{background:#fff;border-color:#fff;color:var(--ink);}
+.btn-ghost-dark{border-color:rgba(243,238,228,.32);color:var(--paper);}
+.btn-ghost-dark:hover{border-color:var(--orange);color:#fff;}
+.btn-sm{padding:7px 11px;font-size:12px;}
+.hero-note{
+  position:relative;
+  background:rgba(251,248,241,.96);
+  color:var(--ink);
+  padding:24px 24px 22px;
+  border-left:4px solid var(--orange);
+  box-shadow:var(--shadow);
+}
+.hero-note .note-label{
+  font-family:var(--mono);
+  font-size:10.5px;
+  letter-spacing:.14em;
+  color:var(--orange-dark);
+  margin-bottom:10px;
+  display:block;
+}
+.hero-note p{margin:0;font-size:15px;line-height:1.8;}
+.hero-note p + p{margin-top:10px;}
+.hero-note .small{font-size:12.5px;color:var(--muted);}
+.hero-kpis{
+  position:relative;
+  z-index:2;
+  display:grid;
+  grid-template-columns:repeat(4,1fr);
+  border-top:1px solid rgba(255,255,255,.14);
+}
+.hero-kpi{padding:16px 18px 18px 0;}
+.hero-kpi + .hero-kpi{padding-left:18px;border-left:1px solid rgba(255,255,255,.12);}
+.hero-kpi b{display:block;font-family:var(--mono);font-size:24px;color:#fff;line-height:1.1;font-weight:600;}
+.hero-kpi span{display:block;margin-top:4px;font-size:12px;color:rgba(243,238,228,.62);}
+
+/* ===== 通用区块 ===== */
+main{padding-bottom:40px;}
+.section{padding:56px 0 22px;scroll-margin-top:18px;}
+.section + .section{border-top:1px solid var(--line);}
+.sec-head{max-width:980px;margin-bottom:26px;}
+.kicker{
+  display:inline-flex;
+  align-items:center;
+  gap:8px;
+  font-family:var(--mono);
+  font-size:11px;
+  letter-spacing:.14em;
+  color:var(--orange-dark);
+  margin-bottom:10px;
+  text-transform:uppercase;
+}
+.kicker::before{content:"";width:18px;height:2px;background:var(--orange);display:inline-block;}
+.sec-head h2{font-size:clamp(24px, 2.6vw, 34px);letter-spacing:-.01em;}
+.sec-head p{margin:10px 0 0;color:var(--muted);max-width:78ch;font-size:14.5px;}
+.sec-head p b{color:var(--ink);font-weight:600;}
+.sub-head{display:flex;align-items:baseline;justify-content:space-between;gap:14px;flex-wrap:wrap;margin:28px 0 14px;}
+.sub-head h3{font-size:19px;}
+.sub-head span{font-size:12px;color:var(--muted);}
+.grid{display:grid;gap:16px;}
+.grid-2{grid-template-columns:repeat(2,minmax(0,1fr));}
+.grid-3{grid-template-columns:repeat(3,minmax(0,1fr));}
+.grid-4{grid-template-columns:repeat(4,minmax(0,1fr));}
+.card{
+  background:var(--paper-2);
+  border:1px solid var(--line);
+  padding:20px;
+  border-radius:var(--radius);
+  box-shadow:0 2px 0 rgba(13,27,40,.03);
+}
+.card h3{font-size:17px;margin-bottom:8px;}
+.card p{margin:0;font-size:14px;}
+.card .small,.small{font-size:12.5px;color:var(--muted);line-height:1.7;}
+.card.tint-orange{border-top:3px solid var(--orange);}
+.card.tint-teal{border-top:3px solid var(--teal);}
+.card.tint-gold{border-top:3px solid var(--gold);}
+.card.tint-blue{border-top:3px solid var(--blue);}
+.card.tint-plum{border-top:3px solid var(--plum);}
+.card.tint-rose{border-top:3px solid var(--rose);}
+.tag{
+  display:inline-flex;
+  align-items:center;
+  padding:3px 8px;
+  font-size:11px;
+  line-height:1.5;
+  border:1px solid var(--line-strong);
+  border-radius:999px;
+  background:rgba(255,253,248,.7);
+  color:var(--ink-2);
+  white-space:nowrap;
+}
+.tag.orange{background:rgba(223,78,44,.1);border-color:rgba(223,78,44,.35);color:var(--orange-dark);}
+.tag.teal{background:rgba(22,117,110,.1);border-color:rgba(22,117,110,.35);color:var(--teal);}
+.tag.gold{background:rgba(181,133,42,.12);border-color:rgba(181,133,42,.4);color:#806019;}
+.tag.blue{background:rgba(37,95,137,.1);border-color:rgba(37,95,137,.35);color:var(--blue);}
+.tag.plum{background:rgba(116,75,149,.1);border-color:rgba(116,75,149,.35);color:var(--plum);}
+.tag.rose{background:rgba(165,72,104,.1);border-color:rgba(165,72,104,.35);color:var(--rose);}
+.tag.muted{color:var(--muted);}
+.tag-row{display:flex;gap:6px;flex-wrap:wrap;margin-top:10px;}
+.note{
+  background:rgba(251,248,241,.86);
+  border-left:3px solid var(--gold);
+  padding:14px 16px;
+  font-size:13.5px;
+  color:var(--ink-2);
+  border-radius:0 8px 8px 0;
+}
+.note b{font-weight:600;}
+.note.teal{border-left-color:var(--teal);}
+.note.orange{border-left-color:var(--orange);}
+.note.rose{border-left-color:var(--rose);}
+.note + .note{margin-top:10px;}
+ul.plain{margin:0;padding-left:18px;font-size:13.5px;}
+ul.plain li{margin:5px 0;}
+ul.plain li b{font-weight:600;}
+.stack > * + *{margin-top:12px;}
+.jumpbar{
+  display:flex;
+  flex-wrap:wrap;
+  align-items:center;
+  gap:8px;
+  padding:16px 0 0;
+  font-size:12.5px;
+  color:var(--muted);
+}
+.jumpbar a{
+  text-decoration:none;
+  padding:5px 11px;
+  border:1px solid var(--line);
+  border-radius:999px;
+  background:rgba(251,248,241,.72);
+  color:var(--ink-2);
+  transition:all .18s;
+}
+.jumpbar a:hover{border-color:var(--orange);color:var(--orange-dark);background:#fff;}
+.src{
+  font-family:var(--mono);
+  font-size:10px;
+  color:var(--orange-dark);
+  text-decoration:none;
+  vertical-align:super;
+  margin-left:2px;
+}
+.src:hover{text-decoration:underline;}
+
+/* ===== 五环节闭环 ===== */
+.loop-wrap{display:grid;grid-template-columns:minmax(320px,430px) minmax(0,1fr);gap:26px;align-items:start;}
+.loop-stage{
+  position:relative;
+  width:100%;
+  aspect-ratio:1/1;
+  max-width:430px;
+  margin:0 auto;
+  background:radial-gradient(circle at 50% 50%, rgba(251,248,241,.9) 0 38%, rgba(251,248,241,.35) 39% 100%);
+  border:1px solid var(--line);
+  border-radius:50%;
+  box-shadow:var(--shadow-sm);
+}
+.ring-svg{position:absolute;inset:6%;width:88%;height:88%;overflow:visible;pointer-events:none;}
+.ring-arc{fill:none;stroke:rgba(13,27,40,.16);stroke-width:6;transition:stroke .2s, stroke-width .2s;}
+.ring-arc.is-active{stroke:var(--orange);stroke-width:9;}
+.ring-arrow{fill:rgba(13,27,40,.38);transition:fill .2s;}
+.loop-center{
+  position:absolute;
+  left:50%;top:50%;
+  transform:translate(-50%,-50%);
+  width:46%;
+  text-align:center;
+}
+.loop-center .lc-k{font-family:var(--mono);font-size:10px;letter-spacing:.14em;color:var(--orange-dark);display:block;}
+.loop-center .lc-title{font-family:var(--display);font-size:26px;font-weight:700;line-height:1.2;margin:4px 0 4px;color:var(--ink);}
+.loop-center .lc-plain{font-size:12px;line-height:1.55;color:var(--muted);}
+.loop-node{
+  position:absolute;
+  transform:translate(-50%,-50%);
+  width:88px;
+  min-height:68px;
+  padding:8px 6px;
+  border:1px solid var(--line-strong);
+  background:var(--paper-2);
+  border-radius:10px;
+  cursor:pointer;
+  display:flex;
+  flex-direction:column;
+  align-items:center;
+  justify-content:center;
+  gap:2px;
+  box-shadow:0 6px 16px rgba(10,25,38,.10);
+  transition:transform .18s, border-color .18s, background .18s, color .18s, box-shadow .18s;
+  z-index:3;
+  -webkit-tap-highlight-color:transparent;
+}
+.loop-node .ln-no{font-family:var(--mono);font-size:10px;color:var(--muted);line-height:1;}
+.loop-node .ln-name{font-family:var(--display);font-size:16px;font-weight:700;line-height:1.2;}
+.loop-node .ln-sub{font-size:10px;color:var(--muted);line-height:1.2;white-space:nowrap;}
+.loop-node:hover{border-color:var(--orange);transform:translate(-50%,-50%) translateY(-2px);}
+.loop-node.is-active{background:var(--ink);border-color:var(--ink);color:var(--paper);box-shadow:0 10px 22px rgba(13,27,40,.24);}
+.loop-node.is-active .ln-no{color:var(--orange);}
+.loop-node.is-active .ln-sub{color:rgba(243,238,228,.7);}
+.loop-node:focus-visible{outline:2px solid var(--orange);outline-offset:3px;}
+.node-1{left:50%;top:8%;}
+.node-2{left:88%;top:38%;}
+.node-3{left:71%;top:84%;}
+.node-4{left:29%;top:84%;}
+.node-5{left:12%;top:38%;}
+.loop-legend{display:flex;justify-content:center;gap:14px;flex-wrap:wrap;margin-top:10px;font-size:11.5px;color:var(--muted);}
+.loop-legend span{display:inline-flex;align-items:center;gap:6px;}
+.loop-legend i{width:8px;height:8px;background:var(--orange);display:inline-block;}
+.stage-detail{position:relative;background:var(--paper-2);border:1px solid var(--line);border-radius:var(--radius);padding:24px 26px;box-shadow:var(--shadow-sm);min-height:360px;}
+.stage-panel{display:none;}
+.stage-panel.is-active{display:block;}
+.stage-panel .sp-top{display:flex;align-items:center;gap:10px;margin-bottom:8px;flex-wrap:wrap;}
+.stage-panel .sp-no{font-family:var(--mono);font-size:11px;letter-spacing:.12em;color:var(--orange-dark);}
+.stage-panel h3{font-size:25px;margin:2px 0 6px;}
+.stage-panel .sp-plain{font-size:16px;line-height:1.8;margin:0 0 14px;}
+.stage-panel .sp-block{border-top:1px dashed var(--line);padding-top:12px;margin-top:12px;}
+.stage-panel .sp-block .lbl{font-family:var(--mono);font-size:10.5px;letter-spacing:.1em;color:var(--muted);display:block;margin-bottom:4px;}
+.stage-panel .sp-example{font-size:14px;color:var(--ink-2);margin:0;}
+.metric-chips{display:flex;flex-wrap:wrap;gap:6px;margin-top:6px;}
+.metric-chips span{font-size:12px;padding:3px 9px;background:var(--paper);border:1px solid var(--line);border-radius:5px;}
+.sp-actions{display:flex;flex-wrap:wrap;gap:8px;margin-top:16px;}
+.sp-actions button,.sp-actions a{cursor:pointer;}
+.stage-nav{display:flex;justify-content:space-between;align-items:center;margin-top:16px;padding-top:12px;border-top:1px solid var(--line);gap:8px;}
+.stage-dots{display:flex;gap:6px;}
+.stage-dots button{width:22px;height:4px;border:0;background:var(--line-strong);padding:0;cursor:pointer;border-radius:2px;}
+.stage-dots button.is-active{background:var(--orange);}
+
+/* ===== 八大模块 ===== */
+.module-toolbar{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;margin-bottom:16px;}
+.filter-group{display:flex;gap:6px;flex-wrap:wrap;}
+.filter-btn{
+  padding:7px 13px;
+  border:1px solid var(--line-strong);
+  background:transparent;
+  cursor:pointer;
+  font-size:12.5px;
+  border-radius:999px;
+  transition:all .18s;
+}
+.filter-btn:hover{border-color:var(--orange);color:var(--orange-dark);}
+.filter-btn.is-active{background:var(--ink);border-color:var(--ink);color:var(--paper);}
+.filter-count{font-size:12px;color:var(--muted);}
+.module-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;align-items:start;}
+.module-card{
+  background:var(--paper-2);
+  border:1px solid var(--line);
+  border-radius:12px;
+  overflow:hidden;
+  transition:border-color .18s, box-shadow .18s, transform .18s;
+  scroll-margin-top:20px;
+}
+.module-card.is-hidden{display:none;}
+.module-card.is-flash{border-color:var(--orange);box-shadow:0 0 0 3px rgba(223,78,44,.16);}
+.module-card summary{
+  list-style:none;
+  cursor:pointer;
+  padding:18px 20px;
+  display:flex;
+  gap:14px;
+  align-items:flex-start;
+  position:relative;
+}
+.module-card summary::-webkit-details-marker{display:none;}
+.module-card summary:hover{background:rgba(233,226,212,.38);}
+.module-card .m-no{font-family:var(--mono);font-size:12px;color:var(--orange-dark);letter-spacing:.08em;line-height:1.5;flex:none;padding-top:3px;}
+.module-card .m-main{min-width:0;flex:1;}
+.module-card .m-title{display:flex;align-items:center;gap:8px;flex-wrap:wrap;}
+.module-card .m-title h3{font-size:18px;}
+.module-card .m-plain{font-size:13.5px;color:var(--ink-2);margin:6px 0 0;line-height:1.7;}
+.module-card .m-toggle{font-family:var(--mono);font-size:10.5px;color:var(--muted);flex:none;padding-top:6px;white-space:nowrap;}
+.module-card[open] .m-toggle .open-txt{display:none;}
+.module-card .m-toggle .close-txt{display:none;}
+.module-card[open] .m-toggle .close-txt{display:inline;}
+.module-body{padding:0 20px 20px 52px;border-top:1px dashed var(--line);}
+.module-body .m-sec{padding-top:12px;}
+.module-body .m-label{font-family:var(--mono);font-size:10.5px;letter-spacing:.1em;color:var(--muted);display:block;margin-bottom:5px;}
+.module-body ul.plain{font-size:13px;}
+.module-body .m-links{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px;}
+.matrix-wrap{overflow-x:auto;border:1px solid var(--line);border-radius:12px;background:var(--paper-2);margin-top:20px;}
+table.matrix{width:100%;border-collapse:collapse;min-width:760px;font-size:12.5px;}
+table.matrix th,table.matrix td{padding:10px 8px;text-align:center;border-bottom:1px solid var(--line);}
+table.matrix th{font-weight:600;color:var(--ink-2);background:rgba(233,226,212,.5);position:sticky;top:0;z-index:1;}
+table.matrix th:first-child,table.matrix td:first-child{text-align:left;padding-left:14px;min-width:150px;}
+table.matrix td:first-child{font-weight:600;}
+table.matrix td:first-child button{border:0;background:none;padding:0;font:inherit;font-weight:600;cursor:pointer;text-align:left;color:var(--ink);}
+table.matrix td:first-child button:hover{color:var(--orange-dark);}
+.role-main{display:inline-block;padding:2px 8px;border-radius:4px;background:rgba(223,78,44,.12);color:var(--orange-dark);font-weight:600;}
+.role-help{display:inline-block;padding:2px 8px;border-radius:4px;background:rgba(22,117,110,.10);color:var(--teal);}
+.role-none{color:var(--muted-2);}
+.matrix-legend{display:flex;gap:16px;flex-wrap:wrap;font-size:12px;color:var(--muted);margin-top:10px;}
+
+/* ===== 两条路线对照 ===== */
+.route-table-wrap{overflow-x:auto;border:1px solid var(--line);border-radius:12px;background:var(--paper-2);}
+table.route-table{width:100%;border-collapse:collapse;min-width:720px;font-size:13.5px;}
+table.route-table th,table.route-table td{padding:13px 15px;text-align:left;border-bottom:1px solid var(--line);vertical-align:top;}
+table.route-table thead th{font-family:var(--display);font-size:17px;background:rgba(233,226,212,.55);}
+table.route-table thead th:nth-child(2){border-left:3px solid var(--orange);}
+table.route-table thead th:nth-child(3){border-left:3px solid var(--teal);}
+table.route-table tbody th{width:140px;font-weight:600;background:rgba(251,248,241,.6);white-space:nowrap;}
+table.route-table tbody td:nth-child(2){background:rgba(223,78,44,.035);}
+table.route-table tbody td:nth-child(3){background:rgba(22,117,110,.035);}
+table.route-table tbody tr:last-child th,table.route-table tbody tr:last-child td{border-bottom:0;}
+.route-foot{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;margin-top:14px;}
+
+/* ===== 经营体检 ===== */
+.health-wrap{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(300px,.85fr);gap:18px;align-items:start;}
+.health-list{background:var(--paper-2);border:1px solid var(--line);border-radius:12px;padding:8px 18px;}
+.check-item{display:flex;gap:12px;align-items:flex-start;padding:12px 0;border-bottom:1px solid var(--line);cursor:pointer;font-size:14px;}
+.check-item:last-child{border-bottom:0;}
+.check-item input{width:17px;height:17px;accent-color:var(--orange);margin-top:4px;flex:none;cursor:pointer;}
+.check-item .ci-text{flex:1;line-height:1.65;}
+.check-item .ci-mod{font-size:11px;color:var(--muted);display:block;margin-top:2px;}
+.check-item.is-done .ci-text{color:var(--muted);}
+.health-result{background:var(--ink);color:var(--paper);border-radius:12px;padding:22px 22px 20px;position:relative;overflow:hidden;}
+.health-result::after{content:"";position:absolute;right:-60px;top:-60px;width:190px;height:190px;border-radius:50%;background:radial-gradient(circle, rgba(223,78,44,.28), transparent 68%);pointer-events:none;}
+.health-result .hr-label{font-family:var(--mono);font-size:10.5px;letter-spacing:.14em;color:rgba(243,238,228,.6);display:block;}
+.health-result .hr-score{font-family:var(--mono);font-size:44px;line-height:1.05;margin:8px 0 2px;color:#fff;}
+.health-result .hr-score span{font-size:16px;color:rgba(243,238,228,.6);}
+.score-bar{height:6px;background:rgba(255,255,255,.14);border-radius:3px;overflow:hidden;margin:12px 0 10px;position:relative;z-index:1;}
+.score-bar i{display:block;height:100%;width:0%;background:linear-gradient(90deg,var(--orange),var(--gold));transition:width .25s ease;}
+.health-result .hr-tier{font-family:var(--display);font-size:19px;margin:4px 0 6px;position:relative;z-index:1;}
+.health-result .hr-desc{font-size:13px;line-height:1.75;color:rgba(243,238,228,.78);margin:0;position:relative;z-index:1;}
+.health-result .hr-missing{margin-top:14px;border-top:1px solid rgba(255,255,255,.14);padding-top:12px;position:relative;z-index:1;}
+.health-result .hr-missing .lbl{font-family:var(--mono);font-size:10px;letter-spacing:.12em;color:rgba(243,238,228,.56);display:block;margin-bottom:6px;}
+.health-result .hr-missing button{
+  display:flex;align-items:center;justify-content:space-between;gap:8px;width:100%;text-align:left;
+  background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.14);color:var(--paper);
+  padding:8px 10px;font-size:12.5px;cursor:pointer;border-radius:6px;margin-bottom:6px;
+  transition:background .18s,border-color .18s;
+}
+.health-result .hr-missing button:hover{background:rgba(223,78,44,.25);border-color:rgba(223,78,44,.6);}
+.health-result .hr-actions{display:flex;gap:8px;margin-top:14px;flex-wrap:wrap;position:relative;z-index:1;}
+.health-result .hr-actions .btn{font-size:12px;padding:7px 12px;}
+
+/* ===== 八张图谱导览 ===== */
+.atlas-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;}
+.atlas-item{background:var(--paper-2);border:1px solid var(--line);border-radius:10px;padding:15px 15px 14px;display:flex;flex-direction:column;gap:5px;}
+.atlas-item .ai-top{display:flex;justify-content:space-between;align-items:center;gap:6px;}
+.atlas-item .ai-no{font-family:var(--mono);font-size:10.5px;color:var(--orange-dark);letter-spacing:.08em;}
+.atlas-item h4{font-family:var(--display);font-size:15.5px;line-height:1.35;}
+.atlas-item p{margin:0;font-size:12px;color:var(--muted);line-height:1.65;flex:1;}
+.atlas-item .ai-links{display:flex;gap:8px;flex-wrap:wrap;margin-top:6px;font-size:12px;}
+.atlas-item .ai-links a{color:var(--orange-dark);text-decoration:none;border-bottom:1px solid rgba(223,78,44,.35);}
+.atlas-item .ai-links a:hover{border-bottom-color:var(--orange-dark);}
+.atlas-item.is-self{border-color:rgba(223,78,44,.5);background:rgba(251,248,241,.92);}
+.atlas-item.is-new{border-top:3px solid var(--teal);}
+
+/* ===== 页面 B：章节与通用表格 ===== */
+.chapter{padding:54px 0 26px;scroll-margin-top:18px;}
+.chapter + .chapter{border-top:1px solid var(--line);}
+.chap-head{display:grid;grid-template-columns:auto minmax(0,1fr);gap:16px;align-items:start;margin-bottom:22px;}
+.chap-no{font-family:var(--mono);font-size:12px;letter-spacing:.08em;color:var(--orange-dark);padding-top:7px;white-space:nowrap;}
+.chap-head h2{font-size:clamp(24px,2.5vw,33px);}
+.chap-head .one-line{margin:8px 0 0;font-size:15.5px;color:var(--ink-2);max-width:80ch;}
+.chap-head .one-line b{font-weight:600;color:var(--ink);}
+.tbl-wrap{overflow-x:auto;border:1px solid var(--line);border-radius:12px;background:var(--paper-2);}
+table.tbl{width:100%;border-collapse:collapse;min-width:620px;font-size:13px;}
+table.tbl th,table.tbl td{padding:10px 12px;text-align:left;border-bottom:1px solid var(--line);vertical-align:top;}
+table.tbl thead th{background:rgba(233,226,212,.55);font-weight:600;color:var(--ink-2);}
+table.tbl tbody tr:last-child td{border-bottom:0;}
+table.tbl td b{font-weight:600;}
+table.tbl tr.is-highlight td{background:rgba(223,78,44,.06);}
+.steps{display:flex;gap:8px;flex-wrap:wrap;align-items:stretch;margin:0 0 16px;padding:0;list-style:none;counter-reset:st;}
+.steps li{
+  flex:1 1 150px;
+  background:var(--paper-2);
+  border:1px solid var(--line);
+  border-radius:10px;
+  padding:12px 13px 12px 13px;
+  font-size:12.5px;
+  line-height:1.6;
+  position:relative;
+  counter-increment:st;
+}
+.steps li::before{
+  content:counter(st);
+  display:inline-flex;
+  align-items:center;
+  justify-content:center;
+  width:20px;height:20px;
+  background:var(--ink);
+  color:var(--paper);
+  font-family:var(--mono);
+  font-size:10.5px;
+  margin-right:6px;
+  border-radius:3px;
+  vertical-align:1px;
+}
+.steps li b{display:inline;font-weight:600;}
+.flowline{display:flex;flex-wrap:wrap;align-items:center;gap:6px;margin:8px 0 14px;}
+.flowline .fl-node{
+  padding:7px 11px;
+  background:var(--paper-2);
+  border:1px solid var(--line-strong);
+  border-radius:6px;
+  font-size:12.5px;
+  white-space:nowrap;
+}
+.flowline .fl-node.dark{background:var(--ink);color:var(--paper);border-color:var(--ink);}
+.flowline .fl-node.orange{border-color:var(--orange);color:var(--orange-dark);background:rgba(223,78,44,.07);}
+.flowline .fl-node.teal{border-color:var(--teal);color:var(--teal);background:rgba(22,117,110,.07);}
+.flowline .fl-arrow{font-family:var(--mono);color:var(--muted-2);font-size:12px;}
+.calc-card{
+  background:var(--paper-2);
+  border:1px solid var(--line-strong);
+  border-radius:14px;
+  padding:22px 22px 20px;
+  box-shadow:var(--shadow-sm);
+  margin-top:16px;
+}
+.calc-card.calc-orange{border-top:4px solid var(--orange);}
+.calc-card.calc-teal{border-top:4px solid var(--teal);}
+.calc-card.calc-gold{border-top:4px solid var(--gold);}
+.calc-card.calc-blue{border-top:4px solid var(--blue);}
+.calc-head{display:flex;justify-content:space-between;align-items:baseline;gap:12px;flex-wrap:wrap;margin-bottom:6px;}
+.calc-head h3{font-size:19px;}
+.calc-head .calc-badge{font-family:var(--mono);font-size:10.5px;letter-spacing:.08em;color:var(--muted);}
+.calc-desc{font-size:13px;color:var(--muted);margin:0 0 14px;}
+.calc-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px 12px;}
+.calc-grid.cols-3{grid-template-columns:repeat(3,minmax(0,1fr));}
+.calc-grid.cols-2{grid-template-columns:repeat(2,minmax(0,1fr));}
+.field{display:flex;flex-direction:column;gap:4px;}
+.field label{font-size:11.5px;color:var(--muted);line-height:1.4;}
+.field label b{color:var(--ink-2);font-weight:600;}
+.field input,.field select{
+  width:100%;
+  padding:8px 10px;
+  border:1px solid var(--line-strong);
+  background:#fffdf8;
+  color:var(--ink);
+  font-size:14px;
+  border-radius:6px;
+  line-height:1.4;
+  font-variant-numeric:tabular-nums;
+}
+.field input:focus,.field select:focus{outline:2px solid rgba(223,78,44,.35);outline-offset:1px;border-color:var(--orange);}
+.calc-out{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;margin-top:16px;}
+.calc-out.cols-3{grid-template-columns:repeat(3,minmax(0,1fr));}
+.calc-out.cols-5{grid-template-columns:repeat(5,minmax(0,1fr));}
+.kpi-box{background:var(--paper);border:1px solid var(--line);border-radius:8px;padding:11px 12px;min-width:0;}
+.kpi-box .kb-lbl{font-size:11px;color:var(--muted);display:block;line-height:1.4;}
+.kpi-box .kb-val{font-family:var(--mono);font-size:21px;font-weight:600;line-height:1.25;display:block;margin-top:2px;word-break:break-word;}
+.kpi-box .kb-val small{font-size:11px;font-weight:400;color:var(--muted);font-family:var(--sans);}
+.kpi-box .kb-sub{display:block;font-size:11px;color:var(--muted);margin-top:2px;line-height:1.45;}
+.kpi-box.is-main{background:var(--ink);color:var(--paper);border-color:var(--ink);}
+.kpi-box.is-main .kb-lbl,.kpi-box.is-main .kb-sub{color:rgba(243,238,228,.65);}
+.kpi-box.is-main .kb-val{color:#fff;}
+.kpi-box.is-ok{background:rgba(22,117,110,.08);border-color:rgba(22,117,110,.35);}
+.kpi-box.is-ok .kb-val{color:var(--teal);}
+.kpi-box.is-bad{background:rgba(223,78,44,.08);border-color:rgba(223,78,44,.4);}
+.kpi-box.is-bad .kb-val{color:var(--orange-dark);}
+.calc-formula{font-family:var(--mono);font-size:11.5px;color:var(--muted);margin-top:12px;line-height:1.7;background:rgba(233,226,212,.38);padding:9px 11px;border-radius:6px;word-break:break-word;}
+.calc-msg{margin-top:10px;font-size:13px;line-height:1.7;padding:9px 12px;border-radius:6px;background:rgba(181,133,42,.1);border-left:3px solid var(--gold);}
+.calc-msg.ok{background:rgba(22,117,110,.08);border-left-color:var(--teal);}
+.calc-msg.bad{background:rgba(223,78,44,.08);border-left-color:var(--orange);}
+.rfm-out{margin-top:14px;background:var(--paper);border:1px dashed var(--line-strong);border-radius:8px;padding:14px 16px;}
+.rfm-out .rfm-name{font-family:var(--display);font-size:20px;font-weight:700;margin:2px 0 4px;}
+.rfm-out p{margin:0;font-size:13px;line-height:1.7;}
+.rfm-out ul{margin:8px 0 0;padding-left:18px;font-size:12.5px;}
+.mini-grid-3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;}
+.ai-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;}
+.ai-card{background:var(--paper-2);border:1px solid var(--line);border-radius:10px;padding:16px 16px 14px;}
+.ai-card h4{font-family:var(--display);font-size:16.5px;margin-bottom:4px;}
+.ai-card .ai-tag{font-family:var(--mono);font-size:10px;letter-spacing:.08em;color:var(--teal);display:block;margin-bottom:4px;}
+.ai-card p{margin:0;font-size:12.5px;line-height:1.7;}
+.ai-card p + p{margin-top:6px;}
+.ai-card p b{font-weight:600;color:var(--ink);}
+.compare-2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;}
+.good-bad{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;}
+.good-bad .gb{padding:11px 12px;border-radius:8px;font-size:12.5px;line-height:1.65;border:1px solid var(--line);background:var(--paper-2);}
+.good-bad .gb.ok{border-left:3px solid var(--teal);}
+.good-bad .gb.bad{border-left:3px solid var(--orange);}
+.good-bad .gb b{display:block;font-size:11px;font-family:var(--mono);letter-spacing:.06em;margin-bottom:3px;color:var(--muted);}
+.good-bad .gb.ok b{color:var(--teal);}
+.good-bad .gb.bad b{color:var(--orange-dark);}
+
+/* ===== 来源与页脚 ===== */
+.sources{padding:44px 0 26px;border-top:1px solid var(--line);margin-top:14px;scroll-margin-top:18px;}
+.sources h2{font-size:22px;margin-bottom:6px;}
+.sources .src-lead{font-size:13px;color:var(--muted);margin:0 0 14px;}
+ol.src-list{columns:2;column-gap:28px;margin:0;padding-left:20px;font-size:12px;line-height:1.65;color:var(--ink-2);}
+ol.src-list li{break-inside:avoid;margin-bottom:7px;}
+ol.src-list a{color:var(--blue);word-break:break-all;text-decoration:none;border-bottom:1px solid rgba(37,95,137,.25);}
+ol.src-list a:hover{border-bottom-color:var(--blue);}
+.foot{
+  background:var(--ink);
+  color:rgba(243,238,228,.72);
+  padding:28px 0 34px;
+  margin-top:20px;
+  font-size:12px;
+  line-height:1.8;
+}
+.foot .foot-grid{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap;align-items:flex-start;}
+.foot b{color:var(--paper);font-weight:600;}
+.foot a{color:rgba(243,238,228,.88);text-decoration:none;border-bottom:1px solid rgba(243,238,228,.3);}
+.foot a:hover{color:#fff;border-bottom-color:var(--orange);}
+.foot .foot-links{display:flex;gap:14px;flex-wrap:wrap;}
+.toast{
+  position:fixed;
+  left:50%;
+  bottom:26px;
+  transform:translate(-50%, 16px);
+  background:var(--ink);
+  color:var(--paper);
+  padding:9px 16px;
+  border-radius:999px;
+  font-size:12.5px;
+  opacity:0;
+  pointer-events:none;
+  transition:opacity .2s, transform .2s;
+  z-index:90;
+  box-shadow:0 10px 28px rgba(10,25,38,.24);
+}
+.toast.is-show{opacity:1;transform:translate(-50%,0);}
+
+/* ===== 响应式 ===== */
+@media (max-width:1080px){
+  .hero{grid-template-columns:1fr;gap:26px;padding:40px 0 34px;}
+  .hero-note{max-width:660px;}
+  .loop-wrap{grid-template-columns:1fr;}
+  .loop-stage{max-width:400px;}
+  .atlas-grid{grid-template-columns:repeat(3,minmax(0,1fr));}
+  .ai-grid{grid-template-columns:repeat(2,minmax(0,1fr));}
+  .calc-grid{grid-template-columns:repeat(2,minmax(0,1fr));}
+  .calc-out{grid-template-columns:repeat(2,minmax(0,1fr));}
+  .calc-out.cols-5{grid-template-columns:repeat(3,minmax(0,1fr));}
+  .health-wrap{grid-template-columns:1fr;}
+  .grid-4{grid-template-columns:repeat(2,minmax(0,1fr));}
+}
+@media (max-width:760px){
+  .shell{width:calc(100% - 28px);}
+  .mast-top{padding:14px 0;gap:10px;flex-wrap:wrap;}
+  .mast-nav{gap:12px;order:3;width:100%;}
+  .mast-nav a{font-size:11.5px;}
+  .cutoff{font-size:10px;}
+  .hero h1{font-size:31px;}
+  .hero-lead{font-size:14px;}
+  .hero-kpis{grid-template-columns:repeat(2,1fr);}
+  .hero-kpi{padding:12px 12px 14px 0;}
+  .hero-kpi + .hero-kpi{padding-left:0;border-left:0;}
+  .hero-kpi:nth-child(even){padding-left:14px;border-left:1px solid rgba(255,255,255,.12);}
+  .hero-kpi b{font-size:21px;}
+  .section,.chapter{padding:38px 0 16px;}
+  .sec-head h2,.chap-head h2{font-size:24px;}
+  .grid-2,.grid-3,.grid-4,.module-grid,.route-foot,.atlas-grid,.ai-grid,.compare-2,.good-bad,.mini-grid-3{grid-template-columns:1fr;}
+  .calc-grid,.calc-grid.cols-3,.calc-grid.cols-2,.calc-out,.calc-out.cols-3,.calc-out.cols-5{grid-template-columns:repeat(2,minmax(0,1fr));}
+  .loop-stage{max-width:330px;}
+  .loop-center .lc-title{font-size:21px;}
+  .loop-center .lc-plain{font-size:10.5px;}
+  .loop-node{width:70px;min-height:58px;padding:6px 4px;}
+  .loop-node .ln-name{font-size:14px;}
+  .loop-node .ln-sub{display:none;}
+  .stage-detail{padding:18px;}
+  .stage-panel h3{font-size:22px;}
+  .module-card summary{padding:14px 14px;}
+  .module-body{padding:0 14px 16px 14px;}
+  .module-card .m-toggle{display:none;}
+  .health-list{padding:6px 12px;}
+  .sources{padding:32px 0 18px;}
+  ol.src-list{columns:1;}
+  .chap-head{grid-template-columns:1fr;gap:4px;}
+  .chap-no{padding-top:0;}
+  .calc-card{padding:16px 14px;}
+  .kpi-box .kb-val{font-size:18px;}
+  .foot{padding-bottom:64px;}
+}
+@media (max-width:420px){
+  .calc-grid,.calc-out,.calc-out.cols-3{grid-template-columns:1fr;}
+  .loop-stage{max-width:300px;}
+  .loop-node{width:64px;min-height:54px;}
+}
+@media (prefers-reduced-motion:reduce){
+  html{scroll-behavior:auto;}
+  *{transition-duration:.01ms !important;animation-duration:.01ms !important;}
+}
+/* ===== immersion.css ===== */
+/* ===== 整屏吸附 + 半速视差景深（七页共用） ===== */
+.depth-bg {
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  overflow: hidden;
+  pointer-events: none;
+  background-image: repeating-linear-gradient(118deg, rgba(13, 27, 40, .022) 0 1px, transparent 1px 54px);
+}
+html.immersion-off .depth-bg { display: none; }
+.depth-bg__tile {
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: -1200px;
+  height: calc(100vh + 1200px + 1px);
+  background-color: transparent;
+  background-image:
+    radial-gradient(circle at 86% 12%, rgba(223, 78, 44, .13) 0, rgba(223, 78, 44, .05) 6%, transparent 17%),
+    radial-gradient(circle at 8% 58%, rgba(22, 117, 110, .105) 0, rgba(22, 117, 110, .04) 6%, transparent 16%),
+    radial-gradient(circle at 88% 82%, transparent 0 206px, rgba(13, 27, 40, .075) 207px 209px, transparent 210px),
+    radial-gradient(circle at 12% 24%, transparent 0 116px, rgba(181, 133, 42, .12) 117px 119px, transparent 120px);
+  background-size: 100% 1200px, 100% 1200px, 100% 1200px, 100% 1200px;
+  background-repeat: repeat-y;
+  will-change: transform;
+  transform: translate3d(0, 0, 0);
+  contain: layout paint;
+  pointer-events: none;
+}
+html.immersion-off .depth-bg__tile { will-change: auto; }
+
+/* 通用按钮零件（图谱页悬浮按钮 + 学习台顶栏按钮共用） */
+.immersion-dot {
+  width: 7px;
+  height: 7px;
+  display: inline-block;
+  flex: none;
+  background: var(--orange, #df4e2c);
+  transition: background .18s ease;
+}
+.immersion-state { font-variant-numeric: tabular-nums; }
+
+/* 图谱页：左下角悬浮开关（层级低于详情抽屉 90，不遮挡弹层） */
+.immersion-toggle {
+  position: fixed;
+  left: 18px;
+  bottom: 18px;
+  z-index: 60;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0;
+  padding: 8px 12px;
+  border: 1px solid rgba(13, 27, 40, .34);
+  background: var(--ink, #0d1b28);
+  color: var(--paper, #f3eee4);
+  font-family: ui-monospace, "SFMono-Regular", Menlo, Consolas, var(--mono, monospace);
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: .04em;
+  line-height: 1;
+  cursor: pointer;
+  border-radius: 0;
+  box-shadow: 0 10px 26px rgba(10, 25, 38, .22);
+  transition: background .18s ease, color .18s ease, border-color .18s ease;
+  white-space: nowrap;
+  -webkit-tap-highlight-color: transparent;
+  user-select: none;
+}
+.immersion-toggle .immersion-dot { margin-right: 7px; }
+.immersion-toggle .imm-short { display: none; }
+.immersion-toggle:hover {
+  background: var(--orange, #df4e2c);
+  border-color: var(--orange, #df4e2c);
+  color: #fff;
+}
+.immersion-toggle:hover .immersion-dot { background: #fff; }
+.immersion-toggle.is-off {
+  background: var(--paper-2, #fbf8f1);
+  color: var(--ink, #0d1b28);
+  border-color: rgba(13, 27, 40, .34);
+}
+.immersion-toggle.is-off .immersion-dot { background: rgba(13, 27, 40, .28); }
+.immersion-toggle.is-off:hover {
+  background: var(--ink, #0d1b28);
+  color: var(--paper, #f3eee4);
+  border-color: var(--ink, #0d1b28);
+}
+.immersion-toggle.is-off:hover .immersion-dot { background: var(--orange, #df4e2c); }
+
+/* 学习台：顶栏墨色按钮 */
+.immersion-top-btn {
+  display: inline-flex !important;
+  align-items: center;
+  gap: 6px;
+  white-space: nowrap;
+}
+.immersion-top-btn .immersion-dot { width: 6px; height: 6px; margin-right: 0; background: var(--orange, #df4e2c); }
+.immersion-top-btn .imm-long { display: inline; }
+.immersion-top-btn .imm-short { display: none; }
+.immersion-top-btn.is-off { color: rgba(243, 238, 228, .55); border-color: rgba(243, 238, 228, .18); }
+.immersion-top-btn.is-off .immersion-dot { background: rgba(243, 238, 228, .3); }
+.immersion-top-btn:hover .immersion-dot { background: #fff; }
+.immersion-top-btn.is-off:hover { color: #fff; border-color: rgba(223, 78, 44, .72); }
+
+.immersion-toggle:focus-visible,
+.immersion-top-btn:focus-visible {
+  outline: 2px solid var(--orange, #df4e2c);
+  outline-offset: 2px;
+}
+
+@media (max-width: 760px) {
+  .immersion-toggle { left: 10px; bottom: 12px; padding: 7px 10px; font-size: 10.5px; }
+  .immersion-top-btn .imm-long { display: none; }
+  .immersion-top-btn .imm-short { display: inline; }
+}
+/* ===== 二期三页共用扩展样式：扫描器、图表、清单、测评工具 ===== */
+.scan-wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,.95fr);gap:16px;align-items:start;}
+.scan-box textarea{
+  width:100%;min-height:132px;resize:vertical;border:1px solid var(--line);border-radius:9px;
+  background:#fff;padding:12px 13px;font-size:14px;line-height:1.75;color:var(--ink);font-family:var(--sans);
+}
+.scan-box textarea:focus{outline:2px solid rgba(223,78,44,.35);outline-offset:1px;border-color:var(--orange);}
+.scan-actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px;align-items:center;}
+.scan-panel{background:var(--paper-2);border:1px solid var(--line);border-radius:12px;padding:16px 17px;min-height:180px;}
+.scan-panel .sp-head{display:flex;justify-content:space-between;align-items:baseline;gap:8px;flex-wrap:wrap;margin-bottom:10px;}
+.scan-panel .sp-head b{font-family:var(--display);font-size:16px;}
+.scan-highlight{font-size:14px;line-height:1.85;word-break:break-word;background:#fff;border:1px solid var(--line);border-radius:8px;padding:11px 12px;}
+.scan-highlight mark.hit{background:rgba(223,78,44,.18);color:var(--orange-dark);border-bottom:2px solid var(--orange);padding:0 2px;border-radius:2px;font-weight:600;}
+.scan-hits{list-style:none;margin:12px 0 0;padding:0;display:flex;flex-direction:column;gap:8px;}
+.scan-hits li{background:#fff;border:1px solid var(--line);border-left:3px solid var(--orange);border-radius:7px;padding:8px 11px;font-size:12.5px;line-height:1.65;}
+.scan-hits li b{color:var(--orange-dark);}
+.scan-hits li .safe{display:block;color:var(--teal);margin-top:3px;}
+.hit-count{font-family:var(--mono);font-size:22px;color:var(--orange-dark);line-height:1.2;}
+.scan-ok{padding:12px 0 2px;font-size:13.5px;line-height:1.75;}
+.scan-ok b{color:var(--teal);}
+.chart-card{background:var(--paper-2);border:1px solid var(--line);border-radius:12px;padding:16px 17px;margin-top:14px;}
+.chart-card .ch-head{display:flex;justify-content:space-between;align-items:baseline;gap:10px;flex-wrap:wrap;margin-bottom:10px;}
+.chart-card .ch-head b{font-family:var(--display);font-size:16px;}
+.chart-card .ch-head span{font-size:12px;color:var(--muted);}
+.bar-chart{display:flex;flex-direction:column;gap:8px;}
+.bar-row{display:grid;grid-template-columns:118px minmax(0,1fr) 88px;align-items:center;gap:10px;font-size:12.5px;}
+.bar-row .bar-lbl{color:var(--ink-2);font-weight:500;line-height:1.4;}
+.bar-row .bar-track{height:16px;background:rgba(13,27,40,.06);border-radius:4px;overflow:hidden;position:relative;}
+.bar-row .bar-fill{display:block;height:100%;border-radius:4px;background:var(--ink-3);transition:width .2s ease;min-width:2px;}
+.bar-row .bar-fill.neg{background:var(--orange);}
+.bar-row .bar-fill.pos{background:var(--teal);}
+.bar-row .bar-fill.warn{background:var(--gold);}
+.bar-row .bar-val{font-family:var(--mono);font-size:11.5px;text-align:right;color:var(--muted);white-space:nowrap;}
+.cash-svg{width:100%;height:auto;display:block;margin-top:4px;background:#fff;border:1px solid var(--line);border-radius:9px;}
+.cash-legend{display:flex;gap:14px;flex-wrap:wrap;font-size:11.5px;color:var(--muted);margin-top:7px;}
+.cash-legend i{display:inline-block;width:10px;height:10px;border-radius:2px;vertical-align:-1px;margin-right:4px;}
+.cash-table-wrap{margin-top:10px;overflow-x:auto;}
+.cash-table{width:100%;border-collapse:collapse;font-size:12.5px;min-width:480px;}
+.cash-table th,.cash-table td{padding:7px 8px;border-bottom:1px solid var(--line);text-align:right;white-space:nowrap;}
+.cash-table th:first-child,.cash-table td:first-child{text-align:left;}
+.cash-table th{font-size:11px;color:var(--muted);font-weight:500;}
+.cash-table tr.is-gap td{color:var(--orange-dark);font-weight:600;}
+.score-ring{display:flex;align-items:center;gap:18px;flex-wrap:wrap;}
+.score-big{font-family:var(--mono);font-size:46px;line-height:1;color:#fff;font-weight:600;}
+.score-big span{font-size:15px;color:rgba(243,238,228,.6);}
+.score-verdict{font-family:var(--display);font-size:20px;color:#fff;margin:2px 0 4px;}
+.score-desc{font-size:13px;color:rgba(243,238,228,.78);line-height:1.7;margin:0;}
+.dim-list{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px 12px;margin-top:12px;}
+.dim-list .field label b{font-weight:600;}
+.dim-weight{font-family:var(--mono);font-size:10px;color:var(--muted-2);margin-left:4px;}
+.risk-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;}
+.risk-card{background:var(--paper-2);border:1px solid var(--line);border-radius:12px;padding:16px 17px;}
+.risk-card h3{font-size:16.5px;margin-bottom:6px;display:flex;align-items:center;gap:8px;flex-wrap:wrap;}
+.risk-card p{margin:0 0 8px;font-size:13.5px;line-height:1.75;}
+.risk-card ul{margin:0;padding-left:18px;font-size:13px;line-height:1.75;color:var(--ink-2);}
+.risk-card .ex{background:rgba(223,78,44,.06);border-left:2px solid var(--orange);padding:7px 10px;border-radius:4px;font-size:12.5px;color:var(--ink-2);margin-top:8px;}
+.tmpl-box{background:var(--ink);color:var(--paper);border-radius:12px;padding:17px 18px;font-size:13px;line-height:1.85;white-space:pre-wrap;word-break:break-word;font-family:var(--sans);margin:0;}
+.pre-line{white-space:pre-line;}
+.where-link{font-size:12px;color:var(--muted);}
+.mini-list{list-style:none;margin:10px 0 0;padding:0;display:flex;flex-direction:column;gap:7px;}
+.mini-list li{display:flex;gap:8px;align-items:flex-start;font-size:13px;line-height:1.7;}
+.mini-list li::before{content:"";width:6px;height:6px;border-radius:50%;background:var(--orange);flex:none;margin-top:7px;}
+.mini-list.teal li::before{background:var(--teal);}
+.mini-list.gold li::before{background:var(--gold);}
+.legend-row{display:flex;gap:14px;flex-wrap:wrap;font-size:12px;color:var(--muted);margin-top:10px;}
+.legend-row i{display:inline-block;width:10px;height:10px;border-radius:2px;vertical-align:-1px;margin-right:4px;}
+.pill-row{display:flex;gap:6px;flex-wrap:wrap;margin-top:8px;}
+.pill{font-size:11.5px;padding:2px 8px;border-radius:99px;border:1px solid var(--line);background:var(--paper-2);color:var(--ink-2);}
+.score-bars{display:flex;flex-direction:column;gap:7px;margin-top:12px;}
+.score-bar-row{display:grid;grid-template-columns:76px minmax(0,1fr) 32px;gap:8px;align-items:center;font-size:12px;}
+.score-bar-row .sb-track{height:8px;border-radius:4px;background:rgba(255,255,255,.12);overflow:hidden;}
+.score-bar-row .sb-fill{display:block;height:100%;border-radius:4px;background:var(--orange);}
+.score-bar-row .sb-val{font-family:var(--mono);font-size:11px;text-align:right;color:rgba(243,238,228,.75);}
+.num-flow{display:flex;gap:8px;flex-wrap:wrap;align-items:stretch;margin:14px 0;}
+.num-flow .nf{flex:1 1 160px;background:var(--paper-2);border:1px solid var(--line);border-radius:10px;padding:12px 13px;}
+.num-flow .nf b{display:block;font-family:var(--mono);font-size:19px;line-height:1.2;}
+.num-flow .nf span{display:block;font-size:11.5px;color:var(--muted);margin-top:3px;}
+.num-flow .nf.orange b{color:var(--orange-dark);}
+.num-flow .nf.teal b{color:var(--teal);}
+.num-flow .nf.gold b{color:#806019;}
+.strong-lead{font-size:16px;line-height:1.8;margin:0 0 12px;}
+.strong-lead b{font-weight:700;}
+.qa{border-left:3px solid var(--line-strong);padding:2px 0 2px 14px;margin:12px 0;}
+.qa p{margin:0 0 4px;font-size:14px;}
+.qa .q{font-weight:600;color:var(--ink);}
+.qa .a{color:var(--muted);font-size:13px;}
+.three-col-cards{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:13px;}
+.wide-table{min-width:760px;}
+@media (max-width: 960px){
+  .scan-wrap{grid-template-columns:1fr;}
+  .risk-grid,.three-col-cards{grid-template-columns:1fr;}
+}
+@media (max-width: 720px){
+  .dim-list{grid-template-columns:1fr;}
+  .bar-row{grid-template-columns:92px minmax(0,1fr) 76px;gap:7px;font-size:11.5px;}
+  .bar-row .bar-val{font-size:10.5px;}
+  .score-big{font-size:38px;}
+  .cash-table{font-size:11.5px;}
+}
+</style>
+</head>
+<body id="top">
+<header class="masthead">
+  <div class="shell">
+    <div class="mast-top">
+      <div class="brandmark"><i></i>ECOM LEDGER / 2026</div>
+      <nav class="mast-nav" aria-label="页面导航">
+        <a href="#money" data-jump-anchor>六个钱</a>
+        <a href="#monthly" data-jump-anchor>月度损益</a>
+        <a href="#breakeven" data-jump-anchor>保本与定价</a>
+        <a href="#cashflow" data-jump-anchor>现金流</a>
+        <a href="#routes" data-jump-anchor>三条路线</a>
+        <a href="#rules" data-jump-anchor>管钱铁律</a>
+        <a href="#sources" data-jump-anchor>来源</a>
+        <a class="is-out" href="../../" target="_blank" rel="noopener noreferrer">回学习台</a>
+      </nav>
+      <div class="cutoff">整理与核验：2026-12-25</div>
+    </div>
+    <div class="hero">
+      <div>
+        <p class="eyebrow">电商经营账本与现金流图谱 · 新手算账版</p>
+        <h1>看着每天有单，<br>月底为什么<em>没剩下钱</em>？</h1>
+        <p class="hero-lead">很多新手只盯销售额，扣完进货、快递、平台佣金、退款、广告和固定开支才发现白忙。这张页面先分清「GMV、实收、毛利、净利、现金」几个钱，再用三个计算器算清：一个月到底赚不赚、卖多少单才保本、现金会不会断。</p>
+        <div class="hero-actions">
+          <a class="btn btn-primary" href="#monthly" data-jump-anchor>算这个月赚不赚</a>
+          <a class="btn btn-paper" href="#cashflow" data-jump-anchor>算现金会不会断</a>
+          <a class="btn btn-ghost-dark" href="../compliance/" target="_blank" rel="noopener noreferrer">去合规风控图谱</a>
+        </div>
+      </div>
+      <aside class="hero-note" aria-label="一句话记住算账">
+        <span class="note-label">先记住这一句</span>
+        <p>利润是<strong>算出来的，不是销售额减进货</strong>；现金是<strong>什么时候到账</strong>，和账面赚多少不是一回事。</p>
+        <p class="small">示例里的价格、费率只用于演示算法，不是行业标准。平台佣金、支付费率、退款率和账期请按你自己店铺后台的真实数字填。</p>
+      </aside>
+    </div>
+    <div class="hero-kpis" aria-label="核心数字">
+      <div class="hero-kpi"><b>6 个</b><span>先分清的钱概念</span></div>
+      <div class="hero-kpi"><b>3 个</b><span>算账与现金计算器</span></div>
+      <div class="hero-kpi"><b>3 条</b><span>路线算账示例</span></div>
+      <div class="hero-kpi"><b>5 条</b><span>小卖家管钱铁律</span></div>
+    </div>
+  </div>
+</header>
+
+<main class="shell">
+  <div class="jumpbar">
+    <span>本页跳转：</span>
+    <a href="#money" data-jump-anchor>先分清六个钱</a>
+    <a href="#monthly" data-jump-anchor>月度损益计算器</a>
+    <a href="#breakeven" data-jump-anchor>保本销量与定价反推</a>
+    <a href="#cashflow" data-jump-anchor>现金流与账期</a>
+    <a href="#routes" data-jump-anchor>三条路线怎么算</a>
+    <a href="#rules" data-jump-anchor>管钱 5 条铁律</a>
+    <a href="#sources" data-jump-anchor>来源与口径</a>
+  </div>
+
+  <!-- ===== 01 六个钱 ===== -->
+  <section class="section" id="money">
+    <div class="sec-head">
+      <span class="kicker">01 · 先把词分清</span>
+      <h2>六个钱：从买家付款到你口袋里，中间要被扣几次</h2>
+      <p>下面用一家月销 600 单、客单价 89 元的小店举例（数字是演示用）。同样一笔生意，六种说法差了十万八千里，看懂这张表就不会被「月销五万」吓到或骗到。</p>
+    </div>
+
+    <div class="num-flow" aria-label="一单到一月现金流向">
+      <div class="nf"><b>¥53,400</b><span>GMV 成交额：600 单 × 89 元，不是你的钱</span></div>
+      <div class="nf gold"><b>¥48,060</b><span>净收入：扣掉 10% 退款后的钱</span></div>
+      <div class="nf teal"><b>¥27,540</b><span>毛利：再扣商品成本 20,520 元</span></div>
+      <div class="nf orange"><b>¥1,069</b><span>净利：再扣平台费、快递、广告、固定开支</span></div>
+      <div class="nf"><b>¥7,039</b><span>第 1 个月末现金：回款有账期，和利润不同</span></div>
+    </div>
+
+    <div class="tbl-wrap">
+      <table class="tbl">
+        <thead><tr><th>名字</th><th>人话解释</th><th>怎么算</th><th>最容易搞错的点</th></tr></thead>
+        <tbody>
+          <tr><td><b>GMV / 成交额</b></td><td>买家下单了多少钱</td><td>订单数 × 客单价</td><td>包含退款的订单，平台战报常用它，不是你的收入</td></tr>
+          <tr><td><b>实收 / 净收入</b></td><td>真正成交并留下来的货款</td><td>GMV − 退款 − 优惠分摊（按平台账单口径）</td><td>平台结算单上的「入账」通常还没扣广告、采购和快递</td></tr>
+          <tr><td><b>毛利</b></td><td>卖货本身赚的差价</td><td>净收入 − 商品采购成本</td><td>毛利高不代表赚钱，广告和固定开支能把它吃光</td></tr>
+          <tr><td><b>净利</b></td><td>一个月辛苦完真正剩下的利润</td><td>毛利 − 平台佣金 − 支付手续费 − 快递包材 − 广告 − 固定开支 − 损耗</td><td>把「利润」和「回款」混在一起，月底发现账上没钱</td></tr>
+          <tr><td><b>现金</b></td><td>你随时能动的钱</td><td>期初现金 + 已到账回款 − 已支付支出</td><td>买家付款了但平台还没结算，不算你现在的现金</td></tr>
+          <tr><td><b>库存占用</b></td><td>压在货里的钱</td><td>在仓库存成本 + 在途货款 + 滞销库存成本</td><td>没卖出去之前不是现金；卖不动还要贬值、清仓</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <div class="note teal" style="margin-top:12px;"><b>一句话理解：</b>GMV 是热闹，净收入是流水，毛利是差价，净利是真相，现金是命。月初先看现金能不能撑住，月底再看净利是不是真的。</div>
+  </section>
+
+  <!-- ===== 02 月度损益 ===== -->
+  <section class="section" id="monthly">
+    <div class="sec-head">
+      <span class="kicker">02 · 月度损益表</span>
+      <h2>这个月到底赚不赚：把六笔账放进一张表</h2>
+      <p>下面是按「月订单、客单价、退款率、每单成本、平台费率、每单快递、广告、固定开支」算的简化损益表。先按你店铺大概的数改一遍，看净利率是正、是负，还是「白忙」。<a class="src" data-jump-anchor href="#l1">[1]</a></p>
+    </div>
+
+    <div class="calc-card calc-orange" id="calcPl">
+      <div class="calc-head"><h3>计算器 1：月度损益表</h3><span class="calc-badge">MONTHLY P&amp;L</span></div>
+      <p class="calc-desc">默认示例：月销 600 单、客单 89 元、退款 10%、每单商品成本 38 元、每单快递包材 7 元、佣金 5%、支付费率 0.6%、月广告 12,000 元、固定开支 8,000 元。</p>
+      <div class="calc-grid">
+        <div class="field"><label for="plInOrders"><b>月订单数</b>（单）</label><input id="plInOrders" type="number" min="0" step="1" value="600" inputmode="decimal"></div>
+        <div class="field"><label for="plInAov"><b>客单价</b>（元）</label><input id="plInAov" type="number" min="0" step="1" value="89" inputmode="decimal"></div>
+        <div class="field"><label for="plInRefund"><b>退款率</b>（%）</label><input id="plInRefund" type="number" min="0" max="100" step="0.1" value="10" inputmode="decimal"></div>
+        <div class="field"><label for="plInUnitCost"><b>每单商品成本</b>（元）</label><input id="plInUnitCost" type="number" min="0" step="1" value="38" inputmode="decimal"></div>
+        <div class="field"><label for="plInShip"><b>每单快递 + 包材</b>（元）</label><input id="plInShip" type="number" min="0" step="0.5" value="7" inputmode="decimal"></div>
+        <div class="field"><label for="plInCommission"><b>平台佣金率</b>（%）</label><input id="plInCommission" type="number" min="0" max="100" step="0.1" value="5" inputmode="decimal"></div>
+        <div class="field"><label for="plInPay"><b>支付手续费率</b>（%）</label><input id="plInPay" type="number" min="0" max="100" step="0.1" value="0.6" inputmode="decimal"></div>
+        <div class="field"><label for="plInAd"><b>月广告 / 推广费</b>（元）</label><input id="plInAd" type="number" min="0" step="100" value="12000" inputmode="decimal"></div>
+        <div class="field"><label for="plInFixed"><b>月固定开支</b>（元）</label><input id="plInFixed" type="number" min="0" step="100" value="8000" inputmode="decimal"></div>
+      </div>
+      <div class="calc-out cols-5">
+        <div class="kpi-box"><span class="kb-lbl">成交额 GMV</span><span class="kb-val" id="plOutGmv">—</span><span class="kb-sub">订单 × 客单</span></div>
+        <div class="kpi-box"><span class="kb-lbl">退款金额</span><span class="kb-val" id="plOutRefundAmt">—</span><span class="kb-sub">GMV × 退款率</span></div>
+        <div class="kpi-box"><span class="kb-lbl">净收入</span><span class="kb-val" id="plOutNet">—</span><span class="kb-sub">GMV − 退款</span></div>
+        <div class="kpi-box"><span class="kb-lbl">商品成本</span><span class="kb-val" id="plOutCogs">—</span><span class="kb-sub">成交单 × 每单成本</span></div>
+        <div class="kpi-box"><span class="kb-lbl">毛利</span><span class="kb-val" id="plOutGross">—</span><span class="kb-sub">净收入 − 商品成本</span></div>
+        <div class="kpi-box"><span class="kb-lbl">平台费 + 履约</span><span class="kb-val" id="plOutFees">—</span><span class="kb-sub">佣金 + 支付 + 快递包材</span></div>
+        <div class="kpi-box"><span class="kb-lbl">每单贡献</span><span class="kb-val" id="plOutUnit">—</span><span class="kb-sub">扣完变动成本，付广告和固定开支前</span></div>
+        <div class="kpi-box is-main" id="plProfitBox"><span class="kb-lbl">月净利</span><span class="kb-val" id="plOutProfit">—</span><span class="kb-sub">真正赚进口袋的钱</span></div>
+        <div class="kpi-box"><span class="kb-lbl">净利率</span><span class="kb-val" id="plOutMargin">—</span><span class="kb-sub">净利 ÷ 净收入</span></div>
+        <div class="kpi-box"><span class="kb-lbl">保本订单量</span><span class="kb-val" id="plOutBreakEven">—</span><span class="kb-sub">覆盖广告 + 固定开支</span></div>
+      </div>
+      <div class="calc-formula">净收入 = 订单 × 客单 × (1 − 退款率)；商品成本 = 订单 × (1 − 退款率) × 每单成本；每单贡献 = (毛利 − 佣金 − 支付费 − 快递包材) ÷ 成交单数；月净利 = 毛利 − 佣金 − 支付费 − 快递包材 − 广告 − 固定开支；保本订单量 = ⌈(广告 + 固定开支) ÷ 每单贡献⌉。<a class="src" data-jump-anchor href="#l1">[1]</a><a class="src" data-jump-anchor href="#l3">[3]</a></div>
+      <div class="calc-msg" id="plMsg"></div>
+      <div class="chart-card">
+        <div class="ch-head"><b>钱都去哪了</b><span>按净收入占比看每一项吃掉多少</span></div>
+        <div class="bar-chart" id="plChart"></div>
+      </div>
+    </div>
+    <div class="note orange" style="margin-top:12px;"><b>看结果的重点：</b>不是只看净利数字，而是看「谁占比最大」。广告加固定开支占净收入超过 40%，说明你在替平台和流量打工；商品成本超过 50%，说明毛利太薄，要么提价、要么换供应链；净利率低于 5%，一次退款潮或平台罚款就能把你打到亏损。</div>
+  </section>
+
+  <!-- ===== 03 保本与定价 ===== -->
+  <section class="section" id="breakeven">
+    <div class="sec-head">
+      <span class="kicker">03 · 卖多少单才不亏</span>
+      <h2>保本销量与定价反推：先算底线，再谈卖爆</h2>
+      <p>保本销量就是「卖到第几单，刚好把固定开支和广告赚回来」。定价反推则是反过来：想每月赚到目标净利、卖到目标单量，售价最低要定多少。<a class="src" data-jump-anchor href="#l3">[3]</a><a class="src" data-jump-anchor href="#l4">[4]</a></p>
+    </div>
+
+    <div class="calc-card calc-teal" id="calcBreakEven">
+      <div class="calc-head"><h3>计算器 2：保本销量与最低售价</h3><span class="calc-badge">BREAK-EVEN &amp; PRICING</span></div>
+      <p class="calc-desc">先按你的目标月销量反推最低售价，再用这个售价算保本订单量和达成目标净利所需订单量。默认示例：月固定开支 8,000 元、目标月净利 8,000 元、期望月销 600 单。</p>
+      <div class="calc-grid">
+        <div class="field"><label for="beInOrders"><b>期望月销量</b>（单）</label><input id="beInOrders" type="number" min="0" step="10" value="600" inputmode="decimal"></div>
+        <div class="field"><label for="beInTarget"><b>目标月净利</b>（元）</label><input id="beInTarget" type="number" min="0" step="100" value="8000" inputmode="decimal"></div>
+        <div class="field"><label for="beInFixed"><b>月固定开支</b>（元）</label><input id="beInFixed" type="number" min="0" step="100" value="8000" inputmode="decimal"></div>
+        <div class="field"><label for="beInUnitCost"><b>每单商品成本</b>（元）</label><input id="beInUnitCost" type="number" min="0" step="1" value="38" inputmode="decimal"></div>
+        <div class="field"><label for="beInShip"><b>每单快递 + 包材</b>（元）</label><input id="beInShip" type="number" min="0" step="0.5" value="7" inputmode="decimal"></div>
+        <div class="field"><label for="beInAdPer"><b>每单广告分摊</b>（元）</label><input id="beInAdPer" type="number" min="0" step="1" value="15" inputmode="decimal"></div>
+        <div class="field"><label for="beInRefund"><b>退款率</b>（%）</label><input id="beInRefund" type="number" min="0" max="100" step="0.1" value="10" inputmode="decimal"></div>
+        <div class="field"><label for="beInCommission"><b>平台佣金率</b>（%）</label><input id="beInCommission" type="number" min="0" max="100" step="0.1" value="5" inputmode="decimal"></div>
+        <div class="field"><label for="beInPay"><b>支付手续费率</b>（%）</label><input id="beInPay" type="number" min="0" max="100" step="0.1" value="0.6" inputmode="decimal"></div>
+      </div>
+      <div class="calc-out">
+        <div class="kpi-box is-main"><span class="kb-lbl">最低售价（保本+目标）</span><span class="kb-val" id="beOutPrice">—</span><span class="kb-sub">低于这个价，卖越多越难达标</span></div>
+        <div class="kpi-box"><span class="kb-lbl">每单贡献毛利</span><span class="kb-val" id="beOutContribution">—</span><span class="kb-sub">按最低售价向上取整后算</span></div>
+        <div class="kpi-box"><span class="kb-lbl">保本订单量</span><span class="kb-val" id="beOutBreakEven">—</span><span class="kb-sub">只覆盖固定开支</span></div>
+        <div class="kpi-box"><span class="kb-lbl">达成目标净利需卖</span><span class="kb-val" id="beOutTargetOrders">—</span><span class="kb-sub">覆盖固定开支 + 目标净利</span></div>
+      </div>
+      <div class="calc-formula">每单贡献 = 售价 × (1 − 退款率) × (1 − 佣金率 − 支付费率) − 商品成本 − 快递包材 − 每单广告分摊；保本订单量 = ⌈固定开支 ÷ 每单贡献⌉；目标订单量 = ⌈(固定开支 + 目标净利) ÷ 每单贡献⌉；最低售价 = (商品成本 + 快递包材 + 每单广告分摊 + (固定开支 + 目标净利) ÷ 期望销量) ÷ [(1 − 退款率) × (1 − 佣金率 − 支付费率)]。<a class="src" data-jump-anchor href="#l4">[4]</a><a class="src" data-jump-anchor href="#l5">[5]</a></div>
+      <div class="calc-msg" id="beMsg"></div>
+    </div>
+    <div class="note teal" style="margin-top:12px;"><b>定价不是越低越好：</b>低价能换来订单，但每单贡献毛利被压薄后，广告稍微贵一点就亏。先把「最低售价」算出来，再看竞品价格带；如果竞品都比你最低价还低，别硬跟，换品或换货源。</div>
+  </section>
+
+  <!-- ===== 04 现金流 ===== -->
+  <section class="section" id="cashflow">
+    <div class="sec-head">
+      <span class="kicker">04 · 账面赚钱也会死</span>
+      <h2>现金流与回款账期：利润是观点，现金是事实</h2>
+      <p>买家下单付钱后，钱要先经过平台结算、扣除佣金和服务费，过几天甚至一个月才到你账上；但进货、快递、广告费往往要你先垫。下面按 6 个月模拟，看看你的现金最低会掉到多少。<a class="src" data-jump-anchor href="#l2">[2]</a></p>
+    </div>
+
+    <div class="calc-card calc-blue" id="calcCash">
+      <div class="calc-head"><h3>计算器 3：6 个月现金流与资金缺口</h3><span class="calc-badge">CASH FLOW FORECAST</span></div>
+      <p class="calc-desc">简化假设：每月订单、客单、成本、广告和固定开支不变；按 30 天一个月折算，回款账期最多按 30 天保守估计；当月支出当月付。默认示例：期初现金 30,000 元，账期 15 天，其余与月度损益示例一致。</p>
+      <div class="calc-grid">
+        <div class="field"><label for="cfInStart"><b>期初可用现金</b>（元）</label><input id="cfInStart" type="number" min="0" step="1000" value="30000" inputmode="decimal"></div>
+        <div class="field"><label for="cfInOrders"><b>月订单数</b>（单）</label><input id="cfInOrders" type="number" min="0" step="10" value="600" inputmode="decimal"></div>
+        <div class="field"><label for="cfInAov"><b>客单价</b>（元）</label><input id="cfInAov" type="number" min="0" step="1" value="89" inputmode="decimal"></div>
+        <div class="field"><label for="cfInRefund"><b>退款率</b>（%）</label><input id="cfInRefund" type="number" min="0" max="100" step="0.1" value="10" inputmode="decimal"></div>
+        <div class="field"><label for="cfInUnitCost"><b>每单商品成本</b>（元）</label><input id="cfInUnitCost" type="number" min="0" step="1" value="38" inputmode="decimal"></div>
+        <div class="field"><label for="cfInShip"><b>每单快递 + 包材</b>（元）</label><input id="cfInShip" type="number" min="0" step="0.5" value="7" inputmode="decimal"></div>
+        <div class="field"><label for="cfInCommission"><b>平台佣金率</b>（%）</label><input id="cfInCommission" type="number" min="0" max="100" step="0.1" value="5" inputmode="decimal"></div>
+        <div class="field"><label for="cfInPay"><b>支付手续费率</b>（%）</label><input id="cfInPay" type="number" min="0" max="100" step="0.1" value="0.6" inputmode="decimal"></div>
+        <div class="field"><label for="cfInAd"><b>月广告 / 推广费</b>（元）</label><input id="cfInAd" type="number" min="0" step="500" value="12000" inputmode="decimal"></div>
+        <div class="field"><label for="cfInFixed"><b>月固定开支</b>（元）</label><input id="cfInFixed" type="number" min="0" step="500" value="8000" inputmode="decimal"></div>
+        <div class="field"><label for="cfInLag"><b>平台回款账期</b>（天，0–30）</label><input id="cfInLag" type="number" min="0" max="30" step="1" value="15" inputmode="decimal"></div>
+      </div>
+      <div class="calc-out cols-5">
+        <div class="kpi-box"><span class="kb-lbl">每月总支出</span><span class="kb-val" id="cfOutSpend">—</span><span class="kb-sub">采购 + 履约 + 平台费 + 广告 + 固定</span></div>
+        <div class="kpi-box"><span class="kb-lbl">首月到账回款</span><span class="kb-val" id="cfOutCollected">—</span><span class="kb-sub">按账期折算当月能拿到的钱</span></div>
+        <div class="kpi-box" id="cfMinBox"><span class="kb-lbl">6 个月最低现金</span><span class="kb-val" id="cfOutMin">—</span><span class="kb-sub" id="cfOutMinMonth">—</span></div>
+        <div class="kpi-box"><span class="kb-lbl">第 6 个月末现金</span><span class="kb-val" id="cfOutEnd">—</span><span class="kb-sub">6 个月滚动后余额</span></div>
+        <div class="kpi-box"><span class="kb-lbl">资金缺口</span><span class="kb-val" id="cfOutGap">—</span><span class="kb-sub">出现负数时才需要补钱</span></div>
+      </div>
+      <div class="calc-msg" id="cfMsg"></div>
+      <div class="chart-card">
+        <div class="ch-head"><b>6 个月月末现金曲线</b><span>阴影区域以下为负；最低点在哪个月，一目了然</span></div>
+        <div id="cfChart"></div>
+        <div class="cash-legend"><span><i style="background:var(--teal);"></i>月末现金 &gt; 0</span><span><i style="background:var(--orange);"></i>月末现金 &lt; 0（缺口）</span><span><i style="background:rgba(13,27,40,.25);"></i>0 元线</span></div>
+        <div class="cash-table-wrap">
+          <table class="cash-table">
+            <thead><tr><th>月份</th><th>当月到账回款</th><th>当月支出</th><th>月末现金</th></tr></thead>
+            <tbody id="cfTableBody"></tbody>
+          </table>
+        </div>
+      </div>
+      <div class="calc-formula">当月到账 = 当月净收入 × (1 − 账期折算比例) + 上月净收入 × 账期折算比例；账期折算比例 = 回款账期 ÷ 30。当月支出 = 商品成本 + 快递包材 + 平台佣金 + 支付手续费 + 广告 + 固定开支；月末现金 = 上月月末现金 + 当月到账 − 当月支出。<a class="src" data-jump-anchor href="#l2">[2]</a></div>
+    </div>
+    <div class="note orange" style="margin-top:12px;"><b>为什么明明赚钱却会断粮：</b>因为利润表把「这月卖出去的」都算成收入，但现金只认「已经到你账上的钱」。备货、投广告、大促前压货是最容易断现金的三个动作。算完如果最低现金是负数，先别加广告，先补周转金或把账期压短。</div>
+  </section>
+
+  <!-- ===== 05 三条路线 ===== -->
+  <section class="section" id="routes">
+    <div class="sec-head">
+      <span class="kicker">05 · 不同路线的钱压在哪</span>
+      <h2>合规代发、自有货源、跨境：三套算账方式</h2>
+      <p>同样是月销 600 单，三种路线的钱压的位置完全不同：代发怕广告烧钱，备货怕货压手里，跨境怕回款慢。下面用「示例假设」说明，具体数字要按你的供货价、账期和平台结算规则替换。</p>
+    </div>
+
+    <div class="tbl-wrap">
+      <table class="tbl wide-table">
+        <thead><tr><th>路线</th><th>钱主要压在哪</th><th>回款节奏</th><th>至少要准备多少周转金</th><th>最容易翻车的地方</th></tr></thead>
+        <tbody>
+          <tr><td><b>合规代发（轻库存）</b></td><td>平台保证金、样品、包装耗材、广告费；没有大笔库存</td><td>买家确认收货后，按平台结算周期到账；通常在几天到半个月左右，以平台结算页为准</td><td>示例：1–2 个月固定开支 + 1 个月广告预算 + 少量保证金。月固定 8,000、广告 12,000 时，至少留 3–4 万更稳</td><td>供应商断货、发错货、发货慢；广告一停就没单</td></tr>
+          <tr><td><b>自有货源 / 备货</b></td><td>首批库存 + 在途货款 + 包装 + 拍摄；钱变成货，卖不动就压死</td><td>先垫采购款，卖出后回款；回款周期 = 备货周期 + 卖出周期 + 平台账期</td><td>示例：首批 300 件 × 38 元 = 11,400 元，加包装拍摄 3,000、广告 6,000、3 个月固定开支 24,000，合计至少 4–5 万起；SKU 越多越高</td><td>压错款、断码、季节过季、库存越卖越不值钱</td></tr>
+          <tr><td><b>跨境出海</b></td><td>头程运费、海外仓/FBA 仓储费、合规认证、备货货款；资金周期最长</td><td>平台结算 + 第三方收款提现，常常按月结算，遇预留金/退货周期更长；现金流表可用 30 天最保守估</td><td>示例：按 30 天账期 + 头程 30–45 天备货，至少准备 3–4 个月总支出；没算清前别一次压大货</td><td>VAT/EPR/GPSR 合规、滞销仓储费、汇率与提现费、退货处理</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <div class="sub-head"><h3>别忘了库存占用：它不是现金，但会吃掉现金</h3><span>公式与示例</span></div>
+    <div class="grid grid-2">
+      <div class="card tint-gold">
+        <h3>库存资金占用怎么算</h3>
+        <p style="font-size:15px;"><strong>库存占用 = 在仓平均库存 × 单件成本 + 在途货款 + 滞销库存 × 单件成本</strong></p>
+        <p class="small" style="margin-top:8px;">示例：在仓 300 件 × 38 元 = 11,400 元；在途 100 件 × 38 元 = 3,800 元；滞销 50 件 × 38 元 = 1,900 元；合计 <b>17,100 元</b>。这些货没卖完之前，你账上的现金就少 17,100 元。</p>
+      </div>
+      <div class="card tint-orange">
+        <h3>三个一眼看库存健康的数</h3>
+        <ul class="plain">
+          <li><b>库存周转天数：</b>平均库存 ÷ 日均销售成本。天数越长，钱压得越久。详细算法去<a class="src" href="../middle/#inventory" target="_blank" rel="noopener noreferrer">中台图谱·库存风控</a>。</li>
+          <li><b>动销率：</b>有销量的 SKU ÷ 总 SKU。低于一半就要警惕死款。</li>
+          <li><b>滞销金额占比：</b>90 天没动过的库存成本 ÷ 总库存成本。超过 20% 就要清仓回血。</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== 06 管钱铁律 ===== -->
+  <section class="section" id="rules">
+    <div class="sec-head">
+      <span class="kicker">06 · 小卖家管钱</span>
+      <h2>5 条管钱铁律 + 每月关账 15 分钟清单</h2>
+      <p>不用学复杂的会计，先把这五条做到，已经比大多数新手稳。</p>
+    </div>
+    <div class="grid grid-2">
+      <div class="card tint-teal">
+        <h3>5 条铁律</h3>
+        <ol class="plain">
+          <li><b>公私账分开：</b>店铺收款、采购、广告用单独账户或至少单独记账，别和买菜钱混在一起。</li>
+          <li><b>先留 3 个月固定开支：</b>这笔钱只用来保命，不拿去买货、不拿去追投广告。</li>
+          <li><b>广告预算跟贡献毛利挂钩：</b>每月广告花费别超过毛利的一半；新计划先小预算测，别一把梭哈。</li>
+          <li><b>不拿货款去备货：</b>还没到账的钱不是你的现金；备货用自有周转金，算清回款账期。</li>
+          <li><b>固定关账日：</b>每月固定一天对平台账单、退款、广告、库存和现金，数字对不上不扩品。</li>
+        </ol>
+      </div>
+      <div class="card tint-gold">
+        <h3>每月关账 15 分钟清单</h3>
+        <ul class="plain">
+          <li>导出平台结算单：本月实收、佣金、服务费、退款各多少？</li>
+          <li>导出广告后台：花了多少，成交多少单，每单广告成本多少？</li>
+          <li>盘点库存：在仓、在途、滞销各压了多少钱？</li>
+          <li>核对快递账单：实际每单运费和计算器里填的差多少？</li>
+          <li>算一遍本页的月度损益表：净利是正还是负？和上月比变好还是变差？</li>
+          <li>算一遍现金流：下个月最低现金会掉到多少？够不够发工资/还账/备货？</li>
+        </ul>
+        <div class="scan-actions"><a class="btn btn-paper" href="#monthly" data-jump-anchor>回到计算器算一遍</a></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== 07 来源 ===== -->
+  <section class="section" id="sources">
+    <div class="sec-head">
+      <span class="kicker">07 · 来源与口径</span>
+      <h2>这份图谱依据什么整理</h2>
+      <p>财务公式参考 Shopify 商家学习中心、Investopedia 等公开资料；平台费率、账期与税务规则以平台账单、官方规则和主管税务机关口径为准。示例数字仅用于演示计算，不构成收益承诺或财务建议。</p>
+    </div>
+    <ol class="src-list">
+      <li id="l1"><a href="https://www.shopify.com/blog/profit-and-loss-statement" target="_blank" rel="noopener noreferrer">Shopify：How to Create a Profit and Loss Statement (P&amp;L)</a></li>
+      <li id="l2"><a href="https://www.shopify.com/blog/cash-flow-forecast" target="_blank" rel="noopener noreferrer">Shopify：Cash Flow Forecast — How to Forecast Your Business Cash Flow</a></li>
+      <li id="l3"><a href="https://www.shopify.com/blog/break-even-point" target="_blank" rel="noopener noreferrer">Shopify：Break-Even Point — Formula, Examples &amp; Calculator</a></li>
+      <li id="l4"><a href="https://www.shopify.com/blog/pricing-strategies" target="_blank" rel="noopener noreferrer">Shopify：Pricing Strategies for Your Online Store</a></li>
+      <li id="l5"><a href="https://www.shopify.com/blog/markup" target="_blank" rel="noopener noreferrer">Shopify：Markup vs. Margin — What's the Difference?</a></li>
+      <li id="l6"><a href="https://www.investopedia.com/terms/b/breakevenpoint.asp" target="_blank" rel="noopener noreferrer">Investopedia：Break-Even Point Definition and Formula</a></li>
+      <li id="l7"><a href="https://www.investopedia.com/terms/c/contributionmargin.asp" target="_blank" rel="noopener noreferrer">Investopedia：Contribution Margin — Definition and Formula</a></li>
+      <li id="l8"><a href="https://www.investopedia.com/terms/c/cashflow.asp" target="_blank" rel="noopener noreferrer">Investopedia：Cash Flow — Definition, Types and Examples</a></li>
+      <li id="l9"><a href="https://www.shopify.com/blog/inventory-formulas" target="_blank" rel="noopener noreferrer">Shopify：Inventory Formulas and Ratios to Boost Your Business</a></li>
+      <li id="l10"><a href="https://www.shopify.com/blog/operating-cash-flow" target="_blank" rel="noopener noreferrer">Shopify：Operating Cash Flow — Formula and Examples</a></li>
+      <li id="l11"><a href="https://www.gov.cn/gongbao/2025/issue_12146/202507/content_7030983.html" target="_blank" rel="noopener noreferrer">中国政府网：《互联网平台企业涉税信息报送规定》</a></li>
+      <li id="l12"><a href="https://xzfg.moj.gov.cn/front/law/detail?LawID=1682" target="_blank" rel="noopener noreferrer">司法部行政法规库：《中华人民共和国发票管理办法》</a></li>
+      <li id="l13"><a href="https://www.gov.cn/gongbao/content/2021/content_5602020.htm" target="_blank" rel="noopener noreferrer">中国政府网：《网络交易监督管理办法》</a></li>
+      <li id="l14"><a href="https://www.gov.cn/gongbao/2024/issue_11266/202404/content_6944108.html" target="_blank" rel="noopener noreferrer">中国政府网：《中华人民共和国消费者权益保护法实施条例》</a>（退款与售后相关规则）</li>
+      <li id="l15"><a href="https://rulechannel.taobao.com/" target="_blank" rel="noopener noreferrer">淘宝规则中心</a>（结算、服务费与退款规则入口）</li>
+      <li id="l16"><a href="https://school.jinritemai.com/" target="_blank" rel="noopener noreferrer">抖音电商学习中心</a>（商家结算、保证金与费用规则入口）</li>
+      <li id="l17"><a href="https://sell.amazon.com/pricing" target="_blank" rel="noopener noreferrer">Amazon：Selling on Amazon — Pricing and Fees</a></li>
+      <li id="l18"><a href="https://www.shopify.com/pricing" target="_blank" rel="noopener noreferrer">Shopify：Plans and Pricing</a></li>
+      <li id="l19"><a href="https://b.alipay.com/signing/productDetailV2.htm?productId=I1011000290000001002" target="_blank" rel="noopener noreferrer">支付宝商家服务：产品费率说明</a></li>
+      <li id="l20"><a href="https://www.shopify.com/blog/cash-flow-management" target="_blank" rel="noopener noreferrer">Shopify：Cash Flow Management Tips for Small Businesses</a></li>
+      <li id="l21"><a href="https://www.shopify.com/blog/retail-inventory-management" target="_blank" rel="noopener noreferrer">Shopify：Retail Inventory Management — A Guide</a></li>
+      <li id="l22"><a href="https://www.shopify.com/blog/how-to-price-a-product" target="_blank" rel="noopener noreferrer">Shopify：How to Price a Product</a></li>
+      <li id="l23"><a href="https://www.cnca.gov.cn/zwxx/gg/zjgg/art/2023/art_31ce43f5837d408cb2023ec693615ada.html" target="_blank" rel="noopener noreferrer">国家认监委：强制性产品认证目录描述与界定表（2023 年修订）</a>（跨境备货前可顺手查认证）</li>
+      <li id="l24"><a href="https://environment.ec.europa.eu/topics/circular-economy/extended-producer-responsibility_en" target="_blank" rel="noopener noreferrer">European Commission：Extended Producer Responsibility (EPR)</a>（跨境成本提前算）</li>
+    </ol>
+    <div class="note" style="margin-top:14px;"><b>免责声明与使用说明：</b>本页为经营算账科普工具，不构成财务、税务或投资建议。示例中的费率、账期、转化率均为演示假设；实际经营请以平台账单、合同和主管机关口径为准。</div>
+
+    <div class="sub-head"><h3>接着看哪张图谱</h3><span>算完账，再补合规和选品</span></div>
+    <div class="atlas-grid">
+      <a class="atlas-item" href="../compliance/" target="_blank" rel="noopener noreferrer"><div class="ai-top"><span class="ai-no">01</span><span class="tag orange">合规</span></div><h4>合规与风险防控图谱</h4><p>类目资质、广告极限词、版权、发票税务一页查清。</p><div class="ai-links">打开图谱 ↗</div></a>
+      <a class="atlas-item" href="../selection/" target="_blank" rel="noopener noreferrer"><div class="ai-top"><span class="ai-no">02</span><span class="tag teal">选品</span></div><h4>选品测款与商品页转化图谱</h4><p>选品评分卡、测款预算和商品页模板。</p><div class="ai-links">打开图谱 ↗</div></a>
+      <a class="atlas-item" href="../middle/" target="_blank" rel="noopener noreferrer"><div class="ai-top"><span class="ai-no">03</span><span class="tag blue">中台</span></div><h4>电商中台与增长实操图谱</h4><p>安全库存、库存周转、LTV、保本 ROAS 和 RFM。</p><div class="ai-links">打开图谱 ↗</div></a>
+      <a class="atlas-item" href="../../" target="_blank" rel="noopener noreferrer"><div class="ai-top"><span class="ai-no">04</span><span class="tag gold">主入口</span></div><h4>电商全链路实操学习台</h4><p>回到作战台，按路线和预算生成 30 天开店路线图。</p><div class="ai-links">打开学习台 ↗</div></a>
+    </div>
+  </section>
+</main>
+
+<footer class="foot">
+  <div class="shell">
+    <div class="foot-grid">
+      <div>
+        <b>电商经营账本与现金流图谱 2026</b><br>
+        月度损益 × 保本定价 × 现金流缺口 · 新手算账版 · 整理日期 2026-12-25<br>
+        教学与经营算账工具，不构成财务、税务或投资建议；平台费率与账期以官方账单为准。
+      </div>
+      <div class="foot-links">
+        <a href="../../" target="_blank" rel="noopener noreferrer">回学习台</a>
+        <a href="../compliance/" target="_blank" rel="noopener noreferrer">合规风控图谱</a>
+        <a href="../selection/" target="_blank" rel="noopener noreferrer">选品测款图谱</a>
+        <a href="#top" data-jump-anchor>回到顶部</a>
+      </div>
+    </div>
+  </div>
+</footer>
+
+<script>
+/* ===== 电商经营账本与现金流图谱：月度损益 + 保本定价 + 现金流预测 ===== */
+(function () {
+  "use strict";
+
+  function $(id) { return document.getElementById(id); }
+  function rawVal(id) {
+    var el = $(id);
+    if (!el) return 0;
+    var n = parseFloat(el.value);
+    return isFinite(n) ? n : 0;
+  }
+  function val(id, min, max) {
+    var n = rawVal(id);
+    if (min != null && n < min) n = min;
+    if (max != null && n > max) n = max;
+    return n;
+  }
+  function intVal(id) { return Math.max(0, Math.floor(val(id, 0))); }
+  function fmt(n, d) {
+    if (!isFinite(n)) return "—";
+    var digits = d == null ? 0 : d;
+    return Number(n).toLocaleString("zh-CN", { minimumFractionDigits: digits, maximumFractionDigits: digits });
+  }
+  function money(n, d) {
+    if (!isFinite(n)) return "—";
+    var digits = d == null ? 0 : d;
+    var sign = n < 0 ? "-" : "";
+    return sign + "¥" + fmt(Math.abs(n), digits);
+  }
+  function setText(id, text) { var el = $(id); if (el) el.textContent = text; }
+  function setMsg(id, text, tone) {
+    var el = $(id); if (!el) return;
+    el.textContent = text;
+    el.classList.remove("ok", "bad");
+    if (tone) el.classList.add(tone);
+  }
+  function setTone(boxId, color) {
+    var box = $(boxId); if (!box) return;
+    var v = box.querySelector(".kb-val");
+    if (v) v.style.color = color || "";
+    box.style.borderColor = color || "";
+  }
+
+  /* ---------- 计算器 1：月度损益表 ---------- */
+  function calcPl() {
+    if (!$("plInOrders")) return null;
+    var orders = intVal("plInOrders");
+    var aov = val("plInAov", 0);
+    var refundRate = val("plInRefund", 0, 100);
+    var unitCost = val("plInUnitCost", 0);
+    var shipCost = val("plInShip", 0);
+    var commissionRate = val("plInCommission", 0, 100);
+    var payRate = val("plInPay", 0, 100);
+    var ad = val("plInAd", 0);
+    var fixed = val("plInFixed", 0);
+
+    var gmv = orders * aov;
+    var refundAmt = gmv * refundRate / 100;
+    var net = gmv - refundAmt;
+    var keepRate = 1 - refundRate / 100;
+    var keptOrders = orders * keepRate;
+    var cogs = keptOrders * unitCost;
+    var commissionAmt = net * commissionRate / 100;
+    var payAmt = net * payRate / 100;
+    var shipTotal = keptOrders * shipCost;
+    var gross = net - cogs;
+    var fees = commissionAmt + payAmt + shipTotal;
+    var contribution = gross - fees;
+    var unitContrib = keptOrders > 0 ? contribution / keptOrders : 0;
+    var profit = contribution - ad - fixed;
+    var margin = net > 0 ? profit / net * 100 : 0;
+    var fixedTotal = ad + fixed;
+    var breakEven = null;
+    if (unitContrib > 0) breakEven = Math.ceil(fixedTotal / unitContrib);
+    else if (fixedTotal <= 0) breakEven = 0;
+
+    setText("plOutGmv", money(gmv));
+    setText("plOutRefundAmt", money(refundAmt));
+    setText("plOutNet", money(net));
+    setText("plOutCogs", money(cogs));
+    setText("plOutGross", money(gross));
+    setText("plOutFees", money(fees));
+    setText("plOutUnit", unitContrib > 0 ? money(unitContrib, 2) : money(unitContrib, 2));
+    setText("plOutProfit", money(profit));
+    setText("plOutMargin", net > 0 ? fmt(margin, 1) + "%" : "—");
+    setText("plOutBreakEven", breakEven == null ? "—" : fmt(breakEven) + " 单");
+
+    setTone("plProfitBox", profit < 0 ? "var(--orange-dark)" : (profit > 0 ? "var(--teal)" : ""));
+
+    var scale = Math.max(net, Math.abs(profit), ad + fixed, 1);
+    var rows = [
+      { label: "商品成本", value: cogs, cls: "" },
+      { label: "平台佣金+支付", value: commissionAmt + payAmt, cls: "" },
+      { label: "快递 + 包材", value: shipTotal, cls: "" },
+      { label: "广告 + 固定开支", value: ad + fixed, cls: "warn" },
+      { label: "净利", value: profit, cls: profit < 0 ? "neg" : "pos" }
+    ];
+    var chart = $("plChart");
+    if (chart) {
+      chart.innerHTML = rows.map(function (r) {
+        var w = Math.min(100, Math.abs(r.value) / scale * 100);
+        var share = net > 0 ? (Math.abs(r.value) / net * 100).toFixed(1) + "%" : "—";
+        return '<div class="bar-row"><span class="bar-lbl">' + r.label + '</span><span class="bar-track" title="占净收入 ' + share + '"><span class="bar-fill ' + r.cls + '" style="width:' + w.toFixed(1) + '%;"></span></span><span class="bar-val">' + money(r.value) + '</span></div>';
+      }).join("");
+    }
+
+    var msgEl = $("plMsg");
+    if (orders <= 0 || net <= 0) {
+      if (msgEl) { msgEl.className = "calc-msg bad"; msgEl.textContent = "没有有效订单或净收入为 0：先填月订单数和客单价；如果退款率是 100%，说明没有留下任何收入。"; }
+    } else if (profit < 0) {
+      if (msgEl) { msgEl.className = "calc-msg bad"; msgEl.textContent = "这个月亏 " + money(Math.abs(profit)) + "。先别加广告：看看商品成本、广告费、固定开支和退款率哪项最贵，先砍最大的一项，再谈冲单量。"; }
+    } else if (margin < 5) {
+      if (msgEl) { msgEl.className = "calc-msg bad"; msgEl.textContent = "净利率只有 " + fmt(margin, 1) + "%，基本在给平台、快递和广告打工。一次退款潮或一次罚款就能把利润打没；先提价、换货源或砍广告，别只冲单量。"; }
+    } else if (margin < 10) {
+      if (msgEl) { msgEl.className = "calc-msg ok"; msgEl.textContent = "净利率 " + fmt(margin, 1) + "%，算健康但抗风险一般。按现在每单贡献 " + money(unitContrib, 2) + " 元，要卖到 " + (breakEven == null ? "—" : fmt(breakEven) + " 单") + " 才覆盖广告和固定开支；至少留够 3 个月固定开支再扩品。"; }
+    } else {
+      if (msgEl) { msgEl.className = "calc-msg ok"; msgEl.textContent = "净利率 " + fmt(margin, 1) + "%，比较健康。保本订单量是 " + (breakEven == null ? "—" : fmt(breakEven) + " 单") + "。记得用平台真实账单再核对一遍，别把估算当真实利润。"; }
+    }
+
+    return {
+      gmv: gmv, refundAmt: refundAmt, net: net, cogs: cogs, gross: gross, fees: fees,
+      contribution: contribution, unitContrib: unitContrib, profit: profit, margin: margin, breakEven: breakEven
+    };
+  }
+
+  /* ---------- 计算器 2：保本销量与最低售价 ---------- */
+  function calcBreakEven() {
+    if (!$("beInOrders")) return null;
+    var expectedOrders = intVal("beInOrders");
+    var targetProfit = val("beInTarget", 0);
+    var fixed = val("beInFixed", 0);
+    var unitCost = val("beInUnitCost", 0);
+    var shipCost = val("beInShip", 0);
+    var adPerOrder = val("beInAdPer", 0);
+    var refundRate = val("beInRefund", 0, 100);
+    var commissionRate = val("beInCommission", 0, 100);
+    var payRate = val("beInPay", 0, 100);
+
+    var keepFactor = 1 - refundRate / 100;
+    var feeFactor = 1 - (commissionRate + payRate) / 100;
+    var denom = keepFactor * feeFactor;
+
+    if (expectedOrders <= 0) {
+      ["beOutPrice", "beOutContribution", "beOutBreakEven", "beOutTargetOrders"].forEach(function (id) { setText(id, "—"); });
+      setMsg("beMsg", "期望月销量要大于 0 才能反推售价；先填你实际想卖到的月单量。", "bad");
+      return null;
+    }
+    if (denom <= 0.000001) {
+      ["beOutPrice", "beOutContribution", "beOutBreakEven", "beOutTargetOrders"].forEach(function (id) { setText(id, "—"); });
+      setMsg("beMsg", "退款率或平台费率加起来太高，无法反推售价；请检查退款率、佣金率和支付费率。", "bad");
+      return null;
+    }
+
+    var fixedCostsPerOrder = (fixed + targetProfit) / expectedOrders;
+    var totalCostPerOrder = unitCost + shipCost + adPerOrder + fixedCostsPerOrder;
+    var rawPrice = totalCostPerOrder / denom;
+    if (!isFinite(rawPrice) || rawPrice <= 0) {
+      ["beOutPrice", "beOutContribution", "beOutBreakEven", "beOutTargetOrders"].forEach(function (id) { setText(id, "—"); });
+      setMsg("beMsg", "当前参数算不出有效售价，检查是否有费用为 0 或异常值。", "bad");
+      return null;
+    }
+    var minPrice = Math.max(1, Math.ceil(rawPrice));
+    var contribution = minPrice * keepFactor * feeFactor - unitCost - shipCost - adPerOrder;
+    if (contribution <= 0) {
+      ["beOutPrice", "beOutContribution", "beOutBreakEven", "beOutTargetOrders"].forEach(function (id) { setText(id, "—"); });
+      setMsg("beMsg", "按最低售价算出来每单贡献仍不为正，说明成本或费率设置过高，先检查数据。", "bad");
+      return null;
+    }
+    var breakEvenOrders = fixed <= 0 ? 0 : Math.ceil(fixed / contribution);
+    var targetOrders = (fixed + targetProfit) <= 0 ? 0 : Math.ceil((fixed + targetProfit) / contribution);
+
+    setText("beOutPrice", money(minPrice));
+    setText("beOutContribution", money(contribution, 2));
+    setText("beOutBreakEven", fmt(breakEvenOrders) + " 单");
+    setText("beOutTargetOrders", fmt(targetOrders) + " 单");
+    setMsg("beMsg", "按每单贡献 " + money(contribution, 2) + " 元算：卖到 " + fmt(breakEvenOrders) + " 单刚够覆盖固定开支，卖到 " + fmt(targetOrders) + " 单才达到目标月净利 " + money(targetProfit) + "。最低售价 " + money(minPrice) + " 元是按期望月销 " + fmt(expectedOrders) + " 单反推的，实际定价低于这个数就要重算。", targetProfit > 0 ? "ok" : "");
+    return { rawPrice: rawPrice, minPrice: minPrice, contribution: contribution, breakEvenOrders: breakEvenOrders, targetOrders: targetOrders };
+  }
+
+  /* ---------- 计算器 3：现金流与回款账期 ---------- */
+  function calcCash() {
+    if (!$("cfInStart")) return null;
+    var startCash = val("cfInStart", 0);
+    var orders = intVal("cfInOrders");
+    var aov = val("cfInAov", 0);
+    var refundRate = val("cfInRefund", 0, 100);
+    var unitCost = val("cfInUnitCost", 0);
+    var shipCost = val("cfInShip", 0);
+    var commissionRate = val("cfInCommission", 0, 100);
+    var payRate = val("cfInPay", 0, 100);
+    var ad = val("cfInAd", 0);
+    var fixed = val("cfInFixed", 0);
+    var lagDays = val("cfInLag", 0, 30);
+
+    var keepRate = 1 - refundRate / 100;
+    var keptOrders = orders * keepRate;
+    var net = orders * aov * keepRate;
+    var cogs = keptOrders * unitCost;
+    var shipTotal = keptOrders * shipCost;
+    var platformFees = net * (commissionRate + payRate) / 100;
+    var spend = cogs + shipTotal + platformFees + ad + fixed;
+    var lagPct = lagDays / 30;
+    var firstCollected = net * (1 - lagPct);
+
+    var cash = startCash;
+    var rows = [];
+    for (var m = 0; m < 6; m++) {
+      var collected = m === 0 ? firstCollected : net;
+      cash = cash + collected - spend;
+      rows.push({ month: m + 1, collected: collected, spend: spend, cash: cash });
+    }
+    var minCash = rows[0].cash, minMonth = 1, maxCash = rows[0].cash;
+    var firstNeg = -1;
+    rows.forEach(function (r) {
+      if (r.cash < minCash) { minCash = r.cash; minMonth = r.month; }
+      if (r.cash > maxCash) maxCash = r.cash;
+      if (r.cash < 0 && firstNeg < 0) firstNeg = r.month;
+    });
+    var endCash = rows[5].cash;
+
+    setText("cfOutSpend", money(spend));
+    setText("cfOutCollected", money(firstCollected));
+    setText("cfOutMin", money(minCash));
+    setText("cfOutMinMonth", "最低点：第 " + minMonth + " 个月");
+    setText("cfOutEnd", money(endCash));
+    setText("cfOutGap", minCash < 0 ? money(-minCash) : "无缺口");
+    setTone("cfMinBox", minCash < 0 ? "var(--orange-dark)" : "var(--teal)");
+    var gapEl = $("cfOutGap"); if (gapEl) gapEl.style.color = minCash < 0 ? "var(--orange-dark)" : "var(--teal)";
+
+    var tbody = $("cfTableBody");
+    if (tbody) {
+      tbody.innerHTML = rows.map(function (r) {
+        return '<tr class="' + (r.cash < 0 ? "is-gap" : "") + '"><td>第 ' + r.month + ' 月</td><td>' + money(r.collected) + '</td><td>' + money(r.spend) + '</td><td>' + money(r.cash) + '</td></tr>';
+      }).join("");
+    }
+
+    var chartBox = $("cfChart");
+    if (chartBox) {
+      var W = 640, H = 236, L = 58, R = 20, T = 20, B = 36;
+      var lo = Math.min(0, minCash), hi = Math.max(0, maxCash);
+      if (hi === lo) { hi = lo + 1; }
+      var pad = (hi - lo) * 0.12; hi += pad; lo -= pad;
+      var x = function (i) { return L + (W - L - R) * i / 5; };
+      var y = function (v) { return T + (H - T - B) * (hi - v) / (hi - lo); };
+      var zeroY = y(0);
+      var pts = rows.map(function (r, i) { return x(i).toFixed(1) + "," + y(r.cash).toFixed(1); }).join(" ");
+      var areaPts = x(0).toFixed(1) + "," + zeroY.toFixed(1) + " " + pts + " " + x(5).toFixed(1) + "," + zeroY.toFixed(1);
+      var areaColor = minCash < 0 ? "rgba(223,78,44,.10)" : "rgba(22,117,110,.09)";
+      var svg = '<svg class="cash-svg" viewBox="0 0 ' + W + ' ' + H + '" role="img" aria-label="6 个月月末现金曲线"><polygon points="' + areaPts + '" fill="' + areaColor + '"></polygon><line x1="' + L + '" y1="' + zeroY.toFixed(1) + '" x2="' + (W - R) + '" y2="' + zeroY.toFixed(1) + '" stroke="rgba(13,27,40,.28)" stroke-width="1" stroke-dasharray="4 4"></line><polyline points="' + pts + '" fill="none" stroke="' + (minCash < 0 ? "#df4e2c" : "#16756e") + '" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round"></polyline>';
+      rows.forEach(function (r, i) {
+        var cx = x(i), cy = y(r.cash);
+        var color = r.cash < 0 ? "#df4e2c" : "#16756e";
+        svg += '<circle cx="' + cx.toFixed(1) + '" cy="' + cy.toFixed(1) + '" r="4" fill="#fff" stroke="' + color + '" stroke-width="2.5"></circle>';
+        svg += '<text x="' + cx.toFixed(1) + '" y="' + (H - 14) + '" text-anchor="middle" font-size="11" fill="#65717c">第' + r.month + '月</text>';
+        if (r.month === minMonth) {
+          svg += '<text x="' + cx.toFixed(1) + '" y="' + (cy + (r.cash < 0 ? 18 : -10)).toFixed(1) + '" text-anchor="middle" font-size="11.5" font-weight="700" fill="' + color + '">' + money(r.cash) + '</text>';
+        }
+      });
+      svg += '<text x="' + (L - 8) + '" y="' + (zeroY + 4).toFixed(1) + '" text-anchor="end" font-size="10.5" fill="#65717c">0</text><text x="' + (L - 8) + '" y="' + (T + 8) + '" text-anchor="end" font-size="10.5" fill="#65717c">' + money(hi) + '</text><text x="' + (L - 8) + '" y="' + (H - B) + '" text-anchor="end" font-size="10.5" fill="#65717c">' + money(lo) + '</text></svg>';
+      chartBox.innerHTML = svg;
+    }
+
+    var msgEl = $("cfMsg");
+    if (startCash <= 0 && orders <= 0 && ad + fixed <= 0) {
+      if (msgEl) { msgEl.className = "calc-msg"; msgEl.textContent = "数据都是 0：先填入期初可用现金、月订单数和各项支出，再看现金曲线。"; }
+    } else if (minCash < 0) {
+      if (msgEl) { msgEl.className = "calc-msg bad"; msgEl.textContent = "第 " + firstNeg + " 个月出现现金缺口，最低到 " + money(minCash) + "（第 " + minMonth + " 个月）。至少提前准备 " + money(-minCash) + " 周转金，或者把广告、备货往后放，别等账上没钱才停广告。"; }
+    } else if (endCash < fixed * 3) {
+      if (msgEl) { msgEl.className = "calc-msg"; msgEl.textContent = "6 个月都不会变负，但第 6 个月末只剩 " + money(endCash) + "，不到 3 个月固定开支（" + money(fixed * 3) + "）。看着能撑，其实安全垫很薄；先别扩品，留够 3 个月固定开支再说。"; }
+    } else {
+      if (msgEl) { msgEl.className = "calc-msg ok"; msgEl.textContent = "6 个月现金都为正，最低点 " + money(minCash) + "（第 " + minMonth + " 个月），第 6 个月末 " + money(endCash) + "，超过 3 个月固定开支（" + money(fixed * 3) + "）。保持留出周转金，别把货款全拿去压库存。"; }
+    }
+
+    return { spend: spend, firstCollected: firstCollected, rows: rows, minCash: minCash, minMonth: minMonth, endCash: endCash, gap: minCash < 0 ? -minCash : 0, monthlyNet: net };
+  }
+
+  function recalcAll() { calcPl(); calcBreakEven(); calcCash(); }
+
+  if ($("plInOrders")) {
+    ["plInOrders", "plInAov", "plInRefund", "plInUnitCost", "plInShip", "plInCommission", "plInPay", "plInAd", "plInFixed"].forEach(function (id) {
+      var el = $(id); if (el) el.addEventListener("input", calcPl);
+    });
+  }
+  if ($("beInOrders")) {
+    ["beInOrders", "beInTarget", "beInFixed", "beInUnitCost", "beInShip", "beInAdPer", "beInRefund", "beInCommission", "beInPay"].forEach(function (id) {
+      var el = $(id); if (el) el.addEventListener("input", calcBreakEven);
+    });
+  }
+  if ($("cfInStart")) {
+    ["cfInStart", "cfInOrders", "cfInAov", "cfInRefund", "cfInUnitCost", "cfInShip", "cfInCommission", "cfInPay", "cfInAd", "cfInFixed", "cfInLag"].forEach(function (id) {
+      var el = $(id); if (el) el.addEventListener("input", calcCash);
+    });
+  }
+  recalcAll();
+
+  window.__ledgerPage = {
+    calcPl: calcPl,
+    calcBreakEven: calcBreakEven,
+    calcCash: calcCash,
+    recalcAll: recalcAll
+  };
+})();
+</script>
+<script>
+/* ===== 整屏吸附 + 半速视差景深（七页共用） =====
+   - 整屏：按视口高度切屏（学习台扣掉吸顶栏高度），不改页面内容分区，不插入占位；
+     每屏间隔一个视口，最后一屏落在页面底部。
+   - 松手吸附：滚轮一格一屏（方向感知、带缓动）；触屏 / 键盘翻页 / 锚点跳转松手后吸附最近一屏；
+     程序化滚动（筛选重绘、3D 沙盘、表格内部滚动）不拦截、不吸附。
+   - 半速视差：固定背景层（.depth-bg__tile）以滚动距离的 0.5 倍做 GPU 位移（1200px 无缝循环），
+     前景文字按正常速度滚动，形成景深；关闭开关后背景停止位移并隐藏。
+   - 手机可关闭：所有页面都有“整屏吸附：开 / 关”开关，状态存 localStorage；手机卡顿一键关闭。 */
+(function () {
+  "use strict";
+  if (window.__ecomImmersionLoaded) return;
+  window.__ecomImmersionLoaded = true;
+
+  var docEl = document.documentElement;
+  var body = document.body;
+  var isPlatform = !!document.getElementById("view-home");
+  var STORE_KEY = "ecom-immersion-v1";
+  var TILE = 1200;
+  var HALF = 0.5;
+
+  /* ---------- 背景景深层 ---------- */
+  var depth = document.querySelector(".depth-bg");
+  if (!depth) {
+    depth = document.createElement("div");
+    depth.className = "depth-bg";
+    depth.setAttribute("aria-hidden", "true");
+    depth.innerHTML = '<div class="depth-bg__tile"></div>';
+    body.insertBefore(depth, body.firstChild);
+  }
+  var tile = depth.querySelector(".depth-bg__tile");
+
+  /* ---------- 开关（学习台在顶栏模板里；六个图谱页自动在左下角生成） ---------- */
+  var btn = document.getElementById("immersionToggle");
+  if (!btn) {
+    btn = document.createElement("button");
+    btn.type = "button";
+    btn.id = "immersionToggle";
+    btn.className = "immersion-toggle";
+    btn.title = "整屏吸附与半速视差滚动开关：滚动松手后自动对齐最近一屏；手机卡顿时可关闭";
+    btn.innerHTML = '<span class="immersion-dot" aria-hidden="true"></span><span class="imm-long">整屏吸附</span><span class="imm-short">吸附</span>：<span class="immersion-state">开</span>';
+    body.appendChild(btn);
+  }
+  var stateEl = btn.querySelector(".immersion-state");
+
+  var enabled = true;
+  try {
+    if (localStorage.getItem(STORE_KEY) === "off") enabled = false;
+  } catch (err) {}
+
+  /* ---------- 状态 ---------- */
+  var anim = null;
+  var animSeq = 0;
+  var pxShift = 0;
+  var idleTimer = 0;
+  var idleSnapAllowedAt = 0;
+  var lastScrollAt = 0;
+  var gestureUntil = 0;
+  var touching = false;
+  var touchMoved = false;
+  var touchStartX = 0;
+  var touchStartY = 0;
+  var wheelActive = false;
+  var wheelTimer = 0;
+  var pxRaf = 0;
+  var exclCache = new WeakMap();
+
+  /* ---------- 工具 ---------- */
+  function clamp(v, a, b) { return v < a ? a : (v > b ? b : v); }
+  function now() { return Date.now(); }
+  function scrollY() { return window.scrollY || window.pageYOffset || docEl.scrollTop || 0; }
+  function maxScroll() {
+    return Math.max(0, Math.max(docEl.scrollHeight, body.scrollHeight) - window.innerHeight);
+  }
+  function topOffset() {
+    if (!isPlatform) return 0;
+    var tb = document.querySelector(".topbar");
+    if (!tb) return 0;
+    var r = tb.getBoundingClientRect();
+    return r.height > 0 ? Math.round(r.height) : 0;
+  }
+  function isEditable(t) {
+    if (!t || t.nodeType !== 1) return false;
+    var tag = t.tagName;
+    if (tag === "INPUT" || tag === "TEXTAREA" || tag === "SELECT" || tag === "OPTION") return true;
+    return !!t.isContentEditable;
+  }
+  function overlayOpen() {
+    if (body.classList.contains("drawer-open") || body.classList.contains("rx-lock")) return true;
+    return !!document.querySelector(".drawer.open, .drawer-mask.open, .detail-panel.open, .drawer-backdrop.open, .rx-backdrop.open, .rx-list-panel.open, .rx-panel.open");
+  }
+  function inExcludedArea(e) {
+    var t = e && e.target;
+    if (t && t.nodeType !== 1) t = t.parentElement;
+    if (!t || !t.closest) return false;
+    if (isEditable(t)) return true;
+    if (t.closest(".viewport-box, #sbViewportBox, .flow2d, .atlas-menu[open], [data-immersion-skip]")) return true;
+    var cached = exclCache.get(t);
+    if (cached !== undefined) return cached;
+    var res = false;
+    var el = t;
+    while (el && el !== body && el !== docEl) {
+      // 先读数值，绝大多数元素 scrollHeight == clientHeight，不必调用 getComputedStyle
+      if (el.scrollHeight > el.clientHeight + 4 && el.clientHeight > 40) {
+        var oy = window.getComputedStyle(el).overflowY;
+        if (oy === "auto" || oy === "scroll") { res = true; break; }
+      }
+      el = el.parentElement;
+    }
+    exclCache.set(t, res);
+    return res;
+  }
+  function resetExclCache() { exclCache = new WeakMap(); }
+
+  /* ---------- 整屏吸附点：纯按视口高度切屏，不改动页面内容分区 ----------
+     每屏 = 一个视口（学习台扣掉吸顶栏高度，对齐到顶栏下方）；
+     最后一屏落到页面底部；页尾残尾过短（< 35% 屏高）时并进上一屏，避免碎屏。
+     纯数学计算，不查询 DOM，每次手势只读一次 scrollHeight，性能零负担。 */
+  function getPoints() {
+    var vh = window.innerHeight || docEl.clientHeight || 900;
+    var off = topOffset();
+    var step = Math.max(320, vh - off);
+    var maxY = Math.round(maxScroll());
+    if (maxY <= 8) return [0, Math.max(0, maxY)];
+    var pts = [0];
+    var y = step;
+    while (y < maxY - step * 0.25) {
+      pts.push(Math.round(y));
+      y += step;
+    }
+    var last = pts[pts.length - 1];
+    var tail = maxY - last;
+    if (tail < step * 0.35 && pts.length > 1) {
+      // 残尾太短：丢弃最后一个整屏点，把上一屏直接延到页面底部（最多约 1.35 屏，平滑不突兀）
+      pts[pts.length - 1] = maxY;
+    } else {
+      pts.push(maxY);
+    }
+    // 去重，保证严格递增
+    var out = [pts[0]];
+    for (var i = 1; i < pts.length; i++) {
+      if (pts[i] - out[out.length - 1] >= 8) out.push(pts[i]);
+    }
+    return out;
+  }
+
+  /* ---------- 半速视差：rAF 合帧，一帧最多写一次 transform，空闲时零开销 ---------- */
+  function updateParallax() {
+    if (!enabled) return;
+    var shift = ((scrollY() * HALF) % TILE + TILE) % TILE;
+    pxShift = shift;
+    if (tile) tile.style.transform = "translate3d(0," + shift.toFixed(2) + "px,0)";
+  }
+  function scheduleParallax() {
+    if (!enabled || pxRaf) return;
+    pxRaf = requestAnimationFrame(function () {
+      pxRaf = 0;
+      updateParallax();
+    });
+  }
+  function cancelParallaxFrame() {
+    if (pxRaf) { cancelAnimationFrame(pxRaf); pxRaf = 0; }
+  }
+
+  /* ---------- 缓动滚动 ---------- */
+  function cancelAnim() {
+    animSeq += 1;
+    if (anim) {
+      anim = null;
+      docEl.classList.remove("immersion-animating");
+      docEl.style.removeProperty("scroll-behavior");
+    }
+  }
+  function stepAnim(ts, id) {
+    if (!anim || anim.id !== id) return;
+    var t = clamp((ts - anim.start) / anim.dur, 0, 1);
+    var e = t < 0.5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2;
+    var y = anim.from + (anim.to - anim.from) * e;
+    window.scrollTo({ top: y, left: 0, behavior: "instant" });
+    if (t < 1) {
+      requestAnimationFrame(function (ts2) { stepAnim(ts2, id); });
+      return;
+    }
+    var to = anim.to;
+    anim = null;
+    window.scrollTo({ top: to, left: 0, behavior: "instant" });
+    docEl.classList.remove("immersion-animating");
+    docEl.style.removeProperty("scroll-behavior");
+    idleSnapAllowedAt = now() + 90;
+  }
+  function animateTo(target, dur) {
+    target = clamp(Math.round(target), 0, maxScroll());
+    var from = scrollY();
+    if (Math.abs(target - from) < 1) return;
+    cancelAnim();
+    var id = ++animSeq;
+    anim = { id: id, from: from, to: target, dur: Math.max(180, dur || 520), start: 0 };
+    docEl.style.setProperty("scroll-behavior", "auto", "important");
+    docEl.classList.add("immersion-animating");
+    requestAnimationFrame(function (ts) {
+      if (!anim || anim.id !== id) return;
+      if (!anim.start) anim.start = ts;
+      stepAnim(ts, id);
+    });
+  }
+  function durationFor(dist, base, factor, min, max) {
+    return clamp(base + dist * factor, min, max);
+  }
+  function goStep(dir) {
+    if (anim) return;
+    var pts = getPoints();
+    if (!pts.length) return;
+    var y = scrollY();
+    var target;
+    var i;
+    if (dir > 0) {
+      target = pts[pts.length - 1];
+      for (i = 0; i < pts.length; i++) {
+        if (pts[i] > y + 2) { target = pts[i]; break; }
+      }
+    } else {
+      target = pts[0];
+      for (i = pts.length - 1; i >= 0; i--) {
+        if (pts[i] < y - 2) { target = pts[i]; break; }
+      }
+    }
+    if (Math.abs(target - y) < 1) return;
+    animateTo(target, durationFor(Math.abs(target - y), 360, 0.22, 420, 760));
+  }
+  function nearestPoint(pts, y) {
+    var best = pts[0];
+    var bd = Math.abs(best - y);
+    for (var i = 1; i < pts.length; i++) {
+      var d = Math.abs(pts[i] - y);
+      if (d < bd) { bd = d; best = pts[i]; }
+    }
+    return best;
+  }
+
+  /* ---------- 松手吸附 ---------- */
+  function onIdle() {
+    idleTimer = 0;
+    if (!enabled || anim || touching) return;
+    if (overlayOpen()) return;
+    if (now() < idleSnapAllowedAt) return;
+    if (now() - lastScrollAt < 100) {
+      idleTimer = setTimeout(onIdle, 110);
+      return;
+    }
+    var pts = getPoints();
+    if (!pts.length) return;
+    var y = scrollY();
+    var best = nearestPoint(pts, y);
+    var d = Math.abs(best - y);
+    if (d > 5) animateTo(best, durationFor(d, 220, 0.28, 260, 520));
+  }
+  function scheduleIdle(delay) {
+    clearTimeout(idleTimer);
+    idleTimer = setTimeout(onIdle, delay || 140);
+  }
+  function onScroll() {
+    lastScrollAt = now();
+    scheduleParallax();
+    if (!enabled || anim) return;
+    if (!(touching || now() < gestureUntil)) return;
+    scheduleIdle(140);
+  }
+
+  /* ---------- 滚轮：一格一屏 ---------- */
+  function resetWheelTimer() {
+    clearTimeout(wheelTimer);
+    wheelTimer = setTimeout(function () { wheelActive = false; resetExclCache(); }, 160);
+  }
+  function onWheel(e) {
+    if (!enabled) return;
+    if (e.ctrlKey || e.metaKey) return;
+    var dx = e.deltaX || 0;
+    var dy = e.deltaY || 0;
+    if (Math.abs(dy) < 1) return;
+    if (Math.abs(dx) > Math.abs(dy) * 1.2) return;
+    if (overlayOpen()) return;
+    // 3D 沙盘 / 流程画布：滚轮归画布自己（缩放、拖拽），不允许带动整页滚动
+    var et = e.target && e.target.nodeType === 1 ? e.target : (e.target && e.target.parentElement);
+    if (et && et.closest && et.closest(".viewport-box, #sbViewportBox, .flow2d")) {
+      if (e.cancelable) e.preventDefault();
+      return;
+    }
+    if (inExcludedArea(e)) return;
+    if (e.cancelable) e.preventDefault();
+    resetWheelTimer();
+    if (anim) { wheelActive = true; return; }
+    if (wheelActive) return;
+    wheelActive = true;
+    goStep(dy > 0 ? 1 : -1);
+  }
+
+  /* ---------- 触屏：手指离开、惯性停止后吸附 ---------- */
+  function onTouchStart(e) {
+    if (!enabled || !e.touches || e.touches.length !== 1) return;
+    if (overlayOpen()) return;
+    var tt = e.target && e.target.nodeType === 1 ? e.target : (e.target && e.target.parentElement);
+    if (tt && tt.closest && tt.closest(".viewport-box, #sbViewportBox, .flow2d")) return; // 画布手势留给 3D 沙盘
+    if (inExcludedArea(e)) return;
+    touchMoved = false;
+    touchStartX = e.touches[0].clientX;
+    touchStartY = e.touches[0].clientY;
+    cancelAnim();
+    touching = true;
+  }
+  function onTouchMove(e) {
+    if (!enabled || !touching || !e.touches || e.touches.length !== 1) return;
+    if (!touchMoved) {
+      var mx = Math.abs(e.touches[0].clientX - touchStartX);
+      var my = Math.abs(e.touches[0].clientY - touchStartY);
+      if (mx + my > 6) touchMoved = true;
+    }
+    if (touchMoved) gestureUntil = now() + 6000;
+  }
+  function onTouchEnd() {
+    if (!touching) return;
+    touching = false;
+    if (touchMoved) {
+      gestureUntil = now() + 4000;
+      if (enabled && !overlayOpen()) scheduleIdle(180);
+    }
+    touchMoved = false;
+  }
+
+  /* ---------- 键盘翻页：自己接管，避免页面全局 smooth 让翻页拖泥带水 ---------- */
+  function onKeyDown(e) {
+    if (!enabled || overlayOpen()) return;
+    var k = e.key;
+    var isSpace = k === " " || k === "Spacebar";
+    var isDown = k === "PageDown" || (isSpace && !e.shiftKey);
+    var isUp = k === "PageUp" || (isSpace && e.shiftKey);
+    if (!(isDown || isUp || k === "Home" || k === "End")) return;
+    if (e.ctrlKey || e.metaKey || e.altKey) return;
+    if (isEditable(e.target)) return;
+    var t = e.target;
+    if (isSpace && t && t.closest && t.closest("button, a, summary, input, label, [role='button']")) return;
+    if (e.cancelable) e.preventDefault();
+    if (e.repeat) return;
+    gestureUntil = now() + 2500;
+    clearTimeout(idleTimer);
+    idleTimer = 0;
+    cancelAnim();
+    if (k === "Home") { animateTo(0, 520); return; }
+    if (k === "End") { animateTo(maxScroll(), 620); return; }
+    goStep(isDown ? 1 : -1);
+  }
+
+  /* ---------- 页内锚点：原生平滑滚完后对齐到准确章节屏 ---------- */
+  function onDocClick(e) {
+    if (!enabled) return;
+    var t = e.target;
+    if (!t || !t.closest) return;
+    var a = t.closest('a[href^="#"]');
+    if (!a) return;
+    var href = a.getAttribute("href") || "";
+    if (href.length < 2) return;
+    if (a.hasAttribute("data-view") || a.hasAttribute("data-scroll") || a.hasAttribute("data-jump-anchor")) return;
+    // 学习台的页内快捷锚点（[data-scroll]）由站点自己的平滑滚动定位到卡片，不参与整屏吸附
+    cancelAnim();
+    gestureUntil = now() + 3200;
+    scheduleIdle(200);
+  }
+
+  /* ---------- 指针按下：兼容滚动条拖动（只认根元素空白处的按下） ---------- */
+  function onPointerDown(e) {
+    if (!enabled) return;
+    if (e.target === docEl || e.target === body) gestureUntil = now() + 2500;
+  }
+
+  /* ---------- 开关状态 ---------- */
+  function applyState(persist) {
+    docEl.classList.toggle("immersion-on", enabled);
+    docEl.classList.toggle("immersion-off", !enabled);
+    btn.classList.toggle("is-off", !enabled);
+    btn.setAttribute("aria-pressed", enabled ? "true" : "false");
+    if (stateEl) stateEl.textContent = enabled ? "开" : "关";
+    if (enabled) {
+      updateParallax();
+    } else {
+      cancelAnim();
+      cancelParallaxFrame();
+      clearTimeout(idleTimer);
+      idleTimer = 0;
+      wheelActive = false;
+      clearTimeout(wheelTimer);
+      touching = false;
+      resetExclCache();
+    }
+    if (persist !== false) {
+      try { localStorage.setItem(STORE_KEY, enabled ? "on" : "off"); } catch (err) {}
+    }
+  }
+  btn.addEventListener("click", function () {
+    enabled = !enabled;
+    applyState(true);
+  });
+
+  /* ---------- 路由切换（学习台 SPA）：停止旧动画，避免带到新视图 ---------- */
+  function onRouteChange() {
+    cancelAnim();
+    cancelParallaxFrame();
+    clearTimeout(idleTimer);
+    idleTimer = 0;
+    wheelActive = false;
+    clearTimeout(wheelTimer);
+    touching = false;
+    gestureUntil = 0;
+    resetExclCache();
+    updateParallax();
+  }
+
+  window.addEventListener("scroll", onScroll, { passive: true });
+  window.addEventListener("wheel", onWheel, { passive: false });
+  window.addEventListener("touchstart", onTouchStart, { passive: true });
+  window.addEventListener("touchmove", onTouchMove, { passive: true });
+  window.addEventListener("touchend", onTouchEnd, { passive: true });
+  window.addEventListener("touchcancel", onTouchEnd, { passive: true });
+  window.addEventListener("keydown", onKeyDown);
+  window.addEventListener("hashchange", onRouteChange);
+  window.addEventListener("resize", function () { resetExclCache(); updateParallax(); });
+  document.addEventListener("click", onDocClick, true);
+  window.addEventListener("pointerdown", onPointerDown, true);
+
+  applyState(false);
+
+  /* ---------- 调试 / 自动化测试接口 ---------- */
+  window.__immersion = {
+    isEnabled: function () { return enabled; },
+    setEnabled: function (v) { enabled = !!v; applyState(true); },
+    getPoints: getPoints,
+    goStep: goStep,
+    nearestPoint: nearestPoint,
+    getShift: function () { return pxShift; },
+    isAnimating: function () { return !!anim; },
+    topOffset: topOffset,
+    tile: function () { return tile; }
+  };
+})();
+</script>
+
+<!-- ===== 专题互跳导航（全站统一注入，可单独删除本段） ===== -->
+<div id="atlasNavRoot" data-current="ledger">
+<style>
+#atlasNavRoot{position:fixed;right:16px;bottom:18px;z-index:2147483000;font-family:"Noto Sans SC","PingFang SC","Microsoft YaHei",system-ui,sans-serif;line-height:1.5;text-align:left;color:#2a241c}
+#atlasNavRoot *{box-sizing:border-box}
+#atlasNavFab{display:inline-flex;align-items:center;gap:8px;height:42px;padding:0 16px;border-radius:999px;border:1px solid rgba(255,255,255,.18);background:#2f2a22;color:#fbf7ef;font:600 13px/1 inherit;cursor:pointer;box-shadow:0 8px 24px rgba(32,24,12,.28);letter-spacing:.02em}
+#atlasNavFab:hover{background:#3b3428}
+#atlasNavFab .an-dot{width:8px;height:8px;border-radius:50%;background:#e26a3d;box-shadow:0 0 0 3px rgba(226,106,61,.25)}
+#atlasNavFab .an-caret{font-size:11px;opacity:.75;transition:transform .16s ease}
+#atlasNavRoot.an-open #atlasNavFab .an-caret{transform:rotate(180deg)}
+#atlasNavPanel{display:none;position:absolute;right:0;bottom:54px;width:min(378px,calc(100vw - 24px));max-height:min(72vh,640px);overflow:auto;background:#fbf7ef;border:1px solid #e4d8c2;border-radius:16px;box-shadow:0 18px 48px rgba(32,24,12,.26);padding:12px}
+#atlasNavRoot.an-open #atlasNavPanel{display:block}
+#atlasNavPanel .an-head{display:flex;align-items:flex-start;justify-content:space-between;gap:10px;padding:2px 2px 10px;border-bottom:1px dashed #e2d5be;margin-bottom:10px}
+#atlasNavPanel .an-head b{display:block;font-size:15px;color:#2a241c}
+#atlasNavPanel .an-head small{display:block;font-size:11.5px;color:#7a6f60;margin-top:2px;line-height:1.55}
+#atlasNavClose{flex:none;width:28px;height:28px;border-radius:50%;border:1px solid #dfd2bb;background:#fffdf8;color:#5b5042;font:700 15px/1 inherit;cursor:pointer}
+#atlasNavPanel .an-quick{display:flex;gap:6px;margin-bottom:10px}
+.an-quick-btn{flex:1;display:flex;align-items:center;justify-content:center;min-height:36px;padding:6px 8px;border-radius:9px;border:1px solid #d9cbb2;background:#fffdf8;color:#3a3228;font:600 12.5px/1.3 inherit;text-decoration:none;text-align:center}
+.an-quick-btn.sim{background:#df4e2c;border-color:#df4e2c;color:#fff}
+.an-quick-btn:hover{border-color:#df4e2c;color:#b53a18}
+.an-quick-btn.sim:hover{background:#c64222;color:#fff}
+.an-quick-btn.is-cur{background:#f1e8d8;color:#7a6f60;border-style:dashed}
+.an-item{display:flex;align-items:center;gap:10px;padding:8px 9px;border-radius:10px;text-decoration:none;color:#2a241c;transition:background .12s ease}
+a.an-item:hover{background:#f3eadb}
+.an-item.is-cur{background:#f6eee0;border:1px dashed #ddcdb1}
+.an-no{flex:none;width:24px;font:700 11px/1 ui-monospace,SFMono-Regular,Menlo,monospace;color:#b84925;letter-spacing:.02em}
+.an-tx{flex:1;min-width:0}
+.an-tx b{display:block;font-size:13px;font-weight:600;color:#2a241c;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.an-tx small{display:block;font-size:11px;color:#7a6f60;margin-top:1px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.an-go{flex:none;color:#a79a86;font-size:13px}
+.an-now{flex:none;font-size:10.5px;font-weight:700;color:#b84925;background:#fbe9df;border-radius:6px;padding:2px 6px}
+#atlasNavPanel .an-foot{margin-top:9px;padding-top:9px;border-top:1px dashed #e2d5be;font-size:11px;color:#8a7e6d;line-height:1.6}
+@media(max-width:520px){#atlasNavRoot{right:12px;bottom:14px}#atlasNavFab{height:40px;padding:0 14px;font-size:12.5px}#atlasNavPanel{bottom:50px;padding:10px;max-height:70vh}}
+</style>
+<button type="button" id="atlasNavFab" aria-expanded="false" aria-controls="atlasNavPanel" aria-label="打开专题互跳导航"><span class="an-dot"></span><span>专题导航</span><span class="an-caret">▲</span></button>
+<div id="atlasNavPanel" role="dialog" aria-label="专题互跳导航" aria-hidden="true">
+  <div class="an-head"><div><b>电商学习台 · 专题导航</b><small>11 张专题图谱 + 经营模拟器，随时互相跳转；点空白处或按 Esc 收起。</small></div><button type="button" id="atlasNavClose" aria-label="收起专题导航">×</button></div>
+  <div class="an-quick"><a class="an-quick-btn" href="../../" target="_blank" rel="noopener">返回学习台</a><a class="an-quick-btn sim" href="../../simulator/" target="_blank" rel="noopener">打开经营模拟器</a></div>
+  <a class="an-item" href="../issues/" target="_blank" rel="noopener"><span class="an-no">01</span><span class="an-tx"><b>电商全流程问题图谱</b><small>12 站全流程 · 72 个真实问题 · 售后急救</small></span><span class="an-go">→</span></a><a class="an-item" href="../platforms/" target="_blank" rel="noopener"><span class="an-no">02</span><span class="an-tx"><b>全球电商平台图谱</b><small>38 个国内/跨境零售平台</small></span><span class="an-go">→</span></a><a class="an-item" href="../sourcing/" target="_blank" rel="noopener"><span class="an-no">03</span><span class="an-tx"><b>全球货源平台图谱</b><small>36 个供应链与货源平台</small></span><span class="an-go">→</span></a><a class="an-item" href="../tracks/" target="_blank" rel="noopener"><span class="an-no">04</span><span class="an-tx"><b>全球电商赛道图谱</b><small>53 个赛道与需求判断</small></span><span class="an-go">→</span></a><a class="an-item" href="../logistics/" target="_blank" rel="noopener"><span class="an-no">05</span><span class="an-tx"><b>全球电商物流图谱</b><small>64 个物流平台与计费规则</small></span><span class="an-go">→</span></a><a class="an-item" href="../traffic/" target="_blank" rel="noopener"><span class="an-no">06</span><span class="an-tx"><b>全球流量转化图谱</b><small>54 种转化方式与难度</small></span><span class="an-go">→</span></a><a class="an-item" href="../loop/" target="_blank" rel="noopener"><span class="an-no">07</span><span class="an-tx"><b>全链路经营闭环图谱</b><small>从选品到复购的闭环</small></span><span class="an-go">→</span></a><a class="an-item" href="../middle/" target="_blank" rel="noopener"><span class="an-no">08</span><span class="an-tx"><b>电商中台与增长图谱</b><small>中台能力与增长实操</small></span><span class="an-go">→</span></a><div class="an-item is-cur" aria-current="page"><span class="an-no">09</span><span class="an-tx"><b>经营账本与现金流图谱</b><small>利润、账本与现金流</small></span><span class="an-now">当前</span></div><a class="an-item" href="../compliance/" target="_blank" rel="noopener"><span class="an-no">10</span><span class="an-tx"><b>合规与风险防控图谱</b><small>平台规则与合规红线</small></span><span class="an-go">→</span></a><a class="an-item" href="../selection/" target="_blank" rel="noopener"><span class="an-no">11</span><span class="an-tx"><b>选品测款与商品页图谱</b><small>选品测款与详情页转化</small></span><span class="an-go">→</span></a>
+  <div class="an-foot">专题按「问题 → 平台/货源/赛道/物流/流量 → 经营闭环/中台/账本/合规/选品」排列。模拟器里有真实市场季节、竞争与存储卡行情，以及一键批量代发和 AI 买家试买。</div>
+</div>
+</div>
+<script>
+(function(){
+  var root=document.getElementById('atlasNavRoot'); if(!root||root.dataset.ready==='1') return; root.dataset.ready='1';
+  var btn=document.getElementById('atlasNavFab'), panel=document.getElementById('atlasNavPanel'), close=document.getElementById('atlasNavClose');
+  function setOpen(open){ root.classList.toggle('an-open',!!open); btn.setAttribute('aria-expanded',String(!!open)); panel.setAttribute('aria-hidden',String(!open)); }
+  btn.addEventListener('click',function(e){ e.stopPropagation(); setOpen(!root.classList.contains('an-open')); });
+  if(close) close.addEventListener('click',function(e){ e.stopPropagation(); setOpen(false); });
+  panel.addEventListener('click',function(e){ e.stopPropagation(); });
+  document.addEventListener('click',function(){ if(root.classList.contains('an-open')) setOpen(false); });
+  document.addEventListener('keydown',function(e){ if(e.key==='Escape'&&root.classList.contains('an-open')) setOpen(false); });
+})();
+</script>
+<!-- ===== /专题互跳导航 ===== -->
+
+</body>
+</html>

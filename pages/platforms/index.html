@@ -1,0 +1,3722 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>全球电商平台图谱 2026</title>
+<meta name="description" content="38 个国内外消费零售电商平台的流量、增长与卖家推荐度双维图谱，数据截至 2026 年 12 月 24 日。">
+<link rel="preconnect" href="https://miaoda.feishu.cn">
+<link rel="stylesheet" href="https://miaoda.feishu.cn/fonts/css2?family=Noto+Sans+SC:wght@300;400;500;600;700;800&family=Noto+Serif+SC:wght@500;600;700;900&display=swap">
+<script src="https://fastly.jsdelivr.net/npm/echarts@5.5.1/dist/echarts.min.js"></script>
+<style>
+:root{
+  --ink:#0d1b28;
+  --ink-2:#142738;
+  --ink-3:#1c3448;
+  --paper:#f3eee4;
+  --paper-2:#fbf8f1;
+  --paper-3:#e9e2d4;
+  --line:rgba(13,27,40,.16);
+  --line-strong:rgba(13,27,40,.34);
+  --muted:#65717c;
+  --muted-2:#8b949c;
+  --orange:#df4e2c;
+  --orange-dark:#b83a1e;
+  --teal:#16756e;
+  --gold:#b5852a;
+  --blue:#255f89;
+  --plum:#744b95;
+  --rose:#a54868;
+  --white:#fffdf8;
+  --display:"Noto Serif SC","Songti SC","SimSun",serif;
+  --sans:"Noto Sans SC","PingFang SC","Microsoft YaHei",sans-serif;
+  --mono:ui-monospace,"SFMono-Regular",Menlo,Consolas,monospace;
+  --shadow:0 24px 70px rgba(10,25,38,.12);
+}
+*{box-sizing:border-box;}
+html{scroll-behavior:smooth;}
+body{
+  margin:0;
+  background:var(--paper);
+  color:var(--ink);
+  font-family:var(--sans);
+  font-size:15px;
+  line-height:1.6;
+  -webkit-font-smoothing:antialiased;
+  position:relative;
+  overflow-x:hidden;
+}
+body::before{
+  content:"";
+  position:fixed;
+  inset:0;
+  pointer-events:none;
+  z-index:-1;
+  background-image:
+    linear-gradient(rgba(13,27,40,.032) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(13,27,40,.032) 1px, transparent 1px);
+  background-size:52px 52px;
+}
+body.drawer-open{overflow:hidden;}
+a{color:inherit;}
+button,select,input{font:inherit;}
+button{color:inherit;}
+::selection{background:var(--orange);color:#fff;}
+
+.shell{width:min(1480px, calc(100% - 64px));margin:0 auto;}
+
+/* ===== Hero ===== */
+.masthead{
+  background:var(--ink);
+  color:var(--paper);
+  position:relative;
+  overflow:hidden;
+  border-bottom:1px solid rgba(255,255,255,.12);
+}
+.masthead::before{
+  content:"";
+  position:absolute;
+  right:-8vw;
+  top:-26vh;
+  width:64vw;
+  height:64vw;
+  border-radius:50%;
+  background:radial-gradient(circle, rgba(223,78,44,.20) 0%, rgba(223,78,44,.05) 42%, transparent 70%);
+  pointer-events:none;
+}
+.masthead::after{
+  content:"";
+  position:absolute;
+  inset:0;
+  pointer-events:none;
+  background-image:linear-gradient(90deg, transparent 49.8%, rgba(255,255,255,.06) 50%, transparent 50.2%);
+  background-size:25% 100%;
+}
+.mast-top{
+  position:relative;
+  z-index:2;
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:24px;
+  padding:20px 0;
+  border-bottom:1px solid rgba(255,255,255,.14);
+  font-size:12px;
+  letter-spacing:.12em;
+  text-transform:uppercase;
+}
+.brandmark{
+  display:flex;
+  align-items:center;
+  gap:10px;
+  font-family:var(--mono);
+  font-size:13px;
+  letter-spacing:.08em;
+  color:var(--paper);
+  white-space:nowrap;
+}
+.brandmark i{
+  display:inline-block;
+  width:9px;
+  height:9px;
+  background:var(--orange);
+  box-shadow:9px 9px 0 rgba(223,78,44,.35);
+  margin-right:6px;
+}
+.mast-nav{display:flex;gap:26px;flex-wrap:wrap;}
+.mast-nav a{
+  text-decoration:none;
+  color:rgba(243,238,228,.64);
+  transition:color .2s;
+}
+.mast-nav a:hover{color:#fff;}
+.cutoff{
+  font-family:var(--mono);
+  color:rgba(243,238,228,.58);
+  white-space:nowrap;
+}
+.hero{
+  position:relative;
+  z-index:2;
+  display:grid;
+  grid-template-columns:minmax(0,1.42fr) minmax(320px,.58fr);
+  gap:48px;
+  padding:66px 0 56px;
+  align-items:end;
+}
+.eyebrow{
+  margin:0 0 20px;
+  font-family:var(--mono);
+  font-size:11px;
+  letter-spacing:.14em;
+  color:rgba(243,238,228,.54);
+  text-transform:uppercase;
+}
+.hero h1{
+  margin:0;
+  font-family:var(--display);
+  font-weight:900;
+  font-size:clamp(58px, 7.2vw, 116px);
+  line-height:.96;
+  letter-spacing:-.035em;
+}
+.hero h1 em{
+  color:var(--orange);
+  font-style:normal;
+  position:relative;
+  display:inline-block;
+}
+.hero h1 em::after{
+  content:"";
+  position:absolute;
+  left:4px;
+  right:-4px;
+  bottom:.02em;
+  height:.08em;
+  background:var(--orange);
+  opacity:.4;
+}
+.dek{
+  max-width:740px;
+  margin:28px 0 0;
+  font-size:clamp(15px,1.2vw,18px);
+  line-height:1.85;
+  color:rgba(243,238,228,.72);
+}
+.dek strong{color:#fff;font-weight:600;}
+.hero-meta{
+  display:flex;
+  flex-wrap:wrap;
+  gap:12px 30px;
+  margin-top:32px;
+  font-family:var(--mono);
+  font-size:11px;
+  color:rgba(243,238,228,.5);
+  letter-spacing:.06em;
+}
+.hero-meta span{display:inline-flex;align-items:center;gap:9px;}
+.hero-meta span::before{
+  content:"";
+  width:18px;
+  height:1px;
+  background:rgba(243,238,228,.36);
+}
+.hero-board{
+  position:relative;
+  border:1px solid rgba(255,255,255,.16);
+  background:rgba(255,255,255,.035);
+  padding:0;
+  box-shadow:0 22px 60px rgba(0,0,0,.18);
+}
+.hero-board::before{
+  content:"38";
+  position:absolute;
+  right:-8px;
+  bottom:-46px;
+  font-family:var(--display);
+  font-weight:900;
+  font-size:170px;
+  line-height:1;
+  color:rgba(243,238,228,.045);
+  pointer-events:none;
+}
+.board-head{
+  padding:16px 20px;
+  border-bottom:1px solid rgba(255,255,255,.13);
+  font-family:var(--mono);
+  font-size:10px;
+  letter-spacing:.14em;
+  color:rgba(243,238,228,.46);
+}
+.board-row{
+  display:grid;
+  grid-template-columns:96px 1fr;
+  gap:16px;
+  align-items:center;
+  padding:16px 20px;
+  border-bottom:1px solid rgba(255,255,255,.1);
+}
+.board-row:last-child{border-bottom:0;}
+.board-row span{
+  font-size:12px;
+  color:rgba(243,238,228,.48);
+}
+.board-row strong{
+  text-align:right;
+  font-family:var(--display);
+  font-weight:700;
+  font-size:26px;
+  line-height:1.1;
+  color:#fff;
+  overflow-wrap:anywhere;
+}
+.board-row strong small{
+  font-family:var(--mono);
+  font-size:11px;
+  font-weight:400;
+  color:rgba(243,238,228,.46);
+  margin-left:5px;
+}
+
+/* ===== Shared sections ===== */
+main{padding-bottom:0;}
+section{padding:88px 0 0;scroll-margin-top:76px;}
+.section-head{
+  display:flex;
+  align-items:flex-end;
+  justify-content:space-between;
+  gap:24px;
+  padding-top:18px;
+  border-top:1px solid var(--line-strong);
+  margin-bottom:34px;
+}
+.section-title-wrap{display:flex;align-items:baseline;gap:20px;flex-wrap:wrap;}
+.section-no{
+  font-family:var(--mono);
+  font-size:12px;
+  color:var(--orange);
+  letter-spacing:.08em;
+}
+.section-head h2{
+  margin:0;
+  font-family:var(--display);
+  font-weight:900;
+  font-size:clamp(30px,3.2vw,46px);
+  letter-spacing:-.02em;
+  line-height:1.15;
+}
+.section-desc{
+  max-width:560px;
+  margin:0;
+  color:var(--muted);
+  font-size:13px;
+  line-height:1.75;
+  text-align:right;
+}
+.eyebrow-dark{
+  margin:0;
+  font-family:var(--mono);
+  font-size:10px;
+  letter-spacing:.12em;
+  color:var(--muted);
+  text-transform:uppercase;
+}
+.rule-note{
+  display:flex;
+  gap:12px;
+  align-items:flex-start;
+  padding:14px 16px;
+  border-left:3px solid var(--orange);
+  background:rgba(223,78,44,.06);
+  color:#5c4b43;
+  font-size:12.5px;
+  line-height:1.7;
+  margin-bottom:22px;
+}
+.rule-note strong{color:var(--ink);}
+.rule-note span{
+  flex:0 0 auto;
+  white-space:nowrap;
+  padding-top:2px;
+  font-family:var(--mono);
+  font-size:10px;
+  letter-spacing:.08em;
+  color:var(--orange-dark);
+}
+
+/* ===== Insights ===== */
+.insight-grid{
+  display:grid;
+  grid-template-columns:repeat(3,minmax(0,1fr));
+  gap:18px;
+}
+.insight{
+  background:var(--paper-2);
+  border:1px solid var(--line);
+  border-top:3px solid var(--ink);
+  padding:26px 24px 24px;
+  min-height:300px;
+  display:flex;
+  flex-direction:column;
+  position:relative;
+  overflow:hidden;
+}
+.insight:nth-child(2){border-top-color:var(--orange);}
+.insight:nth-child(3){border-top-color:var(--teal);}
+.insight-no{
+  font-family:var(--mono);
+  font-size:11px;
+  color:var(--muted-2);
+  letter-spacing:.08em;
+}
+.insight h3{
+  margin:18px 0 10px;
+  font-family:var(--display);
+  font-weight:700;
+  font-size:25px;
+  line-height:1.3;
+  letter-spacing:-.01em;
+}
+.insight p{
+  margin:0;
+  color:var(--muted);
+  font-size:13.5px;
+  line-height:1.85;
+}
+.insight-stat{
+  margin-top:auto;
+  padding-top:22px;
+  display:flex;
+  align-items:flex-end;
+  justify-content:space-between;
+  gap:12px;
+  border-top:1px solid var(--line);
+}
+.insight-stat b{
+  font-family:var(--display);
+  font-size:38px;
+  line-height:1;
+  font-weight:900;
+  letter-spacing:-.03em;
+}
+.insight-stat span{
+  font-family:var(--mono);
+  font-size:10px;
+  color:var(--muted);
+  text-align:right;
+  line-height:1.5;
+}
+.insight:nth-child(1) .insight-stat b{color:var(--orange);}
+.insight:nth-child(3) .insight-stat b{color:var(--teal);}
+
+/* ===== Weight studio ===== */
+.weight-studio{
+  background:var(--ink);
+  color:var(--paper);
+  padding:22px 24px;
+  display:grid;
+  grid-template-columns:270px minmax(0,1fr);
+  gap:24px;
+  align-items:center;
+  margin-bottom:24px;
+  border:1px solid rgba(255,255,255,.12);
+}
+.studio-label .k{
+  font-family:var(--mono);
+  font-size:10px;
+  letter-spacing:.12em;
+  color:rgba(243,238,228,.46);
+}
+.studio-label h3{
+  margin:7px 0 4px;
+  font-family:var(--display);
+  font-size:22px;
+  font-weight:700;
+  letter-spacing:-.01em;
+}
+.studio-label p{
+  margin:0;
+  font-size:11.5px;
+  line-height:1.6;
+  color:rgba(243,238,228,.56);
+}
+.preset-row{
+  display:flex;
+  flex-wrap:wrap;
+  gap:7px;
+  margin-bottom:16px;
+}
+.preset{
+  border:1px solid rgba(255,255,255,.2);
+  background:transparent;
+  color:rgba(243,238,228,.72);
+  padding:7px 11px;
+  font-size:12px;
+  cursor:pointer;
+  transition:all .18s;
+}
+.preset:hover{border-color:rgba(255,255,255,.52);color:#fff;}
+.preset.active{
+  background:var(--orange);
+  border-color:var(--orange);
+  color:#fff;
+}
+.sliders{
+  display:grid;
+  grid-template-columns:repeat(5,minmax(0,1fr));
+  gap:16px;
+}
+.slider-item label{
+  display:flex;
+  justify-content:space-between;
+  gap:8px;
+  align-items:baseline;
+  font-size:11.5px;
+  color:rgba(243,238,228,.62);
+  margin-bottom:6px;
+}
+.slider-item label b{
+  font-family:var(--mono);
+  font-weight:400;
+  color:#fff;
+  font-size:11px;
+}
+.slider-item input[type=range]{
+  width:100%;
+  height:18px;
+  margin:0;
+  accent-color:var(--orange);
+  cursor:pointer;
+}
+.studio-foot{
+  display:flex;
+  justify-content:space-between;
+  gap:14px;
+  margin-top:12px;
+  font-family:var(--mono);
+  font-size:10px;
+  color:rgba(243,238,228,.4);
+}
+.studio-foot button{
+  background:none;
+  border:0;
+  padding:0;
+  color:rgba(243,238,228,.62);
+  cursor:pointer;
+  text-decoration:underline;
+  text-underline-offset:3px;
+}
+.studio-foot button:hover{color:#fff;}
+
+/* ===== Control deck ===== */
+.control-deck{
+  position:sticky;
+  top:0;
+  z-index:40;
+  display:flex;
+  flex-wrap:wrap;
+  align-items:center;
+  justify-content:space-between;
+  gap:14px 20px;
+  padding:14px 0;
+  background:rgba(243,238,228,.94);
+  backdrop-filter:blur(10px);
+  border-top:1px solid var(--line-strong);
+  border-bottom:1px solid var(--line);
+  margin-bottom:18px;
+}
+.control-group{display:flex;align-items:center;gap:10px;flex-wrap:wrap;}
+.control-label{
+  font-family:var(--mono);
+  font-size:10px;
+  letter-spacing:.08em;
+  color:var(--muted);
+  white-space:nowrap;
+}
+.segmented{
+  display:inline-flex;
+  border:1px solid var(--line-strong);
+  background:rgba(255,253,248,.62);
+}
+.segmented button{
+  border:0;
+  border-right:1px solid var(--line);
+  background:transparent;
+  padding:8px 13px;
+  font-size:12.5px;
+  cursor:pointer;
+  color:var(--muted);
+  transition:all .16s;
+  white-space:nowrap;
+}
+.segmented button:last-child{border-right:0;}
+.segmented button:hover{color:var(--ink);background:rgba(13,27,40,.04);}
+.segmented button.active{
+  background:var(--ink);
+  color:var(--paper);
+}
+.select-wrap{position:relative;display:inline-flex;align-items:center;}
+.select-wrap select{
+  appearance:none;
+  border:1px solid var(--line-strong);
+  background:rgba(255,253,248,.62);
+  padding:8px 32px 8px 12px;
+  font-size:12.5px;
+  color:var(--ink);
+  cursor:pointer;
+}
+.select-wrap::after{
+  content:"";
+  position:absolute;
+  right:12px;
+  width:6px;
+  height:6px;
+  border-right:1px solid var(--ink);
+  border-bottom:1px solid var(--ink);
+  transform:rotate(45deg) translateY(-2px);
+  pointer-events:none;
+}
+.chips{display:flex;flex-wrap:wrap;gap:6px;}
+.chip{
+  border:1px solid var(--line);
+  background:transparent;
+  padding:6px 10px;
+  font-size:11.5px;
+  cursor:pointer;
+  color:var(--muted);
+  transition:all .16s;
+}
+.chip:hover{border-color:var(--line-strong);color:var(--ink);}
+.chip.active{background:var(--orange);border-color:var(--orange);color:#fff;}
+.reset-btn{
+  border:0;
+  background:transparent;
+  font-size:11.5px;
+  color:var(--muted);
+  text-decoration:underline;
+  text-underline-offset:3px;
+  cursor:pointer;
+  padding:6px 2px;
+}
+.reset-btn:hover{color:var(--orange);}
+
+/* ===== Ranking layout ===== */
+.rank-layout{
+  display:grid;
+  grid-template-columns:minmax(0,1.55fr) minmax(380px,.85fr);
+  gap:20px;
+  align-items:start;
+}
+.rank-panel{
+  background:var(--paper-2);
+  border:1px solid var(--line);
+  min-width:0;
+}
+.rank-header{
+  display:grid;
+  grid-template-columns:44px minmax(0,1fr) 138px 132px;
+  gap:12px;
+  align-items:center;
+  padding:11px 16px;
+  border-bottom:1px solid var(--line-strong);
+  background:rgba(13,27,40,.035);
+  font-family:var(--mono);
+  font-size:10px;
+  letter-spacing:.08em;
+  color:var(--muted);
+}
+.rank-list{
+  max-height:790px;
+  overflow-y:auto;
+  scrollbar-width:thin;
+  scrollbar-color:var(--line-strong) transparent;
+}
+.rank-list::-webkit-scrollbar{width:7px;}
+.rank-list::-webkit-scrollbar-thumb{background:var(--line-strong);}
+.rank-row{
+  width:100%;
+  border:0;
+  border-bottom:1px solid var(--line);
+  background:transparent;
+  text-align:left;
+  display:grid;
+  grid-template-columns:44px minmax(0,1fr) 138px 132px;
+  gap:12px;
+  align-items:center;
+  padding:13px 16px;
+  cursor:pointer;
+  position:relative;
+  transition:background .16s;
+}
+.rank-row:last-child{border-bottom:0;}
+.rank-row:hover{background:rgba(13,27,40,.045);}
+.rank-row.selected{
+  background:#fff;
+  box-shadow:inset 4px 0 0 var(--orange);
+}
+.rank-no{
+  font-family:var(--display);
+  font-size:23px;
+  line-height:1;
+  font-weight:700;
+  color:var(--muted-2);
+  font-variant-numeric:tabular-nums;
+}
+.rank-row:nth-child(1) .rank-no,
+.rank-row:nth-child(2) .rank-no,
+.rank-row:nth-child(3) .rank-no{color:var(--orange);}
+.rank-main{min-width:0;}
+.rank-name{
+  display:flex;
+  align-items:baseline;
+  gap:8px;
+  flex-wrap:wrap;
+  font-size:15px;
+  font-weight:700;
+  line-height:1.35;
+}
+.rank-en{
+  font-family:var(--mono);
+  font-size:10px;
+  font-weight:400;
+  color:var(--muted-2);
+  white-space:nowrap;
+  overflow:hidden;
+  text-overflow:ellipsis;
+  max-width:220px;
+}
+.rank-tags{
+  display:flex;
+  gap:5px;
+  flex-wrap:wrap;
+  margin-top:5px;
+}
+.mini-tag{
+  font-size:10px;
+  line-height:1;
+  padding:4px 6px;
+  border:1px solid var(--line);
+  color:var(--muted);
+  background:rgba(255,255,255,.34);
+}
+.mini-tag.region{color:var(--ink);border-color:rgba(13,27,40,.24);}
+.metric-cell{
+  min-width:0;
+}
+.metric-head{
+  display:flex;
+  justify-content:space-between;
+  align-items:baseline;
+  gap:6px;
+  margin-bottom:5px;
+}
+.metric-head b{
+  font-family:var(--mono);
+  font-size:12.5px;
+  font-weight:600;
+  font-variant-numeric:tabular-nums;
+}
+.metric-head small{
+  font-family:var(--mono);
+  font-size:9px;
+  color:var(--muted-2);
+  white-space:nowrap;
+}
+.metric-bar{
+  height:3px;
+  background:rgba(13,27,40,.10);
+  overflow:hidden;
+}
+.metric-bar i{
+  display:block;
+  height:100%;
+  background:var(--teal);
+  transition:width .35s ease;
+}
+.metric-cell.traffic .metric-bar i{background:var(--orange);}
+.empty-state{
+  padding:56px 24px;
+  text-align:center;
+  color:var(--muted);
+}
+.empty-state b{
+  display:block;
+  font-family:var(--display);
+  font-size:24px;
+  color:var(--ink);
+  margin-bottom:8px;
+}
+
+/* ===== Detail panel ===== */
+.detail-panel{
+  position:sticky;
+  top:72px;
+  background:var(--ink);
+  color:var(--paper);
+  border:1px solid rgba(255,255,255,.12);
+  box-shadow:var(--shadow);
+  max-height:calc(100vh - 90px);
+  overflow-y:auto;
+  scrollbar-width:thin;
+  scrollbar-color:rgba(255,255,255,.2) transparent;
+}
+.detail-panel::-webkit-scrollbar{width:6px;}
+.detail-panel::-webkit-scrollbar-thumb{background:rgba(255,255,255,.2);}
+.detail-inner{padding:24px 24px 26px;}
+.detail-top{
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  gap:12px;
+}
+.detail-index{
+  display:flex;
+  align-items:center;
+  gap:10px;
+  font-family:var(--mono);
+  font-size:10px;
+  letter-spacing:.08em;
+  color:rgba(243,238,228,.48);
+}
+.detail-index b{color:var(--orange);font-weight:600;}
+.detail-close{
+  display:none;
+  border:1px solid rgba(255,255,255,.24);
+  background:transparent;
+  color:var(--paper);
+  padding:6px 10px;
+  font-size:12px;
+  cursor:pointer;
+}
+.detail-panel h3{
+  margin:14px 0 2px;
+  font-family:var(--display);
+  font-size:34px;
+  line-height:1.15;
+  font-weight:900;
+  letter-spacing:-.02em;
+}
+.detail-en{
+  margin:0 0 14px;
+  font-family:var(--mono);
+  font-size:10.5px;
+  color:rgba(243,238,228,.44);
+  letter-spacing:.04em;
+}
+.detail-position{
+  margin:0;
+  font-size:13.5px;
+  line-height:1.8;
+  color:rgba(243,238,228,.76);
+}
+.detail-stats{
+  display:grid;
+  grid-template-columns:repeat(3,1fr);
+  gap:1px;
+  margin:20px 0 10px;
+  background:rgba(255,255,255,.12);
+  border:1px solid rgba(255,255,255,.12);
+}
+.detail-stat{
+  background:var(--ink);
+  padding:12px 11px;
+}
+.detail-stat span{
+  display:block;
+  font-size:10px;
+  color:rgba(243,238,228,.46);
+  margin-bottom:4px;
+}
+.detail-stat b{
+  font-family:var(--display);
+  font-size:25px;
+  line-height:1;
+  font-weight:700;
+  color:#fff;
+}
+.detail-stat:nth-child(1) b{color:#ff8a67;}
+.detail-stat:nth-child(2) b{color:#f0c778;}
+.detail-stat:nth-child(3) b{color:#8fd2c9;}
+.detail-radar{
+  width:100%;
+  height:238px;
+  margin:0 -4px;
+}
+.detail-block{
+  border-top:1px solid rgba(255,255,255,.12);
+  padding-top:14px;
+  margin-top:12px;
+}
+.detail-block h4{
+  margin:0 0 8px;
+  font-family:var(--mono);
+  font-size:10px;
+  font-weight:500;
+  letter-spacing:.1em;
+  color:rgba(243,238,228,.42);
+  text-transform:uppercase;
+}
+.detail-kv{
+  display:grid;
+  grid-template-columns:64px 1fr;
+  gap:6px 10px;
+  font-size:12px;
+  line-height:1.65;
+}
+.detail-kv dt{color:rgba(243,238,228,.42);}
+.detail-kv dd{margin:0;color:rgba(243,238,228,.78);}
+.detail-fit{
+  margin:0;
+  font-size:13px;
+  line-height:1.75;
+  color:rgba(243,238,228,.8);
+}
+.detail-two{
+  display:grid;
+  grid-template-columns:1fr 1fr;
+  gap:16px;
+  border-top:1px solid rgba(255,255,255,.12);
+  padding-top:14px;
+  margin-top:14px;
+}
+.detail-two h4{
+  margin:0 0 8px;
+  font-family:var(--mono);
+  font-size:10px;
+  font-weight:500;
+  letter-spacing:.1em;
+  color:rgba(243,238,228,.42);
+}
+.detail-two ul{
+  margin:0;
+  padding:0;
+  list-style:none;
+}
+.detail-two li{
+  position:relative;
+  padding-left:12px;
+  margin-bottom:6px;
+  font-size:12px;
+  line-height:1.65;
+  color:rgba(243,238,228,.76);
+}
+.detail-two li::before{
+  content:"";
+  position:absolute;
+  left:0;
+  top:.68em;
+  width:4px;
+  height:4px;
+  background:var(--teal);
+}
+.detail-two .risks li::before{background:var(--orange);}
+.detail-tip{
+  margin-top:14px;
+  padding:14px 15px;
+  background:rgba(223,78,44,.12);
+  border-left:3px solid var(--orange);
+}
+.detail-tip span{
+  display:block;
+  font-family:var(--mono);
+  font-size:9.5px;
+  letter-spacing:.1em;
+  color:rgba(255,164,137,.9);
+  margin-bottom:4px;
+}
+.detail-tip p{
+  margin:0;
+  font-size:12.5px;
+  line-height:1.75;
+  color:rgba(243,238,228,.86);
+}
+.detail-sources{
+  margin-top:14px;
+  padding-top:12px;
+  border-top:1px solid rgba(255,255,255,.12);
+  display:flex;
+  flex-wrap:wrap;
+  gap:6px 12px;
+  align-items:center;
+}
+.detail-sources span{
+  font-family:var(--mono);
+  font-size:9.5px;
+  color:rgba(243,238,228,.38);
+  letter-spacing:.08em;
+}
+.detail-sources a{
+  font-size:11px;
+  color:rgba(243,238,228,.62);
+  text-decoration:none;
+  border-bottom:1px solid rgba(243,238,228,.2);
+}
+.detail-sources a:hover{color:#fff;border-color:#fff;}
+.detail-empty{
+  padding:80px 24px;
+  text-align:center;
+  color:rgba(243,238,228,.56);
+}
+.drawer-backdrop{
+  display:none;
+}
+
+/* ===== Matrix ===== */
+.matrix-grid{
+  display:grid;
+  grid-template-columns:minmax(0,1.55fr) minmax(300px,.55fr);
+  gap:18px;
+  align-items:stretch;
+}
+.chart-card{
+  background:var(--paper-2);
+  border:1px solid var(--line);
+  padding:16px 18px 8px;
+  position:relative;
+  min-width:0;
+}
+.chart-top{
+  display:flex;
+  justify-content:space-between;
+  gap:14px;
+  align-items:flex-start;
+  margin-bottom:4px;
+}
+.chart-top h3{
+  margin:0;
+  font-family:var(--display);
+  font-size:20px;
+  font-weight:700;
+}
+.chart-top p{
+  margin:4px 0 0;
+  font-size:11.5px;
+  color:var(--muted);
+}
+.legend-inline{
+  display:flex;
+  flex-wrap:wrap;
+  gap:6px 11px;
+  justify-content:flex-end;
+  max-width:380px;
+}
+.legend-item{
+  display:inline-flex;
+  align-items:center;
+  gap:5px;
+  font-size:10px;
+  color:var(--muted);
+  white-space:nowrap;
+}
+.legend-dot{width:7px;height:7px;display:inline-block;}
+#scatterChart{width:100%;height:610px;}
+.matrix-aside{
+  background:var(--ink);
+  color:var(--paper);
+  padding:24px 22px;
+  display:flex;
+  flex-direction:column;
+  min-width:0;
+}
+.matrix-aside .k{
+  font-family:var(--mono);
+  font-size:10px;
+  letter-spacing:.12em;
+  color:rgba(243,238,228,.42);
+}
+.matrix-aside h3{
+  margin:10px 0 8px;
+  font-family:var(--display);
+  font-size:26px;
+  line-height:1.25;
+  font-weight:700;
+}
+.matrix-aside > p{
+  margin:0 0 18px;
+  font-size:12.5px;
+  line-height:1.8;
+  color:rgba(243,238,228,.6);
+}
+.selected-mini{
+  border:1px solid rgba(255,255,255,.16);
+  background:rgba(255,255,255,.04);
+  padding:14px;
+  margin-bottom:18px;
+}
+.selected-mini .sm-k{
+  font-family:var(--mono);
+  font-size:9.5px;
+  letter-spacing:.08em;
+  color:rgba(243,238,228,.38);
+}
+.selected-mini .sm-name{
+  font-family:var(--display);
+  font-size:23px;
+  font-weight:700;
+  margin:4px 0 2px;
+}
+.selected-mini .sm-sub{
+  font-size:11px;
+  color:rgba(243,238,228,.5);
+}
+.sm-metrics{
+  display:flex;
+  gap:18px;
+  margin-top:10px;
+  padding-top:10px;
+  border-top:1px solid rgba(255,255,255,.1);
+}
+.sm-metrics b{
+  display:block;
+  font-family:var(--mono);
+  font-size:17px;
+  color:#fff;
+}
+.sm-metrics span{
+  font-size:10px;
+  color:rgba(243,238,228,.42);
+}
+.sm-jump{
+  margin-top:12px;
+  border:0;
+  background:var(--orange);
+  color:#fff;
+  padding:7px 12px;
+  font-size:11.5px;
+  cursor:pointer;
+}
+.sm-jump:hover{background:var(--orange-dark);}
+.aside-list-title{
+  font-family:var(--mono);
+  font-size:10px;
+  letter-spacing:.1em;
+  color:rgba(243,238,228,.4);
+  margin:0 0 8px;
+}
+.aside-list{
+  display:grid;
+  gap:6px;
+  margin-bottom:16px;
+}
+.aside-item{
+  display:grid;
+  grid-template-columns:22px minmax(0,1fr) auto;
+  gap:8px;
+  align-items:baseline;
+  padding-bottom:6px;
+  border-bottom:1px solid rgba(255,255,255,.08);
+  font-size:12px;
+}
+.aside-item span{font-family:var(--mono);font-size:10px;color:rgba(243,238,228,.36);}
+.aside-item b{font-weight:500;color:rgba(243,238,228,.82);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;}
+.aside-item em{font-family:var(--mono);font-style:normal;font-size:11px;color:rgba(243,238,228,.56);}
+.aside-foot{
+  margin-top:auto;
+  padding-top:12px;
+  border-top:1px solid rgba(255,255,255,.1);
+  font-size:10.5px;
+  line-height:1.65;
+  color:rgba(243,238,228,.38);
+}
+
+/* ===== Regions ===== */
+.region-grid{
+  display:grid;
+  grid-template-columns:repeat(3,minmax(0,1fr));
+  gap:16px;
+}
+.region-card{
+  background:var(--paper-2);
+  border:1px solid var(--line);
+  padding:22px 20px 18px;
+  position:relative;
+  display:flex;
+  flex-direction:column;
+  min-height:280px;
+}
+.region-card::before{
+  content:"";
+  position:absolute;
+  left:0;
+  top:0;
+  width:42px;
+  height:3px;
+  background:var(--region-color,var(--orange));
+}
+.region-card-top{
+  display:flex;
+  justify-content:space-between;
+  gap:10px;
+  align-items:flex-start;
+}
+.region-name{
+  font-family:var(--display);
+  font-size:24px;
+  font-weight:700;
+  line-height:1.2;
+}
+.region-count{
+  font-family:var(--mono);
+  font-size:10px;
+  color:var(--muted-2);
+  white-space:nowrap;
+}
+.region-note{
+  margin:10px 0 16px;
+  font-size:12px;
+  line-height:1.75;
+  color:var(--muted);
+  min-height:42px;
+}
+.region-list{display:grid;gap:8px;}
+.region-item{
+  display:grid;
+  grid-template-columns:18px minmax(0,1fr) 40px;
+  gap:8px;
+  align-items:center;
+  font-size:12.5px;
+}
+.region-item i{
+  font-family:var(--mono);
+  font-style:normal;
+  font-size:10px;
+  color:var(--muted-2);
+}
+.region-item b{font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;}
+.region-item span{font-family:var(--mono);font-size:11.5px;text-align:right;color:var(--muted);}
+.region-bar{
+  grid-column:2 / 4;
+  height:2px;
+  background:rgba(13,27,40,.08);
+  margin-top:-3px;
+}
+.region-bar i{
+  display:block;
+  height:100%;
+  background:var(--region-color,var(--orange));
+  opacity:.72;
+}
+.region-filter{
+  margin-top:15px;
+  align-self:flex-start;
+  border:0;
+  border-bottom:1px solid var(--line-strong);
+  background:transparent;
+  padding:3px 0;
+  font-size:11.5px;
+  cursor:pointer;
+  color:var(--muted);
+}
+.region-filter:hover{color:var(--orange);border-color:var(--orange);}
+
+/* ===== Table ===== */
+.table-shell{
+  background:var(--paper-2);
+  border:1px solid var(--line);
+}
+.table-toolbar{
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  gap:16px;
+  padding:14px 16px;
+  border-bottom:1px solid var(--line-strong);
+}
+.table-toolbar p{margin:0;font-size:12px;color:var(--muted);}
+.table-toolbar b{color:var(--ink);}
+.table-scroll{overflow-x:auto;}
+table{
+  width:100%;
+  border-collapse:collapse;
+  min-width:1140px;
+  font-size:12px;
+}
+thead th{
+  position:sticky;
+  top:0;
+  z-index:2;
+  text-align:left;
+  font-family:var(--mono);
+  font-size:10px;
+  font-weight:500;
+  letter-spacing:.05em;
+  color:var(--muted);
+  background:#efe9dd;
+  border-bottom:1px solid var(--line-strong);
+  padding:11px 12px;
+  white-space:nowrap;
+}
+tbody td{
+  border-bottom:1px solid var(--line);
+  padding:11px 12px;
+  vertical-align:middle;
+  color:#35424d;
+}
+tbody tr{cursor:pointer;transition:background .15s;}
+tbody tr:hover{background:rgba(13,27,40,.045);}
+tbody tr.selected{background:#fff;box-shadow:inset 3px 0 0 var(--orange);}
+td.num{font-family:var(--mono);font-variant-numeric:tabular-nums;white-space:nowrap;}
+td.name{font-weight:700;color:var(--ink);white-space:nowrap;}
+td.note{color:var(--muted);font-size:11px;white-space:nowrap;}
+.conf{
+  display:inline-block;
+  font-family:var(--mono);
+  font-size:9.5px;
+  padding:2px 5px;
+  border:1px solid var(--line);
+  color:var(--muted);
+}
+.conf.A{border-color:rgba(22,117,110,.4);color:var(--teal);}
+.conf.B{border-color:rgba(181,133,42,.45);color:#8c6520;}
+.conf.C{border-color:rgba(223,78,44,.4);color:var(--orange-dark);}
+
+/* ===== Method ===== */
+.method{
+  margin-top:88px;
+  background:var(--ink);
+  color:var(--paper);
+  padding:68px 0 54px;
+  position:relative;
+  overflow:hidden;
+}
+.method::before{
+  content:"METHOD";
+  position:absolute;
+  right:-12px;
+  bottom:-42px;
+  font-family:var(--display);
+  font-weight:900;
+  font-size:160px;
+  line-height:1;
+  color:rgba(243,238,228,.035);
+  letter-spacing:-.04em;
+  pointer-events:none;
+}
+.method .section-head{
+  border-top-color:rgba(255,255,255,.22);
+  position:relative;
+  z-index:2;
+}
+.method .section-desc{color:rgba(243,238,228,.5);}
+.method .section-no{color:#ff8a67;}
+.method-grid{
+  position:relative;
+  z-index:2;
+  display:grid;
+  grid-template-columns:minmax(0,1fr) minmax(0,1.05fr);
+  gap:48px;
+}
+.method h3{
+  margin:0 0 12px;
+  font-family:var(--display);
+  font-size:24px;
+  font-weight:700;
+}
+.method p, .method li{
+  font-size:12.5px;
+  line-height:1.85;
+  color:rgba(243,238,228,.64);
+}
+.method p{margin:0 0 14px;}
+.formula{
+  margin:16px 0;
+  padding:16px 18px;
+  border:1px solid rgba(255,255,255,.14);
+  background:rgba(255,255,255,.035);
+  font-family:var(--mono);
+  font-size:12px;
+  line-height:1.8;
+  color:rgba(243,238,228,.82);
+  overflow-x:auto;
+}
+.formula b{color:#ffb49d;font-weight:500;}
+.weight-legend{
+  display:grid;
+  grid-template-columns:repeat(2,minmax(0,1fr));
+  gap:8px 16px;
+  margin:14px 0 18px;
+  padding:0;
+  list-style:none;
+}
+.weight-legend li{
+  display:flex;
+  justify-content:space-between;
+  gap:10px;
+  border-bottom:1px solid rgba(255,255,255,.1);
+  padding:6px 0;
+}
+.weight-legend b{color:#fff;font-family:var(--mono);font-weight:400;}
+.source-list{
+  display:grid;
+  gap:0;
+  margin:0;
+  padding:0;
+  list-style:none;
+  border-top:1px solid rgba(255,255,255,.14);
+}
+.source-list li{
+  display:grid;
+  grid-template-columns:26px 1fr auto;
+  gap:10px;
+  padding:10px 0;
+  border-bottom:1px solid rgba(255,255,255,.1);
+  align-items:baseline;
+}
+.source-list i{
+  font-family:var(--mono);
+  font-style:normal;
+  font-size:10px;
+  color:rgba(243,238,228,.34);
+}
+.source-list a{
+  color:rgba(243,238,228,.82);
+  text-decoration:none;
+  font-size:12px;
+  line-height:1.65;
+}
+.source-list a:hover{color:#fff;text-decoration:underline;text-underline-offset:3px;}
+.source-list span{
+  font-family:var(--mono);
+  font-size:9.5px;
+  color:rgba(243,238,228,.34);
+  white-space:nowrap;
+}
+.boundary{
+  margin-top:20px;
+  padding:15px 16px;
+  border-left:3px solid var(--gold);
+  background:rgba(181,133,42,.1);
+  font-size:11.5px;
+  line-height:1.8;
+  color:rgba(243,238,228,.62);
+}
+.boundary b{color:#f0cf91;}
+
+/* ===== Footer ===== */
+footer{
+  background:var(--ink);
+  border-top:1px solid rgba(255,255,255,.12);
+  color:rgba(243,238,228,.4);
+  padding:20px 0 26px;
+  font-family:var(--mono);
+  font-size:10px;
+  letter-spacing:.04em;
+}
+.footer-inner{
+  display:flex;
+  justify-content:space-between;
+  gap:20px;
+  flex-wrap:wrap;
+}
+
+/* ===== Responsive ===== */
+@media (max-width:1180px){
+  .shell{width:min(100% - 40px, 1100px);}
+  .hero{grid-template-columns:1fr;gap:38px;padding-top:50px;}
+  .hero-board{max-width:640px;}
+  .rank-layout{grid-template-columns:minmax(0,1fr) 360px;}
+  .matrix-grid{grid-template-columns:minmax(0,1fr) 320px;}
+  .insight-grid{grid-template-columns:1fr 1fr;}
+  .region-grid{grid-template-columns:1fr 1fr;}
+  .insight:last-child{grid-column:1 / -1;min-height:240px;}
+}
+@media (max-width:980px){
+  .mast-nav{display:none;}
+  .weight-studio{grid-template-columns:1fr;gap:16px;}
+  .rank-layout{grid-template-columns:1fr;}
+  .detail-panel{
+    position:fixed;
+    top:0;
+    left:0;
+    right:0;
+    bottom:0;
+    z-index:90;
+    max-height:none;
+    transform:translateY(104%);
+    transition:transform .28s cubic-bezier(.22,.8,.25,1);
+    border:0;
+  }
+  .detail-panel.open{transform:translateY(0);}
+  .detail-close{display:inline-flex;align-items:center;}
+  .drawer-backdrop{
+    display:block;
+    position:fixed;
+    inset:0;
+    z-index:80;
+    background:rgba(7,16,24,.55);
+    opacity:0;
+    pointer-events:none;
+    transition:opacity .24s;
+  }
+  .drawer-backdrop.open{opacity:1;pointer-events:auto;}
+  .matrix-grid{grid-template-columns:1fr;}
+  .matrix-aside{min-height:0;}
+  .method-grid{grid-template-columns:1fr;gap:32px;}
+  .rank-list{max-height:680px;}
+}
+@media (max-width:720px){
+  .shell{width:calc(100% - 28px);}
+  .mast-top{padding:16px 0;font-size:10px;}
+  .cutoff{font-size:10px;}
+  .hero{padding:40px 0 36px;gap:28px;}
+  .hero h1{font-size:50px;}
+  .dek{font-size:14.5px;margin-top:20px;}
+  .hero-meta{gap:8px 14px;font-size:10px;margin-top:22px;}
+  .hero-board{max-width:none;}
+  .board-row{padding:13px 15px;grid-template-columns:84px 1fr;}
+  .board-row strong{font-size:22px;}
+  section{padding-top:62px;}
+  .section-head{align-items:flex-start;flex-direction:column;gap:12px;margin-bottom:24px;}
+  .section-desc{text-align:left;max-width:none;}
+  .insight-grid,.region-grid{grid-template-columns:1fr;}
+  .insight:last-child{grid-column:auto;}
+  .insight{min-height:0;}
+  .weight-studio{padding:18px 16px;}
+  .sliders{grid-template-columns:1fr 1fr;}
+  .studio-foot{flex-direction:column;gap:6px;}
+  .control-deck{position:static;padding:12px 0;}
+  .control-group{gap:7px;}
+  .rank-header,.rank-row{grid-template-columns:34px minmax(0,1fr) 92px 78px;gap:8px;padding-left:11px;padding-right:11px;}
+  .rank-no{font-size:19px;}
+  .rank-name{font-size:13.5px;gap:5px;}
+  .rank-en{display:none;}
+  .mini-tag{font-size:9px;padding:3px 5px;}
+  .metric-head{flex-direction:column;gap:1px;margin-bottom:3px;}
+  .metric-head b{font-size:11px;}
+  .metric-head small{font-size:8px;}
+  .rank-list{max-height:none;overflow:visible;}
+  .rank-panel{overflow:visible;}
+  #scatterChart{height:480px;}
+  .chart-top{flex-direction:column;gap:10px;}
+  .legend-inline{justify-content:flex-start;max-width:none;}
+  .detail-inner{padding:20px 18px 28px;}
+  .detail-panel h3{font-size:30px;}
+  .detail-two{grid-template-columns:1fr;gap:12px;}
+  .detail-radar{height:220px;}
+  .region-card{min-height:0;}
+  .table-toolbar{align-items:flex-start;flex-direction:column;gap:6px;}
+  .method{padding:52px 0 42px;margin-top:62px;}
+  .weight-legend{grid-template-columns:1fr;}
+  .source-list li{grid-template-columns:22px 1fr;}
+  .source-list span{display:none;}
+  footer{padding-bottom:22px;}
+}
+@media (max-width:420px){
+  .rank-header,.rank-row{grid-template-columns:30px minmax(0,1fr) 80px 68px;gap:6px;}
+  .rank-header{padding:9px 8px;font-size:9px;}
+  .rank-row{padding:11px 8px;}
+  .rank-name{font-size:13px;}
+  .metric-head b{font-size:10.5px;}
+}
+
+/* ===== Platform links ===== */
+.rank-row{font-family:inherit;color:inherit;}
+.rank-row:focus-visible{outline:2px solid var(--orange);outline-offset:-2px;}
+.platform-link{
+  display:inline-flex;
+  align-items:center;
+  justify-content:center;
+  padding:3px 6px;
+  border:1px solid rgba(22,117,110,.38);
+  background:rgba(22,117,110,.06);
+  color:var(--teal);
+  font-family:var(--mono);
+  font-size:9.5px;
+  line-height:1.2;
+  font-weight:500;
+  letter-spacing:.02em;
+  text-decoration:none;
+  white-space:nowrap;
+  transition:background .16s,color .16s,border-color .16s;
+}
+.platform-link:hover{background:var(--teal);border-color:var(--teal);color:#fff;}
+.platform-link:focus-visible{outline:2px solid var(--orange);outline-offset:2px;}
+.detail-site{
+  display:grid;
+  grid-template-columns:auto minmax(0,1fr) auto;
+  align-items:center;
+  gap:10px;
+  margin:14px 0 2px;
+  padding:10px 12px;
+  border:1px solid rgba(255,255,255,.18);
+  background:rgba(255,255,255,.045);
+  color:#f3eee4;
+  text-decoration:none;
+  transition:border-color .16s,background .16s;
+}
+.detail-site:hover{border-color:#ff8a67;background:rgba(255,255,255,.085);}
+.detail-site:focus-visible{outline:2px solid #ff8a67;outline-offset:2px;}
+.detail-site span{font-size:11px;color:rgba(243,238,228,.55);white-space:nowrap;}
+.detail-site b{font-family:var(--mono);font-size:11px;font-weight:500;color:#fff;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;}
+.detail-site em{font-style:normal;font-size:11px;font-weight:600;color:#ffb49d;white-space:nowrap;}
+td.site{white-space:nowrap;}
+.table-site{font-family:var(--mono);font-size:10.5px;color:var(--teal);text-decoration:none;border-bottom:1px solid rgba(22,117,110,.32);padding-bottom:1px;transition:color .16s,border-color .16s;}
+.table-site:hover{color:var(--orange-dark);border-color:var(--orange);}
+.table-site:focus-visible{outline:2px solid var(--orange);outline-offset:2px;}
+.region-link{color:inherit;text-decoration:none;border-bottom:1px dotted rgba(13,27,40,.28);transition:color .16s,border-color .16s;}
+.region-link:hover{color:var(--orange-dark);border-color:var(--orange);}
+.region-link:focus-visible{outline:2px solid var(--orange);outline-offset:2px;}
+</style>
+<style id="immersion-style">
+/* ===== 整屏吸附 + 半速视差景深（七页共用） ===== */
+.depth-bg {
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  overflow: hidden;
+  pointer-events: none;
+  background-image: repeating-linear-gradient(118deg, rgba(13, 27, 40, .022) 0 1px, transparent 1px 54px);
+}
+html.immersion-off .depth-bg { display: none; }
+.depth-bg__tile {
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: -1200px;
+  height: calc(100vh + 1200px + 1px);
+  background-color: transparent;
+  background-image:
+    radial-gradient(circle at 86% 12%, rgba(223, 78, 44, .13) 0, rgba(223, 78, 44, .05) 6%, transparent 17%),
+    radial-gradient(circle at 8% 58%, rgba(22, 117, 110, .105) 0, rgba(22, 117, 110, .04) 6%, transparent 16%),
+    radial-gradient(circle at 88% 82%, transparent 0 206px, rgba(13, 27, 40, .075) 207px 209px, transparent 210px),
+    radial-gradient(circle at 12% 24%, transparent 0 116px, rgba(181, 133, 42, .12) 117px 119px, transparent 120px);
+  background-size: 100% 1200px, 100% 1200px, 100% 1200px, 100% 1200px;
+  background-repeat: repeat-y;
+  will-change: transform;
+  transform: translate3d(0, 0, 0);
+  contain: layout paint;
+  pointer-events: none;
+}
+html.immersion-off .depth-bg__tile { will-change: auto; }
+
+/* 通用按钮零件（图谱页悬浮按钮 + 学习台顶栏按钮共用） */
+.immersion-dot {
+  width: 7px;
+  height: 7px;
+  display: inline-block;
+  flex: none;
+  background: var(--orange, #df4e2c);
+  transition: background .18s ease;
+}
+.immersion-state { font-variant-numeric: tabular-nums; }
+
+/* 图谱页：左下角悬浮开关（层级低于详情抽屉 90，不遮挡弹层） */
+.immersion-toggle {
+  position: fixed;
+  left: 18px;
+  bottom: 18px;
+  z-index: 60;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0;
+  padding: 8px 12px;
+  border: 1px solid rgba(13, 27, 40, .34);
+  background: var(--ink, #0d1b28);
+  color: var(--paper, #f3eee4);
+  font-family: ui-monospace, "SFMono-Regular", Menlo, Consolas, var(--mono, monospace);
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: .04em;
+  line-height: 1;
+  cursor: pointer;
+  border-radius: 0;
+  box-shadow: 0 10px 26px rgba(10, 25, 38, .22);
+  transition: background .18s ease, color .18s ease, border-color .18s ease;
+  white-space: nowrap;
+  -webkit-tap-highlight-color: transparent;
+  user-select: none;
+}
+.immersion-toggle .immersion-dot { margin-right: 7px; }
+.immersion-toggle .imm-short { display: none; }
+.immersion-toggle:hover {
+  background: var(--orange, #df4e2c);
+  border-color: var(--orange, #df4e2c);
+  color: #fff;
+}
+.immersion-toggle:hover .immersion-dot { background: #fff; }
+.immersion-toggle.is-off {
+  background: var(--paper-2, #fbf8f1);
+  color: var(--ink, #0d1b28);
+  border-color: rgba(13, 27, 40, .34);
+}
+.immersion-toggle.is-off .immersion-dot { background: rgba(13, 27, 40, .28); }
+.immersion-toggle.is-off:hover {
+  background: var(--ink, #0d1b28);
+  color: var(--paper, #f3eee4);
+  border-color: var(--ink, #0d1b28);
+}
+.immersion-toggle.is-off:hover .immersion-dot { background: var(--orange, #df4e2c); }
+
+/* 学习台：顶栏墨色按钮 */
+.immersion-top-btn {
+  display: inline-flex !important;
+  align-items: center;
+  gap: 6px;
+  white-space: nowrap;
+}
+.immersion-top-btn .immersion-dot { width: 6px; height: 6px; margin-right: 0; background: var(--orange, #df4e2c); }
+.immersion-top-btn .imm-long { display: inline; }
+.immersion-top-btn .imm-short { display: none; }
+.immersion-top-btn.is-off { color: rgba(243, 238, 228, .55); border-color: rgba(243, 238, 228, .18); }
+.immersion-top-btn.is-off .immersion-dot { background: rgba(243, 238, 228, .3); }
+.immersion-top-btn:hover .immersion-dot { background: #fff; }
+.immersion-top-btn.is-off:hover { color: #fff; border-color: rgba(223, 78, 44, .72); }
+
+.immersion-toggle:focus-visible,
+.immersion-top-btn:focus-visible {
+  outline: 2px solid var(--orange, #df4e2c);
+  outline-offset: 2px;
+}
+
+@media (max-width: 760px) {
+  .immersion-toggle { left: 10px; bottom: 12px; padding: 7px 10px; font-size: 10.5px; }
+  .immersion-top-btn .imm-long { display: none; }
+  .immersion-top-btn .imm-short { display: inline; }
+}
+</style>
+</head>
+<body>
+
+<header class="masthead">
+  <div class="shell">
+    <div class="mast-top">
+      <div class="brandmark"><i></i>EC / LANDSCAPE 2026</div>
+      <nav class="mast-nav" aria-label="页内导航">
+        <a href="#overview">研究结论</a>
+        <a href="#ranking">双维榜单</a>
+        <a href="#matrix">双维象限</a>
+        <a href="#regions">区域格局</a>
+        <a href="#table">完整数据</a>
+        <a href="#method">方法与来源</a>
+      </nav>
+      <div class="cutoff">调研截止 2026.12.24</div>
+    </div>
+    <div class="hero">
+      <div>
+        <p class="eyebrow">Global consumer marketplace research / seller-entry view</p>
+        <h1>全球电商平台<br><em>图谱</em> 2026</h1>
+        <p class="dek">把国内外 <strong>38 个消费零售电商平台</strong> 放在同一张坐标系里：一轴看流量，一轴看卖家入场推荐度。所有排序都基于可追溯数据与可调整权重的编辑模型，不把网页访问量和 App 月活伪装成同一把尺子。</p>
+        <div class="hero-meta">
+          <span>38 个平台</span>
+          <span>7 个区域</span>
+          <span>6 类模式</span>
+          <span>5 维推荐模型</span>
+        </div>
+      </div>
+      <aside class="hero-board" aria-label="关键数据">
+        <div class="board-head">DATA SNAPSHOT / 2026</div>
+        <div class="board-row"><span>平台样本</span><strong id="kpiCount">38<small>个</small></strong></div>
+        <div class="board-row"><span>覆盖区域</span><strong>7<small>个</small></strong></div>
+        <div class="board-row"><span>流量第一</span><strong id="kpiTraffic">Amazon</strong></div>
+        <div class="board-row"><span>当前推荐第一</span><strong id="kpiRec">淘宝天猫</strong></div>
+      </aside>
+    </div>
+  </div>
+</header>
+
+<main>
+  <div class="shell">
+
+    <!-- ===== 01 研究结论 ===== -->
+    <section id="overview">
+      <div class="section-head">
+        <div class="section-title-wrap">
+          <span class="section-no">01 / INSIGHT</span>
+          <h2>三个不能忽略的结论</h2>
+        </div>
+        <p class="section-desc">先看格局，再谈选择。平台的大小、增长和卖家适配度，往往不是同一件事。</p>
+      </div>
+      <div class="insight-grid">
+        <article class="insight">
+          <span class="insight-no">01 / 规模</span>
+          <h3>流量向少数平台集中，但中国平台把天花板抬得更高</h3>
+          <p>2025 年全球平台 GMV 估算中，Amazon 约 8461 亿美元，拼多多约 7805 亿美元，抖音约 6564 亿美元，淘宝与天猫合计超过 1.15 万亿美元。规模不等于好做，但意味着供给、服务和广告生态更成熟。</p>
+          <div class="insight-stat"><b>$846B</b><span>AMAZON 2025 GMV<br>ECDB / STATISTA</span></div>
+        </article>
+        <article class="insight">
+          <span class="insight-no">02 / 流量</span>
+          <h3>网页访问量会骗人，App 与内容场正在重估流量</h3>
+          <p>2026 年 7 月 Amazon 主站访问约 24.2 亿次，Temu 约 12.5 亿次；但国内是 App 优先，2026 年 6 月抖音 MAU 约 10.29 亿、淘宝约 9.83 亿。用单一网页口径会系统性低估淘宝、拼多多和抖音。</p>
+          <div class="insight-stat"><b>10.29 亿</b><span>抖音 MAU / 2026.06<br>QUESTMOBILE</span></div>
+        </article>
+        <article class="insight">
+          <span class="insight-no">03 / 选择</span>
+          <h3>不存在普适的第一平台，推荐度取决于卖家画像</h3>
+          <p>综合权重下淘宝天猫、Amazon、TikTok Shop 靠前；新手副业更看重低门槛，工厂供应链更看重平台履约，内容创作者则会把 TikTok Shop 与抖音推到前面。榜单会随权重实时变化。</p>
+          <div class="insight-stat"><b>5 个</b><span>画像预设<br>权重可调</span></div>
+        </article>
+      </div>
+    </section>
+
+    <!-- ===== 02 双维榜单 ===== -->
+    <section id="ranking">
+      <div class="section-head">
+        <div class="section-title-wrap">
+          <span class="section-no">02 / RANKING</span>
+          <h2>双维榜单</h2>
+        </div>
+        <p class="section-desc">推荐度面向卖家入场，不等于消费者偏好。流量度是跨口径归一化指数，原始数值与来源写在每张详情卡里。每个平台均附官网链接，点击榜单或表格中的“官网”会在新标签页打开。</p>
+      </div>
+
+      <div class="weight-studio" aria-label="推荐权重调整">
+        <div class="studio-label">
+          <div class="k">WEIGHT MODEL / SELLER FIT</div>
+          <h3>推荐度由你定义</h3>
+          <p>选择预设会同步匹配市场或模式，例如品牌出海只看海外、内容创作者只看内容型平台；也可手动改回并拖动滑块。权重合计超过 100 时按占比自动归一化。</p>
+        </div>
+        <div>
+          <div class="preset-row" id="presetRow">
+            <button class="preset active" data-preset="comprehensive">综合</button>
+            <button class="preset" data-preset="novice">新手副业</button>
+            <button class="preset" data-preset="brand">品牌出海</button>
+            <button class="preset" data-preset="factory">工厂供应链</button>
+            <button class="preset" data-preset="creator">内容创作者</button>
+          </div>
+          <div class="sliders">
+            <div class="slider-item">
+              <label for="wReach">流量规模 <b id="wReachVal">30%</b></label>
+              <input id="wReach" data-weight="reach" type="range" min="0" max="50" step="1" value="30">
+            </div>
+            <div class="slider-item">
+              <label for="wGrowth">增长动能 <b id="wGrowthVal">20%</b></label>
+              <input id="wGrowth" data-weight="growth" type="range" min="0" max="50" step="1" value="20">
+            </div>
+            <div class="slider-item">
+              <label for="wEntry">商家友好度 <b id="wEntryVal">20%</b></label>
+              <input id="wEntry" data-weight="entry" type="range" min="0" max="50" step="1" value="20">
+            </div>
+            <div class="slider-item">
+              <label for="wMargin">利润空间 <b id="wMarginVal">15%</b></label>
+              <input id="wMargin" data-weight="margin" type="range" min="0" max="50" step="1" value="15">
+            </div>
+            <div class="slider-item">
+              <label for="wFulfill">履约简易度 <b id="wFulfillVal">15%</b></label>
+              <input id="wFulfill" data-weight="fulfill" type="range" min="0" max="50" step="1" value="15">
+            </div>
+          </div>
+          <div class="studio-foot">
+            <span id="weightSum">当前权重合计 100%，按占比归一化计算</span>
+            <button id="resetWeights" type="button">恢复默认权重</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="rule-note">
+        <span>口径</span>
+        <div><strong>流量度不是绝对人数。</strong> 海外平台以网页月访问量为主，国内平台以 App DAU/MAU 为主；跨市场比较使用对数归一化，只用于排序和象限定位。每个平台的原始值、时间与来源都在详情中标注。</div>
+      </div>
+
+      <div class="control-deck" aria-label="筛选与排序">
+        <div class="control-group">
+          <span class="control-label">市场</span>
+          <div class="segmented" id="scopeControl">
+            <button class="active" data-scope="all">全部</button>
+            <button data-scope="domestic">国内</button>
+            <button data-scope="overseas">海外</button>
+          </div>
+        </div>
+        <div class="control-group">
+          <span class="control-label">区域</span>
+          <div class="select-wrap">
+            <select id="regionSelect" aria-label="按区域筛选">
+              <option value="all">全部区域</option>
+              <option value="中国">中国</option>
+              <option value="北美">北美</option>
+              <option value="欧洲">欧洲</option>
+              <option value="东南亚">东南亚</option>
+              <option value="日韩">日韩</option>
+              <option value="拉美/中东/其他">拉美/中东/其他</option>
+              <option value="跨区域">跨区域</option>
+            </select>
+          </div>
+        </div>
+        <div class="control-group">
+          <span class="control-label">模式</span>
+          <div class="chips" id="typeControl">
+            <button class="chip active" data-type="all">全部</button>
+            <button class="chip" data-type="货架">货架</button>
+            <button class="chip" data-type="内容">内容</button>
+            <button class="chip" data-type="跨境">跨境</button>
+            <button class="chip" data-type="垂直">垂直</button>
+            <button class="chip" data-type="即时零售">即时零售</button>
+            <button class="chip" data-type="二手">二手</button>
+          </div>
+        </div>
+        <div class="control-group">
+          <span class="control-label">排序</span>
+          <div class="segmented" id="sortControl">
+            <button class="active" data-sort="rec">推荐度</button>
+            <button data-sort="traffic">流量度</button>
+            <button data-sort="growth">增长动能</button>
+          </div>
+          <button class="reset-btn" id="resetFilters" type="button">重置筛选</button>
+        </div>
+      </div>
+
+      <div class="rank-layout">
+        <div class="rank-panel">
+          <div class="rank-header">
+            <span>名次</span>
+            <span>平台 / 区域 / 模式</span>
+            <span>推荐度</span>
+            <span>流量度</span>
+          </div>
+          <div class="rank-list" id="rankList"></div>
+        </div>
+        <aside class="detail-panel" id="detailPanel" aria-live="polite">
+          <div class="detail-inner" id="detailInner"></div>
+        </aside>
+      </div>
+    </section>
+
+    <!-- ===== 03 双维象限 ===== -->
+    <section id="matrix">
+      <div class="section-head">
+        <div class="section-title-wrap">
+          <span class="section-no">03 / MATRIX</span>
+          <h2>双维象限</h2>
+        </div>
+        <p class="section-desc">横轴是流量指数，纵轴是当前权重下的推荐度。气泡大小对应已披露的 2025 年 GMV，未披露的平台用最小气泡。</p>
+      </div>
+      <div class="matrix-grid" id="matrixGrid">
+        <div class="chart-card">
+          <div class="chart-top">
+            <div>
+              <h3>流量与推荐度，不总是同向</h3>
+              <p>点击气泡查看档案；高流量不等于高推荐，低流量也可能因门槛友好而值得试。</p>
+            </div>
+            <div class="legend-inline" id="regionLegend"></div>
+          </div>
+          <div id="scatterChart" role="img" aria-label="电商平台流量度与推荐度散点图"></div>
+        </div>
+        <aside class="matrix-aside">
+          <div class="k">READING THE MATRIX</div>
+          <h3>先看象限，再决定要不要挤进去</h3>
+          <p>右上角是流量与推荐度都高的平台，通常也意味着最激烈的竞争；左上角常有低门槛或高增长的小平台，适合作为补充渠道。</p>
+          <div class="selected-mini" id="selectedMini"></div>
+          <p class="aside-list-title">CURRENT TOP 5 / RECOMMENDATION</p>
+          <div class="aside-list" id="asideRec"></div>
+          <p class="aside-list-title">CURRENT TOP 5 / TRAFFIC</p>
+          <div class="aside-list" id="asideTraffic"></div>
+          <div class="aside-foot">象限线和排序会随筛选与权重实时变化。气泡大小只作规模提示，不代表利润或投资价值。</div>
+        </aside>
+      </div>
+    </section>
+
+    <!-- ===== 04 区域格局 ===== -->
+    <section id="regions">
+      <div class="section-head">
+        <div class="section-title-wrap">
+          <span class="section-no">04 / REGIONS</span>
+          <h2>区域格局</h2>
+        </div>
+        <p class="section-desc">按综合推荐度列出各区域前三名。跨区域平台单独归类，不重复计入区域榜单。</p>
+      </div>
+      <div class="region-grid" id="regionGrid"></div>
+    </section>
+
+    <!-- ===== 05 完整数据表 ===== -->
+    <section id="table">
+      <div class="section-head">
+        <div class="section-title-wrap">
+          <span class="section-no">05 / DATA</span>
+          <h2>完整数据表</h2>
+        </div>
+        <p class="section-desc">表格跟随当前筛选、排序和权重变化。点击任意行可选中平台；平台链接列可直接跳转官网。数据等级 A 为官方披露，B 为第三方估算，C 为低置信度或编辑整理。</p>
+      </div>
+      <div class="table-shell">
+        <div class="table-toolbar">
+          <p>当前显示 <b id="tableCount">38</b> 个平台；排序：<b id="tableSortLabel">推荐度</b>；权重：<b id="tablePresetLabel">综合</b></p>
+          <p>GMV 单位：美元；流量单位见注记</p>
+        </div>
+        <div class="table-scroll">
+          <table>
+            <thead>
+              <tr>
+                <th>排名</th>
+                <th>平台</th>
+                <th>平台链接</th>
+                <th>区域</th>
+                <th>模式</th>
+                <th>流量原始值</th>
+                <th>2025 GMV</th>
+                <th>增速</th>
+                <th>推荐度</th>
+                <th>流量指数</th>
+                <th>数据等级</th>
+              </tr>
+            </thead>
+            <tbody id="tableBody"></tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+  </div>
+
+  <!-- ===== 06 方法与来源 ===== -->
+  <section class="method" id="method">
+    <div class="shell">
+      <div class="section-head">
+        <div class="section-title-wrap">
+          <span class="section-no">06 / METHOD</span>
+          <h2>方法与来源</h2>
+        </div>
+        <p class="section-desc">所有硬数据尽量来自官方披露或可核验第三方；推荐分的五个维度属于编辑评分，不冒充统计数据。</p>
+      </div>
+      <div class="method-grid">
+        <div>
+          <h3>流量度怎么算</h3>
+          <p>对每个平台的原始流量值取自然对数，再线性映射到 0 至 100。用对数是为了避免 Amazon 与中小平台之间的绝对差距把图形压扁；指数只用于排序和象限定位。</p>
+          <div class="formula">TrafficIndex = 100 × ( ln V − ln V<sub>min</sub> ) / ( ln V<sub>max</sub> − ln V<sub>min</sub> )<br><b>V</b> = 平台原始流量值（网页月访问量 / App DAU / MAU）<br><b>V<sub>min</sub></b> = 0.825M（苏宁易购 DAU）<br><b>V<sub>max</sub></b> = 2,420M（Amazon 主站月访问）</div>
+          <p>口径并不统一：Amazon、Temu、Walmart、eBay 等使用 Semrush 网页月访问量；淘宝、拼多多、抖音、京东等使用 QuestMobile 的 DAU/MAU；Shopee、Lazada、Zalando、Vinted 为站点合计估算；TikTok Shop 使用 TikTok 主 App MAU，Naver 使用门户访问量。每个平台的详情卡会明确写出“实际用的是什么数”。</p>
+          <h3 style="margin-top:28px">推荐度怎么算</h3>
+          <p>推荐度面向“卖家是否值得入场”，由五个 0 至 100 的子分加权平均。它不是平台质量排名，更不是消费者购物建议。</p>
+          <div class="formula">Recommendation = Σ ( w<sub>i</sub> × s<sub>i</sub> ) / Σ w<sub>i</sub><br><b>s<sub>i</sub></b> = 流量规模、增长动能、商家友好度、利润空间、履约简易度<br><b>w<sub>i</sub></b> = 页面滑块权重，默认 30 / 20 / 20 / 15 / 15</div>
+          <ul class="weight-legend">
+            <li><span>流量规模</span><b>30</b></li>
+            <li><span>增长动能</span><b>20</b></li>
+            <li><span>商家友好度</span><b>20</b></li>
+            <li><span>利润空间</span><b>15</b></li>
+            <li><span>履约合规简易度</span><b>15</b></li>
+          </ul>
+          <p style="margin-bottom:0">权重可在 02 双维榜单顶部实时调整；品牌出海预设会切换到海外平台，内容创作者预设会筛选内容型平台。</p>
+          <p>平台链接口径：优先链接各平台官方首页或官方商家入口，核对日期为 2026-12-24；点击后在新标签页打开。部分平台按国家或地区分站运营，官网入口会自动跳转到对应区域或登录页。</p>
+          <div class="boundary"><b>覆盖边界：</b>主榜纳入面向消费者、可交易的零售电商平台。1688、Alibaba.com 等 B2B 批发/供应链平台不纳入；Shopify 等建站 SaaS、品牌 DTC 官网、外卖与到店团购不纳入；Gmarket、11st、eMAG、Fnac 等区域长尾平台因缺少统一可比的流量口径，仅在正文说明中提及，不逐个建卡。</div>
+        </div>
+        <div>
+          <h3>主要来源</h3>
+          <ul class="source-list" id="sourceList"></ul>
+          <div class="boundary" style="border-left-color:var(--teal);background:rgba(22,117,110,.12)"><b>阅读提醒：</b>GMV 与访问量均为第三方估算或特定口径，不同来源不可直接相加。平台费率、保证金、入驻资质和合规要求会变化，实际开店前请以平台招商后台与官方规则为准。</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <footer>
+    <div class="shell footer-inner">
+      <span>全球电商平台图谱 2026 / 消费零售电商研究</span>
+      <span>调研截止 2026-12-24 / 不含 B2B 供应链与建站 SaaS</span>
+    </div>
+  </footer>
+</main>
+
+<div class="drawer-backdrop" id="drawerBackdrop"></div>
+
+<script>
+/* ===== 数据与来源 ===== */
+const SOURCES = {
+  ecdb:{label:"ECDB / Statista｜2025 全球平台 GMV 估算", url:"https://www.statista.com/chart/36346/the-worlds-largest-e-commerce-platforms-by-gmv/"},
+  semrush:{label:"Semrush｜2026 年网站流量概览", url:"https://www.semrush.com/website/amazon.com/overview/"},
+  virtina:{label:"Virtina｜2026-07 全球电商访问量汇总（Semrush 数据）", url:"https://virtina.com/best-ecommerce-websites"},
+  qd11:{label:"QuestMobile｜2026 双十一电商洞察", url:"https://36kr.com/p/4063294211150722"},
+  qdapp:{label:"QuestMobile｜2026 上半年 App 用户规模 TOP30", url:"https://finance.sina.com.cn/tech/discovery/2026-08-04/doc-inimcxxp2069391.shtml"},
+  mw:{label:"Momentum Works｜东南亚电商 2026", url:"https://thelowdown.momentum.asia/wp-content/uploads/2026/04/Embargoed-Press-release-Momentum-Works-Ecommerce-in-SEA-2026.pdf"},
+  ecomgi:{label:"Ecomgi｜欧洲 Marketplaces 2026", url:"https://www.ecomgi.com/estudios/marketplaces-europa-2026"},
+  meli:{label:"Mercado Libre｜2025 年度业绩", url:"https://news.mercadolibre.com/en/financial-results-fourth-quarter-2025"},
+  sea:{label:"Sea Limited｜2025 年度业绩", url:"https://cdn.sea.com/investor/4Q2025/JcKns4LaJC8bxcQdJwXz/2026.03.03%20Sea%20Fourth%20Quarter%20and%20Full%20Year%202025%20Results.pdf"},
+  ozon:{label:"Ozon｜2025 年度业绩", url:"https://ir.ozon.com/ru/sth/f31836ed"},
+  zalando:{label:"Zalando｜2025 年度关键数据", url:"https://corporate.zalando.com/en/investor-relations/key-figures-2025"},
+  allegro:{label:"Allegro｜2025 年度业绩", url:"https://about.allegro.eu/wp-content/uploads/2026/03/Allegro-Q4-2025-Press-release.pdf"},
+  etsy:{label:"Etsy｜2025 第四季度及全年业绩", url:"https://www.nasdaq.com/press-release/etsy-inc-reports-fourth-quarter-and-full-year-2025-results-2026-02-19"},
+  meesho:{label:"Meesho｜FY2025-26 年报", url:"https://static-assets.meesho.com/investor-relations/1787564273057/AnnualReportFY2025-26.pdf"},
+  naver:{label:"NAVER｜2025 第四季度业绩", url:"https://www.navercorp.com/api/article/read/197f039a-83a5-4cdd-be24-02f61a5c003c/4Q25_Naver_Earnings_ENG_vFF.pdf"},
+  vinted:{label:"Vinted｜2025 GMV 与估值报道", url:"https://www.gurufocus.com/news/8820572/vinted-valuation-hits-8-billion-as-gmv-jumps-47-in-2025"},
+  coupang:{label:"Coupang｜2025 第三季度业绩", url:"https://ir.aboutcoupang.com/news-events/news/news-details/2025/Coupang-Announces-Results-for-Third-Quarter-2025/default.aspx"},
+  trendyol:{label:"ECDB｜Trendyol 2025 GMV", url:"https://ecdb.com/resources/sample-data/retailer/trendyol"},
+  meituan:{label:"美团｜2025 Q2 财报与闪购数据", url:"https://www.meituan.com/news/NN250827125003917"},
+  kr36_meituan:{label:"36氪｜即时零售与闪购 GMV", url:"https://m.36kr.com/p/3841232234875145"},
+  jdrule:{label:"京东｜商家规则与入驻", url:"https://helpcenter.jd.com/vender/issue/1000-44344.html"},
+  doudian:{label:"抖店｜保证金与入驻规则", url:"https://school.jinritemai.com/doudian/wap/article/101830"},
+  sellerref:{label:"Ecommerce Manager｜主流平台费率与卖家适配参考", url:"https://ecommercemanager.co/ecommerce-marketing/the-15-best-ecommerce-marketplaces-to-sell-on-matched-to-your-product-margin-and-buyer/"},
+  daastats:{label:"Digital in Asia｜亚洲电商平台追踪 2026-05", url:"https://digitalinasia.com/2026/05/07/asia-ecommercemarketplace-tracker/"},
+  kuaishou:{label:"快手｜2026 第二季度及中期业绩", url:"https://ir.kuaishou.com/zh-hans/node/11711/pdf"},
+  xianyu:{label:"Dataintelo｜二手商品市场报告（闲鱼 MAU）", url:"https://dataintelo.com/report/second-hand-products-market"},
+  salesina:{label:"新浪财经｜东南亚电商 2025 年 GMV 报告", url:"https://finance.sina.cn/2026-04-14/detail-inhunavz9108361.d.html"},
+  globegraphy:{label:"Globegraphy｜各区域 Top 5 平台", url:"https://www.globegraphy.com/pl/reports/top5-platforms/"},
+  datareportal:{label:"DataReportal｜Digital 2025 October", url:"https://datareportal.com/reports/digital-2025-october-global-statshot"},
+  kr36_sea:{label:"36氪｜TikTok Shop 东南亚独立 App", url:"https://eu.36kr.com/zh/p/4073508369716097"}
+};
+
+const REGION_META = {
+  "中国":{color:"#D94A2B"},
+  "北美":{color:"#245B86"},
+  "欧洲":{color:"#4C7A57"},
+  "东南亚":{color:"#7A4E9E"},
+  "日韩":{color:"#B8862B"},
+  "拉美/中东/其他":{color:"#A9496A"},
+  "跨区域":{color:"#2A7F78"}
+};
+
+const DATA = [
+  {
+    id:"taobao", name:"淘宝天猫", en:"Taobao + Tmall", region:"中国", types:["货架"], domestic:true,
+    url:"https://www.taobao.com/",
+    traffic:422, trafficUnit:"DAU", trafficText:"4.22 亿", trafficBasis:"月日均 DAU（2026 双十一）", trafficSource:"QuestMobile 2026-11", trafficFull:"淘宝 App 月日均 DAU 4.22 亿；天猫与淘宝共享主 App 用户池，天猫独立 App 峰值 DAU 约 1700 万。",
+    gmv:1153.3, gmvNote:"2025 年淘宝 5848 亿 + 天猫 5685 亿美元（ECDB 估算）",
+    growthScore:68, growthText:"+8%", growthNote:"GMV 估算；大盘成熟，内容化与即时零售带来新增量",
+    scores:{reach:98,growth:68,friendliness:86,margin:50,fulfillment:68}, conf:"B",
+    position:"阿里系综合零售基本盘，覆盖 C2C 与品牌 B2C，搜索货架、店铺体系与服务商生态最完整。",
+    fit:"有稳定货源、愿意做精细化运营的中小卖家与品牌",
+    strengths:["用户池与类目最全，长尾需求强","天猫承载品牌心智，淘宝适合新品类试错","服务商、ERP、代运营生态成熟"],
+    risks:["流量成本与同质化竞争高","低价心智被拼多多和内容平台持续分流","规则与活动节奏复杂，运营投入不低"],
+    tip:"先用淘宝小成本测款，再把有搜索复购的款升级到天猫，避免一开始重仓品牌店。",
+    sourceKeys:["qd11","ecdb","daastats"]
+  },
+  {
+    id:"pdd", name:"拼多多", en:"Pinduoduo", region:"中国", types:["货架"], domestic:true,
+    url:"https://www.pinduoduo.com/",
+    traffic:404, trafficUnit:"DAU", trafficText:"4.04 亿", trafficBasis:"月日均 DAU（2026 双十一）", trafficSource:"QuestMobile 2026-11", trafficFull:"拼多多 App 月日均 DAU 4.04 亿；QuestMobile 2026 年 6 月 MAU 约 7.03 亿。",
+    gmv:780.5, gmvNote:"2025 年 GMV 估算（ECDB）",
+    growthScore:76, growthText:"+14%", growthNote:"GMV 估算；低价基本盘稳固，Temu 贡献海外增量",
+    scores:{reach:94,growth:76,friendliness:88,margin:34,fulfillment:72}, conf:"B",
+    position:"极致性价比的综合货架平台，C2M 与白牌走量能力最强。",
+    fit:"工厂、产业带、有成本优势的白牌卖家",
+    strengths:["价格敏感用户规模大，起量快","全托管等模式降低运营门槛","下沉市场与高频刚需品强"],
+    risks:["价格战压缩毛利，仅退款等售后规则压力大","品牌溢价难，流量向低价倾斜","活动与罚款规则需要精细核算"],
+    tip:"把利润模型算到单件履约后毛利，只拿有成本优势的 SKU 入场，先测退货率再放量。",
+    sourceKeys:["qd11","ecdb","sellerref"]
+  },
+  {
+    id:"douyin", name:"抖音电商", en:"Douyin E-commerce", region:"中国", types:["内容","货架"], domestic:true,
+    url:"https://www.douyinec.com/",
+    traffic:717, trafficUnit:"DAU", trafficText:"7.17 亿", trafficBasis:"App DAU（2026 双十一）", trafficSource:"QuestMobile 2026-11", trafficFull:"抖音主 App DAU 7.17 亿；2026 年 6 月 MAU 约 10.29 亿。电商为站内场域，不是独立 App 流量。",
+    gmv:656.4, gmvNote:"2025 年 GMV 估算（ECDB）",
+    growthScore:90, growthText:"+28%", growthNote:"GMV 估算；内容场与货架场双轮驱动",
+    scores:{reach:96,growth:90,friendliness:66,margin:48,fulfillment:60}, conf:"B",
+    position:"短视频与直播驱动的全域兴趣电商，内容场与货架场并行。",
+    fit:"有内容能力、达人资源或强视觉卖点的品牌与白牌",
+    strengths:["短视频与直播爆发力强，新客获取快","货架商城占比提升，长尾经营空间增加","达人撮合与投放工具成熟"],
+    risks:["内容能力门槛高，素材和直播成本持续","投流 ROI 波动大，退货率偏高","平台规则与流量分配变化快"],
+    tip:"先用 10 条短视频和自播测试点击与转化，再决定是否放量千川；不要把预算一次性压在一个爆款。",
+    sourceKeys:["qd11","ecdb","doudian"]
+  },
+  {
+    id:"jd", name:"京东", en:"JD.com", region:"中国", types:["货架"], domestic:true,
+    url:"https://www.jd.com/",
+    traffic:172, trafficUnit:"DAU", trafficText:"1.72 亿", trafficBasis:"月日均 DAU（2026 双十一）", trafficSource:"QuestMobile 2026-11", trafficFull:"京东 App 月日均 DAU 1.72 亿；2026 年 6 月 MAU 约 6.76 亿。",
+    gmv:547.7, gmvNote:"2025 年 GMV 估算（ECDB）",
+    growthScore:64, growthText:"+8%", growthNote:"GMV 估算；标品基本盘稳，外卖与即时零售投入大",
+    scores:{reach:92,growth:64,friendliness:70,margin:58,fulfillment:84}, conf:"B",
+    position:"自营加 POP 的正品时效平台，3C 家电与标品心智强。",
+    fit:"3C 家电、品牌标品、重视履约体验的卖家",
+    strengths:["自营仓配与时效心智强，客单与正品信任高","POP 商家可借京东物流提升履约","高客单标品类目优势明显"],
+    risks:["平台流量偏集中，新店冷启动慢","自营体系强，POP 商家价格与资源竞争激烈","入驻资质与售后考核严格"],
+    tip:"适合用高客单、低退货的标品切入，优先考虑京东物流；先算清扣点、仓配与售后成本。",
+    sourceKeys:["qd11","ecdb","jdrule"]
+  },
+  {
+    id:"kuaishou", name:"快手电商", en:"Kuaishou E-commerce", region:"中国", types:["内容"], domestic:true,
+    url:"https://www.kwaixiaodian.com/",
+    traffic:194, trafficUnit:"DAU", trafficText:"1.94 亿", trafficBasis:"App DAU（2026 双十一）", trafficSource:"QuestMobile 2026-11", trafficFull:"快手 App DAU 1.94 亿；2026 年 Q2 平均 MAU 7.97 亿（快手财报）。",
+    gmv:225.8, gmvNote:"2025 年 GMV 估算（ECDB）",
+    growthScore:74, growthText:"+14%", growthNote:"GMV 估算；直播电商增速放缓但私域复购稳定",
+    scores:{reach:86,growth:74,friendliness:74,margin:52,fulfillment:64}, conf:"B",
+    position:"直播信任电商，老铁关系与私域复购突出。",
+    fit:"工厂直供、生鲜日用、高性价比与强主播能力的商家",
+    strengths:["主播与粉丝信任关系强，复购稳定","下沉市场与产业带供给匹配","直播运营工具和扶持政策较完整"],
+    risks:["高度依赖主播，内容与货盘绑定深","品牌调性与客单提升有天花板","头部生态强，新商家议价弱"],
+    tip:"先找匹配品类的垂类主播小规模联营，验证退货和复购，再考虑自播与私域沉淀。",
+    sourceKeys:["qd11","ecdb","kuaishou"]
+  },
+  {
+    id:"xiaohongshu", name:"小红书电商", en:"Xiaohongshu Commerce", region:"中国", types:["内容","货架"], domestic:true,
+    url:"https://www.xiaohongshu.com/",
+    traffic:120, trafficUnit:"DAU", trafficText:"1.20 亿", trafficBasis:"App DAU（2026 双十一）", trafficSource:"QuestMobile 2026-11", trafficFull:"小红书 App DAU 1.20 亿；QuestMobile 2026 年 6 月 MAU 低于 3 亿。",
+    gmv:null, gmvNote:"官方未单独披露电商 GMV",
+    growthScore:88, growthText:"+36%", growthNote:"电商 GMV 编辑估算；买手直播与店播增长快",
+    scores:{reach:78,growth:88,friendliness:68,margin:70,fulfillment:60}, conf:"C",
+    position:"生活方式种草驱动的买手电商，审美与信任转化为主。",
+    fit:"美妆、穿搭、家居、小众原创与高客单生活方式品牌",
+    strengths:["用户审美与消费力强，客单价高","笔记与买手直播适合新品牌讲故事","种草内容可外溢到全网"],
+    risks:["交易闭环仍在建设，转化链路较长","内容运营成本高，爆文不确定性大","供给与履约基础设施弱于传统电商"],
+    tip:"先做 30 天笔记测试搜索词和互动，再挂车或店播；把小红书当品牌资产与种草入口，不要只盯即时 GMV。",
+    sourceKeys:["qd11","sellerref"]
+  },
+  {
+    id:"wechat", name:"微信小店 / 视频号电商", en:"WeChat Shop + Channels", region:"中国", types:["内容","货架"], domestic:true,
+    url:"https://store.weixin.qq.com/",
+    traffic:100, trafficUnit:"DAU", trafficText:"1.00 亿+", trafficBasis:"小店 DAU（2026 双十一）", trafficSource:"QuestMobile 2026-11", trafficFull:"微信小店 DAU 1.00 亿以上；视频号为微信内直播入口，交易在微信生态闭环完成。",
+    gmv:null, gmvNote:"腾讯未单独披露 GMV",
+    growthScore:84, growthText:"+40%", growthNote:"电商 GMV 编辑估算；视频号直播与私域复购驱动",
+    scores:{reach:82,growth:84,friendliness:76,margin:66,fulfillment:52}, conf:"C",
+    position:"微信生态内的社交电商，视频号直播、小店与私域复购打通。",
+    fit:"有私域、社群、门店或会员体系的商家",
+    strengths:["私域免费触达与复购强，获客成本相对低","视频号直播与微信支付链路短","适合本地商家、会员制与高复购品"],
+    risks:["公域流量池不如抖快，起量依赖私域","工具与运营玩法分散，团队要求复合","成交数据与用户资产需要自己沉淀"],
+    tip:"先把老客导入企微社群，再用视频号直播做复购；不要把它当纯公域货架来投流。",
+    sourceKeys:["qd11","daastats"]
+  },
+  {
+    id:"vipshop", name:"唯品会", en:"Vipshop", region:"中国", types:["货架","垂直"], domestic:true,
+    url:"https://www.vip.com/",
+    traffic:15.58, trafficUnit:"DAU", trafficText:"1558 万", trafficBasis:"App 峰值 DAU（2026 双十一）", trafficSource:"QuestMobile 2026-11", trafficFull:"唯品会 App 峰值 DAU 1558 万；规模较小，但服饰特卖用户精准。",
+    gmv:26, gmvNote:"2025 年 GMV 约 260 亿美元（编辑估算）",
+    growthScore:42, growthText:"+2%", growthNote:"GMV 编辑估算；特卖模式成熟，增长平缓",
+    scores:{reach:62,growth:42,friendliness:72,margin:55,fulfillment:78}, conf:"C",
+    position:"品牌特卖与折扣零售，服饰鞋包清仓心智强。",
+    fit:"有品牌授权、库存尾货与稳定折扣货源的商家",
+    strengths:["特卖心智清晰，服饰美妆客群精准","平台代运营与履约体系成熟","适合清理库存与打造折扣爆款"],
+    risks:["流量规模有限，增长偏弱","对品牌授权与货品折扣要求高","新品牌和白牌机会较少"],
+    tip:"如果有正品授权和深折扣库存，可把唯品会当清仓渠道；不要把它当新品牌孵化主阵地。",
+    sourceKeys:["qd11","sellerref"]
+  },
+  {
+    id:"dewu", name:"得物", en:"Poizon / Dewu", region:"中国", types:["垂直","货架"], domestic:true,
+    url:"https://www.dewu.com/",
+    traffic:9.33, trafficUnit:"DAU", trafficText:"933 万", trafficBasis:"App 峰值 DAU（2026 双十一）", trafficSource:"QuestMobile 2026-11", trafficFull:"得物 App 峰值 DAU 933 万；年轻潮流用户集中，客单与溢价较高。",
+    gmv:12, gmvNote:"2025 年 GMV 约 120 亿美元（编辑估算）",
+    growthScore:60, growthText:"+12%", growthNote:"GMV 编辑估算；潮流圈层稳定，受消费周期影响",
+    scores:{reach:55,growth:60,friendliness:62,margin:72,fulfillment:70}, conf:"C",
+    position:"潮流商品与球鞋服饰垂直平台，鉴定与潮流圈层心智强。",
+    fit:"潮牌、球鞋、设计师品牌、限量款与高客单潮流卖家",
+    strengths:["年轻潮流用户集中，客单价与溢价空间高","鉴定与正品体系提升信任","社区内容与新品发售结合紧密"],
+    risks:["品类窄，受潮流周期影响大","鉴定、品控与售后要求高","流量规模有限，爆发依赖单品"],
+    tip:"只做有正品链路和潮流辨识度的货，先小批量测鉴定通过率与周转，不要压大库存。",
+    sourceKeys:["qd11","sellerref"]
+  },
+  {
+    id:"meituan", name:"美团闪购", en:"Meituan Instashopping", region:"中国", types:["即时零售"], domestic:true,
+    url:"https://shangou.meituan.com/",
+    traffic:143.4, trafficUnit:"DAU", trafficText:"1.43 亿", trafficBasis:"美团 App DAU（2026-06）", trafficSource:"极光数据 2026-06", trafficFull:"美团 App DAU 1.43 亿、MAU 5.93 亿（2026-06，极光数据）；闪购为站内入口，不是独立 App。",
+    gmv:36.5, gmvNote:"2025 年闪购 GMV 2620 亿元（约 365 亿美元）",
+    growthScore:88, growthText:"+56%", growthNote:"2025 年闪购 GMV 同比 +56%；2026 年预计继续高增",
+    scores:{reach:72,growth:86,friendliness:58,margin:50,fulfillment:42}, conf:"B",
+    position:"30 分钟达的即时零售平台，本地门店与闪电仓供给为主。",
+    fit:"本地商超、便利店、药店、品牌经销商与闪电仓运营商",
+    strengths:["即时需求高频，履约时效壁垒强","美团 App 入口与骑手网络规模大","医药、酒水、日用等应急品类增长快"],
+    risks:["本地供给与履约运营重，跨城复制难","平台补贴与配送成本压缩利润","品类与门店密度决定流量，线上运营空间有限"],
+    tip:"先算清 3 公里内订单密度与履约成本，优先做高毛利、应急、复购品；不要用远场电商的打法做闪购。",
+    sourceKeys:["meituan","kr36_meituan","qd11"]
+  },
+  {
+    id:"suning", name:"苏宁易购", en:"Suning.com", region:"中国", types:["货架"], domestic:true,
+    url:"https://www.suning.com/",
+    traffic:0.825, trafficUnit:"DAU", trafficText:"825 万", trafficBasis:"App 峰值 DAU（2026 双十一）", trafficSource:"QuestMobile 2026-11", trafficFull:"苏宁易购 App 峰值 DAU 825 万；线上流量与用户心智明显弱于头部平台。",
+    gmv:null, gmvNote:"官方未单独披露可比 GMV",
+    growthScore:28, growthText:"-4%", growthNote:"线上流量与营收承压，编辑判断",
+    scores:{reach:35,growth:28,friendliness:62,margin:50,fulfillment:70}, conf:"C",
+    position:"家电 3C 与线下门店结合的综合零售平台。",
+    fit:"家电 3C 品牌、区域经销商与有线下服务能力的商家",
+    strengths:["家电 3C 供应链与售后体系有积累","线下门店与线上流量可联动","适合需要安装服务的品类"],
+    risks:["线上流量与用户心智明显弱于头部","增长承压，平台资源投入有限","品牌与自营体系强，三方商家空间有限"],
+    tip:"把苏宁当补充渠道而非主阵地，优先做需要线下安装与本地服务的家电 3C。",
+    sourceKeys:["qd11","sellerref"]
+  },
+  {
+    id:"xianyu", name:"闲鱼", en:"Xianyu", region:"中国", types:["二手","货架"], domestic:true,
+    url:"https://www.goofish.com/",
+    traffic:209, trafficUnit:"MAU", trafficText:"2.09 亿", trafficBasis:"MAU（2025-03）", trafficSource:"第三方引用 / 2025", trafficFull:"闲鱼 MAU 约 2.09 亿（2025-03，第三方引用）；C2C 闲置交易，非商家标准化货架。",
+    gmv:28, gmvNote:"2025 年 GMV 约 280 亿美元（编辑估算）",
+    growthScore:60, growthText:"+18%", growthNote:"闲置交易 GMV 编辑估算；兴趣与二手交易活跃",
+    scores:{reach:70,growth:60,friendliness:88,margin:45,fulfillment:55}, conf:"C",
+    position:"闲置交易与二手 C2C 社区，个人卖家与兴趣交易活跃。",
+    fit:"个人卖家、二手商家、潮玩收藏与轻库存创业者",
+    strengths:["低门槛，个人卖家可快速开卖","社区与兴趣圈层带来自然流量","适合非标、二手与限量商品"],
+    risks:["客单与履约标准化程度低","纠纷与信用风险高，平台介入有限","难以承接品牌化与规模化运营"],
+    tip:"适合验证需求和处理尾货，不适合作为品牌主阵地；交易前把成色、鉴定和退换规则写清楚。",
+    sourceKeys:["xianyu","sellerref"]
+  },
+  {
+    id:"amazon", name:"Amazon 亚马逊", en:"Amazon", region:"北美", types:["货架","跨境"], domestic:false,
+    url:"https://www.amazon.com/",
+    traffic:2420, trafficUnit:"访问", trafficText:"24.20 亿", trafficBasis:"amazon.com 月访问（2026-07）", trafficSource:"Semrush / Virtina 2026-07", trafficFull:"amazon.com 月访问 24.20 亿次（2026-07）；仅主站，不含全球其他站点。",
+    gmv:846.1, gmvNote:"2025 年 GMV 估算（ECDB / Statista）",
+    growthScore:64, growthText:"+10%", growthNote:"GMV 估算；成熟市场稳增，广告与云业务贡献利润",
+    scores:{reach:100,growth:64,friendliness:68,margin:60,fulfillment:82}, conf:"B",
+    position:"全球综合电商与履约基础设施，北美、欧洲、日本多站点领先。",
+    fit:"品牌卖家、精品标品、有跨境合规能力的工厂与贸易商",
+    strengths:["流量与 Prime 会员规模全球领先","FBA 仓配与广告工具成熟","品牌旗舰店与复购体系完善"],
+    risks:["佣金、广告与仓配费用高，利润需要精算","合规、税务、产品认证与账号风控严格","跟卖、价格战与广告内卷明显"],
+    tip:"先用小批量 FBA 测款，跑通 listing、广告 ACOS 和退货率，再做品牌备案与多站点扩张。",
+    sourceKeys:["ecdb","semrush","virtina","sellerref"]
+  },
+  {
+    id:"temu", name:"Temu", en:"Temu", region:"跨区域", types:["跨境","货架"], domestic:false,
+    url:"https://www.temu.com/",
+    traffic:1250, trafficUnit:"访问", trafficText:"12.50 亿", trafficBasis:"temu.com 月访问（2026-07）", trafficSource:"Semrush / Virtina 2026-07", trafficFull:"temu.com 月访问 12.50 亿次（2026-07）；平台全托管与半托管并行。",
+    gmv:null, gmvNote:"PDD 集团未单独披露 Temu GMV",
+    growthScore:84, growthText:"+35%", growthNote:"GMV 编辑估算；欧美扩张与半托管拉动",
+    scores:{reach:90,growth:84,friendliness:78,margin:30,fulfillment:86}, conf:"C",
+    position:"全托管与半托管的低价跨境平台，平台掌握流量与履约。",
+    fit:"有成本与产能优势的工厂、产业带卖家",
+    strengths:["平台负责流量与履约，供货门槛相对低","起量快，适合消化产能","半托管给有海外仓的卖家更多空间"],
+    risks:["核价与比价严苛，毛利极薄","平台规则变动快，议价权弱","合规与知识产权风险由卖家承担"],
+    tip:"把 Temu 当产能出海口而不是品牌阵地；必须先算清核价后的净利，避免为冲量亏钱。",
+    sourceKeys:["virtina","sellerref"]
+  },
+  {
+    id:"aliexpress", name:"AliExpress 速卖通", en:"AliExpress", region:"跨区域", types:["跨境","货架"], domestic:false,
+    url:"https://www.aliexpress.com/",
+    traffic:699.81, trafficUnit:"访问", trafficText:"7.00 亿", trafficBasis:"aliexpress.com 月访问（2026-07）", trafficSource:"Semrush / Virtina 2026-07", trafficFull:"aliexpress.com 月访问 6.9981 亿次（2026-07）；覆盖俄语区、中东、东欧与南美。",
+    gmv:null, gmvNote:"阿里未单独披露 AliExpress GMV",
+    growthScore:72, growthText:"+16%", growthNote:"GMV 编辑估算；托管与本地仓持续投入",
+    scores:{reach:88,growth:72,friendliness:84,margin:54,fulfillment:68}, conf:"C",
+    position:"阿里系跨境货架平台，俄语区、中东、东欧与南美有基础。",
+    fit:"国内中小卖家、轻小件、性价比货与跨境新手",
+    strengths:["中文后台与淘系运营逻辑接近，上手快","覆盖全球多个新兴市场","托管与物流方案逐步完善"],
+    risks:["低价竞争与平台规则变化","部分市场受 Temu、SHEIN 分流","物流时效与售后体验参差"],
+    tip:"适合作为跨境第一站，用轻小件测市场；跑通后再考虑海外仓与本地化运营。",
+    sourceKeys:["virtina","semrush","sellerref"]
+  },
+  {
+    id:"ebay", name:"eBay", en:"eBay", region:"北美", types:["货架","二手"], domestic:false,
+    url:"https://www.ebay.com/",
+    traffic:556.74, trafficUnit:"访问", trafficText:"5.57 亿", trafficBasis:"ebay.com 月访问（2026-07）", trafficSource:"Semrush / Virtina 2026-07", trafficFull:"ebay.com 月访问 5.5674 亿次（2026-07）；汽配、收藏、二手与非标品占比高。",
+    gmv:80.7, gmvNote:"2025 年 GMV（ECDB 估算）",
+    growthScore:52, growthText:"+4%", growthNote:"GMV 估算；成熟平台，二手与汽配韧性较强",
+    scores:{reach:85,growth:52,friendliness:86,margin:64,fulfillment:62}, conf:"B",
+    position:"全球老牌 C2C/B2C 平台，汽配、收藏、二手与非标品心智强。",
+    fit:"汽配、收藏品、二手翻新、长尾非标与贸易型卖家",
+    strengths:["入驻与刊登门槛相对低，适合长尾非标","全球站点与拍卖机制成熟","二手与翻新品类信任基础好"],
+    risks:["整体增长慢，流量向 Amazon 分流","物流与售后需卖家自行解决","新卖家信誉积累周期长"],
+    tip:"从汽配、收藏等细分品类切入，把规格、兼容性和退换条款写细；先做账号信誉再放量。",
+    sourceKeys:["virtina","semrush","sellerref"]
+  },
+  {
+    id:"walmart", name:"Walmart Marketplace", en:"Walmart Marketplace", region:"北美", types:["货架"], domestic:false,
+    url:"https://marketplace.walmart.com/",
+    traffic:562.88, trafficUnit:"访问", trafficText:"5.63 亿", trafficBasis:"walmart.com 月访问（2026-07）", trafficSource:"Semrush / Virtina 2026-07", trafficFull:"walmart.com 月访问 5.6288 亿次（2026-07）；含自营与三方。",
+    gmv:197.5, gmvNote:"2025 年沃尔玛线上 GMV 估算（含自营，非仅三方）",
+    growthScore:72, growthText:"+14%", growthNote:"线上 GMV 估算；WFS 与门店履约驱动",
+    scores:{reach:87,growth:72,friendliness:62,margin:58,fulfillment:78}, conf:"B",
+    position:"北美线下零售巨头的线上平台，日百与家居供给强。",
+    fit:"有美国本地库存或海外仓、合规齐全的品牌与工贸卖家",
+    strengths:["北美线上流量第二梯队头部","WFS 履约与线下门店退货网络","日百、家居、3C 等标品需求稳定"],
+    risks:["入驻审核严格，需要美国公司或本地主体","价格与履约考核严，WFS 费用不低","平台工具与生态不如 Amazon 成熟"],
+    tip:"先确认美国主体、税务与产品合规，再申请入驻；用 WFS 测履约时效，不要盲目铺大量 SKU。",
+    sourceKeys:["virtina","ecdb","sellerref"]
+  },
+  {
+    id:"tiktok", name:"TikTok Shop", en:"TikTok Shop", region:"跨区域", types:["内容","跨境"], domestic:false,
+    url:"https://www.tiktokshopglobalselling.com/zh-cn",
+    traffic:1590, trafficUnit:"MAU", trafficText:"15.90 亿", trafficBasis:"TikTok 主 App MAU（2025-10）", trafficSource:"DataReportal 2025-10", trafficFull:"TikTok 全球 MAU 约 15.90 亿（2025-10）；电商为站内场域，2026 年部分市场已上线独立购物 App。",
+    gmv:64.3, gmvNote:"2025 年 TikTok Shop 全球 GMV（Momentum Works / 媒体估算）",
+    growthScore:94, growthText:"+70%", growthNote:"全球 GMV 估算；美国与东南亚高速增长",
+    scores:{reach:96,growth:94,friendliness:68,margin:50,fulfillment:58}, conf:"B",
+    position:"TikTok 内容场驱动的社交电商，直播、短视频与商城并行。",
+    fit:"有短视频/直播能力、达人资源、快时尚与冲动消费品的卖家",
+    strengths:["全球内容流量大，爆品爆发力强","达人联盟与直播带货链路成熟","东南亚与美国市场增长快"],
+    risks:["内容与达人成本高，ROI 不稳定","本地合规、税务与物流复杂","部分市场政策与封禁风险"],
+    tip:"先做达人寄样与短视频测品，再逐步加自播和商城；不要把国内抖音打法原样复制。",
+    sourceKeys:["mw","daastats","sellerref","kr36_sea"]
+  },
+  {
+    id:"shein", name:"SHEIN", en:"SHEIN", region:"跨区域", types:["垂直","跨境"], domestic:false,
+    url:"https://www.shein.com/",
+    traffic:321.71, trafficUnit:"访问", trafficText:"3.22 亿", trafficBasis:"shein.com 月访问（2026-07）", trafficSource:"Semrush / Virtina 2026-07", trafficFull:"shein.com 月访问 3.2171 亿次（2026-07）；独立站与平台模式并行。",
+    gmv:60, gmvNote:"2025 年 GMV 约 600 亿美元（第三方估算）",
+    growthScore:72, growthText:"+15%", growthNote:"GMV 估算；快时尚增长放缓，合规压力上升",
+    scores:{reach:84,growth:72,friendliness:60,margin:44,fulfillment:66}, conf:"C",
+    position:"全球快时尚平台，小单快反供应链与独立站+平台模式并行。",
+    fit:"快时尚、女装、配饰、家居小件与柔性供应链工厂",
+    strengths:["全球年轻用户与快时尚心智强","小单快反与上新节奏快","平台流量与履约体系成熟"],
+    risks:["供应商审核与品控严格，账期与成本压力","ESG、关税与合规争议多","设计侵权与同质化风险高"],
+    tip:"先按 SHEIN 的柔性小单标准改造产线，算清打样与账期成本；不要用大批量备货逻辑合作。",
+    sourceKeys:["semrush","sellerref"]
+  },
+  {
+    id:"shopee", name:"Shopee", en:"Shopee", region:"东南亚", types:["货架","内容"], domestic:false,
+    url:"https://shopee.com/",
+    traffic:560, trafficUnit:"访问", trafficText:"约 5.60 亿", trafficBasis:"站点合计月访问（估算，2026）", trafficSource:"Semrush / 公开资料汇总", trafficFull:"Shopee 各站点合计月访问约 5.60 亿次（估算）；2025 年 GMV 1274 亿美元，活跃买家约 4 亿。",
+    gmv:127.4, gmvNote:"2025 年 GMV（Sea 财报）",
+    growthScore:88, growthText:"+26.8%", growthNote:"2025 年 GMV 同比 +26.8%，巴西市场贡献增量",
+    scores:{reach:88,growth:88,friendliness:80,margin:50,fulfillment:58}, conf:"B",
+    position:"东南亚与巴西的移动端电商龙头，货架、直播与本地化站点并行。",
+    fit:"东南亚本土卖家、跨境轻小件与具性价比的日用服饰卖家",
+    strengths:["东南亚流量与订单规模第一","移动端与社交玩法成熟","本地支付、物流与卖家工具完善"],
+    risks:["低价竞争与补贴依赖，利润薄","各国站点规则、语言与物流差异大","TikTok Shop 在东南亚快速分流"],
+    tip:"先选 1 至 2 个站点做本地化，按站点核算运费、佣金与退货；不要一套定价打全东南亚。",
+    sourceKeys:["sea","mw","virtina"]
+  },
+  {
+    id:"lazada", name:"Lazada", en:"Lazada", region:"东南亚", types:["货架"], domestic:false,
+    url:"https://www.lazada.com/",
+    traffic:160, trafficUnit:"访问", trafficText:"约 1.60 亿", trafficBasis:"站点合计月访问（估算，2026）", trafficSource:"Semrush / 公开资料汇总", trafficFull:"Lazada 各站点合计月访问约 1.60 亿次（估算）；2025 年 GMV 约 180 亿美元。",
+    gmv:18.0, gmvNote:"2025 年 GMV 估算（Momentum Works）",
+    growthScore:62, growthText:"+2%", growthNote:"2025 年 GMV 约持平；份额受 Shopee 与 TikTok Shop 挤压",
+    scores:{reach:78,growth:62,friendliness:78,margin:55,fulfillment:60}, conf:"C",
+    position:"东南亚品牌化货架平台，LazMall 与正品保障是主要差异。",
+    fit:"有品牌授权、品质供给与本地化运营能力的卖家",
+    strengths:["品牌与正品心智强于低价平台","LazMall 适合中高客单与品牌入驻","阿里系工具与跨境链路可复用"],
+    risks:["东南亚份额被 Shopee 与 TikTok Shop 挤压","增长慢，流量成本上升","本地化运营与履约要求高"],
+    tip:"把 Lazada 当品牌与正品渠道，优先做 LazMall；不要和 Shopee 打纯低价战。",
+    sourceKeys:["mw","salesina"]
+  },
+  {
+    id:"mercadolibre", name:"Mercado Libre 美客多", en:"Mercado Libre", region:"拉美/中东/其他", types:["货架"], domestic:false,
+    url:"https://www.mercadolibre.com/",
+    traffic:208.45, trafficUnit:"访问", trafficText:"2.08 亿", trafficBasis:"mercadolivre.com.br 月访问（2026-11）", trafficSource:"Semrush 2026-11", trafficFull:"巴西主站月访问 2.0845 亿次（2026-11）；拉美多国站点未合并计入。",
+    gmv:65, gmvNote:"2025 年 GMV（Mercado Libre 财报）",
+    growthScore:90, growthText:"+26.4%", growthNote:"2025 年 GMV 同比 +26.4%，巴西与墨西哥领跑",
+    scores:{reach:84,growth:90,friendliness:70,margin:56,fulfillment:62}, conf:"B",
+    position:"拉美最大电商平台，巴西、墨西哥为核心，支付与物流自建。",
+    fit:"有拉美本地库存、西语/葡语能力与合规能力的卖家",
+    strengths:["拉美市场龙头，用户与支付生态强","Mercado Envios 物流与 Mercado Pago 闭环","巴西与墨西哥电商仍在快速增长"],
+    risks:["跨境清关、税务与合规复杂","本地物流与退货成本高","汇率与政策波动大"],
+    tip:"优先用本地仓或 Full 仓模式，按巴西、墨西哥分别核算税务与运费；不要低估清关时效。",
+    sourceKeys:["meli","semrush"]
+  },
+  {
+    id:"ozon", name:"Ozon", en:"Ozon", region:"拉美/中东/其他", types:["货架","跨境"], domestic:false,
+    url:"https://www.ozon.ru/",
+    traffic:230.94, trafficUnit:"访问", trafficText:"2.31 亿", trafficBasis:"ozon.ru 月访问（2026）", trafficSource:"Semrush / 公开资料", trafficFull:"ozon.ru 月访问约 2.31 亿次（2026）；平台月覆盖约 8100 万用户。",
+    gmv:52, gmvNote:"2025 年 GMV 4.16 万亿卢布（约 520 亿美元）",
+    growthScore:90, growthText:"+45%", growthNote:"2025 年 GMV 同比 +45%，活跃买家 6510 万",
+    scores:{reach:80,growth:90,friendliness:74,margin:52,fulfillment:58}, conf:"A",
+    position:"俄罗斯头部综合电商，自建物流与自提点网络覆盖广。",
+    fit:"有俄语区供货能力、轻小件与性价比供给的中国卖家",
+    strengths:["俄罗斯 GMV 与买家数高速增长","物流与自提点网络深入二三线城市","中国卖家招商与跨境方案成熟"],
+    risks:["卢布汇率、制裁与支付合规风险","物流链路长，退货与客服成本高","平台规则与认证要求需本地化"],
+    tip:"先做轻小件与刚需品，使用 FBP 等平台仓配；把汇率、回款与合规成本计入报价。",
+    sourceKeys:["ozon","semrush"]
+  },
+  {
+    id:"wildberries", name:"Wildberries", en:"Wildberries", region:"拉美/中东/其他", types:["货架"], domestic:false,
+    url:"https://www.wildberries.ru/",
+    traffic:342.85, trafficUnit:"访问", trafficText:"3.43 亿", trafficBasis:"wildberries.ru 月访问（2026）", trafficSource:"Semrush / 公开资料", trafficFull:"wildberries.ru 月访问约 3.43 亿次（2026）；俄罗斯起家，向独联体扩张。",
+    gmv:55, gmvNote:"2025 年 GMV 约 550 亿美元（第三方估算）",
+    growthScore:80, growthText:"+30%", growthNote:"GMV 估算；俄罗斯本土与独联体扩张",
+    scores:{reach:82,growth:80,friendliness:64,margin:46,fulfillment:54}, conf:"C",
+    position:"俄罗斯起家的综合平台，女装、日用与性价比供给强，向独联体扩张。",
+    fit:"有俄语区供应链、服装日用与价格优势的卖家",
+    strengths:["俄罗斯本土流量与用户规模大","服装、日用等品类供给丰富","覆盖多个独联体市场"],
+    risks:["平台规则与罚则严格，卖家自主权低","物流与退货成本高","地缘政治与支付结算风险"],
+    tip:"把它当俄语区补充渠道，优先做服装与高频日用；先小批量测试罚则与退货率。",
+    sourceKeys:["semrush","sellerref"]
+  },
+  {
+    id:"rakuten", name:"Rakuten Ichiba 乐天", en:"Rakuten Ichiba", region:"日韩", types:["货架"], domestic:false,
+    url:"https://www.rakuten.co.jp/",
+    traffic:347.66, trafficUnit:"访问", trafficText:"3.48 亿", trafficBasis:"rakuten.co.jp 月访问（2026-07）", trafficSource:"Semrush / 公开资料", trafficFull:"rakuten.co.jp 月访问 3.4766 亿次（2026-07）；日本最大综合电商之一，积分生态强。",
+    gmv:41, gmvNote:"2025 年日本国内电商 GMV 约 6.35 万亿日元（约 410 亿美元）",
+    growthScore:48, growthText:"+3%", growthNote:"GMV 估算；成熟市场稳增，积分生态稳固",
+    scores:{reach:84,growth:48,friendliness:66,margin:58,fulfillment:64}, conf:"B",
+    position:"日本最大综合性电商平台之一，乐天积分与会员生态强。",
+    fit:"有日本本地公司、日语运营与品牌资质的卖家",
+    strengths:["日本用户心智与乐天积分生态强","店铺装修与品牌经营空间大","客单价与复购稳定"],
+    risks:["入驻需要日本主体与日语运营","平台技术体验与流量增长偏慢","Amazon Japan 与 Temu 分流"],
+    tip:"没有日本主体不要硬上；先做乐天店铺代运营或本地合作，重点打磨日语页面与售后。",
+    sourceKeys:["daastats","semrush","globegraphy"]
+  },
+  {
+    id:"coupang", name:"Coupang", en:"Coupang", region:"日韩", types:["货架"], domestic:false,
+    url:"https://www.coupang.com/",
+    traffic:253.78, trafficUnit:"访问", trafficText:"2.54 亿", trafficBasis:"coupang.com 月访问（2026-07）", trafficSource:"Semrush / 公开资料", trafficFull:"coupang.com 月访问 2.5378 亿次（2026-07）；2025 年净营收 345 亿美元。",
+    gmv:null, gmvNote:"GMV 未单独披露；2025 年净营收 345 亿美元",
+    growthScore:66, growthText:"+14%", growthNote:"净营收增速约 14%；Rocket Growth 与品类扩张",
+    scores:{reach:82,growth:66,friendliness:58,margin:48,fulfillment:78}, conf:"B",
+    position:"韩国履约时效领先的零售平台，Rocket Delivery 与自营强。",
+    fit:"有韩国本地库存、正品资质与高时效履约能力的卖家",
+    strengths:["韩国消费者心智强，次日达体验领先","Rocket Growth 为三方卖家导流","客单与复购稳定"],
+    risks:["自营体系强，三方卖家议价权有限","韩国本地合规与物流门槛高","数据泄露等声誉事件带来治理压力"],
+    tip:"先解决韩国本地库存与退货地址，再申请 Rocket Growth；不要用跨境直发测试时效敏感品。",
+    sourceKeys:["coupang","daastats","semrush"]
+  },
+  {
+    id:"naver", name:"Naver Shopping", en:"Naver Shopping", region:"日韩", types:["货架"], domestic:false,
+    url:"https://shopping.naver.com/",
+    traffic:718.09, trafficUnit:"访问", trafficText:"7.18 亿", trafficBasis:"naver.com 门户月访问（2026-11）", trafficSource:"Semrush 2026-11", trafficFull:"naver.com 门户月访问 7.1809 亿次（2026-11）；购物为站内搜索与 Smartstore 服务，不是独立电商域名。",
+    gmv:null, gmvNote:"GMV 未披露；2025 年电商收入约 36.9 亿美元",
+    growthScore:70, growthText:"+12%", growthNote:"电商收入 2025 年同比 +26%；Smartstore GMV 约 +10%",
+    scores:{reach:88,growth:70,friendliness:76,margin:60,fulfillment:62}, conf:"B",
+    position:"韩国搜索门户内的购物搜索与 Smartstore，流量入口与广告变现强。",
+    fit:"有韩语内容能力、品牌官网或本地主体的卖家",
+    strengths:["韩国搜索入口与购物比价流量大","Smartstore 与 Naver Pay 闭环成熟","适合内容与搜索驱动的高客单品牌"],
+    risks:["门户流量不等同于直接购物流量","搜索广告与 SEO 竞争激烈","跨境卖家本地化门槛高"],
+    tip:"把 Naver 当搜索与内容渠道，先做韩语 SEO 与品牌页，再开 Smartstore；不要把门户访问量当成交流量。",
+    sourceKeys:["semrush","naver"]
+  },
+  {
+    id:"flipkart", name:"Flipkart", en:"Flipkart", region:"拉美/中东/其他", types:["货架"], domestic:false,
+    url:"https://www.flipkart.com/",
+    traffic:224.37, trafficUnit:"访问", trafficText:"2.24 亿", trafficBasis:"flipkart.com 月访问（2026-07）", trafficSource:"Semrush / 公开资料", trafficFull:"flipkart.com 月访问 2.2437 亿次（2026-07）；印度市场份额约 48%（含 Myntra）。",
+    gmv:23, gmvNote:"2025 年 GMV 约 230 亿美元（第三方估算）",
+    growthScore:70, growthText:"+15%", growthNote:"GMV 估算；印度电商渗透率提升，竞争激烈",
+    scores:{reach:80,growth:70,friendliness:64,margin:46,fulfillment:58}, conf:"C",
+    position:"印度本土综合电商龙头，Flipkart 与 Myntra 覆盖全品类与时尚。",
+    fit:"有印度本地合规、低价供应链与本地仓的卖家",
+    strengths:["印度市场份额领先，下沉市场覆盖广","物流 Ekart 与支付体系完善","时尚与日百品类强"],
+    risks:["价格极度敏感，利润薄","印度税务、合规与进口政策复杂","退货率与货到付款风险高"],
+    tip:"先做低退货、标准化、低售后的品类，使用本地仓；把 COD 拒收与退货损耗计入模型。",
+    sourceKeys:["daastats","semrush"]
+  },
+  {
+    id:"meesho", name:"Meesho", en:"Meesho", region:"拉美/中东/其他", types:["货架"], domestic:false,
+    url:"https://www.meesho.com/",
+    traffic:43.15, trafficUnit:"访问", trafficText:"4315 万", trafficBasis:"meesho.com 月访问（2026-08）", trafficSource:"Semrush 2026-08", trafficFull:"meesho.com 月访问 4315 万次（2026-08）；FY26 年交易用户 2.64 亿、订单 26.68 亿。",
+    gmv:4.8, gmvNote:"FY2026 净商品交易额 NMV 4156 亿卢比（约 48 亿美元）",
+    growthScore:90, growthText:"+38.6%", growthNote:"FY2026 NMV 同比 +38.6%；年交易用户 2.64 亿",
+    scores:{reach:72,growth:90,friendliness:90,margin:36,fulfillment:68}, conf:"A",
+    position:"印度零佣金社交/低价电商，主打二线以下市场与无品牌商品。",
+    fit:"印度本地小微卖家、服装日百与低价白牌",
+    strengths:["零佣金，入驻与运营门槛低","年交易用户 2.64 亿，订单增速快","适合低价、高频、非标供给"],
+    risks:["客单与利润极低，退货和履约成本需控制","品牌化空间小","跨境卖家直接进入难度高"],
+    tip:"适合印度本地卖家或与本地伙伴合作；优先做服装、家居日用等轻小件，严格控制退货。",
+    sourceKeys:["meesho","semrush"]
+  },
+  {
+    id:"zalando", name:"Zalando", en:"Zalando", region:"欧洲", types:["垂直","货架"], domestic:false,
+    url:"https://www.zalando.com/",
+    traffic:120, trafficUnit:"访问", trafficText:"约 1.20 亿", trafficBasis:"欧洲站点合计月访问（估算，2026）", trafficSource:"Semrush / 公开资料汇总", trafficFull:"Zalando 欧洲多站点合计月访问约 1.20 亿次（估算）；2025 年活跃客户 6200 万。",
+    gmv:20.5, gmvNote:"2025 年 GMV 175.6 亿欧元（约 205 亿美元）",
+    growthScore:64, growthText:"+14.7%", growthNote:"2025 年 GMV 同比 +14.7%，含 ABOUT YOU",
+    scores:{reach:72,growth:64,friendliness:64,margin:60,fulfillment:72}, conf:"A",
+    position:"欧洲时尚与生活方式平台，覆盖 29 国，品牌与鞋服心智强。",
+    fit:"有欧洲品牌授权、尺码库存与本地退货能力的时尚卖家",
+    strengths:["欧洲时尚垂类流量与品牌资源强","Zalando Fulfillment 与退货体系成熟","客单与复购稳定"],
+    risks:["时尚库存与尺码退货压力大","平台对品牌资质与内容要求高","欧洲合规与 VAT 复杂"],
+    tip:"先拿区域授权与尺码表，使用 ZFS 履约；把退货率按品类单独测算，不要用综合均值。",
+    sourceKeys:["zalando","semrush","ecomgi"]
+  },
+  {
+    id:"allegro", name:"Allegro", en:"Allegro", region:"欧洲", types:["货架"], domestic:false,
+    url:"https://allegro.pl/",
+    traffic:95, trafficUnit:"访问", trafficText:"9500 万", trafficBasis:"allegro.pl 月访问（2026-11）", trafficSource:"Semrush 2026-11", trafficFull:"allegro.pl 月访问 9500 万次（2026-11）；2025 年集团 GMV 691.6 亿兹罗提。",
+    gmv:18.1, gmvNote:"2025 年 GMV（ECDB 估算）",
+    growthScore:62, growthText:"+9.1%", growthNote:"2025 年 GMV 同比 +9.1%；波兰基本盘稳，国际站减亏",
+    scores:{reach:74,growth:62,friendliness:76,margin:58,fulfillment:68}, conf:"A",
+    position:"波兰及中东欧最大本地电商平台，Allegro Smart 与本地物流强。",
+    fit:"有波兰/中东欧本地仓、欧盟合规与性价比货的卖家",
+    strengths:["波兰市场主导地位强","Allegro Smart 会员与本地配送网络","对本地卖家友好，佣金与工具成熟"],
+    risks:["市场集中在波兰，天花板有限","跨境卖家需要欧盟 VAT 与本地退货","国际站点仍在投入期"],
+    tip:"先做波兰站，用本地仓或波兰退货地址；把 VAT、配送与会员折扣算清后再扩到捷克、斯洛伐克。",
+    sourceKeys:["allegro","semrush"]
+  },
+  {
+    id:"otto", name:"OTTO", en:"OTTO", region:"欧洲", types:["货架"], domestic:false,
+    url:"https://www.otto.de/",
+    traffic:49.75, trafficUnit:"访问", trafficText:"4975 万", trafficBasis:"otto.de 月访问（2026-10）", trafficSource:"Semrush 2026-10", trafficFull:"otto.de 月访问 4975 万次（2026-10）；德国综合电商，家居与服饰强。",
+    gmv:7.5, gmvNote:"2025 年 GMV 约 75 亿美元（编辑估算）",
+    growthScore:52, growthText:"+4%", growthNote:"GMV 编辑估算；德国市场成熟，增长平缓",
+    scores:{reach:66,growth:52,friendliness:62,margin:56,fulfillment:72}, conf:"C",
+    position:"德国综合电商平台，家居、服饰与中高客单供给强。",
+    fit:"有德国品牌资质、本地库存与德语客服的卖家",
+    strengths:["德国家居服饰市场份额高","平台审核严格，品牌环境较好","客单价与复购稳定"],
+    risks:["入驻门槛高，卖家需德国本地主体","流量规模有限，增长慢","平台账期与运营规则严格"],
+    tip:"有德国主体再考虑入驻；优先做家居、服饰等匹配品类，用 OTTO 的履约与退货规则倒推定价。",
+    sourceKeys:["semrush","sellerref"]
+  },
+  {
+    id:"bol", name:"bol.com", en:"bol.com", region:"欧洲", types:["货架"], domestic:false,
+    url:"https://www.bol.com/",
+    traffic:53.5, trafficUnit:"访问", trafficText:"5350 万", trafficBasis:"bol.com 月访问（2026-11）", trafficSource:"Semrush 2026-11", trafficFull:"bol.com 月访问 5350 万次（2026-11）；荷兰与比利时领先的本地平台。",
+    gmv:6.5, gmvNote:"2025 年 GMV 约 65 亿美元（编辑估算）",
+    growthScore:54, growthText:"+6%", growthNote:"GMV 编辑估算；比荷卢市场成熟",
+    scores:{reach:66,growth:54,friendliness:68,margin:56,fulfillment:70}, conf:"C",
+    position:"荷兰与比利时领先的本地电商平台，日百、图书与家居强。",
+    fit:"有比荷卢本地库存、荷兰语能力与合规资质的卖家",
+    strengths:["比荷卢市场本地心智强","平台对本地卖家支持较成熟","日百、家居、图书等品类稳定"],
+    risks:["市场规模有限","跨境卖家需要本地语言与退货地址","平台费用与履约考核严格"],
+    tip:"把荷兰、比利时当独立市场做本地化；先解决荷兰语页面与本地退货，再考虑扩品。",
+    sourceKeys:["semrush","sellerref"]
+  },
+  {
+    id:"etsy", name:"Etsy", en:"Etsy", region:"北美", types:["垂直","二手"], domestic:false,
+    url:"https://www.etsy.com/",
+    traffic:372.66, trafficUnit:"访问", trafficText:"3.73 亿", trafficBasis:"etsy.com 月访问（2026-07）", trafficSource:"Semrush / Virtina 2026-07", trafficFull:"etsy.com 月访问 3.7266 亿次（2026-07）；2025 年 GMS 119.2 亿美元。",
+    gmv:11.9, gmvNote:"2025 年 GMS 119.17 亿美元",
+    growthScore:56, growthText:"-5.3%", growthNote:"2025 年 GMS 同比 -5.3%；流量稳定，增长承压",
+    scores:{reach:80,growth:56,friendliness:84,margin:68,fulfillment:60}, conf:"A",
+    position:"全球手作、原创设计与复古商品平台，非标与情感价值驱动。",
+    fit:"原创设计师、手作工作室、复古与定制礼品卖家",
+    strengths:["原创与手作心智强，差异化溢价高","全球流量与买家社区成熟","适合小批量、高毛利与定制"],
+    risks:["GMV 增长停滞，流量向其他平台分流","平台对原创与手作审核严格","物流时效与跨境退货需自行处理"],
+    tip:"把故事、工艺和定制过程讲清楚，用视频与系列化上新提升复购；不要卖规模化量产通货。",
+    sourceKeys:["etsy","semrush"]
+  },
+  {
+    id:"wayfair", name:"Wayfair", en:"Wayfair", region:"北美", types:["垂直"], domestic:false,
+    url:"https://www.wayfair.com/",
+    traffic:133.98, trafficUnit:"访问", trafficText:"1.34 亿", trafficBasis:"wayfair.com 月访问（2026-07）", trafficSource:"Semrush / Virtina 2026-07", trafficFull:"wayfair.com 月访问 1.3398 亿次（2026-07）；北美家居与家具垂直平台。",
+    gmv:12.4, gmvNote:"2025 年 GMV 约 124 亿美元（编辑估算）",
+    growthScore:56, growthText:"+5%", growthNote:"GMV 编辑估算；家居需求受地产周期影响",
+    scores:{reach:70,growth:56,friendliness:64,margin:56,fulfillment:48}, conf:"C",
+    position:"北美家居与家具垂直平台，大件履约与家居场景强。",
+    fit:"有海外仓、大件物流与家居供应链能力的卖家",
+    strengths:["北美家居垂类流量集中","大件配送与安装服务体系成熟","客单价高，场景化销售强"],
+    risks:["大件物流与退货成本高","平台自营与供应商体系强","家居需求受地产周期影响"],
+    tip:"先核算大件尾程、破损与退货成本，优先做可标准化包装的家具家居；不要用轻小件逻辑做 Wayfair。",
+    sourceKeys:["semrush","sellerref"]
+  },
+  {
+    id:"trendyol", name:"Trendyol", en:"Trendyol", region:"拉美/中东/其他", types:["货架"], domestic:false,
+    url:"https://www.trendyol.com/",
+    traffic:156.47, trafficUnit:"访问", trafficText:"1.56 亿", trafficBasis:"trendyol.com 月访问（2026-11）", trafficSource:"Semrush 2026-11", trafficFull:"trendyol.com 月访问 1.5647 亿次（2026-11）；土耳其时尚综合平台，向中东欧与海湾扩张。",
+    gmv:14.0, gmvNote:"2025 年 GMV 140.09 亿美元（ECDB）",
+    growthScore:82, growthText:"+15%", growthNote:"2025 年 GMV 同比 +15%；区域扩张与时尚品类驱动",
+    scores:{reach:76,growth:82,friendliness:68,margin:52,fulfillment:62}, conf:"B",
+    position:"土耳其与中东欧/海湾扩张的时尚综合平台，本土供应链与物流强。",
+    fit:"有土耳其或中东本地供应链、时尚与性价比货的卖家",
+    strengths:["土耳其市场主导，时尚品类强","向中东欧与海湾扩张，增长快","平台物流与支付能力持续投入"],
+    risks:["里拉汇率与通胀波动","本地合规与语言门槛","时尚退货率与库存风险高"],
+    tip:"先做土耳其本地仓与土耳其语运营；把汇率与退货率放进定价，不要只看 GMV 增速。",
+    sourceKeys:["trendyol","semrush"]
+  },
+  {
+    id:"noon", name:"Noon", en:"Noon", region:"拉美/中东/其他", types:["货架"], domestic:false,
+    url:"https://www.noon.com/",
+    traffic:33.82, trafficUnit:"访问", trafficText:"3382 万", trafficBasis:"noon.com 月访问（2026-11）", trafficSource:"Semrush 2026-11", trafficFull:"noon.com 月访问 3382 万次（2026-11）；覆盖阿联酋、沙特、埃及等中东市场。",
+    gmv:2.5, gmvNote:"2025 年 GMV 约 25 亿美元（编辑估算）",
+    growthScore:80, growthText:"+20%", growthNote:"GMV 编辑估算；海湾市场消费力与电商渗透率提升",
+    scores:{reach:60,growth:80,friendliness:66,margin:54,fulfillment:58}, conf:"C",
+    position:"中东（阿联酋、沙特、埃及）本土综合电商，本地支付与履约强。",
+    fit:"有中东本地库存、阿语能力与合规资质的品牌与贸易商",
+    strengths:["海湾市场本地心智强","本地支付、物流与退货网络完善","客单价与消费力较高"],
+    risks:["市场规模与流量有限","本地化与合规门槛高","竞争激烈，沙特与阿联酋物流成本高"],
+    tip:"先选阿联酋或沙特单站，找本地伙伴解决资质与退货；优先做高客单、标准化的电子与家居。",
+    sourceKeys:["semrush","sellerref"]
+  },
+  {
+    id:"vinted", name:"Vinted", en:"Vinted", region:"欧洲", types:["二手","垂直"], domestic:false,
+    url:"https://www.vinted.com/",
+    traffic:80, trafficUnit:"访问", trafficText:"约 8000 万", trafficBasis:"欧洲站点合计月访问（估算，2026）", trafficSource:"Semrush / 公开资料汇总", trafficFull:"Vinted 欧洲站点合计月访问约 8000 万次（估算）；2025 年 GMV 108 亿欧元，同比 +47%。",
+    gmv:12.5, gmvNote:"2025 年 GMV 108 亿欧元（约 125 亿美元）",
+    growthScore:88, growthText:"+47%", growthNote:"2025 年 GMV 同比 +47%；欧洲二手服饰龙头",
+    scores:{reach:68,growth:88,friendliness:92,margin:42,fulfillment:56}, conf:"B",
+    position:"欧洲二手服饰与生活方式 C2C 平台，社区与可持续心智强。",
+    fit:"个人卖家、二手服饰商家与欧洲本地清仓卖家",
+    strengths:["欧洲二手服饰龙头，GMV 高速增长","个人卖家发布门槛低","社区与可持续理念带来自然流量"],
+    risks:["C2C 客单低，平台收费与规则变化","物流与纠纷由买卖双方处理","品牌商家规模化空间有限"],
+    tip:"适合个人卖家和二手商家，先拍好多角度实拍与尺码信息；不要把它当品牌新品主渠道。",
+    sourceKeys:["vinted","semrush"]
+  }
+];
+
+const PRESETS = {
+  comprehensive:{label:"综合", weights:{reach:30,growth:20,entry:20,margin:15,fulfill:15}},
+  novice:{label:"新手副业", weights:{reach:15,growth:15,entry:35,margin:20,fulfill:15}},
+  brand:{label:"品牌出海", weights:{reach:25,growth:15,entry:15,margin:25,fulfill:20}},
+  factory:{label:"工厂供应链", weights:{reach:13,growth:12,entry:25,margin:8,fulfill:42}},
+  creator:{label:"内容创作者", weights:{reach:24,growth:34,entry:18,margin:12,fulfill:12}}
+};
+
+const SEMRUSH_DOMAIN = {
+  amazon:"amazon.com", aliexpress:"aliexpress.com", ebay:"ebay.com", walmart:"walmart.com",
+  shein:"shein.com", mercadolibre:"mercadolivre.com.br", ozon:"ozon.ru", wildberries:"wildberries.ru",
+  rakuten:"rakuten.co.jp", coupang:"coupang.com", naver:"naver.com", flipkart:"flipkart.com",
+  meesho:"meesho.com", zalando:"zalando.com", allegro:"allegro.pl", otto:"otto.de", bol:"bol.com",
+  etsy:"etsy.com", wayfair:"wayfair.com", trendyol:"trendyol.com", noon:"noon.com", vinted:"vinted.com"
+};
+function sourceUrl(p, source){
+  if (source.key === "semrush" && SEMRUSH_DOMAIN[p.id]){
+    return `https://www.semrush.com/website/${SEMRUSH_DOMAIN[p.id]}/overview/`;
+  }
+  return source.url;
+}
+
+const PRESET_FILTERS = {
+  comprehensive:{scope:"all",region:"all",type:"all"},
+  novice:{scope:"all",region:"all",type:"all"},
+  brand:{scope:"overseas",region:"all",type:"all"},
+  factory:{scope:"all",region:"all",type:"all"},
+  creator:{scope:"all",region:"all",type:"内容"}
+};
+
+const DIM_LABELS = {
+  reach:"流量规模", growth:"增长动能", friendliness:"商家友好度", margin:"利润空间", fulfillment:"履约简易度"
+};
+const WEIGHT_KEYS = {reach:"reach",growth:"growth",entry:"friendliness",margin:"margin",fulfill:"fulfillment"};
+
+const state = {
+  scope:"all", region:"all", type:"all", sort:"rec",
+  preset:"comprehensive",
+  weights:{...PRESETS.comprehensive.weights},
+  selectedId:null
+};
+
+/* ===== 工具函数 ===== */
+const $ = (sel, root=document) => root.querySelector(sel);
+const $$ = (sel, root=document) => [...root.querySelectorAll(sel)];
+const fmt = (n, d=1) => Number(n).toFixed(d);
+const fmtGmv = g => g == null ? "未披露" : (g >= 1000 ? "$" + (g/1000).toFixed(2) + "T" : "$" + g.toFixed(1) + "B");
+const fmtTraffic = p => p.trafficText + " " + p.trafficUnit;
+function siteHost(url){
+  try { return new URL(url).hostname.replace(/^www\./,""); } catch(e) { return url || "未提供"; }
+}
+const weightTotal = () => Object.values(state.weights).reduce((a,b)=>a+b,0);
+const trafficLog = (() => {
+  const vals = DATA.map(d=>d.traffic);
+  const lo = Math.log(Math.min(...vals)), hi = Math.log(Math.max(...vals));
+  return {lo, hi};
+})();
+const trafficIndex = p => {
+  const v = (Math.log(p.traffic) - trafficLog.lo) / (trafficLog.hi - trafficLog.lo) * 100;
+  return Math.max(0, Math.min(100, v));
+};
+const recScore = (p, weights=state.weights) => {
+  const total = Object.values(weights).reduce((a,b)=>a+b,0);
+  if (!total) return 0;
+  let sum = 0;
+  Object.keys(WEIGHT_KEYS).forEach(k=>{
+    sum += (weights[k] || 0) * p.scores[WEIGHT_KEYS[k]];
+  });
+  return sum / total;
+};
+const DEFAULT_REC = p => recScore(p, PRESETS.comprehensive.weights);
+
+function filteredSorted(){
+  let arr = DATA.filter(p=>{
+    if (state.scope === "domestic" && !p.domestic) return false;
+    if (state.scope === "overseas" && p.domestic) return false;
+    if (state.region !== "all" && p.region !== state.region) return false;
+    if (state.type !== "all" && !p.types.includes(state.type)) return false;
+    return true;
+  });
+  arr.sort((a,b)=>{
+    let diff = 0;
+    if (state.sort === "rec") diff = recScore(b) - recScore(a);
+    else if (state.sort === "traffic") diff = trafficIndex(b) - trafficIndex(a);
+    else diff = b.scores.growth - a.scores.growth;
+    if (Math.abs(diff) > 1e-9) return diff;
+    return recScore(b) - recScore(a) || trafficIndex(b) - trafficIndex(a);
+  });
+  return arr;
+}
+
+/* ===== 图例 ===== */
+function renderLegend(){
+  $("#regionLegend").innerHTML = Object.entries(REGION_META).map(([name,meta]) =>
+    `<span class="legend-item"><i class="legend-dot" style="background:${meta.color}"></i>${name}</span>`
+  ).join("");
+}
+
+/* ===== 权重 UI ===== */
+function syncWeightUI(){
+  const ids = {reach:"wReach",growth:"wGrowth",entry:"wEntry",margin:"wMargin",fulfill:"wFulfill"};
+  Object.entries(ids).forEach(([k,id])=>{
+    const input = document.getElementById(id);
+    if (input) input.value = state.weights[k];
+    const out = document.getElementById(id + "Val");
+    if (out) out.textContent = state.weights[k] + "%";
+  });
+  const sum = weightTotal();
+  $("#weightSum").textContent = sum === 100
+    ? "当前权重合计 100%，按占比归一化计算"
+    : `当前权重合计 ${sum}%，按占比自动归一化`;
+  $$("#presetRow .preset").forEach(btn=>btn.classList.toggle("active", btn.dataset.preset === state.preset));
+  $("#tablePresetLabel").textContent = state.preset === "custom" ? "自定义" : PRESETS[state.preset].label;
+}
+
+function syncFilterUI(){
+  $$("#scopeControl button").forEach(b=>b.classList.toggle("active", b.dataset.scope === state.scope));
+  $$("#typeControl .chip").forEach(b=>b.classList.toggle("active", b.dataset.type === state.type));
+  $$("#sortControl button").forEach(b=>b.classList.toggle("active", b.dataset.sort === state.sort));
+  $("#regionSelect").value = state.region;
+}
+
+function applyPreset(name){
+  if (!PRESETS[name]) return;
+  state.preset = name;
+  state.weights = {...PRESETS[name].weights};
+  const presetFilter = PRESET_FILTERS[name];
+  state.scope = presetFilter.scope;
+  state.region = presetFilter.region;
+  state.type = presetFilter.type;
+  syncFilterUI();
+  syncWeightUI();
+  renderAll(false);
+}
+
+let rafToken = null;
+function scheduleRender(keepScroll=true){
+  if (rafToken) return;
+  rafToken = requestAnimationFrame(()=>{
+    rafToken = null;
+    renderAll(keepScroll);
+  });
+}
+
+/* ===== 榜单与详情 ===== */
+function renderRanking(keepScroll=false){
+  const listEl = $("#rankList");
+  const scrollTop = keepScroll ? listEl.scrollTop : 0;
+  const rows = filteredSorted();
+  if (!rows.length){
+    listEl.innerHTML = `<div class="empty-state"><b>没有匹配的平台</b>当前筛选组合没有结果，试试重置筛选或放宽区域与模式。</div>`;
+    $("#kpiRec").textContent = "—";
+    return rows;
+  }
+  if (!rows.some(p=>p.id === state.selectedId)) state.selectedId = rows[0].id;
+  listEl.innerHTML = rows.map((p, idx)=>{
+    const rec = recScore(p), ti = trafficIndex(p);
+    const selected = p.id === state.selectedId;
+    return `<div class="rank-row${selected ? " selected" : ""}" data-id="${p.id}" role="button" tabindex="0" aria-pressed="${selected}">
+      <span class="rank-no">${String(idx+1).padStart(2,"0")}</span>
+      <span class="rank-main">
+        <span class="rank-name"><span>${p.name}</span>
+          <span class="rank-en">${p.en}</span>
+          <a class="platform-link" href="${p.url}" target="_blank" rel="noopener noreferrer" title="打开 ${p.name} 官网：${p.url}" aria-label="打开 ${p.name} 官网（新标签页）">官网</a>
+        </span>
+        <span class="rank-tags">
+          <span class="mini-tag region">${p.region}</span>
+          ${p.types.map(t=>`<span class="mini-tag">${t}</span>`).join("")}
+          <span class="mini-tag">${p.conf} 级数据</span>
+        </span>
+      </span>
+      <span class="metric-cell">
+        <span class="metric-head"><b>${fmt(rec)}</b><small>${state.preset === "custom" ? "自定义" : PRESETS[state.preset].label}</small></span>
+        <span class="metric-bar"><i style="width:${rec}%"></i></span>
+      </span>
+      <span class="metric-cell traffic">
+        <span class="metric-head"><b>${fmt(ti)}</b><small>${p.trafficUnit}</small></span>
+        <span class="metric-bar"><i style="width:${ti}%"></i></span>
+      </span>
+    </div>`;
+  }).join("");
+  listEl.scrollTop = scrollTop;
+  $("#kpiRec").textContent = rows[0].name;
+  return rows;
+}
+
+function renderDetail(rows){
+  const inner = $("#detailInner");
+  const p = DATA.find(d=>d.id === state.selectedId);
+  if (!p){
+    inner.innerHTML = `<div class="detail-empty">当前筛选下没有可显示的平台。</div>`;
+    return;
+  }
+  const row = rows.find(d=>d.id === p.id);
+  const rank = row ? rows.indexOf(row) + 1 : "—";
+  const rec = recScore(p), ti = trafficIndex(p);
+  const sources = p.sourceKeys.map(k=>({key:k, ...SOURCES[k]})).filter(s=>s.label);
+  inner.innerHTML = `
+    <div class="detail-top">
+      <div class="detail-index"><b>${typeof rank === "number" ? "#" + String(rank).padStart(2,"0") : "—"}</b><span>${p.region} / ${p.types.join(" · ")}</span></div>
+      <button class="detail-close" id="detailClose" type="button">关闭</button>
+    </div>
+    <h3>${p.name}</h3>
+    <p class="detail-en">${p.en} / ${p.domestic ? "中国平台" : "海外平台"}</p>
+    <a class="detail-site" href="${p.url}" target="_blank" rel="noopener noreferrer" title="打开 ${p.name} 官网：${p.url}">
+      <span>平台官网</span><b>${siteHost(p.url)}</b><em>打开</em>
+    </a>
+    <p class="detail-position">${p.position}</p>
+    <div class="detail-stats">
+      <div class="detail-stat"><span>推荐度</span><b>${fmt(rec)}</b></div>
+      <div class="detail-stat"><span>流量度</span><b>${fmt(ti)}</b></div>
+      <div class="detail-stat"><span>增长动能</span><b>${p.growthScore}</b></div>
+    </div>
+    <div class="detail-radar" id="radarChart" role="img" aria-label="${p.name} 五维评分雷达图"></div>
+    <div class="detail-block">
+      <h4>关键数据</h4>
+      <dl class="detail-kv">
+        <dt>流量原始值</dt><dd>${fmtTraffic(p)}<br>${p.trafficBasis} / ${p.trafficSource}</dd>
+        <dt>2025 GMV</dt><dd>${fmtGmv(p.gmv)}<br>${p.gmvNote}</dd>
+        <dt>增速</dt><dd>${p.growthText} / ${p.growthNote}</dd>
+        <dt>数据等级</dt><dd>${p.conf} 级；五维评分为编辑模型 C 级</dd>
+      </dl>
+    </div>
+    <div class="detail-block">
+      <h4>适合谁</h4>
+      <p class="detail-fit">${p.fit}</p>
+    </div>
+    <div class="detail-two">
+      <div><h4>优势</h4><ul>${p.strengths.map(s=>`<li>${s}</li>`).join("")}</ul></div>
+      <div class="risks"><h4>风险</h4><ul>${p.risks.map(s=>`<li>${s}</li>`).join("")}</ul></div>
+    </div>
+    <div class="detail-tip"><span>入场建议</span><p>${p.tip}</p></div>
+    <div class="detail-sources">
+      <span>来源</span>
+      ${sources.map(s=>`<a href="${sourceUrl(p,s)}" target="_blank" rel="noopener">${s.label.split("｜")[0]}</a>`).join("")}
+    </div>`;
+  renderRadar(p);
+  const close = $("#detailClose");
+  if (close) close.addEventListener("click", closeDrawer);
+}
+
+let radarChart = null;
+function renderRadar(p){
+  const el = $("#radarChart");
+  if (!el) return;
+  if (!window.echarts){
+    el.innerHTML = `<div style="padding:40px 0;text-align:center;color:rgba(243,238,228,.45);font-size:12px">雷达图组件未加载</div>`;
+    return;
+  }
+  if (!radarChart || radarChart.getDom() !== el){
+    if (radarChart) radarChart.dispose();
+    radarChart = echarts.init(el);
+  }
+  radarChart.setOption({
+    animationDuration:420,
+    radar:{
+      center:["50%","52%"],
+      radius:"64%",
+      splitNumber:4,
+      indicator:[
+        {name:"流量规模",max:100},
+        {name:"增长动能",max:100},
+        {name:"商家友好度",max:100},
+        {name:"利润空间",max:100},
+        {name:"履约简易度",max:100}
+      ],
+      axisName:{color:"rgba(243,238,228,.58)",fontSize:10},
+      splitLine:{lineStyle:{color:"rgba(255,255,255,.14)"}},
+      splitArea:{areaStyle:{color:["rgba(255,255,255,.02)","rgba(255,255,255,.045)"]}},
+      axisLine:{lineStyle:{color:"rgba(255,255,255,.14)"}}
+    },
+    series:[{
+      type:"radar",
+      symbol:"circle",
+      symbolSize:4,
+      data:[{
+        value:[p.scores.reach,p.scores.growth,p.scores.friendliness,p.scores.margin,p.scores.fulfillment],
+        name:p.name,
+        lineStyle:{color:"#ff7a55",width:2},
+        itemStyle:{color:"#ffb49d"},
+        areaStyle:{color:"rgba(223,78,44,.28)"}
+      }]
+    }]
+  }, true);
+  requestAnimationFrame(()=>radarChart && radarChart.resize());
+}
+
+/* ===== 散点图 ===== */
+let scatterChart = null;
+function renderScatter(rows){
+  const el = $("#scatterChart");
+  if (!window.echarts){
+    el.innerHTML = `<div style="padding:80px 20px;text-align:center;color:var(--muted)">散点图组件未加载，请检查网络后刷新。</div>`;
+    return;
+  }
+  if (!scatterChart || scatterChart.getDom() !== el){
+    if (scatterChart) scatterChart.dispose();
+    scatterChart = echarts.init(el);
+    scatterChart.on("click", params=>{
+      if (params && params.data && params.data.id){
+        selectPlatform(params.data.id, false);
+      }
+    });
+  }
+  const recVals = rows.map(p=>recScore(p));
+  const avgRec = recVals.length ? recVals.reduce((a,b)=>a+b,0)/recVals.length : 60;
+  const avgTraffic = rows.length ? rows.reduce((a,p)=>a+trafficIndex(p),0)/rows.length : 50;
+  const narrow = window.innerWidth <= 720;
+  const points = rows.map(p=>{
+    const rec = recScore(p), ti = trafficIndex(p);
+    const isSelected = p.id === state.selectedId;
+    const size = narrow
+      ? (p.gmv ? Math.min(50, 11 + Math.sqrt(p.gmv) * 0.88) : 9)
+      : (p.gmv ? Math.min(68, 14 + Math.sqrt(p.gmv) * 1.22) : 11);
+    const showLabel = isSelected || (!narrow && (rec >= 76 || ti >= 90));
+    return {
+      id:p.id, name:p.name, value:[ti, rec], gmv:p.gmv, trafficText:fmtTraffic(p),
+      rawTraffic:p.traffic, growth:p.growthText, region:p.region, types:p.types,
+      symbolSize:size,
+      z: isSelected ? 6 : 2,
+      itemStyle:{
+        color:REGION_META[p.region].color,
+        opacity: isSelected ? 1 : .84,
+        borderColor: isSelected ? "#0d1b28" : "rgba(255,253,248,.9)",
+        borderWidth: isSelected ? 2.5 : 1.2,
+        shadowBlur: isSelected ? 12 : 0,
+        shadowColor:"rgba(13,27,40,.35)"
+      },
+      label:{
+        show: showLabel,
+        formatter: p.name,
+        position: isSelected ? "top" : "right",
+        distance: isSelected ? 7 : 5,
+        fontSize: narrow ? 10 : 10.5,
+        fontWeight: isSelected ? 700 : 500,
+        color:"#1d2c39",
+        backgroundColor: isSelected ? "rgba(255,253,248,.9)" : "transparent",
+        padding: isSelected ? [2,4] : 0
+      }
+    };
+  });
+  const axisText = {color:"#65717c",fontSize:11};
+  const quadStyle = {fill:"rgba(13,27,40,.34)",font:"10px 'Noto Sans SC', sans-serif"};
+  const option = {
+    animationDuration:500,
+    grid: narrow ? {left:42,right:18,top:50,bottom:50} : {left:58,right:132,top:54,bottom:58},
+    graphic: [
+      {type:"text", silent:true, left:narrow?44:62, top:narrow?20:28, style:{...quadStyle, text:"低流量 / 高推荐"}},
+      {type:"text", silent:true, right:narrow?16:136, top:narrow?20:28, style:{...quadStyle, text:"高流量 / 高推荐"}},
+      {type:"text", silent:true, left:narrow?44:62, bottom:narrow?62:74, style:{...quadStyle, text:"低流量 / 低推荐"}},
+      {type:"text", silent:true, right:narrow?16:136, bottom:narrow?62:74, style:{...quadStyle, text:"高流量 / 低推荐"}}
+    ],
+    tooltip:{
+      trigger:"item",
+      backgroundColor:"#0d1b28",
+      borderWidth:0,
+      padding:[10,12],
+      textStyle:{color:"#f3eee4",fontSize:12},
+      extraCssText:"box-shadow:0 16px 40px rgba(0,0,0,.28);border-radius:0;",
+      formatter: params=>{
+        const d = params.data;
+        return `<div style="font-family:var(--sans);min-width:180px">
+          <div style="font-weight:700;font-size:14px;margin-bottom:6px">${d.name}</div>
+          <div style="color:rgba(243,238,228,.62);font-size:11px;line-height:1.7">
+          推荐度 ${d.value[1].toFixed(1)} / 流量度 ${d.value[0].toFixed(1)}<br>
+          原始流量 ${d.trafficText}<br>
+          2025 GMV ${fmtGmv(d.gmv)} / 增速 ${d.growth}
+          </div>
+        </div>`;
+      }
+    },
+    xAxis:{
+      type:"value", min:0, max:100, name:"流量指数",
+      nameLocation:"middle", nameGap: narrow ? 30 : 34, nameTextStyle: axisText,
+      axisLine:{lineStyle:{color:"rgba(13,27,40,.35)"}},
+      axisTick:{show:false},
+      splitLine:{lineStyle:{color:"rgba(13,27,40,.08)"}},
+      axisLabel:{color:"#8b949c",fontSize:10}
+    },
+    yAxis:{
+      type:"value", min:0, max:100, name:"推荐度",
+      nameLocation:"middle", nameGap: narrow ? 34 : 38, nameTextStyle: axisText,
+      axisLine:{show:false},
+      axisTick:{show:false},
+      splitLine:{lineStyle:{color:"rgba(13,27,40,.08)"}},
+      axisLabel:{color:"#8b949c",fontSize:10}
+    },
+    series:[{
+      type:"scatter",
+      data:points,
+      labelLayout:{hideOverlap:true},
+      emphasis:{scale:1.18,focus:"self"},
+      markLine:{
+        silent:true,
+        symbol:"none",
+        lineStyle:{color:"rgba(13,27,40,.26)",type:"dashed",width:1},
+        label:{show:false},
+        data:[{xAxis:50},{yAxis:avgRec}]
+      },
+      markArea:{silent:true,data:[
+        [{xAxis:50,yAxis:avgRec,itemStyle:{color:"rgba(22,117,110,.055)"}},{xAxis:100,yAxis:100}],
+        [{xAxis:0,yAxis:0,itemStyle:{color:"rgba(13,27,40,.035)"}},{xAxis:50,yAxis:avgRec}]
+      ]}
+    }]
+  };
+  scatterChart.setOption(option, true);
+  requestAnimationFrame(()=>scatterChart && scatterChart.resize());
+}
+
+function renderMatrixAside(rows){
+  const topRec = [...rows].sort((a,b)=>recScore(b)-recScore(a)).slice(0,5);
+  const topTraffic = [...rows].sort((a,b)=>trafficIndex(b)-trafficIndex(a)).slice(0,5);
+  const p = DATA.find(d=>d.id===state.selectedId);
+  const selected = $("#selectedMini");
+  if (p && rows.some(d=>d.id===p.id)){
+    selected.innerHTML = `
+      <div class="sm-k">SELECTED / 当前选中</div>
+      <div class="sm-name">${p.name}</div>
+      <div class="sm-sub">${p.region} / ${p.types.join(" · ")}</div>
+      <div class="sm-metrics">
+        <div><b>${fmt(recScore(p))}</b><span>推荐度</span></div>
+        <div><b>${fmt(trafficIndex(p))}</b><span>流量度</span></div>
+        <div><b>${p.growthText}</b><span>增速</span></div>
+      </div>
+      <button class="sm-jump" id="matrixJump" type="button">查看完整档案</button>`;
+    const jump = $("#matrixJump");
+    if (jump) jump.addEventListener("click", ()=>document.getElementById("ranking").scrollIntoView({behavior:"smooth",block:"start"}));
+  } else {
+    selected.innerHTML = `<div class="sm-k">SELECTED</div><div class="sm-sub" style="margin-top:8px">当前筛选无选中平台</div>`;
+  }
+  $("#asideRec").innerHTML = topRec.map((p,i)=>`<div class="aside-item"><span>${String(i+1).padStart(2,"0")}</span><b>${p.name}</b><em>${fmt(recScore(p))}</em></div>`).join("") || `<div class="aside-item"><span>—</span><b>暂无数据</b><em>—</em></div>`;
+  $("#asideTraffic").innerHTML = topTraffic.map((p,i)=>`<div class="aside-item"><span>${String(i+1).padStart(2,"0")}</span><b>${p.name}</b><em>${fmt(trafficIndex(p))}</em></div>`).join("") || `<div class="aside-item"><span>—</span><b>暂无数据</b><em>—</em></div>`;
+}
+
+/* ===== 表格 ===== */
+function renderTable(rows){
+  $("#tableCount").textContent = rows.length;
+  $("#tableSortLabel").textContent = state.sort === "rec" ? "推荐度" : state.sort === "traffic" ? "流量度" : "增长动能";
+  const body = $("#tableBody");
+  if (!rows.length){
+    body.innerHTML = `<tr><td colspan="11" style="padding:36px;text-align:center;color:var(--muted)">当前筛选无平台</td></tr>`;
+    return;
+  }
+  body.innerHTML = rows.map((p, idx)=>{
+    const rec = recScore(p), ti = trafficIndex(p);
+    return `<tr data-id="${p.id}" class="${p.id === state.selectedId ? "selected" : ""}">
+      <td class="num">${String(idx+1).padStart(2,"0")}</td>
+      <td class="name">${p.name}</td>
+      <td class="site"><a class="table-site" href="${p.url}" target="_blank" rel="noopener noreferrer" title="打开 ${p.name} 官网：${p.url}">${siteHost(p.url)}</a></td>
+      <td>${p.region}</td>
+      <td class="note">${p.types.join(" / ")}</td>
+      <td class="note">${fmtTraffic(p)}<br>${p.trafficBasis}</td>
+      <td class="num">${fmtGmv(p.gmv)}</td>
+      <td class="num">${p.growthText}</td>
+      <td class="num">${fmt(rec)}</td>
+      <td class="num">${fmt(ti)}</td>
+      <td><span class="conf ${p.conf}">${p.conf}</span></td>
+    </tr>`;
+  }).join("");
+}
+
+/* ===== 区域 ===== */
+const REGION_NOTES = {
+  "中国":"淘天守基本盘，拼多多与抖音在价格与内容两端改写增长。",
+  "北美":"Amazon 一家独大，Walmart 靠线下与履约成为第二极。",
+  "欧洲":"Amazon 仍是最大单一力量，本地冠军 Zalando、Allegro 守住垂类与区域。",
+  "东南亚":"Shopee 居首，TikTok Shop 逼近，Lazada 退守品牌心智。",
+  "日韩":"日本 Rakuten 与 Amazon 双雄；韩国 Coupang 与 Naver 双寡头。",
+  "拉美/中东/其他":"Mercado Libre 领跑拉美；Ozon、Wildberries 主导俄语区；Trendyol、Noon 连接土耳其与海湾。"
+};
+function renderRegions(){
+  const regions = Object.keys(REGION_NOTES);
+  $("#regionGrid").innerHTML = regions.map((region, idx)=>{
+    const items = DATA.filter(p=>p.region===region).sort((a,b)=>DEFAULT_REC(b)-DEFAULT_REC(a)).slice(0,3);
+    const color = REGION_META[region].color;
+    const max = items.length ? DEFAULT_REC(items[0]) : 1;
+    return `<article class="region-card" style="--region-color:${color}">
+      <div class="region-card-top">
+        <div class="region-name">${region}</div>
+        <span class="region-count">${String(idx+1).padStart(2,"0")} / TOP 3</span>
+      </div>
+      <p class="region-note">${REGION_NOTES[region]}</p>
+      <div class="region-list">
+        ${items.map((p,i)=>`<div class="region-item"><i>${String(i+1).padStart(2,"0")}</i><b><a class="region-link" href="${p.url}" target="_blank" rel="noopener noreferrer" title="打开 ${p.name} 官网：${p.url}">${p.name}</a></b><span>${fmt(DEFAULT_REC(p))}</span><div class="region-bar" style="grid-column:2 / 4"><i style="width:${DEFAULT_REC(p)/max*100}%"></i></div></div>`).join("")}
+      </div>
+      <button class="region-filter" data-region="${region}" type="button">筛选该区域</button>
+    </article>`;
+  }).join("");
+}
+
+/* ===== 来源 ===== */
+function renderSources(){
+  const items = Object.values(SOURCES);
+  $("#sourceList").innerHTML = items.map((s,i)=>`<li><i>${String(i+1).padStart(2,"0")}</i><a href="${s.url}" target="_blank" rel="noopener">${s.label}</a><span>${new URL(s.url).hostname.replace("www.","")}</span></li>`).join("");
+}
+
+/* ===== 全局渲染 ===== */
+function renderAll(keepScroll=true){
+  const rows = renderRanking(keepScroll);
+  renderDetail(rows);
+  renderScatter(rows);
+  renderMatrixAside(rows);
+  renderTable(rows);
+}
+
+/* ===== 选择与抽屉 ===== */
+function selectPlatform(id, openDrawer){
+  if (!DATA.some(p=>p.id===id)) return;
+  state.selectedId = id;
+  try { history.replaceState(null, "", "#platform=" + id); } catch(e) {}
+  const listEl = $("#rankList");
+  const scrollTop = listEl.scrollTop;
+  const rows = filteredSorted();
+  // 仅更新选中态，避免整页重排
+  $$("#rankList .rank-row").forEach(el=>{
+    const on = el.dataset.id === id;
+    el.classList.toggle("selected", on);
+    el.setAttribute("aria-pressed", on ? "true" : "false");
+  });
+  $$("#tableBody tr").forEach(el=>el.classList.toggle("selected", el.dataset.id === id));
+  listEl.scrollTop = scrollTop;
+  renderDetail(rows);
+  renderScatter(rows);
+  renderMatrixAside(rows);
+  if (openDrawer && window.innerWidth <= 980) openDrawerUI();
+}
+function openDrawerUI(){
+  $("#detailPanel").classList.add("open");
+  $("#drawerBackdrop").classList.add("open");
+  document.body.classList.add("drawer-open");
+  requestAnimationFrame(()=>radarChart && radarChart.resize());
+}
+function closeDrawer(){
+  $("#detailPanel").classList.remove("open");
+  $("#drawerBackdrop").classList.remove("open");
+  document.body.classList.remove("drawer-open");
+}
+
+/* ===== 事件绑定 ===== */
+function bindEvents(){
+  $("#presetRow").addEventListener("click", e=>{
+    const btn = e.target.closest("[data-preset]");
+    if (!btn) return;
+    applyPreset(btn.dataset.preset);
+  });
+  $("#resetWeights").addEventListener("click", ()=>{
+    state.preset = "comprehensive";
+    state.weights = {...PRESETS.comprehensive.weights};
+    syncWeightUI();
+    renderAll(true);
+  });
+
+  $$(".sliders input[type=range]").forEach(input=>{
+    input.addEventListener("input", ()=>{
+      state.weights[input.dataset.weight] = Number(input.value);
+      state.preset = "custom";
+      syncWeightUI();
+      scheduleRender(true);
+    });
+  });
+
+  $("#scopeControl").addEventListener("click", e=>{
+    const btn = e.target.closest("[data-scope]");
+    if (!btn) return;
+    state.scope = btn.dataset.scope;
+    state.region = "all";
+    $("#regionSelect").value = "all";
+    $$("#scopeControl button").forEach(b=>b.classList.toggle("active", b===btn));
+    renderAll(false);
+  });
+  $("#regionSelect").addEventListener("change", e=>{
+    state.region = e.target.value;
+    renderAll(false);
+  });
+  $("#typeControl").addEventListener("click", e=>{
+    const btn = e.target.closest("[data-type]");
+    if (!btn) return;
+    state.type = btn.dataset.type;
+    $$("#typeControl .chip").forEach(b=>b.classList.toggle("active", b===btn));
+    renderAll(false);
+  });
+  $("#sortControl").addEventListener("click", e=>{
+    const btn = e.target.closest("[data-sort]");
+    if (!btn) return;
+    state.sort = btn.dataset.sort;
+    $$("#sortControl button").forEach(b=>b.classList.toggle("active", b===btn));
+    renderAll(false);
+  });
+  $("#resetFilters").addEventListener("click", ()=>{
+    state.scope = "all"; state.region = "all"; state.type = "all"; state.sort = "rec";
+    $("#regionSelect").value = "all";
+    $$("#scopeControl button").forEach(b=>b.classList.toggle("active", b.dataset.scope==="all"));
+    $$("#typeControl .chip").forEach(b=>b.classList.toggle("active", b.dataset.type==="all"));
+    $$("#sortControl button").forEach(b=>b.classList.toggle("active", b.dataset.sort==="rec"));
+    renderAll(false);
+  });
+  $("#rankList").addEventListener("click", e=>{
+    if (e.target.closest("a")) return;
+    const row = e.target.closest(".rank-row");
+    if (row) selectPlatform(row.dataset.id, true);
+  });
+  $("#rankList").addEventListener("keydown", e=>{
+    if (e.key !== "Enter" && e.key !== " ") return;
+    if (e.target.closest("a")) return;
+    const row = e.target.closest(".rank-row");
+    if (!row) return;
+    e.preventDefault();
+    selectPlatform(row.dataset.id, true);
+  });
+  $("#tableBody").addEventListener("click", e=>{
+    if (e.target.closest("a")) return;
+    const row = e.target.closest("tr[data-id]");
+    if (row) selectPlatform(row.dataset.id, false);
+  });
+  $("#regionGrid").addEventListener("click", e=>{
+    const btn = e.target.closest("[data-region]");
+    if (!btn) return;
+    state.scope = "all";
+    state.region = btn.dataset.region;
+    state.type = "all";
+    $$("#scopeControl button").forEach(b=>b.classList.toggle("active", b.dataset.scope==="all"));
+    $$("#typeControl .chip").forEach(b=>b.classList.toggle("active", b.dataset.type==="all"));
+    $("#regionSelect").value = state.region;
+    renderAll(false);
+    document.getElementById("ranking").scrollIntoView({behavior:"smooth", block:"start"});
+  });
+  $("#drawerBackdrop").addEventListener("click", closeDrawer);
+  document.addEventListener("keydown", e=>{
+    if (e.key === "Escape") closeDrawer();
+  });
+  window.addEventListener("resize", ()=>{
+    if (scatterChart) scatterChart.resize();
+    if (radarChart) radarChart.resize();
+  });
+}
+
+/* ===== 初始化 ===== */
+function init(){
+  renderLegend();
+  renderRegions();
+  renderSources();
+  const hashId = (location.hash.match(/^#platform=([a-z0-9_-]+)$/) || [])[1];
+  state.selectedId = (hashId && DATA.some(p=>p.id===hashId))
+    ? hashId
+    : [...DATA].sort((a,b)=>recScore(b)-recScore(a))[0].id;
+  syncWeightUI();
+  bindEvents();
+  renderAll(false);
+  setTimeout(()=>{
+    if (scatterChart) scatterChart.resize();
+    if (radarChart) radarChart.resize();
+  }, 120);
+}
+document.addEventListener("DOMContentLoaded", init);
+</script>
+<script id="immersion-script">
+/* ===== 整屏吸附 + 半速视差景深（七页共用） =====
+   - 整屏：按视口高度切屏（学习台扣掉吸顶栏高度），不改页面内容分区，不插入占位；
+     每屏间隔一个视口，最后一屏落在页面底部。
+   - 松手吸附：滚轮一格一屏（方向感知、带缓动）；触屏 / 键盘翻页 / 锚点跳转松手后吸附最近一屏；
+     程序化滚动（筛选重绘、3D 沙盘、表格内部滚动）不拦截、不吸附。
+   - 半速视差：固定背景层（.depth-bg__tile）以滚动距离的 0.5 倍做 GPU 位移（1200px 无缝循环），
+     前景文字按正常速度滚动，形成景深；关闭开关后背景停止位移并隐藏。
+   - 手机可关闭：所有页面都有“整屏吸附：开 / 关”开关，状态存 localStorage；手机卡顿一键关闭。 */
+(function () {
+  "use strict";
+  if (window.__ecomImmersionLoaded) return;
+  window.__ecomImmersionLoaded = true;
+
+  var docEl = document.documentElement;
+  var body = document.body;
+  var isPlatform = !!document.getElementById("view-home");
+  var STORE_KEY = "ecom-immersion-v1";
+  var TILE = 1200;
+  var HALF = 0.5;
+
+  /* ---------- 背景景深层 ---------- */
+  var depth = document.querySelector(".depth-bg");
+  if (!depth) {
+    depth = document.createElement("div");
+    depth.className = "depth-bg";
+    depth.setAttribute("aria-hidden", "true");
+    depth.innerHTML = '<div class="depth-bg__tile"></div>';
+    body.insertBefore(depth, body.firstChild);
+  }
+  var tile = depth.querySelector(".depth-bg__tile");
+
+  /* ---------- 开关（学习台在顶栏模板里；六个图谱页自动在左下角生成） ---------- */
+  var btn = document.getElementById("immersionToggle");
+  if (!btn) {
+    btn = document.createElement("button");
+    btn.type = "button";
+    btn.id = "immersionToggle";
+    btn.className = "immersion-toggle";
+    btn.title = "整屏吸附与半速视差滚动开关：滚动松手后自动对齐最近一屏；手机卡顿时可关闭";
+    btn.innerHTML = '<span class="immersion-dot" aria-hidden="true"></span><span class="imm-long">整屏吸附</span><span class="imm-short">吸附</span>：<span class="immersion-state">开</span>';
+    body.appendChild(btn);
+  }
+  var stateEl = btn.querySelector(".immersion-state");
+
+  var enabled = true;
+  try {
+    if (localStorage.getItem(STORE_KEY) === "off") enabled = false;
+  } catch (err) {}
+
+  /* ---------- 状态 ---------- */
+  var anim = null;
+  var animSeq = 0;
+  var pxShift = 0;
+  var idleTimer = 0;
+  var idleSnapAllowedAt = 0;
+  var lastScrollAt = 0;
+  var gestureUntil = 0;
+  var touching = false;
+  var touchMoved = false;
+  var touchStartX = 0;
+  var touchStartY = 0;
+  var wheelActive = false;
+  var wheelTimer = 0;
+  var pxRaf = 0;
+  var exclCache = new WeakMap();
+
+  /* ---------- 工具 ---------- */
+  function clamp(v, a, b) { return v < a ? a : (v > b ? b : v); }
+  function now() { return Date.now(); }
+  function scrollY() { return window.scrollY || window.pageYOffset || docEl.scrollTop || 0; }
+  function maxScroll() {
+    return Math.max(0, Math.max(docEl.scrollHeight, body.scrollHeight) - window.innerHeight);
+  }
+  function topOffset() {
+    if (!isPlatform) return 0;
+    var tb = document.querySelector(".topbar");
+    if (!tb) return 0;
+    var r = tb.getBoundingClientRect();
+    return r.height > 0 ? Math.round(r.height) : 0;
+  }
+  function isEditable(t) {
+    if (!t || t.nodeType !== 1) return false;
+    var tag = t.tagName;
+    if (tag === "INPUT" || tag === "TEXTAREA" || tag === "SELECT" || tag === "OPTION") return true;
+    return !!t.isContentEditable;
+  }
+  function overlayOpen() {
+    if (body.classList.contains("drawer-open") || body.classList.contains("rx-lock")) return true;
+    return !!document.querySelector(".drawer.open, .drawer-mask.open, .detail-panel.open, .drawer-backdrop.open, .rx-backdrop.open, .rx-list-panel.open, .rx-panel.open");
+  }
+  function inExcludedArea(e) {
+    var t = e && e.target;
+    if (t && t.nodeType !== 1) t = t.parentElement;
+    if (!t || !t.closest) return false;
+    if (isEditable(t)) return true;
+    if (t.closest(".viewport-box, #sbViewportBox, .flow2d, .atlas-menu[open], [data-immersion-skip]")) return true;
+    var cached = exclCache.get(t);
+    if (cached !== undefined) return cached;
+    var res = false;
+    var el = t;
+    while (el && el !== body && el !== docEl) {
+      // 先读数值，绝大多数元素 scrollHeight == clientHeight，不必调用 getComputedStyle
+      if (el.scrollHeight > el.clientHeight + 4 && el.clientHeight > 40) {
+        var oy = window.getComputedStyle(el).overflowY;
+        if (oy === "auto" || oy === "scroll") { res = true; break; }
+      }
+      el = el.parentElement;
+    }
+    exclCache.set(t, res);
+    return res;
+  }
+  function resetExclCache() { exclCache = new WeakMap(); }
+
+  /* ---------- 整屏吸附点：纯按视口高度切屏，不改动页面内容分区 ----------
+     每屏 = 一个视口（学习台扣掉吸顶栏高度，对齐到顶栏下方）；
+     最后一屏落到页面底部；页尾残尾过短（< 35% 屏高）时并进上一屏，避免碎屏。
+     纯数学计算，不查询 DOM，每次手势只读一次 scrollHeight，性能零负担。 */
+  function getPoints() {
+    var vh = window.innerHeight || docEl.clientHeight || 900;
+    var off = topOffset();
+    var step = Math.max(320, vh - off);
+    var maxY = Math.round(maxScroll());
+    if (maxY <= 8) return [0, Math.max(0, maxY)];
+    var pts = [0];
+    var y = step;
+    while (y < maxY - step * 0.25) {
+      pts.push(Math.round(y));
+      y += step;
+    }
+    var last = pts[pts.length - 1];
+    var tail = maxY - last;
+    if (tail < step * 0.35 && pts.length > 1) {
+      // 残尾太短：丢弃最后一个整屏点，把上一屏直接延到页面底部（最多约 1.35 屏，平滑不突兀）
+      pts[pts.length - 1] = maxY;
+    } else {
+      pts.push(maxY);
+    }
+    // 去重，保证严格递增
+    var out = [pts[0]];
+    for (var i = 1; i < pts.length; i++) {
+      if (pts[i] - out[out.length - 1] >= 8) out.push(pts[i]);
+    }
+    return out;
+  }
+
+  /* ---------- 半速视差：rAF 合帧，一帧最多写一次 transform，空闲时零开销 ---------- */
+  function updateParallax() {
+    if (!enabled) return;
+    var shift = ((scrollY() * HALF) % TILE + TILE) % TILE;
+    pxShift = shift;
+    if (tile) tile.style.transform = "translate3d(0," + shift.toFixed(2) + "px,0)";
+  }
+  function scheduleParallax() {
+    if (!enabled || pxRaf) return;
+    pxRaf = requestAnimationFrame(function () {
+      pxRaf = 0;
+      updateParallax();
+    });
+  }
+  function cancelParallaxFrame() {
+    if (pxRaf) { cancelAnimationFrame(pxRaf); pxRaf = 0; }
+  }
+
+  /* ---------- 缓动滚动 ---------- */
+  function cancelAnim() {
+    animSeq += 1;
+    if (anim) {
+      anim = null;
+      docEl.classList.remove("immersion-animating");
+      docEl.style.removeProperty("scroll-behavior");
+    }
+  }
+  function stepAnim(ts, id) {
+    if (!anim || anim.id !== id) return;
+    var t = clamp((ts - anim.start) / anim.dur, 0, 1);
+    var e = t < 0.5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2;
+    var y = anim.from + (anim.to - anim.from) * e;
+    window.scrollTo({ top: y, left: 0, behavior: "instant" });
+    if (t < 1) {
+      requestAnimationFrame(function (ts2) { stepAnim(ts2, id); });
+      return;
+    }
+    var to = anim.to;
+    anim = null;
+    window.scrollTo({ top: to, left: 0, behavior: "instant" });
+    docEl.classList.remove("immersion-animating");
+    docEl.style.removeProperty("scroll-behavior");
+    idleSnapAllowedAt = now() + 90;
+  }
+  function animateTo(target, dur) {
+    target = clamp(Math.round(target), 0, maxScroll());
+    var from = scrollY();
+    if (Math.abs(target - from) < 1) return;
+    cancelAnim();
+    var id = ++animSeq;
+    anim = { id: id, from: from, to: target, dur: Math.max(180, dur || 520), start: 0 };
+    docEl.style.setProperty("scroll-behavior", "auto", "important");
+    docEl.classList.add("immersion-animating");
+    requestAnimationFrame(function (ts) {
+      if (!anim || anim.id !== id) return;
+      if (!anim.start) anim.start = ts;
+      stepAnim(ts, id);
+    });
+  }
+  function durationFor(dist, base, factor, min, max) {
+    return clamp(base + dist * factor, min, max);
+  }
+  function goStep(dir) {
+    if (anim) return;
+    var pts = getPoints();
+    if (!pts.length) return;
+    var y = scrollY();
+    var target;
+    var i;
+    if (dir > 0) {
+      target = pts[pts.length - 1];
+      for (i = 0; i < pts.length; i++) {
+        if (pts[i] > y + 2) { target = pts[i]; break; }
+      }
+    } else {
+      target = pts[0];
+      for (i = pts.length - 1; i >= 0; i--) {
+        if (pts[i] < y - 2) { target = pts[i]; break; }
+      }
+    }
+    if (Math.abs(target - y) < 1) return;
+    animateTo(target, durationFor(Math.abs(target - y), 360, 0.22, 420, 760));
+  }
+  function nearestPoint(pts, y) {
+    var best = pts[0];
+    var bd = Math.abs(best - y);
+    for (var i = 1; i < pts.length; i++) {
+      var d = Math.abs(pts[i] - y);
+      if (d < bd) { bd = d; best = pts[i]; }
+    }
+    return best;
+  }
+
+  /* ---------- 松手吸附 ---------- */
+  function onIdle() {
+    idleTimer = 0;
+    if (!enabled || anim || touching) return;
+    if (overlayOpen()) return;
+    if (now() < idleSnapAllowedAt) return;
+    if (now() - lastScrollAt < 100) {
+      idleTimer = setTimeout(onIdle, 110);
+      return;
+    }
+    var pts = getPoints();
+    if (!pts.length) return;
+    var y = scrollY();
+    var best = nearestPoint(pts, y);
+    var d = Math.abs(best - y);
+    if (d > 5) animateTo(best, durationFor(d, 220, 0.28, 260, 520));
+  }
+  function scheduleIdle(delay) {
+    clearTimeout(idleTimer);
+    idleTimer = setTimeout(onIdle, delay || 140);
+  }
+  function onScroll() {
+    lastScrollAt = now();
+    scheduleParallax();
+    if (!enabled || anim) return;
+    if (!(touching || now() < gestureUntil)) return;
+    scheduleIdle(140);
+  }
+
+  /* ---------- 滚轮：一格一屏 ---------- */
+  function resetWheelTimer() {
+    clearTimeout(wheelTimer);
+    wheelTimer = setTimeout(function () { wheelActive = false; resetExclCache(); }, 160);
+  }
+  function onWheel(e) {
+    if (!enabled) return;
+    if (e.ctrlKey || e.metaKey) return;
+    var dx = e.deltaX || 0;
+    var dy = e.deltaY || 0;
+    if (Math.abs(dy) < 1) return;
+    if (Math.abs(dx) > Math.abs(dy) * 1.2) return;
+    if (overlayOpen()) return;
+    // 3D 沙盘 / 流程画布：滚轮归画布自己（缩放、拖拽），不允许带动整页滚动
+    var et = e.target && e.target.nodeType === 1 ? e.target : (e.target && e.target.parentElement);
+    if (et && et.closest && et.closest(".viewport-box, #sbViewportBox, .flow2d")) {
+      if (e.cancelable) e.preventDefault();
+      return;
+    }
+    if (inExcludedArea(e)) return;
+    if (e.cancelable) e.preventDefault();
+    resetWheelTimer();
+    if (anim) { wheelActive = true; return; }
+    if (wheelActive) return;
+    wheelActive = true;
+    goStep(dy > 0 ? 1 : -1);
+  }
+
+  /* ---------- 触屏：手指离开、惯性停止后吸附 ---------- */
+  function onTouchStart(e) {
+    if (!enabled || !e.touches || e.touches.length !== 1) return;
+    if (overlayOpen()) return;
+    var tt = e.target && e.target.nodeType === 1 ? e.target : (e.target && e.target.parentElement);
+    if (tt && tt.closest && tt.closest(".viewport-box, #sbViewportBox, .flow2d")) return; // 画布手势留给 3D 沙盘
+    if (inExcludedArea(e)) return;
+    touchMoved = false;
+    touchStartX = e.touches[0].clientX;
+    touchStartY = e.touches[0].clientY;
+    cancelAnim();
+    touching = true;
+  }
+  function onTouchMove(e) {
+    if (!enabled || !touching || !e.touches || e.touches.length !== 1) return;
+    if (!touchMoved) {
+      var mx = Math.abs(e.touches[0].clientX - touchStartX);
+      var my = Math.abs(e.touches[0].clientY - touchStartY);
+      if (mx + my > 6) touchMoved = true;
+    }
+    if (touchMoved) gestureUntil = now() + 6000;
+  }
+  function onTouchEnd() {
+    if (!touching) return;
+    touching = false;
+    if (touchMoved) {
+      gestureUntil = now() + 4000;
+      if (enabled && !overlayOpen()) scheduleIdle(180);
+    }
+    touchMoved = false;
+  }
+
+  /* ---------- 键盘翻页：自己接管，避免页面全局 smooth 让翻页拖泥带水 ---------- */
+  function onKeyDown(e) {
+    if (!enabled || overlayOpen()) return;
+    var k = e.key;
+    var isSpace = k === " " || k === "Spacebar";
+    var isDown = k === "PageDown" || (isSpace && !e.shiftKey);
+    var isUp = k === "PageUp" || (isSpace && e.shiftKey);
+    if (!(isDown || isUp || k === "Home" || k === "End")) return;
+    if (e.ctrlKey || e.metaKey || e.altKey) return;
+    if (isEditable(e.target)) return;
+    var t = e.target;
+    if (isSpace && t && t.closest && t.closest("button, a, summary, input, label, [role='button']")) return;
+    if (e.cancelable) e.preventDefault();
+    if (e.repeat) return;
+    gestureUntil = now() + 2500;
+    clearTimeout(idleTimer);
+    idleTimer = 0;
+    cancelAnim();
+    if (k === "Home") { animateTo(0, 520); return; }
+    if (k === "End") { animateTo(maxScroll(), 620); return; }
+    goStep(isDown ? 1 : -1);
+  }
+
+  /* ---------- 页内锚点：原生平滑滚完后对齐到准确章节屏 ---------- */
+  function onDocClick(e) {
+    if (!enabled) return;
+    var t = e.target;
+    if (!t || !t.closest) return;
+    var a = t.closest('a[href^="#"]');
+    if (!a) return;
+    var href = a.getAttribute("href") || "";
+    if (href.length < 2) return;
+    if (a.hasAttribute("data-view") || a.hasAttribute("data-scroll") || a.hasAttribute("data-jump-anchor")) return;
+    // 学习台的页内快捷锚点（[data-scroll]）由站点自己的平滑滚动定位到卡片，不参与整屏吸附
+    cancelAnim();
+    gestureUntil = now() + 3200;
+    scheduleIdle(200);
+  }
+
+  /* ---------- 指针按下：兼容滚动条拖动（只认根元素空白处的按下） ---------- */
+  function onPointerDown(e) {
+    if (!enabled) return;
+    if (e.target === docEl || e.target === body) gestureUntil = now() + 2500;
+  }
+
+  /* ---------- 开关状态 ---------- */
+  function applyState(persist) {
+    docEl.classList.toggle("immersion-on", enabled);
+    docEl.classList.toggle("immersion-off", !enabled);
+    btn.classList.toggle("is-off", !enabled);
+    btn.setAttribute("aria-pressed", enabled ? "true" : "false");
+    if (stateEl) stateEl.textContent = enabled ? "开" : "关";
+    if (enabled) {
+      updateParallax();
+    } else {
+      cancelAnim();
+      cancelParallaxFrame();
+      clearTimeout(idleTimer);
+      idleTimer = 0;
+      wheelActive = false;
+      clearTimeout(wheelTimer);
+      touching = false;
+      resetExclCache();
+    }
+    if (persist !== false) {
+      try { localStorage.setItem(STORE_KEY, enabled ? "on" : "off"); } catch (err) {}
+    }
+  }
+  btn.addEventListener("click", function () {
+    enabled = !enabled;
+    applyState(true);
+  });
+
+  /* ---------- 路由切换（学习台 SPA）：停止旧动画，避免带到新视图 ---------- */
+  function onRouteChange() {
+    cancelAnim();
+    cancelParallaxFrame();
+    clearTimeout(idleTimer);
+    idleTimer = 0;
+    wheelActive = false;
+    clearTimeout(wheelTimer);
+    touching = false;
+    gestureUntil = 0;
+    resetExclCache();
+    updateParallax();
+  }
+
+  window.addEventListener("scroll", onScroll, { passive: true });
+  window.addEventListener("wheel", onWheel, { passive: false });
+  window.addEventListener("touchstart", onTouchStart, { passive: true });
+  window.addEventListener("touchmove", onTouchMove, { passive: true });
+  window.addEventListener("touchend", onTouchEnd, { passive: true });
+  window.addEventListener("touchcancel", onTouchEnd, { passive: true });
+  window.addEventListener("keydown", onKeyDown);
+  window.addEventListener("hashchange", onRouteChange);
+  window.addEventListener("resize", function () { resetExclCache(); updateParallax(); });
+  document.addEventListener("click", onDocClick, true);
+  window.addEventListener("pointerdown", onPointerDown, true);
+
+  applyState(false);
+
+  /* ---------- 调试 / 自动化测试接口 ---------- */
+  window.__immersion = {
+    isEnabled: function () { return enabled; },
+    setEnabled: function (v) { enabled = !!v; applyState(true); },
+    getPoints: getPoints,
+    goStep: goStep,
+    nearestPoint: nearestPoint,
+    getShift: function () { return pxShift; },
+    isAnimating: function () { return !!anim; },
+    topOffset: topOffset,
+    tile: function () { return tile; }
+  };
+})();
+</script>
+
+<!-- ===== 专题互跳导航（全站统一注入，可单独删除本段） ===== -->
+<div id="atlasNavRoot" data-current="platforms">
+<style>
+#atlasNavRoot{position:fixed;right:16px;bottom:18px;z-index:2147483000;font-family:"Noto Sans SC","PingFang SC","Microsoft YaHei",system-ui,sans-serif;line-height:1.5;text-align:left;color:#2a241c}
+#atlasNavRoot *{box-sizing:border-box}
+#atlasNavFab{display:inline-flex;align-items:center;gap:8px;height:42px;padding:0 16px;border-radius:999px;border:1px solid rgba(255,255,255,.18);background:#2f2a22;color:#fbf7ef;font:600 13px/1 inherit;cursor:pointer;box-shadow:0 8px 24px rgba(32,24,12,.28);letter-spacing:.02em}
+#atlasNavFab:hover{background:#3b3428}
+#atlasNavFab .an-dot{width:8px;height:8px;border-radius:50%;background:#e26a3d;box-shadow:0 0 0 3px rgba(226,106,61,.25)}
+#atlasNavFab .an-caret{font-size:11px;opacity:.75;transition:transform .16s ease}
+#atlasNavRoot.an-open #atlasNavFab .an-caret{transform:rotate(180deg)}
+#atlasNavPanel{display:none;position:absolute;right:0;bottom:54px;width:min(378px,calc(100vw - 24px));max-height:min(72vh,640px);overflow:auto;background:#fbf7ef;border:1px solid #e4d8c2;border-radius:16px;box-shadow:0 18px 48px rgba(32,24,12,.26);padding:12px}
+#atlasNavRoot.an-open #atlasNavPanel{display:block}
+#atlasNavPanel .an-head{display:flex;align-items:flex-start;justify-content:space-between;gap:10px;padding:2px 2px 10px;border-bottom:1px dashed #e2d5be;margin-bottom:10px}
+#atlasNavPanel .an-head b{display:block;font-size:15px;color:#2a241c}
+#atlasNavPanel .an-head small{display:block;font-size:11.5px;color:#7a6f60;margin-top:2px;line-height:1.55}
+#atlasNavClose{flex:none;width:28px;height:28px;border-radius:50%;border:1px solid #dfd2bb;background:#fffdf8;color:#5b5042;font:700 15px/1 inherit;cursor:pointer}
+#atlasNavPanel .an-quick{display:flex;gap:6px;margin-bottom:10px}
+.an-quick-btn{flex:1;display:flex;align-items:center;justify-content:center;min-height:36px;padding:6px 8px;border-radius:9px;border:1px solid #d9cbb2;background:#fffdf8;color:#3a3228;font:600 12.5px/1.3 inherit;text-decoration:none;text-align:center}
+.an-quick-btn.sim{background:#df4e2c;border-color:#df4e2c;color:#fff}
+.an-quick-btn:hover{border-color:#df4e2c;color:#b53a18}
+.an-quick-btn.sim:hover{background:#c64222;color:#fff}
+.an-quick-btn.is-cur{background:#f1e8d8;color:#7a6f60;border-style:dashed}
+.an-item{display:flex;align-items:center;gap:10px;padding:8px 9px;border-radius:10px;text-decoration:none;color:#2a241c;transition:background .12s ease}
+a.an-item:hover{background:#f3eadb}
+.an-item.is-cur{background:#f6eee0;border:1px dashed #ddcdb1}
+.an-no{flex:none;width:24px;font:700 11px/1 ui-monospace,SFMono-Regular,Menlo,monospace;color:#b84925;letter-spacing:.02em}
+.an-tx{flex:1;min-width:0}
+.an-tx b{display:block;font-size:13px;font-weight:600;color:#2a241c;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.an-tx small{display:block;font-size:11px;color:#7a6f60;margin-top:1px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.an-go{flex:none;color:#a79a86;font-size:13px}
+.an-now{flex:none;font-size:10.5px;font-weight:700;color:#b84925;background:#fbe9df;border-radius:6px;padding:2px 6px}
+#atlasNavPanel .an-foot{margin-top:9px;padding-top:9px;border-top:1px dashed #e2d5be;font-size:11px;color:#8a7e6d;line-height:1.6}
+@media(max-width:520px){#atlasNavRoot{right:12px;bottom:14px}#atlasNavFab{height:40px;padding:0 14px;font-size:12.5px}#atlasNavPanel{bottom:50px;padding:10px;max-height:70vh}}
+</style>
+<button type="button" id="atlasNavFab" aria-expanded="false" aria-controls="atlasNavPanel" aria-label="打开专题互跳导航"><span class="an-dot"></span><span>专题导航</span><span class="an-caret">▲</span></button>
+<div id="atlasNavPanel" role="dialog" aria-label="专题互跳导航" aria-hidden="true">
+  <div class="an-head"><div><b>电商学习台 · 专题导航</b><small>11 张专题图谱 + 经营模拟器，随时互相跳转；点空白处或按 Esc 收起。</small></div><button type="button" id="atlasNavClose" aria-label="收起专题导航">×</button></div>
+  <div class="an-quick"><a class="an-quick-btn" href="../../" target="_blank" rel="noopener">返回学习台</a><a class="an-quick-btn sim" href="../../simulator/" target="_blank" rel="noopener">打开经营模拟器</a></div>
+  <a class="an-item" href="../issues/" target="_blank" rel="noopener"><span class="an-no">01</span><span class="an-tx"><b>电商全流程问题图谱</b><small>12 站全流程 · 72 个真实问题 · 售后急救</small></span><span class="an-go">→</span></a><div class="an-item is-cur" aria-current="page"><span class="an-no">02</span><span class="an-tx"><b>全球电商平台图谱</b><small>38 个国内/跨境零售平台</small></span><span class="an-now">当前</span></div><a class="an-item" href="../sourcing/" target="_blank" rel="noopener"><span class="an-no">03</span><span class="an-tx"><b>全球货源平台图谱</b><small>36 个供应链与货源平台</small></span><span class="an-go">→</span></a><a class="an-item" href="../tracks/" target="_blank" rel="noopener"><span class="an-no">04</span><span class="an-tx"><b>全球电商赛道图谱</b><small>53 个赛道与需求判断</small></span><span class="an-go">→</span></a><a class="an-item" href="../logistics/" target="_blank" rel="noopener"><span class="an-no">05</span><span class="an-tx"><b>全球电商物流图谱</b><small>64 个物流平台与计费规则</small></span><span class="an-go">→</span></a><a class="an-item" href="../traffic/" target="_blank" rel="noopener"><span class="an-no">06</span><span class="an-tx"><b>全球流量转化图谱</b><small>54 种转化方式与难度</small></span><span class="an-go">→</span></a><a class="an-item" href="../loop/" target="_blank" rel="noopener"><span class="an-no">07</span><span class="an-tx"><b>全链路经营闭环图谱</b><small>从选品到复购的闭环</small></span><span class="an-go">→</span></a><a class="an-item" href="../middle/" target="_blank" rel="noopener"><span class="an-no">08</span><span class="an-tx"><b>电商中台与增长图谱</b><small>中台能力与增长实操</small></span><span class="an-go">→</span></a><a class="an-item" href="../ledger/" target="_blank" rel="noopener"><span class="an-no">09</span><span class="an-tx"><b>经营账本与现金流图谱</b><small>利润、账本与现金流</small></span><span class="an-go">→</span></a><a class="an-item" href="../compliance/" target="_blank" rel="noopener"><span class="an-no">10</span><span class="an-tx"><b>合规与风险防控图谱</b><small>平台规则与合规红线</small></span><span class="an-go">→</span></a><a class="an-item" href="../selection/" target="_blank" rel="noopener"><span class="an-no">11</span><span class="an-tx"><b>选品测款与商品页图谱</b><small>选品测款与详情页转化</small></span><span class="an-go">→</span></a>
+  <div class="an-foot">专题按「问题 → 平台/货源/赛道/物流/流量 → 经营闭环/中台/账本/合规/选品」排列。模拟器里有真实市场季节、竞争与存储卡行情，以及一键批量代发和 AI 买家试买。</div>
+</div>
+</div>
+<script>
+(function(){
+  var root=document.getElementById('atlasNavRoot'); if(!root||root.dataset.ready==='1') return; root.dataset.ready='1';
+  var btn=document.getElementById('atlasNavFab'), panel=document.getElementById('atlasNavPanel'), close=document.getElementById('atlasNavClose');
+  function setOpen(open){ root.classList.toggle('an-open',!!open); btn.setAttribute('aria-expanded',String(!!open)); panel.setAttribute('aria-hidden',String(!open)); }
+  btn.addEventListener('click',function(e){ e.stopPropagation(); setOpen(!root.classList.contains('an-open')); });
+  if(close) close.addEventListener('click',function(e){ e.stopPropagation(); setOpen(false); });
+  panel.addEventListener('click',function(e){ e.stopPropagation(); });
+  document.addEventListener('click',function(){ if(root.classList.contains('an-open')) setOpen(false); });
+  document.addEventListener('keydown',function(e){ if(e.key==='Escape'&&root.classList.contains('an-open')) setOpen(false); });
+})();
+</script>
+<!-- ===== /专题互跳导航 ===== -->
+
+</body>
+</html>

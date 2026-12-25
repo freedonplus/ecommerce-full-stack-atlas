@@ -1,0 +1,3867 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>全球电商物流图谱 2026</title>
+<meta name="description" content="以内地为主、覆盖海内外 64 个物流平台的时效、便捷度、计费规则与推荐度可视化图谱，含 1kg 参考费用与计费模拟器，核对至 2026 年 12 月 24 日。">
+<link rel="preconnect" href="https://miaoda.feishu.cn">
+<link rel="stylesheet" href="https://miaoda.feishu.cn/fonts/css2?family=Noto+Sans+SC:wght@300;400;500;600;700;800&family=Noto+Serif+SC:wght@500;600;700;900&display=swap">
+<script src="https://fastly.jsdelivr.net/npm/echarts@5.5.1/dist/echarts.min.js"></script>
+<style>
+
+:root{
+  --ink:#0d1b28;
+  --ink-2:#142738;
+  --ink-3:#1c3448;
+  --paper:#f3eee4;
+  --paper-2:#fbf8f1;
+  --paper-3:#e9e2d4;
+  --line:rgba(13,27,40,.16);
+  --line-strong:rgba(13,27,40,.34);
+  --muted:#65717c;
+  --muted-2:#8b949c;
+  --orange:#df4e2c;
+  --orange-dark:#b83a1e;
+  --teal:#16756e;
+  --gold:#b5852a;
+  --blue:#255f89;
+  --plum:#744b95;
+  --rose:#a54868;
+  --white:#fffdf8;
+  --display:"Noto Serif SC","Songti SC","SimSun",serif;
+  --sans:"Noto Sans SC","PingFang SC","Microsoft YaHei",sans-serif;
+  --mono:ui-monospace,"SFMono-Regular",Menlo,Consolas,monospace;
+  --shadow:0 24px 70px rgba(10,25,38,.12);
+}
+*{box-sizing:border-box;}
+html{scroll-behavior:smooth;}
+body{
+  margin:0;
+  background:var(--paper);
+  color:var(--ink);
+  font-family:var(--sans);
+  font-size:15px;
+  line-height:1.6;
+  -webkit-font-smoothing:antialiased;
+  position:relative;
+  overflow-x:hidden;
+}
+body::before{
+  content:"";
+  position:fixed;
+  inset:0;
+  pointer-events:none;
+  z-index:-1;
+  background-image:
+    linear-gradient(rgba(13,27,40,.032) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(13,27,40,.032) 1px, transparent 1px);
+  background-size:52px 52px;
+}
+body.drawer-open{overflow:hidden;}
+a{color:inherit;}
+button,select,input{font:inherit;}
+button{color:inherit;}
+::selection{background:var(--orange);color:#fff;}
+
+.shell{width:min(1480px, calc(100% - 64px));margin:0 auto;}
+
+/* ===== Hero ===== */
+.masthead{
+  background:var(--ink);
+  color:var(--paper);
+  position:relative;
+  overflow:hidden;
+  border-bottom:1px solid rgba(255,255,255,.12);
+}
+.masthead::before{
+  content:"";
+  position:absolute;
+  right:-8vw;
+  top:-26vh;
+  width:64vw;
+  height:64vw;
+  border-radius:50%;
+  background:radial-gradient(circle, rgba(223,78,44,.20) 0%, rgba(223,78,44,.05) 42%, transparent 70%);
+  pointer-events:none;
+}
+.masthead::after{
+  content:"";
+  position:absolute;
+  inset:0;
+  pointer-events:none;
+  background-image:linear-gradient(90deg, transparent 49.8%, rgba(255,255,255,.06) 50%, transparent 50.2%);
+  background-size:25% 100%;
+}
+.mast-top{
+  position:relative;
+  z-index:2;
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:24px;
+  padding:20px 0;
+  border-bottom:1px solid rgba(255,255,255,.14);
+  font-size:12px;
+  letter-spacing:.12em;
+  text-transform:uppercase;
+}
+.brandmark{
+  display:flex;
+  align-items:center;
+  gap:10px;
+  font-family:var(--mono);
+  font-size:13px;
+  letter-spacing:.08em;
+  color:var(--paper);
+  white-space:nowrap;
+}
+.brandmark i{
+  display:inline-block;
+  width:9px;
+  height:9px;
+  background:var(--orange);
+  box-shadow:9px 9px 0 rgba(223,78,44,.35);
+  margin-right:6px;
+}
+.mast-nav{display:flex;gap:26px;flex-wrap:wrap;}
+.mast-nav a{
+  text-decoration:none;
+  color:rgba(243,238,228,.64);
+  transition:color .2s;
+}
+.mast-nav a:hover{color:#fff;}
+.cutoff{
+  font-family:var(--mono);
+  color:rgba(243,238,228,.58);
+  white-space:nowrap;
+}
+.hero{
+  position:relative;
+  z-index:2;
+  display:grid;
+  grid-template-columns:minmax(0,1.42fr) minmax(320px,.58fr);
+  gap:48px;
+  padding:66px 0 56px;
+  align-items:end;
+}
+.eyebrow{
+  margin:0 0 20px;
+  font-family:var(--mono);
+  font-size:11px;
+  letter-spacing:.14em;
+  color:rgba(243,238,228,.54);
+  text-transform:uppercase;
+}
+.hero h1{
+  margin:0;
+  font-family:var(--display);
+  font-weight:900;
+  font-size:clamp(58px, 7.2vw, 116px);
+  line-height:.96;
+  letter-spacing:-.035em;
+}
+.hero h1 em{
+  color:var(--orange);
+  font-style:normal;
+  position:relative;
+  display:inline-block;
+}
+.hero h1 em::after{
+  content:"";
+  position:absolute;
+  left:4px;
+  right:-4px;
+  bottom:.02em;
+  height:.08em;
+  background:var(--orange);
+  opacity:.4;
+}
+.dek{
+  max-width:740px;
+  margin:28px 0 0;
+  font-size:clamp(15px,1.2vw,18px);
+  line-height:1.85;
+  color:rgba(243,238,228,.72);
+}
+.dek strong{color:#fff;font-weight:600;}
+.hero-meta{
+  display:flex;
+  flex-wrap:wrap;
+  gap:12px 30px;
+  margin-top:32px;
+  font-family:var(--mono);
+  font-size:11px;
+  color:rgba(243,238,228,.5);
+  letter-spacing:.06em;
+}
+.hero-meta span{display:inline-flex;align-items:center;gap:9px;}
+.hero-meta span::before{
+  content:"";
+  width:18px;
+  height:1px;
+  background:rgba(243,238,228,.36);
+}
+.hero-board{
+  position:relative;
+  border:1px solid rgba(255,255,255,.16);
+  background:rgba(255,255,255,.035);
+  padding:0;
+  box-shadow:0 22px 60px rgba(0,0,0,.18);
+}
+.hero-board::before{
+  content:"38";
+  position:absolute;
+  right:-8px;
+  bottom:-46px;
+  font-family:var(--display);
+  font-weight:900;
+  font-size:170px;
+  line-height:1;
+  color:rgba(243,238,228,.045);
+  pointer-events:none;
+}
+.board-head{
+  padding:16px 20px;
+  border-bottom:1px solid rgba(255,255,255,.13);
+  font-family:var(--mono);
+  font-size:10px;
+  letter-spacing:.14em;
+  color:rgba(243,238,228,.46);
+}
+.board-row{
+  display:grid;
+  grid-template-columns:96px 1fr;
+  gap:16px;
+  align-items:center;
+  padding:16px 20px;
+  border-bottom:1px solid rgba(255,255,255,.1);
+}
+.board-row:last-child{border-bottom:0;}
+.board-row span{
+  font-size:12px;
+  color:rgba(243,238,228,.48);
+}
+.board-row strong{
+  text-align:right;
+  font-family:var(--display);
+  font-weight:700;
+  font-size:26px;
+  line-height:1.1;
+  color:#fff;
+  overflow-wrap:anywhere;
+}
+.board-row strong small{
+  font-family:var(--mono);
+  font-size:11px;
+  font-weight:400;
+  color:rgba(243,238,228,.46);
+  margin-left:5px;
+}
+
+/* ===== Shared sections ===== */
+main{padding-bottom:0;}
+section{padding:88px 0 0;scroll-margin-top:76px;}
+.section-head{
+  display:flex;
+  align-items:flex-end;
+  justify-content:space-between;
+  gap:24px;
+  padding-top:18px;
+  border-top:1px solid var(--line-strong);
+  margin-bottom:34px;
+}
+.section-title-wrap{display:flex;align-items:baseline;gap:20px;flex-wrap:wrap;}
+.section-no{
+  font-family:var(--mono);
+  font-size:12px;
+  color:var(--orange);
+  letter-spacing:.08em;
+}
+.section-head h2{
+  margin:0;
+  font-family:var(--display);
+  font-weight:900;
+  font-size:clamp(30px,3.2vw,46px);
+  letter-spacing:-.02em;
+  line-height:1.15;
+}
+.section-desc{
+  max-width:560px;
+  margin:0;
+  color:var(--muted);
+  font-size:13px;
+  line-height:1.75;
+  text-align:right;
+}
+.eyebrow-dark{
+  margin:0;
+  font-family:var(--mono);
+  font-size:10px;
+  letter-spacing:.12em;
+  color:var(--muted);
+  text-transform:uppercase;
+}
+.rule-note{
+  display:flex;
+  gap:12px;
+  align-items:flex-start;
+  padding:14px 16px;
+  border-left:3px solid var(--orange);
+  background:rgba(223,78,44,.06);
+  color:#5c4b43;
+  font-size:12.5px;
+  line-height:1.7;
+  margin-bottom:22px;
+}
+.rule-note strong{color:var(--ink);}
+.rule-note span{
+  flex:0 0 auto;
+  white-space:nowrap;
+  padding-top:2px;
+  font-family:var(--mono);
+  font-size:10px;
+  letter-spacing:.08em;
+  color:var(--orange-dark);
+}
+
+/* ===== Insights ===== */
+.insight-grid{
+  display:grid;
+  grid-template-columns:repeat(3,minmax(0,1fr));
+  gap:18px;
+}
+.insight{
+  background:var(--paper-2);
+  border:1px solid var(--line);
+  border-top:3px solid var(--ink);
+  padding:26px 24px 24px;
+  min-height:300px;
+  display:flex;
+  flex-direction:column;
+  position:relative;
+  overflow:hidden;
+}
+.insight:nth-child(2){border-top-color:var(--orange);}
+.insight:nth-child(3){border-top-color:var(--teal);}
+.insight-no{
+  font-family:var(--mono);
+  font-size:11px;
+  color:var(--muted-2);
+  letter-spacing:.08em;
+}
+.insight h3{
+  margin:18px 0 10px;
+  font-family:var(--display);
+  font-weight:700;
+  font-size:25px;
+  line-height:1.3;
+  letter-spacing:-.01em;
+}
+.insight p{
+  margin:0;
+  color:var(--muted);
+  font-size:13.5px;
+  line-height:1.85;
+}
+.insight-stat{
+  margin-top:auto;
+  padding-top:22px;
+  display:flex;
+  align-items:flex-end;
+  justify-content:space-between;
+  gap:12px;
+  border-top:1px solid var(--line);
+}
+.insight-stat b{
+  font-family:var(--display);
+  font-size:38px;
+  line-height:1;
+  font-weight:900;
+  letter-spacing:-.03em;
+}
+.insight-stat span{
+  font-family:var(--mono);
+  font-size:10px;
+  color:var(--muted);
+  text-align:right;
+  line-height:1.5;
+}
+.insight:nth-child(1) .insight-stat b{color:var(--orange);}
+.insight:nth-child(3) .insight-stat b{color:var(--teal);}
+
+/* ===== Weight studio ===== */
+.weight-studio{
+  background:var(--ink);
+  color:var(--paper);
+  padding:22px 24px;
+  display:grid;
+  grid-template-columns:270px minmax(0,1fr);
+  gap:24px;
+  align-items:center;
+  margin-bottom:24px;
+  border:1px solid rgba(255,255,255,.12);
+}
+.studio-label .k{
+  font-family:var(--mono);
+  font-size:10px;
+  letter-spacing:.12em;
+  color:rgba(243,238,228,.46);
+}
+.studio-label h3{
+  margin:7px 0 4px;
+  font-family:var(--display);
+  font-size:22px;
+  font-weight:700;
+  letter-spacing:-.01em;
+}
+.studio-label p{
+  margin:0;
+  font-size:11.5px;
+  line-height:1.6;
+  color:rgba(243,238,228,.56);
+}
+.preset-row{
+  display:flex;
+  flex-wrap:wrap;
+  gap:7px;
+  margin-bottom:16px;
+}
+.preset{
+  border:1px solid rgba(255,255,255,.2);
+  background:transparent;
+  color:rgba(243,238,228,.72);
+  padding:7px 11px;
+  font-size:12px;
+  cursor:pointer;
+  transition:all .18s;
+}
+.preset:hover{border-color:rgba(255,255,255,.52);color:#fff;}
+.preset.active{
+  background:var(--orange);
+  border-color:var(--orange);
+  color:#fff;
+}
+.sliders{
+  display:grid;
+  grid-template-columns:repeat(5,minmax(0,1fr));
+  gap:16px;
+}
+.slider-item label{
+  display:flex;
+  justify-content:space-between;
+  gap:8px;
+  align-items:baseline;
+  font-size:11.5px;
+  color:rgba(243,238,228,.62);
+  margin-bottom:6px;
+}
+.slider-item label b{
+  font-family:var(--mono);
+  font-weight:400;
+  color:#fff;
+  font-size:11px;
+}
+.slider-item input[type=range]{
+  width:100%;
+  height:18px;
+  margin:0;
+  accent-color:var(--orange);
+  cursor:pointer;
+}
+.studio-foot{
+  display:flex;
+  justify-content:space-between;
+  gap:14px;
+  margin-top:12px;
+  font-family:var(--mono);
+  font-size:10px;
+  color:rgba(243,238,228,.4);
+}
+.studio-foot button{
+  background:none;
+  border:0;
+  padding:0;
+  color:rgba(243,238,228,.62);
+  cursor:pointer;
+  text-decoration:underline;
+  text-underline-offset:3px;
+}
+.studio-foot button:hover{color:#fff;}
+
+/* ===== Control deck ===== */
+.control-deck{
+  position:sticky;
+  top:0;
+  z-index:40;
+  display:flex;
+  flex-wrap:wrap;
+  align-items:center;
+  justify-content:space-between;
+  gap:14px 20px;
+  padding:14px 0;
+  background:rgba(243,238,228,.94);
+  backdrop-filter:blur(10px);
+  border-top:1px solid var(--line-strong);
+  border-bottom:1px solid var(--line);
+  margin-bottom:18px;
+}
+.control-group{display:flex;align-items:center;gap:10px;flex-wrap:wrap;}
+.control-label{
+  font-family:var(--mono);
+  font-size:10px;
+  letter-spacing:.08em;
+  color:var(--muted);
+  white-space:nowrap;
+}
+.segmented{
+  display:inline-flex;
+  border:1px solid var(--line-strong);
+  background:rgba(255,253,248,.62);
+}
+.segmented button{
+  border:0;
+  border-right:1px solid var(--line);
+  background:transparent;
+  padding:8px 13px;
+  font-size:12.5px;
+  cursor:pointer;
+  color:var(--muted);
+  transition:all .16s;
+  white-space:nowrap;
+}
+.segmented button:last-child{border-right:0;}
+.segmented button:hover{color:var(--ink);background:rgba(13,27,40,.04);}
+.segmented button.active{
+  background:var(--ink);
+  color:var(--paper);
+}
+.select-wrap{position:relative;display:inline-flex;align-items:center;}
+.select-wrap select{
+  appearance:none;
+  border:1px solid var(--line-strong);
+  background:rgba(255,253,248,.62);
+  padding:8px 32px 8px 12px;
+  font-size:12.5px;
+  color:var(--ink);
+  cursor:pointer;
+}
+.select-wrap::after{
+  content:"";
+  position:absolute;
+  right:12px;
+  width:6px;
+  height:6px;
+  border-right:1px solid var(--ink);
+  border-bottom:1px solid var(--ink);
+  transform:rotate(45deg) translateY(-2px);
+  pointer-events:none;
+}
+.chips{display:flex;flex-wrap:wrap;gap:6px;}
+.chip{
+  border:1px solid var(--line);
+  background:transparent;
+  padding:6px 10px;
+  font-size:11.5px;
+  cursor:pointer;
+  color:var(--muted);
+  transition:all .16s;
+}
+.chip:hover{border-color:var(--line-strong);color:var(--ink);}
+.chip.active{background:var(--orange);border-color:var(--orange);color:#fff;}
+.reset-btn{
+  border:0;
+  background:transparent;
+  font-size:11.5px;
+  color:var(--muted);
+  text-decoration:underline;
+  text-underline-offset:3px;
+  cursor:pointer;
+  padding:6px 2px;
+}
+.reset-btn:hover{color:var(--orange);}
+
+/* ===== Ranking layout ===== */
+.rank-layout{
+  display:grid;
+  grid-template-columns:minmax(0,1.55fr) minmax(380px,.85fr);
+  gap:20px;
+  align-items:start;
+}
+.rank-panel{
+  background:var(--paper-2);
+  border:1px solid var(--line);
+  min-width:0;
+}
+.rank-header{
+  display:grid;
+  grid-template-columns:44px minmax(0,1fr) 138px 132px;
+  gap:12px;
+  align-items:center;
+  padding:11px 16px;
+  border-bottom:1px solid var(--line-strong);
+  background:rgba(13,27,40,.035);
+  font-family:var(--mono);
+  font-size:10px;
+  letter-spacing:.08em;
+  color:var(--muted);
+}
+.rank-list{
+  max-height:790px;
+  overflow-y:auto;
+  scrollbar-width:thin;
+  scrollbar-color:var(--line-strong) transparent;
+}
+.rank-list::-webkit-scrollbar{width:7px;}
+.rank-list::-webkit-scrollbar-thumb{background:var(--line-strong);}
+.rank-row{
+  width:100%;
+  border:0;
+  border-bottom:1px solid var(--line);
+  background:transparent;
+  text-align:left;
+  display:grid;
+  grid-template-columns:44px minmax(0,1fr) 138px 132px;
+  gap:12px;
+  align-items:center;
+  padding:13px 16px;
+  cursor:pointer;
+  position:relative;
+  transition:background .16s;
+}
+.rank-row:last-child{border-bottom:0;}
+.rank-row:hover{background:rgba(13,27,40,.045);}
+.rank-row.selected{
+  background:#fff;
+  box-shadow:inset 4px 0 0 var(--orange);
+}
+.rank-no{
+  font-family:var(--display);
+  font-size:23px;
+  line-height:1;
+  font-weight:700;
+  color:var(--muted-2);
+  font-variant-numeric:tabular-nums;
+}
+.rank-row:nth-child(1) .rank-no,
+.rank-row:nth-child(2) .rank-no,
+.rank-row:nth-child(3) .rank-no{color:var(--orange);}
+.rank-main{min-width:0;}
+.rank-name{
+  display:flex;
+  align-items:baseline;
+  gap:8px;
+  flex-wrap:wrap;
+  font-size:15px;
+  font-weight:700;
+  line-height:1.35;
+}
+.rank-en{
+  font-family:var(--mono);
+  font-size:10px;
+  font-weight:400;
+  color:var(--muted-2);
+  white-space:nowrap;
+  overflow:hidden;
+  text-overflow:ellipsis;
+  max-width:220px;
+}
+.rank-tags{
+  display:flex;
+  gap:5px;
+  flex-wrap:wrap;
+  margin-top:5px;
+}
+.mini-tag{
+  font-size:10px;
+  line-height:1;
+  padding:4px 6px;
+  border:1px solid var(--line);
+  color:var(--muted);
+  background:rgba(255,255,255,.34);
+}
+.mini-tag.region{color:var(--ink);border-color:rgba(13,27,40,.24);}
+.metric-cell{
+  min-width:0;
+}
+.metric-head{
+  display:flex;
+  justify-content:space-between;
+  align-items:baseline;
+  gap:6px;
+  margin-bottom:5px;
+}
+.metric-head b{
+  font-family:var(--mono);
+  font-size:12.5px;
+  font-weight:600;
+  font-variant-numeric:tabular-nums;
+}
+.metric-head small{
+  font-family:var(--mono);
+  font-size:9px;
+  color:var(--muted-2);
+  white-space:nowrap;
+}
+.metric-bar{
+  height:3px;
+  background:rgba(13,27,40,.10);
+  overflow:hidden;
+}
+.metric-bar i{
+  display:block;
+  height:100%;
+  background:var(--teal);
+  transition:width .35s ease;
+}
+.metric-cell.traffic .metric-bar i{background:var(--orange);}
+.empty-state{
+  padding:56px 24px;
+  text-align:center;
+  color:var(--muted);
+}
+.empty-state b{
+  display:block;
+  font-family:var(--display);
+  font-size:24px;
+  color:var(--ink);
+  margin-bottom:8px;
+}
+
+/* ===== Detail panel ===== */
+.detail-panel{
+  position:sticky;
+  top:72px;
+  background:var(--ink);
+  color:var(--paper);
+  border:1px solid rgba(255,255,255,.12);
+  box-shadow:var(--shadow);
+  max-height:calc(100vh - 90px);
+  overflow-y:auto;
+  scrollbar-width:thin;
+  scrollbar-color:rgba(255,255,255,.2) transparent;
+}
+.detail-panel::-webkit-scrollbar{width:6px;}
+.detail-panel::-webkit-scrollbar-thumb{background:rgba(255,255,255,.2);}
+.detail-inner{padding:24px 24px 26px;}
+.detail-top{
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  gap:12px;
+}
+.detail-index{
+  display:flex;
+  align-items:center;
+  gap:10px;
+  font-family:var(--mono);
+  font-size:10px;
+  letter-spacing:.08em;
+  color:rgba(243,238,228,.48);
+}
+.detail-index b{color:var(--orange);font-weight:600;}
+.detail-close{
+  display:none;
+  border:1px solid rgba(255,255,255,.24);
+  background:transparent;
+  color:var(--paper);
+  padding:6px 10px;
+  font-size:12px;
+  cursor:pointer;
+}
+.detail-panel h3{
+  margin:14px 0 2px;
+  font-family:var(--display);
+  font-size:34px;
+  line-height:1.15;
+  font-weight:900;
+  letter-spacing:-.02em;
+}
+.detail-en{
+  margin:0 0 14px;
+  font-family:var(--mono);
+  font-size:10.5px;
+  color:rgba(243,238,228,.44);
+  letter-spacing:.04em;
+}
+.detail-position{
+  margin:0;
+  font-size:13.5px;
+  line-height:1.8;
+  color:rgba(243,238,228,.76);
+}
+.detail-stats{
+  display:grid;
+  grid-template-columns:repeat(3,1fr);
+  gap:1px;
+  margin:20px 0 10px;
+  background:rgba(255,255,255,.12);
+  border:1px solid rgba(255,255,255,.12);
+}
+.detail-stat{
+  background:var(--ink);
+  padding:12px 11px;
+}
+.detail-stat span{
+  display:block;
+  font-size:10px;
+  color:rgba(243,238,228,.46);
+  margin-bottom:4px;
+}
+.detail-stat b{
+  font-family:var(--display);
+  font-size:25px;
+  line-height:1;
+  font-weight:700;
+  color:#fff;
+}
+.detail-stat:nth-child(1) b{color:#ff8a67;}
+.detail-stat:nth-child(2) b{color:#f0c778;}
+.detail-stat:nth-child(3) b{color:#8fd2c9;}
+.detail-radar{
+  width:100%;
+  height:238px;
+  margin:0 -4px;
+}
+.detail-block{
+  border-top:1px solid rgba(255,255,255,.12);
+  padding-top:14px;
+  margin-top:12px;
+}
+.detail-block h4{
+  margin:0 0 8px;
+  font-family:var(--mono);
+  font-size:10px;
+  font-weight:500;
+  letter-spacing:.1em;
+  color:rgba(243,238,228,.42);
+  text-transform:uppercase;
+}
+.detail-kv{
+  display:grid;
+  grid-template-columns:64px 1fr;
+  gap:6px 10px;
+  font-size:12px;
+  line-height:1.65;
+}
+.detail-kv dt{color:rgba(243,238,228,.42);}
+.detail-kv dd{margin:0;color:rgba(243,238,228,.78);}
+.detail-fit{
+  margin:0;
+  font-size:13px;
+  line-height:1.75;
+  color:rgba(243,238,228,.8);
+}
+.detail-two{
+  display:grid;
+  grid-template-columns:1fr 1fr;
+  gap:16px;
+  border-top:1px solid rgba(255,255,255,.12);
+  padding-top:14px;
+  margin-top:14px;
+}
+.detail-two h4{
+  margin:0 0 8px;
+  font-family:var(--mono);
+  font-size:10px;
+  font-weight:500;
+  letter-spacing:.1em;
+  color:rgba(243,238,228,.42);
+}
+.detail-two ul{
+  margin:0;
+  padding:0;
+  list-style:none;
+}
+.detail-two li{
+  position:relative;
+  padding-left:12px;
+  margin-bottom:6px;
+  font-size:12px;
+  line-height:1.65;
+  color:rgba(243,238,228,.76);
+}
+.detail-two li::before{
+  content:"";
+  position:absolute;
+  left:0;
+  top:.68em;
+  width:4px;
+  height:4px;
+  background:var(--teal);
+}
+.detail-two .risks li::before{background:var(--orange);}
+.detail-tip{
+  margin-top:14px;
+  padding:14px 15px;
+  background:rgba(223,78,44,.12);
+  border-left:3px solid var(--orange);
+}
+.detail-tip span{
+  display:block;
+  font-family:var(--mono);
+  font-size:9.5px;
+  letter-spacing:.1em;
+  color:rgba(255,164,137,.9);
+  margin-bottom:4px;
+}
+.detail-tip p{
+  margin:0;
+  font-size:12.5px;
+  line-height:1.75;
+  color:rgba(243,238,228,.86);
+}
+.detail-sources{
+  margin-top:14px;
+  padding-top:12px;
+  border-top:1px solid rgba(255,255,255,.12);
+  display:flex;
+  flex-wrap:wrap;
+  gap:6px 12px;
+  align-items:center;
+}
+.detail-sources span{
+  font-family:var(--mono);
+  font-size:9.5px;
+  color:rgba(243,238,228,.38);
+  letter-spacing:.08em;
+}
+.detail-sources a{
+  font-size:11px;
+  color:rgba(243,238,228,.62);
+  text-decoration:none;
+  border-bottom:1px solid rgba(243,238,228,.2);
+}
+.detail-sources a:hover{color:#fff;border-color:#fff;}
+.detail-empty{
+  padding:80px 24px;
+  text-align:center;
+  color:rgba(243,238,228,.56);
+}
+.drawer-backdrop{
+  display:none;
+}
+
+/* ===== Matrix ===== */
+.matrix-grid{
+  display:grid;
+  grid-template-columns:minmax(0,1.55fr) minmax(300px,.55fr);
+  gap:18px;
+  align-items:stretch;
+}
+.chart-card{
+  background:var(--paper-2);
+  border:1px solid var(--line);
+  padding:16px 18px 8px;
+  position:relative;
+  min-width:0;
+}
+.chart-top{
+  display:flex;
+  justify-content:space-between;
+  gap:14px;
+  align-items:flex-start;
+  margin-bottom:4px;
+}
+.chart-top h3{
+  margin:0;
+  font-family:var(--display);
+  font-size:20px;
+  font-weight:700;
+}
+.chart-top p{
+  margin:4px 0 0;
+  font-size:11.5px;
+  color:var(--muted);
+}
+.legend-inline{
+  display:flex;
+  flex-wrap:wrap;
+  gap:6px 11px;
+  justify-content:flex-end;
+  max-width:380px;
+}
+.legend-item{
+  display:inline-flex;
+  align-items:center;
+  gap:5px;
+  font-size:10px;
+  color:var(--muted);
+  white-space:nowrap;
+}
+.legend-dot{width:7px;height:7px;display:inline-block;}
+#scatterChart{width:100%;height:610px;}
+.matrix-aside{
+  background:var(--ink);
+  color:var(--paper);
+  padding:24px 22px;
+  display:flex;
+  flex-direction:column;
+  min-width:0;
+}
+.matrix-aside .k{
+  font-family:var(--mono);
+  font-size:10px;
+  letter-spacing:.12em;
+  color:rgba(243,238,228,.42);
+}
+.matrix-aside h3{
+  margin:10px 0 8px;
+  font-family:var(--display);
+  font-size:26px;
+  line-height:1.25;
+  font-weight:700;
+}
+.matrix-aside > p{
+  margin:0 0 18px;
+  font-size:12.5px;
+  line-height:1.8;
+  color:rgba(243,238,228,.6);
+}
+.selected-mini{
+  border:1px solid rgba(255,255,255,.16);
+  background:rgba(255,255,255,.04);
+  padding:14px;
+  margin-bottom:18px;
+}
+.selected-mini .sm-k{
+  font-family:var(--mono);
+  font-size:9.5px;
+  letter-spacing:.08em;
+  color:rgba(243,238,228,.38);
+}
+.selected-mini .sm-name{
+  font-family:var(--display);
+  font-size:23px;
+  font-weight:700;
+  margin:4px 0 2px;
+}
+.selected-mini .sm-sub{
+  font-size:11px;
+  color:rgba(243,238,228,.5);
+}
+.sm-metrics{
+  display:flex;
+  gap:18px;
+  margin-top:10px;
+  padding-top:10px;
+  border-top:1px solid rgba(255,255,255,.1);
+}
+.sm-metrics b{
+  display:block;
+  font-family:var(--mono);
+  font-size:17px;
+  color:#fff;
+}
+.sm-metrics span{
+  font-size:10px;
+  color:rgba(243,238,228,.42);
+}
+.sm-jump{
+  margin-top:12px;
+  border:0;
+  background:var(--orange);
+  color:#fff;
+  padding:7px 12px;
+  font-size:11.5px;
+  cursor:pointer;
+}
+.sm-jump:hover{background:var(--orange-dark);}
+.aside-list-title{
+  font-family:var(--mono);
+  font-size:10px;
+  letter-spacing:.1em;
+  color:rgba(243,238,228,.4);
+  margin:0 0 8px;
+}
+.aside-list{
+  display:grid;
+  gap:6px;
+  margin-bottom:16px;
+}
+.aside-item{
+  display:grid;
+  grid-template-columns:22px minmax(0,1fr) auto;
+  gap:8px;
+  align-items:baseline;
+  padding-bottom:6px;
+  border-bottom:1px solid rgba(255,255,255,.08);
+  font-size:12px;
+}
+.aside-item span{font-family:var(--mono);font-size:10px;color:rgba(243,238,228,.36);}
+.aside-item b{font-weight:500;color:rgba(243,238,228,.82);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;}
+.aside-item em{font-family:var(--mono);font-style:normal;font-size:11px;color:rgba(243,238,228,.56);}
+.aside-foot{
+  margin-top:auto;
+  padding-top:12px;
+  border-top:1px solid rgba(255,255,255,.1);
+  font-size:10.5px;
+  line-height:1.65;
+  color:rgba(243,238,228,.38);
+}
+
+/* ===== Regions ===== */
+.region-grid{
+  display:grid;
+  grid-template-columns:repeat(3,minmax(0,1fr));
+  gap:16px;
+}
+.region-card{
+  background:var(--paper-2);
+  border:1px solid var(--line);
+  padding:22px 20px 18px;
+  position:relative;
+  display:flex;
+  flex-direction:column;
+  min-height:280px;
+}
+.region-card::before{
+  content:"";
+  position:absolute;
+  left:0;
+  top:0;
+  width:42px;
+  height:3px;
+  background:var(--region-color,var(--orange));
+}
+.region-card-top{
+  display:flex;
+  justify-content:space-between;
+  gap:10px;
+  align-items:flex-start;
+}
+.region-name{
+  font-family:var(--display);
+  font-size:24px;
+  font-weight:700;
+  line-height:1.2;
+}
+.region-count{
+  font-family:var(--mono);
+  font-size:10px;
+  color:var(--muted-2);
+  white-space:nowrap;
+}
+.region-note{
+  margin:10px 0 16px;
+  font-size:12px;
+  line-height:1.75;
+  color:var(--muted);
+  min-height:42px;
+}
+.region-list{display:grid;gap:8px;}
+.region-item{
+  display:grid;
+  grid-template-columns:18px minmax(0,1fr) 40px;
+  gap:8px;
+  align-items:center;
+  font-size:12.5px;
+}
+.region-item i{
+  font-family:var(--mono);
+  font-style:normal;
+  font-size:10px;
+  color:var(--muted-2);
+}
+.region-item b{font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;}
+.region-item span{font-family:var(--mono);font-size:11.5px;text-align:right;color:var(--muted);}
+.region-bar{
+  grid-column:2 / 4;
+  height:2px;
+  background:rgba(13,27,40,.08);
+  margin-top:-3px;
+}
+.region-bar i{
+  display:block;
+  height:100%;
+  background:var(--region-color,var(--orange));
+  opacity:.72;
+}
+.region-filter{
+  margin-top:15px;
+  align-self:flex-start;
+  border:0;
+  border-bottom:1px solid var(--line-strong);
+  background:transparent;
+  padding:3px 0;
+  font-size:11.5px;
+  cursor:pointer;
+  color:var(--muted);
+}
+.region-filter:hover{color:var(--orange);border-color:var(--orange);}
+
+/* ===== Table ===== */
+.table-shell{
+  background:var(--paper-2);
+  border:1px solid var(--line);
+}
+.table-toolbar{
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  gap:16px;
+  padding:14px 16px;
+  border-bottom:1px solid var(--line-strong);
+}
+.table-toolbar p{margin:0;font-size:12px;color:var(--muted);}
+.table-toolbar b{color:var(--ink);}
+.table-scroll{overflow-x:auto;}
+table{
+  width:100%;
+  border-collapse:collapse;
+  min-width:1140px;
+  font-size:12px;
+}
+thead th{
+  position:sticky;
+  top:0;
+  z-index:2;
+  text-align:left;
+  font-family:var(--mono);
+  font-size:10px;
+  font-weight:500;
+  letter-spacing:.05em;
+  color:var(--muted);
+  background:#efe9dd;
+  border-bottom:1px solid var(--line-strong);
+  padding:11px 12px;
+  white-space:nowrap;
+}
+tbody td{
+  border-bottom:1px solid var(--line);
+  padding:11px 12px;
+  vertical-align:middle;
+  color:#35424d;
+}
+tbody tr{cursor:pointer;transition:background .15s;}
+tbody tr:hover{background:rgba(13,27,40,.045);}
+tbody tr.selected{background:#fff;box-shadow:inset 3px 0 0 var(--orange);}
+td.num{font-family:var(--mono);font-variant-numeric:tabular-nums;white-space:nowrap;}
+td.name{font-weight:700;color:var(--ink);white-space:nowrap;}
+td.note{color:var(--muted);font-size:11px;white-space:nowrap;}
+.conf{
+  display:inline-block;
+  font-family:var(--mono);
+  font-size:9.5px;
+  padding:2px 5px;
+  border:1px solid var(--line);
+  color:var(--muted);
+}
+.conf.A{border-color:rgba(22,117,110,.4);color:var(--teal);}
+.conf.B{border-color:rgba(181,133,42,.45);color:#8c6520;}
+.conf.C{border-color:rgba(223,78,44,.4);color:var(--orange-dark);}
+
+/* ===== Method ===== */
+.method{
+  margin-top:88px;
+  background:var(--ink);
+  color:var(--paper);
+  padding:68px 0 54px;
+  position:relative;
+  overflow:hidden;
+}
+.method::before{
+  content:"METHOD";
+  position:absolute;
+  right:-12px;
+  bottom:-42px;
+  font-family:var(--display);
+  font-weight:900;
+  font-size:160px;
+  line-height:1;
+  color:rgba(243,238,228,.035);
+  letter-spacing:-.04em;
+  pointer-events:none;
+}
+.method .section-head{
+  border-top-color:rgba(255,255,255,.22);
+  position:relative;
+  z-index:2;
+}
+.method .section-desc{color:rgba(243,238,228,.5);}
+.method .section-no{color:#ff8a67;}
+.method-grid{
+  position:relative;
+  z-index:2;
+  display:grid;
+  grid-template-columns:minmax(0,1fr) minmax(0,1.05fr);
+  gap:48px;
+}
+.method h3{
+  margin:0 0 12px;
+  font-family:var(--display);
+  font-size:24px;
+  font-weight:700;
+}
+.method p, .method li{
+  font-size:12.5px;
+  line-height:1.85;
+  color:rgba(243,238,228,.64);
+}
+.method p{margin:0 0 14px;}
+.formula{
+  margin:16px 0;
+  padding:16px 18px;
+  border:1px solid rgba(255,255,255,.14);
+  background:rgba(255,255,255,.035);
+  font-family:var(--mono);
+  font-size:12px;
+  line-height:1.8;
+  color:rgba(243,238,228,.82);
+  overflow-x:auto;
+}
+.formula b{color:#ffb49d;font-weight:500;}
+.weight-legend{
+  display:grid;
+  grid-template-columns:repeat(2,minmax(0,1fr));
+  gap:8px 16px;
+  margin:14px 0 18px;
+  padding:0;
+  list-style:none;
+}
+.weight-legend li{
+  display:flex;
+  justify-content:space-between;
+  gap:10px;
+  border-bottom:1px solid rgba(255,255,255,.1);
+  padding:6px 0;
+}
+.weight-legend b{color:#fff;font-family:var(--mono);font-weight:400;}
+.source-list{
+  display:grid;
+  gap:0;
+  margin:0;
+  padding:0;
+  list-style:none;
+  border-top:1px solid rgba(255,255,255,.14);
+}
+.source-list li{
+  display:grid;
+  grid-template-columns:26px 1fr auto;
+  gap:10px;
+  padding:10px 0;
+  border-bottom:1px solid rgba(255,255,255,.1);
+  align-items:baseline;
+}
+.source-list i{
+  font-family:var(--mono);
+  font-style:normal;
+  font-size:10px;
+  color:rgba(243,238,228,.34);
+}
+.source-list a{
+  color:rgba(243,238,228,.82);
+  text-decoration:none;
+  font-size:12px;
+  line-height:1.65;
+}
+.source-list a:hover{color:#fff;text-decoration:underline;text-underline-offset:3px;}
+.source-list span{
+  font-family:var(--mono);
+  font-size:9.5px;
+  color:rgba(243,238,228,.34);
+  white-space:nowrap;
+}
+.boundary{
+  margin-top:20px;
+  padding:15px 16px;
+  border-left:3px solid var(--gold);
+  background:rgba(181,133,42,.1);
+  font-size:11.5px;
+  line-height:1.8;
+  color:rgba(243,238,228,.62);
+}
+.boundary b{color:#f0cf91;}
+
+/* ===== Footer ===== */
+footer{
+  background:var(--ink);
+  border-top:1px solid rgba(255,255,255,.12);
+  color:rgba(243,238,228,.4);
+  padding:20px 0 26px;
+  font-family:var(--mono);
+  font-size:10px;
+  letter-spacing:.04em;
+}
+.footer-inner{
+  display:flex;
+  justify-content:space-between;
+  gap:20px;
+  flex-wrap:wrap;
+}
+
+/* ===== Responsive ===== */
+@media (max-width:1180px){
+  .shell{width:min(100% - 40px, 1100px);}
+  .hero{grid-template-columns:1fr;gap:38px;padding-top:50px;}
+  .hero-board{max-width:640px;}
+  .rank-layout{grid-template-columns:minmax(0,1fr) 360px;}
+  .matrix-grid{grid-template-columns:minmax(0,1fr) 320px;}
+  .insight-grid{grid-template-columns:1fr 1fr;}
+  .region-grid{grid-template-columns:1fr 1fr;}
+  .insight:last-child{grid-column:1 / -1;min-height:240px;}
+}
+@media (max-width:980px){
+  .mast-nav{display:none;}
+  .weight-studio{grid-template-columns:1fr;gap:16px;}
+  .rank-layout{grid-template-columns:1fr;}
+  .detail-panel{
+    position:fixed;
+    top:0;
+    left:0;
+    right:0;
+    bottom:0;
+    z-index:90;
+    max-height:none;
+    transform:translateY(104%);
+    transition:transform .28s cubic-bezier(.22,.8,.25,1);
+    border:0;
+  }
+  .detail-panel.open{transform:translateY(0);}
+  .detail-close{display:inline-flex;align-items:center;}
+  .drawer-backdrop{
+    display:block;
+    position:fixed;
+    inset:0;
+    z-index:80;
+    background:rgba(7,16,24,.55);
+    opacity:0;
+    pointer-events:none;
+    transition:opacity .24s;
+  }
+  .drawer-backdrop.open{opacity:1;pointer-events:auto;}
+  .matrix-grid{grid-template-columns:1fr;}
+  .matrix-aside{min-height:0;}
+  .method-grid{grid-template-columns:1fr;gap:32px;}
+  .rank-list{max-height:680px;}
+}
+@media (max-width:720px){
+  .shell{width:calc(100% - 28px);}
+  .mast-top{padding:16px 0;font-size:10px;}
+  .cutoff{font-size:10px;}
+  .hero{padding:40px 0 36px;gap:28px;}
+  .hero h1{font-size:50px;}
+  .dek{font-size:14.5px;margin-top:20px;}
+  .hero-meta{gap:8px 14px;font-size:10px;margin-top:22px;}
+  .hero-board{max-width:none;}
+  .board-row{padding:13px 15px;grid-template-columns:84px 1fr;}
+  .board-row strong{font-size:22px;}
+  section{padding-top:62px;}
+  .section-head{align-items:flex-start;flex-direction:column;gap:12px;margin-bottom:24px;}
+  .section-desc{text-align:left;max-width:none;}
+  .insight-grid,.region-grid{grid-template-columns:1fr;}
+  .insight:last-child{grid-column:auto;}
+  .insight{min-height:0;}
+  .weight-studio{padding:18px 16px;}
+  .sliders{grid-template-columns:1fr 1fr;}
+  .studio-foot{flex-direction:column;gap:6px;}
+  .control-deck{position:static;padding:12px 0;}
+  .control-group{gap:7px;}
+  .rank-header,.rank-row{grid-template-columns:34px minmax(0,1fr) 92px 78px;gap:8px;padding-left:11px;padding-right:11px;}
+  .rank-no{font-size:19px;}
+  .rank-name{font-size:13.5px;gap:5px;}
+  .rank-en{display:none;}
+  .mini-tag{font-size:9px;padding:3px 5px;}
+  .metric-head{flex-direction:column;gap:1px;margin-bottom:3px;}
+  .metric-head b{font-size:11px;}
+  .metric-head small{font-size:8px;}
+  .rank-list{max-height:none;overflow:visible;}
+  .rank-panel{overflow:visible;}
+  #scatterChart{height:480px;}
+  .chart-top{flex-direction:column;gap:10px;}
+  .legend-inline{justify-content:flex-start;max-width:none;}
+  .detail-inner{padding:20px 18px 28px;}
+  .detail-panel h3{font-size:30px;}
+  .detail-two{grid-template-columns:1fr;gap:12px;}
+  .detail-radar{height:220px;}
+  .region-card{min-height:0;}
+  .table-toolbar{align-items:flex-start;flex-direction:column;gap:6px;}
+  .method{padding:52px 0 42px;margin-top:62px;}
+  .weight-legend{grid-template-columns:1fr;}
+  .source-list li{grid-template-columns:22px 1fr;}
+  .source-list span{display:none;}
+  footer{padding-bottom:22px;}
+}
+@media (max-width:420px){
+  .rank-header,.rank-row{grid-template-columns:30px minmax(0,1fr) 80px 68px;gap:6px;}
+  .rank-header{padding:9px 8px;font-size:9px;}
+  .rank-row{padding:11px 8px;}
+  .rank-name{font-size:13px;}
+  .metric-head b{font-size:10.5px;}
+}
+
+/* ===== Platform links ===== */
+.rank-row{font-family:inherit;color:inherit;}
+.rank-row:focus-visible{outline:2px solid var(--orange);outline-offset:-2px;}
+.platform-link{
+  display:inline-flex;
+  align-items:center;
+  justify-content:center;
+  padding:3px 6px;
+  border:1px solid rgba(22,117,110,.38);
+  background:rgba(22,117,110,.06);
+  color:var(--teal);
+  font-family:var(--mono);
+  font-size:9.5px;
+  line-height:1.2;
+  font-weight:500;
+  letter-spacing:.02em;
+  text-decoration:none;
+  white-space:nowrap;
+  transition:background .16s,color .16s,border-color .16s;
+}
+.platform-link:hover{background:var(--teal);border-color:var(--teal);color:#fff;}
+.platform-link:focus-visible{outline:2px solid var(--orange);outline-offset:2px;}
+.detail-site{
+  display:grid;
+  grid-template-columns:auto minmax(0,1fr) auto;
+  align-items:center;
+  gap:10px;
+  margin:14px 0 2px;
+  padding:10px 12px;
+  border:1px solid rgba(255,255,255,.18);
+  background:rgba(255,255,255,.045);
+  color:#f3eee4;
+  text-decoration:none;
+  transition:border-color .16s,background .16s;
+}
+.detail-site:hover{border-color:#ff8a67;background:rgba(255,255,255,.085);}
+.detail-site:focus-visible{outline:2px solid #ff8a67;outline-offset:2px;}
+.detail-site span{font-size:11px;color:rgba(243,238,228,.55);white-space:nowrap;}
+.detail-site b{font-family:var(--mono);font-size:11px;font-weight:500;color:#fff;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;}
+.detail-site em{font-style:normal;font-size:11px;font-weight:600;color:#ffb49d;white-space:nowrap;}
+td.site{white-space:nowrap;}
+.table-site{font-family:var(--mono);font-size:10.5px;color:var(--teal);text-decoration:none;border-bottom:1px solid rgba(22,117,110,.32);padding-bottom:1px;transition:color .16s,border-color .16s;}
+.table-site:hover{color:var(--orange-dark);border-color:var(--orange);}
+.table-site:focus-visible{outline:2px solid var(--orange);outline-offset:2px;}
+.region-link{color:inherit;text-decoration:none;border-bottom:1px dotted rgba(13,27,40,.28);transition:color .16s,border-color .16s;}
+.region-link:hover{color:var(--orange-dark);border-color:var(--orange);}
+.region-link:focus-visible{outline:2px solid var(--orange);outline-offset:2px;}
+
+/* ===== 物流图谱补充样式 ===== */
+.search-input{height:34px;min-width:180px;padding:0 11px;border:1px solid var(--line);background:var(--white);color:var(--ink);font-family:var(--sans);font-size:12px;outline:none;border-radius:0}
+.search-input:focus{border-color:var(--orange)}
+.search-input::placeholder{color:var(--muted-2)}
+.search-group{flex:1 1 100%;min-width:200px}
+.control-deck .search-input{flex:1 1 auto;min-width:0;max-width:560px}
+.rank-en{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:190px;font-weight:400;font-size:10.5px;color:var(--muted-2)}
+.rank-facts{display:block;margin-top:5px;font-size:11px;line-height:1.55;color:var(--muted);font-variant-numeric:tabular-nums}
+.rank-facts b{color:var(--ink);font-weight:600}
+.rank-links{display:flex;flex-wrap:wrap;gap:6px;margin-top:7px}
+.rank-link{display:inline-flex;align-items:center;gap:4px;padding:3px 7px;border:1px solid rgba(223,78,44,.35);background:rgba(223,78,44,.06);color:var(--orange);font-size:10.5px;line-height:1.35;text-decoration:none;white-space:nowrap;transition:background .16s,color .16s,border-color .16s}
+.rank-link:hover{background:var(--orange);border-color:var(--orange);color:#fff}
+.rank-link.ghost{border-color:var(--line-strong);background:transparent;color:var(--muted)}
+.rank-link.ghost:hover{border-color:var(--ink);background:rgba(13,27,40,.05);color:var(--ink)}
+.rank-link-host{font-family:var(--mono);font-size:9px;opacity:.72}
+.metric-cell.crowd .metric-bar i{background:var(--orange)}
+.metric-cell.crowd.low .metric-bar i{background:var(--teal)}
+.metric-cell .metric-head small{display:block;font-size:8.5px;line-height:1.35;color:var(--muted-2)}
+.detail-tags{display:flex;flex-wrap:wrap;gap:6px;margin:12px 0 0}
+.detail-tag{font-size:10px;line-height:1.25;padding:5px 7px;border:1px solid rgba(255,255,255,.2);color:rgba(243,238,228,.7);background:rgba(255,255,255,.04)}
+.detail-tag.hot{border-color:rgba(255,164,137,.5);color:#ffb49d}
+.detail-radar{height:224px}
+.detail-links{display:flex;flex-wrap:wrap;gap:8px;margin:12px 0 2px}
+.ext-link{display:inline-flex;align-items:center;gap:6px;padding:7px 10px;border:1px solid rgba(255,164,137,.45);color:#ffb49d;text-decoration:none;font-size:11px;line-height:1.35;transition:background .16s,border-color .16s}
+.ext-link:hover{background:rgba(223,78,44,.18);border-color:#ffb49d}
+.ext-link.ghost{border-color:rgba(255,255,255,.22);color:rgba(243,238,228,.78)}
+.ext-link.ghost:hover{border-color:rgba(255,255,255,.55);background:rgba(255,255,255,.06)}
+.detail-stats .detail-stat b{font-size:16px;line-height:1.25;word-break:break-word}
+.detail-kv{margin:0}
+.detail-kv dt{font-size:10.5px;letter-spacing:.04em;color:rgba(243,238,228,.46)}
+.detail-kv dd{margin:0;font-size:12px;line-height:1.65;color:rgba(243,238,228,.86)}
+.bill-summary{font-size:12px;line-height:1.75;color:rgba(243,238,228,.82);margin:0}
+.bill-rows{display:grid;gap:8px;margin-top:10px}
+.bill-row{display:grid;grid-template-columns:74px 1fr;gap:8px;font-size:11px;line-height:1.6}
+.bill-row span{color:rgba(243,238,228,.45)}
+.bill-row b{font-weight:500;color:rgba(243,238,228,.88)}
+.fee-tags{display:flex;flex-wrap:wrap;gap:6px;margin-top:10px}
+.fee-tag{font-size:10px;line-height:1.35;padding:4px 6px;background:rgba(240,199,120,.12);border:1px solid rgba(240,199,120,.25);color:#f0c778}
+.detail-note{margin:6px 0 0;font-size:11px;line-height:1.7;color:rgba(243,238,228,.48)}
+.split-grid{display:grid;grid-template-columns:1fr 1fr;gap:18px;margin-top:18px}
+.bar-card{background:var(--white);border:1px solid var(--line);padding:24px 26px;min-width:0}
+.bar-card-head h3{margin:0;font-family:var(--display);font-size:20px;color:var(--ink)}
+.bar-card-head p{margin:6px 0 0;font-size:12px;line-height:1.7;color:var(--muted)}
+.bar-list{display:flex;flex-direction:column;gap:12px;margin-top:20px}
+.bar-row{display:grid;grid-template-columns:minmax(98px,148px) 1fr auto;gap:12px;align-items:center}
+.bar-row.comp{cursor:pointer;padding:0;border:0;background:transparent;text-align:left;width:100%;font-family:inherit}
+.bar-row.comp:hover .bar-name{color:var(--orange)}
+.bar-name{font-size:12.5px;font-weight:600;color:var(--ink);line-height:1.35;min-width:0;overflow-wrap:anywhere}
+.bar-track{height:9px;background:rgba(13,27,40,.09);overflow:hidden;position:relative}
+.bar-track i{display:block;height:100%;background:var(--orange);transition:width .35s ease}
+.bar-row.comp.selected .bar-track i{background:var(--ink)}
+.bar-value{font-size:11.5px;color:var(--muted);white-space:nowrap;text-align:right;font-variant-numeric:tabular-nums}
+.bar-value b{color:var(--ink);font-size:12.5px}
+.matrix-grid > .chart-card{display:flex;flex-direction:column}
+.matrix-grid > .chart-card #scatterChart{flex:1 1 auto;height:auto;min-height:610px}
+.profit-card{padding-bottom:14px}
+#profitChart{width:100%;height:480px;margin-top:8px}
+.region-grid.category-grid{grid-template-columns:repeat(4,minmax(0,1fr))}
+.group-card{cursor:pointer;transition:border-color .16s,transform .16s}
+.group-card:hover{border-color:var(--orange);transform:translateY(-2px)}
+.group-card.active{border-color:var(--orange);box-shadow:inset 0 3px 0 var(--orange)}
+.group-head{display:flex;justify-content:space-between;align-items:flex-start;gap:10px;margin-bottom:8px}
+.group-head h3{margin:0;font-family:var(--display);font-size:19px;line-height:1.3}
+.group-no{font-family:var(--mono);font-size:10px;color:var(--muted-2);letter-spacing:.08em;white-space:nowrap}
+.group-card .region-note{min-height:66px;margin:6px 0 12px}
+.cat-stats{display:grid;grid-template-columns:repeat(3,1fr);gap:1px;background:var(--line);border:1px solid var(--line);margin-bottom:14px}
+.cat-stat{background:var(--white);padding:8px 7px}
+.cat-stat span{display:block;font-size:9.5px;color:var(--muted-2);line-height:1.4}
+.cat-stat b{display:block;margin-top:2px;font-family:var(--display);font-size:17px;line-height:1.1;color:var(--ink);font-variant-numeric:tabular-nums}
+.cat-stat:nth-child(1) b{color:var(--orange)}
+.category-list{display:grid;gap:7px;margin-bottom:14px}
+.cat-item{display:grid;grid-template-columns:18px minmax(0,1fr) auto auto auto;gap:6px;align-items:center;font-size:12px}
+.cat-item i{font-family:var(--mono);font-style:normal;font-size:10px;color:var(--muted-2)}
+.cat-item b{font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.cat-item > span:last-child{font-family:var(--mono);font-size:11px;color:var(--muted)}
+.cat-link{font-size:10px;line-height:1.35;color:var(--orange);text-decoration:none;border-bottom:1px solid rgba(223,78,44,.35);white-space:nowrap}
+.cat-link:hover{color:var(--ink);border-bottom-color:var(--ink)}
+.cat-link.ghost{color:var(--muted);border-bottom-color:var(--line-strong)}
+.cat-link.ghost:hover{color:var(--ink);border-bottom-color:var(--ink)}
+.cat-link-none{font-size:10px;color:var(--muted-2);white-space:nowrap}
+.category-filter{margin-top:auto;border:1px solid var(--line-strong);background:transparent;color:var(--ink);padding:8px 10px;font-size:11.5px;cursor:pointer;font-family:var(--sans)}
+.category-filter:hover{border-color:var(--orange);color:var(--orange)}
+
+/* 计费模拟器 */
+.sim-grid{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);gap:18px;align-items:stretch}
+.sim-panel{background:var(--paper-2);border:1px solid var(--line);padding:24px 26px;min-width:0}
+.sim-panel.dark{background:var(--ink);color:var(--paper);border-color:rgba(255,255,255,.12);box-shadow:var(--shadow)}
+.sim-panel h3{margin:0 0 6px;font-family:var(--display);font-size:20px;line-height:1.3}
+.sim-panel .sim-sub{margin:0 0 18px;font-size:12px;line-height:1.7;color:var(--muted)}
+.sim-panel.dark .sim-sub{color:rgba(243,238,228,.5)}
+.sim-tabs{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:16px}
+.sim-tab{border:1px solid var(--line);background:var(--white);padding:7px 11px;font-size:11.5px;cursor:pointer}
+.sim-tab.active{background:var(--ink);color:var(--paper);border-color:var(--ink)}
+.sim-fields{display:grid;grid-template-columns:1fr 1fr 1fr 1fr;gap:10px}
+.sim-field label{display:block;font-size:10.5px;color:var(--muted);margin-bottom:4px}
+.sim-field input,.sim-field select{width:100%;height:36px;border:1px solid var(--line);background:var(--white);padding:0 9px;font-size:12px;color:var(--ink);border-radius:0;outline:none}
+.sim-field input:focus,.sim-field select:focus{border-color:var(--orange)}
+.sim-fields-2{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:12px}
+.sim-note{margin-top:12px;font-size:11px;line-height:1.7;color:var(--muted)}
+.sim-result-head{display:flex;justify-content:space-between;gap:12px;align-items:flex-start;flex-wrap:wrap}
+.sim-links-wrap{display:flex;flex-direction:column;align-items:flex-end;gap:8px}
+.sim-links{display:flex;flex-wrap:wrap;gap:6px;justify-content:flex-end}
+.sim-link{font-size:10.5px;line-height:1.35;color:#ffb49d;text-decoration:none;border:1px solid rgba(255,164,137,.45);padding:4px 7px;white-space:nowrap;transition:background .16s,border-color .16s}
+.sim-link:hover{background:rgba(223,78,44,.18);border-color:#ffb49d}
+.sim-link.ghost{color:rgba(243,238,228,.78);border-color:rgba(255,255,255,.22)}
+.sim-link.ghost:hover{border-color:rgba(255,255,255,.55);background:rgba(255,255,255,.06)}
+.sim-big{font-family:var(--display);font-size:42px;line-height:1.05;color:#ffb49d;font-weight:700;font-variant-numeric:tabular-nums}
+.sim-big small{font-family:var(--sans);font-size:12px;font-weight:400;color:rgba(243,238,228,.5);margin-left:8px}
+.sim-steps{display:grid;gap:0;margin-top:18px;border-top:1px solid rgba(255,255,255,.14)}
+.sim-step{display:grid;grid-template-columns:24px 1fr auto;gap:10px;padding:10px 0;border-bottom:1px solid rgba(255,255,255,.1);font-size:12px;align-items:baseline}
+.sim-step i{font-family:var(--mono);font-size:10px;font-style:normal;color:rgba(243,238,228,.38)}
+.sim-step span{color:rgba(243,238,228,.7);line-height:1.6}
+.sim-step b{font-family:var(--mono);color:#fff;font-weight:600;font-variant-numeric:tabular-nums;white-space:nowrap}
+.sim-empty{padding:44px 0;text-align:center;color:rgba(243,238,228,.45);font-size:12px;line-height:1.8}
+.sim-disclaimer{margin-top:14px;padding-top:10px;border-top:1px solid rgba(255,255,255,.14);font-size:10.5px;line-height:1.7;color:rgba(243,238,228,.42)}
+.case-tabs{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:16px}
+.case-tab{border:1px solid var(--line);background:var(--white);padding:7px 11px;font-size:11.5px;cursor:pointer}
+.case-tab.active{background:var(--ink);color:var(--paper);border-color:var(--ink)}
+.rate-row{display:grid;grid-template-columns:minmax(110px,170px) 1fr 90px;gap:10px;align-items:center;font-size:12px;cursor:pointer}
+.rate-row.selected .bar-name{color:var(--orange)}
+.rate-row.selected .rate-track i{background:var(--ink)}
+.rate-row:focus-visible{outline:2px solid var(--orange);outline-offset:3px}
+button.aside-item{background:transparent;border:0;border-bottom:1px solid rgba(255,255,255,.08);width:100%;text-align:left;cursor:pointer;font-family:inherit;padding:0 0 6px}
+button.aside-item:hover b,button.aside-item:hover em{color:#ffb49d}
+#convChart{width:100%;height:440px;margin-top:14px}
+.rate-row .rate-track{height:14px;background:rgba(13,27,40,.08);position:relative;overflow:hidden}
+.rate-row .rate-track i{position:absolute;top:0;bottom:0;background:var(--orange);opacity:.85}
+.rate-row .rate-val{text-align:right;font-family:var(--mono);font-size:11px;color:var(--muted);white-space:nowrap}
+.billing-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;margin-top:18px}
+.billing-card{background:var(--paper-2);border:1px solid var(--line);padding:18px 18px 16px}
+.billing-card .bk{font-family:var(--mono);font-size:9.5px;letter-spacing:.08em;color:var(--orange);margin-bottom:6px}
+.billing-card h4{margin:0 0 6px;font-family:var(--display);font-size:17px;color:var(--ink)}
+.billing-card p{margin:0;font-size:11.5px;line-height:1.75;color:var(--muted)}
+.billing-card .trap{display:block;margin-top:8px;padding-top:7px;border-top:1px dashed var(--line);font-size:11px;color:var(--ink-2)}
+.table-scroll table{min-width:1860px}
+.table-scroll table th{white-space:nowrap}
+.table-scroll table td{vertical-align:top}
+.table-scroll table td.name{font-weight:600;min-width:118px}
+.table-scroll table td.note{white-space:normal;min-width:180px;max-width:240px;line-height:1.55}
+.table-scroll table td.num{white-space:nowrap;font-variant-numeric:tabular-nums}
+.table-scroll table td .td-muted{display:inline-block;margin-top:2px;color:var(--muted);font-size:10.5px;line-height:1.5}
+.table-scroll table tr{cursor:pointer}
+.table-scroll table tr.selected td{background:rgba(223,78,44,.07)}
+.table-scroll table td a{color:var(--ink);text-decoration:underline;text-underline-offset:2px;font-size:11px}
+.table-scroll table td a:hover{color:var(--orange)}
+.legend-dot{width:7px;height:7px;display:inline-block}
+.legend-item{font-size:10.5px;color:var(--muted);white-space:nowrap}
+.formula small{display:block;font-size:10px;line-height:1.7;color:rgba(243,238,228,.5);margin-top:6px}
+.weight-legend li b{font-variant-numeric:tabular-nums}
+.hero-board .board-row strong{white-space:nowrap}
+.hero-board .board-row strong#kpiRec{white-space:normal;overflow-wrap:anywhere;font-size:clamp(17px,1.9vw,23px);line-height:1.25}
+.calc-preview{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px}
+.calc-preview span{border:1px solid var(--line);padding:5px 8px;font-size:10.5px;color:var(--muted);background:rgba(255,255,255,.35)}
+@media(max-width:1180px){
+  .region-grid.category-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .rank-header,.rank-row{grid-template-columns:40px minmax(0,1fr) 118px 108px;gap:10px}
+  .rank-facts{font-size:10.5px}
+  .sim-fields{grid-template-columns:1fr 1fr}
+  .billing-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+}
+@media(max-width:980px){
+  .split-grid,.sim-grid{grid-template-columns:1fr}
+  #profitChart{height:440px}
+}
+@media(max-width:720px){
+  .hero-board .board-row strong#kpiRec{font-size:19px}
+  .search-group{flex:1 1 100%}
+  .search-input{width:100%;min-width:0;max-width:none}
+  .region-grid.category-grid{grid-template-columns:1fr}
+  .bar-card,.sim-panel{padding:20px 18px}
+  .bar-row,.bar-row.comp{grid-template-columns:minmax(86px,112px) 1fr auto;gap:9px}
+  .rate-row{grid-template-columns:minmax(88px,118px) 1fr 88px;gap:8px}
+  .matrix-grid > .chart-card #scatterChart{min-height:500px}
+  #profitChart{height:420px}
+  .rank-header,.rank-row{grid-template-columns:32px minmax(0,1fr) 88px 76px;gap:8px;padding-left:12px;padding-right:12px}
+  .rank-no{font-size:19px}
+  .rank-facts{display:none}
+  .rank-link-host{display:none}
+  .rank-links{gap:4px;margin-top:6px}
+  .rank-link{padding:3px 6px;font-size:10px}
+  .sim-links-wrap{align-items:flex-start}
+  .sim-links{justify-content:flex-start}
+  .metric-head b{font-size:11px}
+  .billing-grid{grid-template-columns:1fr}
+  .sim-big{font-size:34px}
+  .sim-fields-2{grid-template-columns:1fr 1fr}
+}
+@media(max-width:420px){
+  .rank-header,.rank-row{grid-template-columns:28px minmax(0,1fr) 78px 66px;gap:6px;padding-left:10px;padding-right:10px}
+  .rank-name{font-size:13.5px;gap:5px}
+  .rank-en{max-width:100px}
+  .metric-head small{display:none}
+  .detail-two{grid-template-columns:1fr}
+  .sim-fields{grid-template-columns:1fr 1fr}
+}
+</style>
+<style id="immersion-style">
+/* ===== 整屏吸附 + 半速视差景深（七页共用） ===== */
+.depth-bg {
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  overflow: hidden;
+  pointer-events: none;
+  background-image: repeating-linear-gradient(118deg, rgba(13, 27, 40, .022) 0 1px, transparent 1px 54px);
+}
+html.immersion-off .depth-bg { display: none; }
+.depth-bg__tile {
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: -1200px;
+  height: calc(100vh + 1200px + 1px);
+  background-color: transparent;
+  background-image:
+    radial-gradient(circle at 86% 12%, rgba(223, 78, 44, .13) 0, rgba(223, 78, 44, .05) 6%, transparent 17%),
+    radial-gradient(circle at 8% 58%, rgba(22, 117, 110, .105) 0, rgba(22, 117, 110, .04) 6%, transparent 16%),
+    radial-gradient(circle at 88% 82%, transparent 0 206px, rgba(13, 27, 40, .075) 207px 209px, transparent 210px),
+    radial-gradient(circle at 12% 24%, transparent 0 116px, rgba(181, 133, 42, .12) 117px 119px, transparent 120px);
+  background-size: 100% 1200px, 100% 1200px, 100% 1200px, 100% 1200px;
+  background-repeat: repeat-y;
+  will-change: transform;
+  transform: translate3d(0, 0, 0);
+  contain: layout paint;
+  pointer-events: none;
+}
+html.immersion-off .depth-bg__tile { will-change: auto; }
+
+/* 通用按钮零件（图谱页悬浮按钮 + 学习台顶栏按钮共用） */
+.immersion-dot {
+  width: 7px;
+  height: 7px;
+  display: inline-block;
+  flex: none;
+  background: var(--orange, #df4e2c);
+  transition: background .18s ease;
+}
+.immersion-state { font-variant-numeric: tabular-nums; }
+
+/* 图谱页：左下角悬浮开关（层级低于详情抽屉 90，不遮挡弹层） */
+.immersion-toggle {
+  position: fixed;
+  left: 18px;
+  bottom: 18px;
+  z-index: 60;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0;
+  padding: 8px 12px;
+  border: 1px solid rgba(13, 27, 40, .34);
+  background: var(--ink, #0d1b28);
+  color: var(--paper, #f3eee4);
+  font-family: ui-monospace, "SFMono-Regular", Menlo, Consolas, var(--mono, monospace);
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: .04em;
+  line-height: 1;
+  cursor: pointer;
+  border-radius: 0;
+  box-shadow: 0 10px 26px rgba(10, 25, 38, .22);
+  transition: background .18s ease, color .18s ease, border-color .18s ease;
+  white-space: nowrap;
+  -webkit-tap-highlight-color: transparent;
+  user-select: none;
+}
+.immersion-toggle .immersion-dot { margin-right: 7px; }
+.immersion-toggle .imm-short { display: none; }
+.immersion-toggle:hover {
+  background: var(--orange, #df4e2c);
+  border-color: var(--orange, #df4e2c);
+  color: #fff;
+}
+.immersion-toggle:hover .immersion-dot { background: #fff; }
+.immersion-toggle.is-off {
+  background: var(--paper-2, #fbf8f1);
+  color: var(--ink, #0d1b28);
+  border-color: rgba(13, 27, 40, .34);
+}
+.immersion-toggle.is-off .immersion-dot { background: rgba(13, 27, 40, .28); }
+.immersion-toggle.is-off:hover {
+  background: var(--ink, #0d1b28);
+  color: var(--paper, #f3eee4);
+  border-color: var(--ink, #0d1b28);
+}
+.immersion-toggle.is-off:hover .immersion-dot { background: var(--orange, #df4e2c); }
+
+/* 学习台：顶栏墨色按钮 */
+.immersion-top-btn {
+  display: inline-flex !important;
+  align-items: center;
+  gap: 6px;
+  white-space: nowrap;
+}
+.immersion-top-btn .immersion-dot { width: 6px; height: 6px; margin-right: 0; background: var(--orange, #df4e2c); }
+.immersion-top-btn .imm-long { display: inline; }
+.immersion-top-btn .imm-short { display: none; }
+.immersion-top-btn.is-off { color: rgba(243, 238, 228, .55); border-color: rgba(243, 238, 228, .18); }
+.immersion-top-btn.is-off .immersion-dot { background: rgba(243, 238, 228, .3); }
+.immersion-top-btn:hover .immersion-dot { background: #fff; }
+.immersion-top-btn.is-off:hover { color: #fff; border-color: rgba(223, 78, 44, .72); }
+
+.immersion-toggle:focus-visible,
+.immersion-top-btn:focus-visible {
+  outline: 2px solid var(--orange, #df4e2c);
+  outline-offset: 2px;
+}
+
+@media (max-width: 760px) {
+  .immersion-toggle { left: 10px; bottom: 12px; padding: 7px 10px; font-size: 10.5px; }
+  .immersion-top-btn .imm-long { display: none; }
+  .immersion-top-btn .imm-short { display: inline; }
+}
+</style>
+</head>
+<body>
+
+<header class="masthead">
+  <div class="shell">
+    <div class="mast-top">
+      <div class="brandmark"><i></i>LOGISTICS / ATLAS 2026</div>
+      <nav class="mast-nav" aria-label="页内导航">
+        <a href="#overview">研究结论</a>
+        <a href="#ranking">平台榜单</a>
+        <a href="#simulator">计费模拟器</a>
+        <a href="#matrix">时效与费用</a>
+        <a href="#billing">计费规则</a>
+        <a href="#groups">分组格局</a>
+        <a href="#table">完整数据</a>
+        <a href="#method">方法与来源</a>
+      </nav>
+      <div class="cutoff">核对截止 2026.12.24</div>
+    </div>
+    <div class="hero">
+      <div>
+        <p class="eyebrow">Global e-commerce logistics research / seller shipping view</p>
+        <h1>全球电商物流<br><em>图谱</em> 2026</h1>
+        <p class="dek">有产品、没货源压力，下一步是把货稳稳发出去。本页以内地 32 个平台为主，同时覆盖跨境物流、海外仓、平台官方履约、国际快递与海外打单平台，把时效、便捷度、计费规则与参考价格放进同一张坐标系。</p>
+        <div class="hero-meta">
+          <span>64 个物流平台</span>
+          <span>8 个分组</span>
+          <span>32 个内地平台</span>
+          <span>6 维推荐模型</span>
+          <span>6 套发货场景</span>
+          <span>计费模拟器</span>
+        </div>
+      </div>
+      <aside class="hero-board" aria-label="关键数据">
+        <div class="board-head">DATA SNAPSHOT / 2026</div>
+        <div class="board-row"><span>平台样本</span><strong id="kpiCount">64<small>个</small></strong></div>
+        <div class="board-row"><span>内地平台</span><strong>32<small>个</small></strong></div>
+        <div class="board-row"><span>当前推荐第一</span><strong id="kpiRec">—</strong></div>
+        <div class="board-row"><span>计费口径</span><strong>参考<small>非报价</small></strong></div>
+      </aside>
+    </div>
+  </div>
+</header>
+
+<main>
+  <div class="shell">
+
+    <!-- ===== 01 研究结论 ===== -->
+    <section id="overview">
+      <div class="section-head">
+        <div class="section-title-wrap">
+          <span class="section-no">01 / INSIGHT</span>
+          <h2>三个先算清的结论</h2>
+        </div>
+        <p class="section-desc">物流不是选一个最便宜的快递就结束。产品重量、体积、发货区域和售后要求，决定你该用快递、快运、同城货运还是海外仓。</p>
+      </div>
+      <div class="insight-grid">
+        <article class="insight">
+          <span class="insight-no">01 / 当前推荐</span>
+          <h3 id="insRecTitle">当前视角下的推荐第一</h3>
+          <p id="insRecText">正在读取数据。</p>
+          <div class="insight-stat"><b id="insRecStat">—</b><span id="insRecNote">综合推荐度 / 100</span></div>
+        </article>
+        <article class="insight">
+          <span class="insight-no">02 / 价格与透明</span>
+          <h3>散单价看首重，月结价看单量与抛比</h3>
+          <p>通达系与极兔的跨省散单首重集中在 7–12 元，顺丰、京东在 12–23 元；但月结价、体积重抛比和偏远附加费才是长期成本的分水岭。轻抛货按体积重计费后，实付可能比按实重预估高出一倍。</p>
+          <div class="insight-stat"><b>1:5000–1:12000</b><span>常见体积重抛比<br>计费重量取实重与抛重较大者</span></div>
+        </article>
+        <article class="insight">
+          <span class="insight-no">03 / 跨境与海外</span>
+          <h3>跨境小包看每公斤，海外仓看分项总账</h3>
+          <p>跨境专线 1kg 到美国参考约 45–95 元；国际商业快递 1kg 约 150–280 元，另加燃油、偏远和住宅附加费。海外仓与 FBA 不是单一运费，而是仓储费、操作费、尾程费和退货费的总和，低单量很难摊薄。</p>
+          <div class="insight-stat"><b>3 个漏斗</b><span>头程 / 仓储操作 / 尾程<br>海外仓成本要按 SKU 拆开算</span></div>
+        </article>
+      </div>
+    </section>
+
+    <!-- ===== 02 平台榜单 ===== -->
+    <section id="ranking">
+      <div class="section-head">
+        <div class="section-title-wrap">
+          <span class="section-no">02 / RANKING</span>
+          <h2>六维物流平台榜单</h2>
+        </div>
+        <p class="section-desc">推荐度面向有自有产品、需要发货的卖家，不等于平台官方评级。六个维度均可调：价格友好度、运输速度、便捷度、覆盖能力、计费透明度、履约稳定度。切换发货场景会同时切换权重与范围。</p>
+      </div>
+
+      <div class="weight-studio" aria-label="推荐权重调整">
+        <div class="studio-label">
+          <div class="k">WEIGHT MODEL / SHIPPING FIT</div>
+          <h3>推荐度由你的发货方式定义</h3>
+          <p>选择发货场景会同时切换权重与平台范围；也可以手动拖动六个滑块。权重合计高于或低于 100 都按占比自动归一化。</p>
+        </div>
+        <div>
+          <div class="preset-row" id="presetRow">
+            <button class="preset active" data-preset="all">综合均衡</button>
+            <button class="preset" data-preset="small">国内小件试水</button>
+            <button class="preset" data-preset="heavy">国内大件重货</button>
+            <button class="preset" data-preset="local">同城即时配送</button>
+            <button class="preset" data-preset="xb">跨境小包试水</button>
+            <button class="preset" data-preset="os">海外仓与平台履约</button>
+          </div>
+          <div class="sliders">
+            <div class="slider-item"><label for="wPrice">价格友好度 <b id="wPriceVal">17%</b></label><input id="wPrice" data-weight="price" type="range" min="0" max="50" step="1" value="17"></div>
+            <div class="slider-item"><label for="wSpeed">运输速度 <b id="wSpeedVal">17%</b></label><input id="wSpeed" data-weight="speed" type="range" min="0" max="50" step="1" value="17"></div>
+            <div class="slider-item"><label for="wConv">便捷度 <b id="wConvVal">17%</b></label><input id="wConv" data-weight="conv" type="range" min="0" max="50" step="1" value="17"></div>
+            <div class="slider-item"><label for="wCov">覆盖能力 <b id="wCovVal">17%</b></label><input id="wCov" data-weight="cov" type="range" min="0" max="50" step="1" value="17"></div>
+            <div class="slider-item"><label for="wTrans">计费透明度 <b id="wTransVal">16%</b></label><input id="wTrans" data-weight="trans" type="range" min="0" max="50" step="1" value="16"></div>
+            <div class="slider-item"><label for="wStab">履约稳定度 <b id="wStabVal">16%</b></label><input id="wStab" data-weight="stab" type="range" min="0" max="50" step="1" value="16"></div>
+          </div>
+          <div class="studio-foot">
+            <span id="weightSum">当前权重合计 100%，按占比归一化计算</span>
+            <button id="resetWeights" type="button">恢复默认权重</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="rule-note">
+        <span>口径</span>
+        <div><strong>价格是公开参考区间，不是实时报价。</strong> 国内价格为跨省散单或公开价目整理，跨境为 1kg 普货到美国的参考区间；月结、货代底价、FBA 按尺寸分档等无法统一比较的只展示规则结构。实际费用以平台实时计费、称重量方和合同价为准。</div>
+      </div>
+
+      <div class="control-deck" aria-label="筛选与排序">
+        <div class="control-group">
+          <span class="control-label">范围</span>
+          <div class="segmented" id="scopeControl">
+            <button class="active" data-scope="all">全部</button>
+            <button data-scope="cn">中国内地</button>
+            <button data-scope="cb">跨境</button>
+            <button data-scope="os">海外本土</button>
+          </div>
+        </div>
+        <div class="control-group">
+          <span class="control-label">分组</span>
+          <div class="select-wrap">
+            <select id="groupSelect" aria-label="按分组筛选"><option value="all">全部分组</option></select>
+          </div>
+        </div>
+        <div class="control-group">
+          <span class="control-label">计费模式</span>
+          <div class="chips" id="modeControl"><button class="chip active" data-mode="all">全部</button></div>
+        </div>
+        <div class="control-group">
+          <span class="control-label">排序</span>
+          <div class="select-wrap">
+            <select id="sortSelect" aria-label="排序方式">
+              <option value="rec">推荐度</option>
+              <option value="speed">运输速度</option>
+              <option value="conv">便捷度</option>
+              <option value="price">价格友好度</option>
+              <option value="cov">覆盖能力</option>
+              <option value="trans">计费透明度</option>
+              <option value="case">1kg 参考价中值</option>
+            </select>
+          </div>
+          <button class="reset-btn" id="resetFilters" type="button">重置筛选</button>
+        </div>
+        <div class="control-group search-group">
+          <span class="control-label">搜索</span>
+          <input id="searchInput" class="search-input" type="search" placeholder="平台名称、分组或计费模式" autocomplete="off" aria-label="搜索平台">
+        </div>
+      </div>
+
+      <div class="rank-layout">
+        <div class="rank-panel">
+          <div class="rank-header">
+            <span>名次</span>
+            <span>平台 / 分组 / 计费</span>
+            <span>推荐度</span>
+            <span>速度 / 便捷</span>
+          </div>
+          <div class="rank-list" id="rankList"></div>
+        </div>
+        <aside class="detail-panel" id="detailPanel" aria-live="polite">
+          <div class="detail-inner" id="detailInner"></div>
+        </aside>
+      </div>
+    </section>
+
+    <!-- ===== 03 计费模拟器 ===== -->
+    <section id="simulator">
+      <div class="section-head">
+        <div class="section-title-wrap">
+          <span class="section-no">03 / CALCULATOR</span>
+          <h2>计费模拟器：先算抛重，再算钱</h2>
+        </div>
+        <p class="section-desc">选一个平台，输入实重和纸箱长宽高，按公开规则计算体积重、计费重量和参考费用区间。国内场景按广州到杭州跨省散单口径，跨境场景按广州到美国 1kg 普货口径；询价制与仓储履约平台会明确提示不参与重量估算。</p>
+      </div>
+      <div class="sim-grid">
+        <div class="sim-panel">
+          <h3>输入货物信息</h3>
+          <p class="sim-sub">重量单位 kg，尺寸单位 cm。计费重量取实重与体积重的较大值；抛比由平台规则决定，常见为 5000、6000、8000、12000。</p>
+          <div class="sim-tabs" id="simTabs">
+            <button class="sim-tab active" data-scenario="dom">国内跨省标准件</button>
+            <button class="sim-tab" data-scenario="xb">跨境小件到美国</button>
+          </div>
+          <div class="sim-field">
+            <label for="simPlatform">选择平台（只列出可按重量估算的平台）</label>
+            <select id="simPlatform"></select>
+          </div>
+          <div class="sim-fields" style="margin-top:12px">
+            <div class="sim-field"><label for="simWeight">实际重量 kg</label><input id="simWeight" type="number" min="0.1" max="300" step="0.1" value="1"></div>
+            <div class="sim-field"><label for="simL">长 cm</label><input id="simL" type="number" min="1" max="300" step="1" value="30"></div>
+            <div class="sim-field"><label for="simW">宽 cm</label><input id="simW" type="number" min="1" max="300" step="1" value="20"></div>
+            <div class="sim-field"><label for="simH">高 cm</label><input id="simH" type="number" min="1" max="300" step="1" value="10"></div>
+          </div>
+          <div class="sim-note" id="simRuleHint">当前平台计费规则会显示在这里。</div>
+          <div class="calc-preview"><span id="simVolume">体积重 —</span><span id="simCharge">计费重量 —</span><span id="simRoute">测试路线：广州 → 杭州</span></div>
+        </div>
+        <div class="sim-panel dark">
+          <div class="sim-result-head">
+            <div>
+              <p class="sim-sub" style="margin-bottom:6px">ESTIMATED REFERENCE FEE / 参考费用</p>
+              <div class="sim-big" id="simFee">—<small>元</small></div>
+            </div>
+            <div class="sim-links-wrap">
+              <div class="detail-tags" style="margin:0"><span class="detail-tag hot" id="simPlatformTag">—</span><span class="detail-tag" id="simScenarioTag">国内跨省</span></div>
+              <div class="sim-links" id="simLinks"></div>
+            </div>
+          </div>
+          <div class="sim-steps" id="simSteps"></div>
+          <div class="sim-disclaimer">参考估算只用于比较计费规则，不是平台报价。实际费用还会受目的分区、偏远地址、住宅/上楼、燃油、旺季、保价、退件、包装和月结合同影响，以平台实时查询或客户经理报价为准。</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===== 04 时效与费用 ===== -->
+    <section id="matrix">
+      <div class="section-head">
+        <div class="section-title-wrap">
+          <span class="section-no">04 / MATRIX</span>
+          <h2>速度、价格与费用对比</h2>
+        </div>
+        <p class="section-desc">散点横轴为运输速度评分，纵轴为价格友好度评分，气泡大小代表覆盖能力，颜色代表分组。下方给出 1kg 参考费用区间与便捷度、计费透明度对比；参考价只纳入有公开计价结构的平台。</p>
+      </div>
+      <div class="matrix-grid" id="matrixGrid">
+        <div class="chart-card">
+          <div class="chart-top">
+            <div>
+              <h3>越快越贵，但并非所有平台都按同一逻辑收费</h3>
+              <p>点击气泡查看平台档案；当前展示 <b id="scatterCount">64</b> 个平台。右上角是高速度、高价格友好度的稀缺组合，多数同城急送落在右下，通达系与专线落在左上。</p>
+            </div>
+            <div class="legend-inline" id="groupLegend"></div>
+          </div>
+          <div id="scatterChart" role="img" aria-label="物流平台速度与价格友好度散点图"></div>
+        </div>
+        <aside class="matrix-aside">
+          <div class="k">READING THE MATRIX</div>
+          <h3>先确定件型，再谈快和便宜</h3>
+          <p>小件看首重与续重，大件看阶梯公斤价和上楼费，跨境看每公斤与挂号费，海外仓看仓租、操作费和尾程。没有一种平台在所有件型上都最优。</p>
+          <div class="selected-mini" id="selectedMini"></div>
+          <p class="aside-list-title">CURRENT TOP 5 / RECOMMENDATION</p>
+          <div class="aside-list" id="asideRec"></div>
+          <p class="aside-list-title">CURRENT TOP 5 / PRICE FRIENDLY</p>
+          <div class="aside-list" id="asidePrice"></div>
+          <div class="aside-foot">象限线与排序随筛选与权重实时变化。气泡大小按覆盖能力评分映射，仅用于相对比较；价格为公开参考区间，不代表实时报价。</div>
+        </aside>
+      </div>
+      <div class="split-grid">
+        <div class="bar-card">
+          <div class="bar-card-head">
+            <h3>1kg 参考费用对比</h3>
+            <p id="caseNote">按当前筛选纳入有公开首重或每公斤参考价的平台；条形为区间，中值为区间中点。</p>
+          </div>
+          <div class="case-tabs" id="caseTabs">
+            <button class="case-tab active" data-case="dom">中国内地跨省 1kg</button>
+            <button class="case-tab" data-case="xb">跨境到美国 1kg</button>
+          </div>
+          <div class="bar-list" id="caseBars"></div>
+        </div>
+        <div class="chart-card">
+          <div class="chart-top">
+            <div>
+              <h3>便捷度与计费透明度</h3>
+              <p>展示当前筛选下推荐度前 12 的平台；横条为便捷度评分，菱形为计费透明度评分（满分 5）。</p>
+            </div>
+          </div>
+          <div id="convChart" role="img" aria-label="物流平台便捷度与计费透明度对比图"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===== 05 计费规则 ===== -->
+    <section id="billing">
+      <div class="section-head">
+        <div class="section-title-wrap">
+          <span class="section-no">05 / BILLING</span>
+          <h2>六类计费模式与常见加价项</h2>
+        </div>
+        <p class="section-desc">先弄明白平台按什么单位收钱，再看单价。以下规则为常见结构整理，具体数值以各平台官网计费页和合同为准。</p>
+      </div>
+      <div class="billing-grid">
+        <article class="billing-card"><div class="bk">01 / FIRST + CONTINUED</div><h4>首重续重</h4><p>1kg 以内收首重价，超出部分按 0.5kg 或 1kg 步长收续重价；不足一个步长通常向上进位。快递与部分专线最常见。</p><span class="trap">常见坑：续重按 0.5kg 还是 1kg 进位，差一个步长就是几元。</span></article>
+        <article class="billing-card"><div class="bk">02 / VOLUMETRIC WEIGHT</div><h4>体积重（抛重）</h4><p>体积重等于长乘宽乘高除以抛比，计费重量取实重与体积重较大者。常见抛比 5000、6000、8000、12000，轻抛货会按体积重收费。</p><span class="trap">常见坑：纸箱留空、气泡膜过多，实重 2kg 可能按 6kg 计费。</span></article>
+        <article class="billing-card"><div class="bk">03 / WEIGHT TIERS</div><h4>阶梯报价</h4><p>快运与跨境专线按重量段递减单价，如 10–60kg、60–300kg 或 0.5、1、5、10kg 段，越重每公斤单价越低。</p><span class="trap">常见坑：跨段重量的报价非线性，加 1kg 可能反而更便宜。</span></article>
+        <article class="billing-card"><div class="bk">04 / DISTANCE + WEIGHT</div><h4>里程计价</h4><p>同城急送与同城货运按起步里程、超公里数、超重和时段溢价计价，夜间、恶劣天气、预约和等候会加价。</p><span class="trap">常见坑：高速费、停车费、搬运上楼费通常不含在起步价内。</span></article>
+        <article class="billing-card"><div class="bk">05 / MONTHLY + PER ORDER</div><h4>月费 + 操作费</h4><p>仓配与海外仓按月收仓租或库位费，再按订单收入库、拣货、打包、贴标和退件费；低单量时固定仓储成本难摊薄。</p><span class="trap">常见坑：最低消费、超期仓储费、旺季加价和退货处理费。</span></article>
+        <article class="billing-card"><div class="bk">06 / PER UNIT + STORAGE</div><h4>仓储 + 履约费</h4><p>FBA、WFS 等平台官方履约按件收配送费，按体积和季节收月度仓储费，另有入库配置、移除和退货处理费。</p><span class="trap">常见坑：按尺寸分档，纸箱超 1 厘米就可能跳档，费用明显上涨。</span></article>
+      </div>
+      <div class="rule-note" style="margin-top:18px">
+        <span>附加费清单</span>
+        <div>常见加价项包括：偏远地区派送、住宅地址、燃油附加（国际快递按月浮动）、旺季或需求附加、超长超重、上楼、保价、签回单、退件、仓储超期、入库配置和特殊品类处理。询价时逐项确认是否含税、是否含目的港费用，比只对比单价更重要。</div>
+      </div>
+    </section>
+
+    <!-- ===== 06 分组格局 ===== -->
+    <section id="groups">
+      <div class="section-head">
+        <div class="section-title-wrap">
+          <span class="section-no">06 / GROUPS</span>
+          <h2>八组物流平台格局</h2>
+        </div>
+        <p class="section-desc">每组展示平台数、当前筛选下的平均推荐度、平均速度、平均便捷度，以及推荐前三名。点击卡片可筛选该分组。</p>
+      </div>
+      <div class="region-grid category-grid" id="groupGrid"></div>
+      <div class="rule-note" style="margin-top:18px">
+        <span>说明</span>
+        <div>分组均值按当前权重与筛选实时计算，未纳入筛选的平台不计入。按可独立开户、下单、查价或对接 API 的承运商、聚合寄件、货运、仓配、跨境货代与海外打单服务收录；同一集团的不同产品线按独立服务分列，便于比较具体计费入口。</div>
+      </div>
+    </section>
+
+    <!-- ===== 07 完整数据表 ===== -->
+    <section id="table">
+      <div class="section-head">
+        <div class="section-title-wrap">
+          <span class="section-no">07 / DATA</span>
+          <h2>完整数据表</h2>
+        </div>
+        <p class="section-desc">表格跟随当前筛选、排序与权重变化。点击任意行可选中平台；官网与计费页链接可直接点击；右侧列为速度、覆盖与稳定度评分。</p>
+      </div>
+      <div class="table-shell">
+        <div class="table-toolbar">
+          <p>当前显示 <b id="tableCount">64</b> 个平台；排序：<b id="tableSortLabel">推荐度</b>；权重：<b id="tablePresetLabel">综合均衡</b>；范围：<b id="tableScopeLabel">全部</b></p>
+          <p>左右滑动查看全部 17 列；价格为公开参考区间，计费规则核对至 2026-12-24，非官方实时报价</p>
+        </div>
+        <div class="table-scroll">
+          <table>
+            <thead>
+              <tr>
+                <th>排名</th><th>平台</th><th>分组</th><th>范围</th><th>推荐度</th><th>计费模式</th><th>参考价格</th><th>计费重量 / 抛比</th><th>参考时效</th><th>速度</th><th>便捷度</th><th>价格友好</th><th>覆盖</th><th>透明</th><th>稳定</th><th>官网</th><th>计费页</th>
+              </tr>
+            </thead>
+            <tbody id="tableBody"></tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+  </div>
+
+  <!-- ===== 08 方法与来源 ===== -->
+  <section class="method" id="method">
+    <div class="shell">
+      <div class="section-head">
+        <div class="section-title-wrap">
+          <span class="section-no">08 / METHOD</span>
+          <h2>方法与来源</h2>
+        </div>
+        <p class="section-desc">平台官网、计费页与公开价目是价格和规则的依据；六个评分维度是可调权重的编辑模型，不冒充官方评级。所有平台附官网与计费或服务页链接，合计来源以页面来源列表为准。</p>
+      </div>
+      <div class="method-grid">
+        <div>
+          <h3>推荐度怎么算</h3>
+          <p>推荐度面向有自有产品、需要把货发出去的卖家，由六个 1 至 5 分的维度加权得到 0 至 100 分。每个平台在各自适用场景内评分；切换发货场景会同时切换权重与范围。</p>
+          <div class="formula">Recommendation = Σ [ w<sub>i</sub> × ( s<sub>i</sub> / 5 ) ] / Σ w<sub>i</sub> × 100<br><b>s<sub>i</sub></b> = 价格友好度、运输速度、便捷度、覆盖能力、计费透明度、履约稳定度（1–5）<br><b>w<sub>i</sub></b> = 页面滑块权重，默认 17 / 17 / 17 / 17 / 16 / 16<small>总分 100，权重合计不为 100 时按占比自动归一化。</small></div>
+          <ul class="weight-legend">
+            <li><span>价格友好度</span><b>17</b></li>
+            <li><span>运输速度</span><b>17</b></li>
+            <li><span>便捷度</span><b>17</b></li>
+            <li><span>覆盖能力</span><b>17</b></li>
+            <li><span>计费透明度</span><b>16</b></li>
+            <li><span>履约稳定度</span><b>16</b></li>
+          </ul>
+          <p>价格友好度按公开参考单价、最低消费与附加费复杂度综合；运输速度按参考时效带与产品时效层级；便捷度按下单、揽收、打单、轨迹、API 与售后便利度；覆盖能力按区域、国家、偏远与大件能力；计费透明度按官网价目、计算器和附加费披露程度；履约稳定度按网络规模、时效达成、投诉与旺季承运能力。</p>
+
+          <h3 style="margin-top:28px">计费口径与测试件</h3>
+          <p>国内参考价采用广州到杭州、1kg、跨省散单或标准快递口径，数据来自平台官网计费规则页、运费查询页或公开报道，取区间；跨境参考价采用广州到美国、1kg 普货口径，数据来自平台官网、公开价目或渠道说明；海外本土平台只展示本地计价规则，不与国内价格直接对比。</p>
+          <div class="formula">计费重量 = max（实际重量，长 × 宽 × 高 ÷ 抛比）<br>国内参考费 ≈ 首重价 + ⌈（计费重量 − 首重）÷ 续重步长⌉ × 续重价<br>跨境参考费 ≈ 计费重量 × 每公斤价（不足最低计费重按最低计费重）</div>
+          <p>模拟器只对配置了首重续重或每公斤参考区间的平台给出估算；快运、同城货运、海外仓、FBA 与 WFS、国际货代、打单软件等按询价或按件、仓储计费，不参与重量估算。费用为区间，展示低值到高值，不代表任何平台正式报价。</p>
+
+          <h3 style="margin-top:28px">数据等级与局限</h3>
+          <p>A 级：平台官网直接公开完整价目与计费规则，如德邦、DHL、Walmart WFS；B 级：官网公开产品规则或参考价，但具体价格需按线路或账号查询，如顺丰、京东、4PX、菜鸟国际；C 级：官网仅给计算器或需询价，参考价来自公开报道与编辑整理，如快运、同城货运、海外仓与货代。所有计费规则核对日期为 2026-12-24，平台随时可能调整价格和附加费，实际以官方最新页面与合同为准。</p>
+          <div class="boundary"><b>覆盖边界：</b>本页聚焦卖家可直接开户、下单、查价或对接 API 的物流与履约平台，以内地 32 个平台为主，另收录跨境及国际网络 19 个、海外本土 13 个。不穷举区域小承运商、专线黄牛和个人货代；同一集团的不同产品线按独立服务分列。具体选型请结合产品件型、发货量、目的区域、退货率和资金条件实测。</div>
+        </div>
+        <div>
+          <h3>主要来源</h3>
+          <ul class="source-list" id="sourceList"></ul>
+          <div class="boundary" style="border-left-color:var(--teal);background:rgba(22,117,110,.12)"><b>阅读提醒：</b>推荐度、价格友好度、便捷度、透明度与稳定度均为可调权重的编辑模型，不是平台官方评级或投资建议；价格为公开参考区间，不是实时报价。发货前请用平台官方运费查询、客户经理报价和小批量实测试单核对。</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <footer>
+    <div class="shell footer-inner">
+      <span>全球电商物流图谱 2026 / 64 个国内外物流平台</span>
+      <span>核对截止 2026-12-24 / 8 个分组 / 32 个内地平台 / 参考价格非报价</span>
+    </div>
+  </footer>
+</main>
+
+<div class="drawer-backdrop" id="drawerBackdrop"></div>
+
+<script>
+const GROUPS = [
+  {id:"exp",name:"国内综合快递",en:"DOMESTIC EXPRESS",desc:"门到门小件与电商件，按首重续重、体积重和分区计价，适合绝大多数自有产品发货。"},
+  {id:"frt",name:"国内快运与零担",en:"DOMESTIC FREIGHT",desc:"10kg 以上大件、重货与零担，按重量或体积阶梯、线路报价，常配套上楼与签回单。"},
+  {id:"agg",name:"国内寄件聚合与同城货运",en:"AGGREGATORS & LOCAL",desc:"一键比价、柜机寄件、同城即时配送与同城货运，解决小件试单和本地大件搬运。"},
+  {id:"wh",name:"国内仓配",en:"DOMESTIC FULFILLMENT",desc:"把货提前放进仓库，按库存体积或库容计费，再按单收操作费和快递费。"},
+  {id:"xb",name:"跨境物流与海外仓",en:"CROSS-BORDER & OVERSEAS WAREHOUSE",desc:"从中国发往海外的小包、专线、海外仓一件代发，按克、公斤、体积重和仓储操作分项计费。"},
+  {id:"plat",name:"平台履约与国际货代",en:"PLATFORM FULFILLMENT & FORWARDERS",desc:"平台官方仓配与国际货运代理，计费多为按件、按尺寸分档、仓储费加头程询价。"},
+  {id:"intl",name:"国际快递与区域承运商",en:"GLOBAL CARRIERS",desc:"国际商业快递与海外本地承运商，按计费重、分区、燃油、偏远和住宅附加费计价。"},
+  {id:"soft",name:"海外打单与比价平台",en:"SHIPPING SOFTWARE",desc:"不拥有运力，聚合承运商折扣面单与 API，按月费、订阅费或面单差价盈利。"}
+];
+const GROUP_MAP = Object.fromEntries(GROUPS.map(g=>[g.id,g]));
+const SCOPES = {cn:"中国内地",cb:"跨境及国际网络",os:"海外本土"};
+const MODES = ["首重续重","体积重","阶梯报价","按月计费","按里程计费","仓储履约","询价制"];
+const DIMS = [
+  {key:"price",name:"价格友好度",hint:"参考单价越低、附加费越少，得分越高"},
+  {key:"speed",name:"运输速度",hint:"参考时效越短、时效产品越稳定，得分越高"},
+  {key:"conv",name:"便捷度",hint:"下单、揽收、打单、轨迹、API 与售后便利度"},
+  {key:"cov",name:"覆盖能力",hint:"区域、国家、偏远地区与大件特殊品类覆盖"},
+  {key:"trans",name:"计费透明度",hint:"官网价目、计算器、附加费与计费规则披露程度"},
+  {key:"stab",name:"履约稳定度",hint:"网络规模、时效达成、投诉表现与旺季承运能力"}
+];
+const PRESETS = [
+  {id:"all",name:"综合均衡",scope:"all",w:[17,17,17,17,16,16]},
+  {id:"small",name:"国内小件试水",scope:"cn",w:[30,15,25,10,8,12]},
+  {id:"heavy",name:"国内大件重货",scope:"cn",w:[28,12,14,18,8,20]},
+  {id:"local",name:"同城即时配送",scope:"cn",w:[21,35,25,7,4,8]},
+  {id:"xb",name:"跨境小包试水",scope:"cb",w:[30,15,20,15,10,10]},
+  {id:"os",name:"海外仓与平台履约",scope:"cb",w:[15,15,18,18,9,25]}
+];
+// c: 计费配置。d=首重续重 [type,div,firstLo,firstHi,contLo,contHi,stepKg,firstKg]；k=按公斤 [type,div,kgLo,kgHi,minKg]；q=询价
+const RAW = [
+  {id:"sf",name:"顺丰速运",en:"SF Express",g:"exp",sc:"cn",desc:"时效与服务标杆，散单和月结均可，适合高客单、时效敏感的自有品牌产品。",site:"https://www.sf-express.com/chn/sc",priceSite:"https://www.sf-express.com/chn/sc/product-services",time:"同城/省内次日达，跨省 1–2 天，偏远 2–4 天",conv:"上门揽收、小程序/APP、电子面单、API、保价与签回单齐全",mode:"首重续重 + 体积重",div:12000,price:"跨省散单首重约 18–23 元/1kg，续重约 2.5–3.5 元/0.5kg；月结另议",note:"首重 1kg，续重以 0.5kg 或 1kg 为步长向上进位；计费重量取实重与体积重较大者，常见抛比 12000，特快/即日等产品另计。",fees:["偏远地区附加费","超长超重附加费","保价费与签回单费"],d:[2.1,4.9,4.9,4.9,4.2,4.9],pros:["时效与理赔体系最稳，适合高客单和急件","上门揽收、保价、签回单等增值服务完整"],cons:["散单价格明显高于通达系与极兔","轻抛货按体积重后费用可能翻倍"],c:["d",12000,18,23,2.5,3.5,0.5,1],caseD:[18,23],caseX:[65,110]},
+  {id:"jd",name:"京东物流",en:"JD Logistics",g:"exp",sc:"cn",desc:"自营仓配与快递一体，送装、售后和商家 API 成熟，适合计划做品牌履约的卖家。",site:"https://www.jdl.com/",priceSite:"https://www.jdl.com/express",time:"同城/省内次日达，跨省 1–2 天，偏远 2–4 天",conv:"上门取件、京东物流小程序、电子面单、开放平台 API、保价",mode:"首重续重 + 体积重",div:6000,price:"跨省散单首重约 12–18 元/1kg，续重约 2–3 元/0.5kg；商家月结另议",note:"标准快递按首重续重计费，计费重量取实重与体积重较大者，常见抛比 6000；大件与冷链另按产品规则。",fees:["偏远附加费","超长超重费","保价费、上楼费"],d:[2.7,4.8,4.8,4.7,4.3,4.9],pros:["仓配一体，入仓后订单履约和售后体验稳定","商家 API、电子面单、退换货能力成熟"],cons:["散单价格高于通达系","仓配资源更偏向入仓和品牌商家，小卖家议价空间有限"],c:["d",6000,12,18,2,3,0.5,1],caseD:[12,18],caseX:null},
+  {id:"ems",name:"中国邮政速递物流（EMS）",en:"China Post EMS",g:"exp",sc:"cn",desc:"覆盖最广的国有快递，偏远乡镇、政务与跨境文件场景优势明显。",site:"https://www.ems.com.cn/",priceSite:"https://www.ems.com.cn/queryList",time:"同城/省内 1–2 天，跨省 2–3 天，偏远 3–5 天",conv:"11183 上门、邮政 APP/小程序、身份证收寄、政务与跨境网点",mode:"首重续重 + 分区",div:6000,price:"跨省首重约 10–15 元/1kg，续重约 2–3 元/0.5kg；偏远按分区加价",note:"按寄达省市分区定价，首重 1kg 后按续重计费；计费重量取实重与体积重较大者，偏远地区可加收。",fees:["偏远地区分区加价","保价费","包装与上门取件费"],d:[3.5,4.3,4.4,5.0,4.5,4.7],pros:["全国及偏远乡镇覆盖最强，政务/文件类认可度高","公开资费与分区规则相对清晰"],cons:["部分线路时效与客服体验不如顺丰、京东","散单价格和分区规则复杂，淡旺季波动较明显"],c:["d",6000,10,15,2,3,0.5,1],caseD:[10,15],caseX:[55,95]},
+  {id:"zto",name:"中通快递",en:"ZTO Express",g:"exp",sc:"cn",desc:"电商件体量领先，通达系中时效与成本平衡好，适合日单量稳定的标品。",site:"https://www.zto.com/",priceSite:"https://www.zto.com/introduce/service/express",time:"同城/省内次日，跨省 1–3 天，偏远 3–5 天",conv:"上门揽收、中通 APP/小程序、电子面单、开放平台、网点自寄",mode:"首重续重 + 体积重",div:8000,price:"跨省散单首重约 8–12 元/1kg，续重约 1–2 元/0.5kg；电商月结可低至 3.5–6 元/单",note:"散单按首重续重，电商客户按重量段和发件量阶梯报价；轻抛货按体积重，常见抛比 8000，具体以网点为准。",fees:["偏远附加费","超区派送费","保价与包装费"],d:[4.5,4.2,4.4,4.8,4.0,4.2],pros:["电商件规模大、价格竞争力强，适合稳定走量","网点与电子面单/ERP 对接成熟"],cons:["对不同客户报价差异大，需确认抛比和偏远加价","高峰期时效波动和末端服务依赖当地网点"],c:["d",8000,8,12,1,2,0.5,1],caseD:[8,12],caseX:null},
+  {id:"yto",name:"圆通速递",en:"YTO Express",g:"exp",sc:"cn",desc:"通达系主力，网络覆盖均衡，适合日用百货、服饰等中低客单电商件。",site:"https://www.yto.net.cn/",priceSite:"https://www.yto.net.cn/",time:"同城/省内次日，跨省 1–3 天，偏远 3–5 天",conv:"上门揽收、圆通小程序、电子面单、API、驿站自寄",mode:"首重续重 + 体积重",div:8000,price:"跨省散单首重约 8–12 元/1kg，续重约 1–2 元/0.5kg；月结按发件量协商",note:"首重 1kg 后按续重计费，电商客户执行阶梯协议价；轻抛货按体积重计费，具体抛比以电子面单合同为准。",fees:["偏远附加费","超区费","保价与包装费"],d:[4.4,4.1,4.2,4.7,3.9,4.2],pros:["价格与网络覆盖均衡，适合日用百货走量","电子面单与主流 ERP 对接顺畅"],cons:["官网散单价与月结价差距大，需要谈协议","末端派送质量区域差异明显"],c:["d",8000,8,12,1,2,0.5,1],caseD:[8,12],caseX:null},
+  {id:"sto",name:"申通快递",en:"STO Express",g:"exp",sc:"cn",desc:"老牌通达系，价格灵活，适合有稳定单量、能自行处理售后的电商卖家。",site:"https://www.sto.cn/",priceSite:"https://www.sto.cn/",time:"同城/省内次日，跨省 1–3 天，偏远 3–5 天",conv:"上门揽收、小程序、电子面单、API、网点寄件",mode:"首重续重 + 体积重",div:8000,price:"跨省散单首重约 8–12 元/1kg，续重约 1–2 元/0.5kg；月结视单量而定",note:"按首重续重与目的分区计价，电商客户以合同阶梯价为主；体积重规则和抛比需与网点确认。",fees:["偏远附加费","超区费","保价、包装与改址费"],d:[4.4,4.0,4.1,4.6,3.8,4.0],pros:["价格灵活，单量上来后月结成本低","网络覆盖主要市县，适合常规电商件"],cons:["时效与末端服务口碑波动较大","公开计费细则不如直营快递清晰"],c:["d",8000,8,12,1,2,0.5,1],caseD:[8,12],caseX:null},
+  {id:"yunda",name:"韵达快递",en:"Yunda Express",g:"exp",sc:"cn",desc:"加盟制电商快递，价格较低，适合小件、低客单和批量发货。",site:"https://www.yundaex.com/",priceSite:"https://www.yundaex.com/",time:"同城/省内次日，跨省 1–3 天，偏远 3–5 天",conv:"上门揽收、韵达 APP/小程序、电子面单、API",mode:"首重续重 + 体积重",div:8000,price:"跨省散单首重约 7–11 元/1kg，续重约 1–2 元/0.5kg；月结按单量阶梯",note:"散单首重续重，电商件按发件量、重量段与区域协议定价；轻抛货按体积重，偏远地区另加费。",fees:["偏远附加费","超区费","保价与包装费"],d:[4.6,3.9,4.1,4.6,3.8,3.9],pros:["小件价格低，适合低客单标品","发件量大时月结折扣明显"],cons:["时效和破损率区域差异大","低价件在旺季和中转环节更容易延误"],c:["d",8000,7,11,1,2,0.5,1],caseD:[7,11],caseX:null},
+  {id:"jt",name:"极兔速递",en:"J&T Express",g:"exp",sc:"cn",desc:"后起的规模玩家，价格激进、网络扩张快，适合价格敏感型电商件。",site:"https://www.jtexpress.com.cn/",priceSite:"https://www.jtexpress.com.cn/",time:"同城/省内次日，跨省 1–3 天，偏远 3–5 天",conv:"上门揽收、极兔小程序/APP、电子面单、开放平台",mode:"首重续重 + 体积重",div:8000,price:"跨省散单首重约 7–11 元/1kg，续重约 1–1.8 元/0.5kg；月结按单量阶梯",note:"按首重续重与目的分区计费，电商客户执行阶梯协议价；体积重、超区和偏远费用以当地网点为准。",fees:["偏远附加费","超区费","保价与包装费"],d:[4.7,4.0,4.2,4.6,3.9,4.1],pros:["价格激进，适合拼多多、抖音等价格敏感订单","国内网络与电子面单能力已较完善"],cons:["品牌与服务口碑仍在建设期","末端网点稳定性需按地区实测"],c:["d",8000,7,11,1,1.8,0.5,1],caseD:[7,11],caseX:null},
+  {id:"deppon",name:"德邦快递",en:"Deppon Express",g:"exp",sc:"cn",desc:"大件快递与零担见长，3–60kg 大件可上门上楼，适合家电、家具、器材类产品。",site:"https://www.deppon.com/",priceSite:"https://www.deppon.com/depponmobile/billingRules",time:"同城/省内次日，跨省 2–3 天，偏远 3–5 天",conv:"上门接货、送货上楼、大件签回单、保价、月结",mode:"首重续重 + 体积重",div:6000,price:"跨省标准快递首重约 10–14 元/1kg，续重约 2–3 元/0.5kg；大件 3.60 按首续重另计",note:"快递产品体积重=长×宽×高÷6000，续重以 0.5kg 为单位，足 0.5kg 向上进位至下一个 1kg；零担产品抛比 4800，单边长超 1.6 米或三边和超 2.5 米加收超长费。",fees:["超长附加费（单边>1.6m 或三边和>2.5m，约 20 元/件）","偏远与上楼费","保价、签回单费"],d:[3.5,4.2,4.2,4.7,4.4,4.4],pros:["大件上门上楼和签回单成熟，适合家电家具","计费规则公开细，快递/零担抛比明确"],cons:["小件价格高于通达系","大件包装、超长与上楼附加费会抬高总价"],c:["d",6000,10,14,2,3,0.5,1],caseD:[10,14],caseX:null},
+  {id:"kye",name:"跨越速运",en:"KYE Express",g:"exp",sc:"cn",desc:"限时速运为特色，当天达/次日达/隔日达产品适合 B2B 急件和大件。",site:"https://www.ky-express.com/",priceSite:"https://www.ky-express.com/",time:"当天达、次日达、隔日达可选，跨省最快次晨",conv:"24 小时取派、1 对 1 客户经理、API 时效运费查询、月结",mode:"首重续重 + 体积重",div:5000,price:"按重量段单价，公开报道约首重 10 元，50kg 以下续重约 2.8 元/kg，50–100kg 约 2.2 元/kg；实际以询价为准",note:"计费重量取实重与体积重较大者，常见抛比 5000；按重量段递减单价，木架、包装等另收，官网未统一公示全部单价，需按线路询价。",fees:["木架/包装费（约 190 元/立方米）","超长超重费","空驶费与特殊时段费"],d:[3.0,4.8,4.0,4.5,3.4,4.5],pros:["限时产品丰富，跨省急件和大件时效强","夜间取派与客户经理服务适合 B2B"],cons:["价格不透明，需逐票询价","木架和体积重可能让实付远高于预估"],c:["d",5000,10,12,2.2,3,1,1],caseD:[10,12],caseX:null},
+  {id:"cainiao_exp",name:"菜鸟速递",en:"Cainiao Express",g:"exp",sc:"cn",desc:"菜鸟自营品质快递，主打半日达、当次日达和送货上门，适合淘系与品牌商家。",site:"https://express.cainiao.com/",priceSite:"https://express.cainiao.com/site-map.html",time:"同城/省内半日–次日，跨省 1–2 天，送货上门",conv:"菜鸟 APP/商家后台、上门揽收、电子面单、送货上门、退货件",mode:"首重续重 + 体积重",div:8000,price:"跨省首重约 7–10 元/1kg，续重约 1.2–2 元/0.5kg；商家价按单量与平台活动浮动",note:"按线路首重续重计费，商家寄件按单量享阶梯优惠；轻抛货按体积重，具体抛比和偏远范围以菜鸟商家后台为准。",fees:["偏远附加费","超重超长费","保价、上门取件费"],d:[4.0,4.3,4.5,4.5,4.0,4.2],pros:["送货上门与淘系退货链路体验好","商家后台、电子面单和菜鸟仓配协同方便"],cons:["散单入口与价格不如通达系透明统一","优势更集中在阿里生态订单"],c:["d",8000,7,10,1.2,2,0.5,1],caseD:[7,10],caseX:null},
+  {id:"ane",name:"安能物流",en:"ANE Logistics",g:"frt",sc:"cn",desc:"全国零担快运网络，3–300kg 大件性价比高，3300 产品主打 300kg 内零加收。",site:"https://www.ane56.com/",priceSite:"https://www.ane56.com/self-Freight.html",time:"省内 1–2 天，跨省 2–4 天，偏远 3–6 天",conv:"官网运费查询、上门提货、送货不上楼/上楼可选、保价、代收货款",mode:"阶梯报价 + 体积重",div:6000,price:"按重量/体积、线路与服务阶梯报价，无全国统一固定价目表；3300 产品 300kg 内宣称免除特殊加收，具体用官网运费查询",note:"体积重=长×宽×高÷6000，取实重与体积重较大者；按公斤段和线路阶梯计价；300kg 内 3300 产品免特殊加收，上楼、保价等另计。",fees:["上楼/送货费","保价费","超长超重费（3300 产品 300kg 内免特殊加收）"],d:[4.4,3.8,4.0,4.4,3.5,4.0],pros:["大件公斤价低，适合 30–300kg 重货","3300 零加收规则简单，预算可控"],cons:["时效偏慢，不适合急件","上楼、进仓等末端服务需另谈"],c:["q"],caseD:null,caseX:null},
+  {id:"zto56",name:"中通快运",en:"ZTO Freight",g:"frt",sc:"cn",desc:"中通旗下零担快运，覆盖 10–60kg 快运小件、60kg 以上标准快运与大票零担。",site:"https://www.ztoky.cn/",priceSite:"https://www.ztoky.cn/timesearch.html",time:"省内 1–2 天，跨省 2–4 天，偏远 3–6 天",conv:"官网价格/时效查询、上门提货、送货上楼、保价、签回单、代收货款",mode:"首重续重 + 体积重",div:5000,price:"按重量段（10–60kg、>60kg、>800kg）与线路阶梯报价，官网提供预估查询，以网点确认为准",note:"计费重量取实重与体积重较大者，体积重=长×宽×高÷5000；按重量段阶梯计价，增值服务另收。",fees:["送货上楼费","保价费","签回单、代收货款费"],d:[4.2,3.8,4.1,4.5,4.1,4.0],pros:["重量段清晰，10–60kg 快运小件选择灵活","官网可查价格与时效，网络覆盖较全"],cons:["抛比 5000 对轻泡货不友好","末端上楼与偏远派送需额外确认"],c:["q"],caseD:null,caseX:null},
+  {id:"best_fr",name:"百世快运",en:"BEST Freight",g:"frt",sc:"cn",desc:"百世集团零担品牌，电商件与大件网络覆盖广，乡镇覆盖率较高。",site:"https://www.800best.com/",priceSite:"https://www.800best.net/freight/faq",time:"省内 1–2 天，跨省 2–4 天，偏远 3–6 天",conv:"官网/小程序下单、网点加盟密集、送货上楼、保价、代收货款、签回单",mode:"阶梯报价 + 体积重",div:6000,price:"按线路与重量段报价，电商件 0–70kg 有专项产品；官网无统一单价表，需查网点或询价",note:"按重量段、线路和服务阶梯报价；轻抛货按体积重取大，常见抛比 5000–6000，以当地网点规则为准。",fees:["上楼费","保价费","进仓与签回单费"],d:[4.3,3.7,4.0,4.5,3.4,3.8],pros:["乡镇覆盖率高，适合下沉市场大件","电商大件产品对平台订单较友好"],cons:["价格与时效依赖加盟网点，标准化不足","官网公开计费规则较少"],c:["q"],caseD:null,caseX:null},
+  {id:"ymd",name:"壹米滴答",en:"Yimidida",g:"frt",sc:"cn",desc:"区域联盟起家的零担网络，小件、标准快运、大票零担与滴答到门分层清晰。",site:"https://www.yimidida.com/",priceSite:"https://www.yimidida.com/",time:"省内 1–2 天，跨省 2–4 天，最快次晨",conv:"上门揽收、小程序/客服询价、40kg 内免费上楼（部分产品）、保价、代收货款",mode:"阶梯报价 + 体积重",div:4800,price:"5–60kg 壹米小件、60–150kg 滴答到门、150kg 以上标准快运分档；重货可享更低公斤价，需按线路询价",note:"按产品与重量段阶梯报价；重泡比常见 1:4800；40kg 内免费上楼，超过按规则收取上楼费；实际以小程序或网点报价为准。",fees:["上楼费（40kg 以上）","保价费","超长超重费"],d:[4.5,3.7,3.9,4.3,3.3,3.8],pros:["重量分层合理，重货公斤价有竞争力","小票快运可送货上楼，对大件卖家友好"],cons:["官网公开价目不足，需逐票询价","网络服务质量地区差异较大"],c:["q"],caseD:null,caseX:null},
+  {id:"sxjd",name:"顺心捷达",en:"SXJD Freight",g:"frt",sc:"cn",desc:"顺丰旗下加盟制零担快运，重货价优，40kg 内免费送货上楼。",site:"https://www.sxjdfreight.com/",priceSite:"https://cms.sxjdfreight.com/help/postingKnowledge.html",time:"省内 1–2 天，跨省 2–4 天，偏远 3–6 天",conv:"官网查价下单、微信/电话、菜鸟运输市场、40kg 内免费上楼（有电梯 50kg 内）",mode:"阶梯报价 + 体积重",div:5000,price:"顺心达、顺心零担、重货特惠分产品报价；官网可按发货/到达城市查时效价格，实际以网点为准",note:"按产品、重量段和线路阶梯报价，轻抛货按体积重取大；单票 40kg 内免费上楼，有电梯 50kg 内免费。",fees:["上楼费（超出免费范围）","保价费","签回单、代收货款费"],d:[4.5,3.8,4.1,4.4,3.4,4.0],pros:["背靠顺丰网络，零担时效和稳定性较好","重货特惠价格低，40kg 内上楼友好"],cons:["快运价格需按城市查询，公开统一价少","轻抛货体积重和上楼限制需提前确认"],c:["q"],caseD:null,caseX:null},
+  {id:"cainiao_gg",name:"菜鸟裹裹",en:"Cainiao Guoguo",g:"agg",sc:"cn",desc:"淘系退货与寄件入口，聚合多家快递，上门取件和运费险抵扣体验好。",site:"https://www.cainiao.com/",priceSite:"https://page.cainiao.com/cnmerchant/fahuo-act/jijianzhinan.html",time:"按所选快递，同城/省内次日，跨省 1–3 天",conv:"淘宝/支付宝/菜鸟 APP 一键寄件、上门取件、运费险抵扣、快递柜",mode:"聚合比价",div:8000,price:"按寄件地、收件地和重量实时展示，每单有平台优惠券或运费险抵扣；商家寄件按单量阶梯",note:"平台本身不统一定价，按所选快递公司的首重续重报价并叠加平台优惠；上门取件标快商品按非重货估算，重货另询。",fees:["包装费（可选）","保价费","快递公司偏远附加费"],d:[4.2,4.0,4.8,4.4,3.8,4.2],pros:["退货件和运费险抵扣顺滑，操作门槛最低","聚合多家快递，可一键比较上门时效"],cons:["价格由承运商和活动决定，不稳定","商家批量寄件和 API 能力弱于快递100/快递鸟"],c:["q"],caseD:null,caseX:null},
+  {id:"kuaidi100",name:"快递100",en:"Kuaidi100",g:"agg",sc:"cn",desc:"快递查询起家的聚合寄件平台，个人与商家寄件均覆盖，支持一键比价和批量导入。",site:"https://www.kuaidi100.com/",priceSite:"https://www.kuaidi100.com/service/businesssend/index.shtml",time:"按所选快递，同城次日，跨省 1–3 天",conv:"查快递、寄快递、批量寄件、商家寄件、电子面单、API/百递云、运费查询",mode:"聚合比价",div:8000,price:"聚合 20+ 家快递，个人低至 4 元起；商家寄件每单最低 3.5 元起，单量越多阶梯越低",note:"平台按快递公司报价聚合比价，商家寄件采用重量阶梯价；首重续重、抛比和偏远费仍由实际承运商规则决定。",fees:["保价费","包装费","承运商偏远附加费"],d:[4.4,4.0,4.7,4.4,4.2,4.0],pros:["聚合比价方便，商家批量寄件价格低","查件、打单、API 与售后入口齐全"],cons:["实际承运商仍是通达/顺丰等，服务波动大","最低价通常有重量、区域或活动限制"],c:["q"],caseD:null,caseX:null},
+  {id:"fcbox",name:"丰巢",en:"Hive Box",g:"agg",sc:"cn",desc:"智能快递柜与柜机寄件平台，24 小时不打烊，适合小件、退货和无人值守场景。",site:"https://www.fcbox.com/",priceSite:"https://fcbox.com/pages/help/index-help.html?changeTab=true",time:"柜机寄件按时段揽收，同城次日，跨省 2–3 天",conv:"24 小时柜机、小程序/APP 下单、多家快递公司可选、退货免填地址、暂存",mode:"按格口 + 承运商",div:null,price:"按格口规格和快递公司报价，小/中/大格口限重约 1/3/5kg；活动低至 5 元起，实际以 APP 报价为准",note:"费用=所选快递公司运费，部分活动或格口定价；物品必须能放入格口且不超重（小格口≤1kg、中格口≤3kg、大格口≤5kg），超规格需转上门。",fees:["超时保管费","保价费","格口超规格拒收"],d:[4.0,3.8,4.5,3.8,4.1,4.0],pros:["24 小时随时寄，退货和夜间寄件方便","无需等待快递员上门，小件操作快"],cons:["格口尺寸和重量限制严格，不适合异形件","价格取决于所选快递，未必是最低价"],c:["q"],caseD:null,caseX:null},
+  {id:"kdniao",name:"快递鸟",en:"KDNiao",g:"agg",sc:"cn",desc:"面向 B 端电商与软件的物流 API 平台，聚合查件、电子面单、智选物流与运费预估。",site:"https://www.kdniao.com/",priceSite:"https://www.kdniao.com/api-exprecommend",time:"按接入承运商，实时返回时效与预估",conv:"API/SDK、电子面单、单号识别、智选物流比价、运费预估、短信通知",mode:"API 调用费 + 承运商运费",div:null,price:"接口按请求成功次数计费，部分查询接口免费；运费按实际承运商合同价结算，平台不赚差价",note:"快递鸟收接口调用费，运费由商家与快递公司结算；智选物流接口可按合约价返回运费和时效排序，接入选型前需确认调用量套餐。",fees:["接口调用费","短信费","承运商运费与附加费"],d:[4.0,4.2,4.2,4.4,4.6,4.2],pros:["一个 API 对接多家快递，适合自建商城/ERP","运费预估和智选物流能把合约价放进系统"],cons:["不直接提供运力，服务仍由承运商完成","调用量和年费需按业务规模谈"],c:["q"],caseD:null,caseX:null},
+  {id:"sf_city",name:"顺丰同城",en:"SF Intra-city",g:"agg",sc:"cn",desc:"顺丰旗下同城即时配送，专人直送，适合门店补货、同城急件和高客单产品。",site:"https://www.sf-cityrush.com/",priceSite:"https://www.sf-express.com.cn/chn/sc/express/instant/rush",time:"最快 30 分钟上门，同城 1–2 小时送达",conv:"APP/小程序/企业月结、专人直送、实时轨迹、保价、夜间与预约",mode:"按里程 + 重量 + 溢价",div:null,price:"按城市、距离、重量和时段动态计价，不同城市不同；大量发单可月结，特殊时段和恶劣天气有溢价",note:"基础配送费+超距离费+超重费+时段/天气溢价；退回需承担双程费用；具体价格以下单页为准。",fees:["超距离费","超重费","夜间/恶劣天气溢价","保价费"],d:[3.0,5.0,4.7,4.1,3.8,4.6],pros:["专人直送速度最快，高客单/急件体验好","顺丰品牌和理赔相对规范"],cons:["价格高，只适合同城短半径","恶劣天气和高峰溢价明显"],c:["q"],caseD:null,caseX:null},
+  {id:"dada",name:"达达快送",en:"Dada",g:"agg",sc:"cn",desc:"京东系即时配送平台，商超、门店和电商同城履约能力强，支持 API 发单。",site:"https://www.imdada.cn/",priceSite:"https://newopen.imdada.cn/forward#/helpCenter/file/fee",time:"同城通常 1 小时内，高峰/恶劣天气延长",conv:"商家 API、小程序、骑手接单、运费账户、小费、保价",mode:"按距离 + 重量",div:null,price:"按距离与重量动态计价，0–3km 起步约 10 元，超出按公里阶梯；商家入驻前协议定价，下单前接口可返回预估",note:"运费+小费在下单时从商家运费账户扣除；运费规则在入驻前协议确定，取消订单按骑手状态退回。",fees:["超距离费","超重费","小费/恶劣天气加价","保价费"],d:[4.1,4.3,4.6,4.3,3.6,4.2],pros:["商超/门店同城履约成熟，API 发单方便","价格通常低于顺丰同城，覆盖城市多"],cons:["骑手为众包，服务一致性弱于专人直送","恶劣天气和高峰可能加小费才有人接单"],c:["q"],caseD:null,caseX:null},
+  {id:"shansong",name:"闪送",en:"Flush",g:"agg",sc:"cn",desc:"一对一急送平台，适合文件、样品、高价值小件和同城紧急调货。",site:"https://www.ishansong.com/",priceSite:"https://m.ishansong.com/v2/price-rule?cityCode=4420",time:"5km 内约 60 分钟，每增 5km 加约 30 分钟",conv:"APP/小程序下单、一对一专人、全程轨迹、保价、帮买帮送",mode:"按里程 + 重量 + 时段",div:null,price:"5km 内 5kg 以下约 16 元，超 5km 每 5km 约 +8 元，超 5kg 每 kg 约 +2–5 元；夜间 22:00–07:00 加时段费",note:"起步价按距离与重量分档，超距、超重、夜间、预约、等候另收费；不同城市价格表有差异，以下单城市价目为准。",fees:["超距离费","超重费","夜间/预约费","等候费与保价费"],d:[3.8,4.8,4.6,4.1,4.2,4.2],pros:["一对一专人直送，丢损风险低","价格规则较清楚，按城市可查价目表"],cons:["价格高于拼单骑士，远距离不划算","仅同城，不可用于跨城发货"],c:["q"],caseD:null,caseX:null},
+  {id:"uupt",name:"UU跑腿",en:"UU Paotui",g:"agg",sc:"cn",desc:"同城跑腿与帮买帮送平台，覆盖城市多，适合小件同城急送和本地生活发货。",site:"https://www.uupt.com/",priceSite:"https://www.uupt.com/",time:"同城 1 小时内，远距离按公里递增",conv:"APP/小程序、跑腿员接单、帮买帮送、夜间服务、企业版",mode:"按距离 + 重量 + 时段",div:null,price:"按城市、距离、重量和时段动态计价，夜间、恶劣天气、超重另加；以 APP 下单页为准",note:"基础起步价按公里数分档，超出距离和重量阶梯加价；代买、等候、夜间与恶劣天气附加费另计。",fees:["超距离费","超重费","夜间/恶劣天气费","等候与代买垫付费"],d:[4.2,4.3,4.2,4.0,3.7,3.9],pros:["价格亲民，覆盖城市和下沉市场较广","小件同城急送和帮买帮送场景灵活"],cons:["非专人直送，拼单/转单情况需确认","服务质量依赖当地跑腿员"],c:["q"],caseD:null,caseX:null},
+  {id:"meituan_ps",name:"美团配送",en:"Meituan Delivery",g:"agg",sc:"cn",desc:"美团旗下商家即时配送，餐饮外卖基因，适合本地门店、即时零售和同城发货。",site:"https://peisong.meituan.com/",priceSite:"https://peisong.meituan.com/",time:"同城 30 分钟–1 小时，按配送范围",conv:"商家后台、API、骑手调度、智能合单、时段与距离配置",mode:"按距离 + 重量 + 服务",div:null,price:"按配送距离、重量、时段和城市动态计价；商家入驻后按合同与活动结算，以商家后台为准",note:"基础配送费+超距离费+超重费+时段溢价；美团配送为众包+专送混合，具体运力和计价按城市门店协议。",fees:["超距离费","超重费","夜间/恶劣天气溢价","小费"],d:[4.0,4.4,4.5,4.0,3.4,4.1],pros:["即时零售和本地门店生态成熟，订单接入方便","骑手密度高，商圈内时效稳定"],cons:["主要服务本地生活订单，纯电商寄件入口弱","价格和运力受商圈与时段影响大"],c:["q"],caseD:null,caseX:null},
+  {id:"huolala",name:"货拉拉",en:"Lalamove / Huolala",g:"agg",sc:"cn",desc:"同城货运与搬家平台，按车型和里程计价，适合大件、批量货和门店补货。",site:"https://www.huolala.cn/",priceSite:"https://www.huolala.cn/cost_standard.html",time:"同城当天，跨城 1–2 天，按车型与路线",conv:"APP/小程序、多车型（面包车到 9.6 米货车）、司机装卸、搬运拆装打包、企业版",mode:"按车型 + 里程 + 增值服务",div:null,price:"小面包车约 30 元/5km，超里程约 3 元/km；中面包车约 55–56 元/5km，超里程约 4 元/km；搬运拆装另计",note:"起步价含固定公里数，超出按公里计费；高速、停车费由客户承担；搬运、拆装、打包、超重物品按价目表另收，楼层费与电梯条件相关。",fees:["超里程费","高速/停车费","搬运、拆装、打包费","楼层与超重费"],d:[4.0,4.2,4.6,4.4,3.6,4.0],pros:["车型多，大件和批量货比快递按重量便宜","同城/跨城都能下单，装卸搬运可加购"],cons:["价格受路况、车型和搬运量影响大","司机服务水平差异大，贵重货需自行保价"],c:["q"],caseD:null,caseX:null},
+  {id:"ymm",name:"满帮（运满满）",en:"Full Truck Alliance",g:"agg",sc:"cn",desc:"数字货运平台，连接货主与整车/零担司机，适合大批量、跨省整车运输。",site:"https://www.fulltruckalliance.com/",priceSite:"https://www.ymm56.com/",time:"跨省整车 1–3 天，按线路与车型",conv:"运满满 APP 发货、货主认证、司机竞价、在途跟踪、电子回单、平台保障",mode:"整车/零担竞价 + 信息费",div:null,price:"按线路、车型、吨位和季节由司机竞价，平台收信息服务费；无统一价目表，以实际成交价为准",note:"运费=司机报价（可议价）+平台服务费；高速、装卸、压车、回单等费用需在订单中约定，整车更适合 3 吨以上或大体积货。",fees:["平台技术服务费","装卸/压车费","高速费与回单费"],d:[4.3,3.8,4.2,4.6,3.1,3.8],pros:["整车/大票货价格有竞争力，跨省运力充足","货主可直接与司机议价，适合计划性发货"],cons:["价格不透明，需甄别司机与货物保险","零担小单不划算，售后理赔需走平台流程"],c:["q"],caseD:null,caseX:null},
+  {id:"foryou",name:"福佑卡车",en:"ForU Trucking",g:"agg",sc:"cn",desc:"专注整车数字货运，面向企业货主提供标准报价、税票和履约保障。",site:"https://www.foryou56.com/",priceSite:"https://www.foryou56.com/",time:"跨省整车 1–3 天，按线路与车型",conv:"企业开户、标准报价、司机管理、在途可视、电子回单、增值税专票",mode:"整车报价 + 平台服务",div:null,price:"按线路、车型、吨位和时效一票一议，平台标准化报价；适合月度稳定发货的企业",note:"整车按线路和车型报价，含平台服务与合规税票；装卸、压车、等候和回单费用按合同另计。",fees:["装卸/压车费","等候费","保险与回单费"],d:[4.0,3.9,4.3,4.4,3.8,4.2],pros:["企业级整车履约规范，税票与回单完整","报价比临时找车更标准，适合长期合同"],cons:["小单和零担不适用，起运门槛高","需要企业认证与月度结算，个人卖家不便"],c:["q"],caseD:null,caseX:null},
+  {id:"jd_cloud",name:"京东云仓",en:"JD Cloud Warehouse",g:"wh",sc:"cn",desc:"京东物流生态的云仓与仓配服务，商家把库存放仓，按单履约发货。",site:"https://www.jdl.com/",priceSite:"https://www.jdl.com/",time:"入仓后同城/省内次日，跨省 1–2 天",conv:"京东物流系统、库存同步、订单自动下发、拣打包、退货入库、大促保障",mode:"仓储 + 操作 + 配送",div:null,price:"按库容/存储体积、入库上架、拣货打包、快递配送分项计费；一仓一价，需按 SKU 与单量询价",note:"费用=入库费+仓储费（按体积/托盘/库位）+订单操作费（按件/按单）+配送费+增值服务费；长期仓储与大促资源需另谈。",fees:["入库上架费","超期/长期仓储费","退件处理与增值服务费"],d:[3.2,4.3,4.4,4.5,3.3,4.6],pros:["京东体系履约体验和库存系统成熟","大促、退货和售后链路完整"],cons:["有最低单量或库容要求，小卖家门槛高","分项费用多，需按 SKU 测算总履约成本"],c:["q"],caseD:null,caseX:null},
+  {id:"cainiao_wh",name:"菜鸟仓",en:"Cainiao Warehouse",g:"wh",sc:"cn",desc:"菜鸟供应链仓配网络，适合淘系、天猫和全渠道商家的入仓发货。",site:"https://www.cainiao.com/",priceSite:"https://www.cainiao.com/index.html",time:"入仓后同城/省内次日，跨省 1–2 天",conv:"菜鸟商家后台、库存与订单同步、拣打包、赠品/组合装、退货仓、大促保障",mode:"仓储 + 操作 + 配送",div:null,price:"按仓租（体积/库位）+入库费+订单操作费+配送费分项报价，不同仓和品类差异大，需询价",note:"仓储按占用体积或库位计，操作按件/单计，配送按菜鸟快递价结算；入仓前需确认最低库存、周转天数和超期费。",fees:["入库质检费","超期仓储费","退件与贴标换标费"],d:[3.4,4.2,4.3,4.4,3.2,4.5],pros:["与淘系订单、退货和菜鸟配送衔接紧","全国分仓多，适合大促和全渠道发货"],cons:["规则偏平台化，非淘系商家不一定适配","小批量入仓成本高，分项费用复杂"],c:["q"],caseD:null,caseX:null},
+  {id:"sf_wh",name:"顺丰云仓",en:"SF Cloud Warehouse",g:"wh",sc:"cn",desc:"顺丰体系仓配，适合高客单、时效敏感品牌，发货可衔接顺丰快递。",site:"https://www.sf-express.com/chn/sc",priceSite:"https://www.sf-express.com/chn/sc/product-services",time:"入仓后同城/省内次日，跨省 1–2 天",conv:"顺丰系统、库存管理、拣打包、顺丰快递直发、保价、逆向退货",mode:"仓储 + 操作 + 配送",div:null,price:"按仓储体积/库位、操作件数、耗材和顺丰配送分项报价；按月单量可谈阶梯",note:"费用=仓租+入库+拣打包+包材+顺丰配送；适合 SKU 较少、客单高、对时效和破损要求严格的品牌。",fees:["入库与质检费","包材耗材费","退件与保价费"],d:[2.8,4.6,4.4,4.5,3.3,4.8],pros:["顺丰配送和保价理赔体验好，适合高客单","仓配一体，系统与退货流程规范"],cons:["整体成本高于通达系云仓","小单量难拿到好价格，灵活度较低"],c:["q"],caseD:null,caseX:null},
+  {id:"fineex",name:"发网物流",en:"FineEx",g:"wh",sc:"cn",desc:"第三方电商仓配服务商，提供全国分仓、一件代发和大促仓配。",site:"https://www.fineex.com/",priceSite:"https://www.fineex.com/",time:"入仓后同城/省内次日，跨省 2–3 天",conv:"WMS/OMS 系统、全国仓网、拣打包、组合装、退货处理、大促临时仓",mode:"仓储 + 操作 + 配送",div:null,price:"按仓储面积/体积、订单操作费、耗材和快递费分项报价；不同仓与品类一仓一价",note:"仓储按库位/体积月租，操作按单或按件，配送可走发网协议快递价；适合 SKU 多、需要分仓的电商卖家。",fees:["入库上架费","超期仓储费","退件与贴标费"],d:[3.6,4.0,4.1,4.3,3.5,4.2],pros:["第三方仓配灵活，可按品类和区域选仓","系统对接和一件代发成熟，起量门槛低于平台仓"],cons:["不同仓库服务标准不一，需实地考察","合同与报价复杂，小卖家需仔细核算最低消费"],c:["q"],caseD:null,caseX:null}
+];
+const RAW2 = [
+  {id:"4px",name:"4PX 递四方",en:"4PX Express",g:"xb",sc:"cb",desc:"跨境物流与海外仓综合服务商，专线、国际快递与海外仓代发覆盖主要欧美市场。",site:"https://www.4px.com/",priceSite:"https://www.4px.com/",time:"欧美专线 5–12 天，国际商业快递 3–7 天",conv:"官网/客户经理开户、系统下单、API 对接、上门揽收、全程轨迹、海外仓",mode:"按公斤阶梯 + 体积重",div:6000,price:"按目的国分区与重量段阶梯计价，1kg 发美国参考约 55–90 元；单边达到 60cm 计入体积重，抛比以渠道页为准",note:"一般货物按实重计费，单边≥60cm 时计算体积重并与实重取大；按公斤段与分区报价，挂号费、燃油、偏远与住宅附加费按渠道另计。",fees:["偏远/住宅派送费","燃油与旺季附加费","海外仓仓储、操作与退件费"],d:[4.3,3.9,4.2,4.6,3.6,4.1],pros:["专线+海外仓+国际快递一站覆盖，适合多平台卖家","欧美线路时效与价格均衡，系统对接成熟"],cons:["渠道分层多，报价需按国家、邮编和品类核对","轻抛货与偏远地址附加费会抬高实付"],c:["k",6000,55,90,0.5],caseD:null,caseX:[55,90]},
+  {id:"yanwen",name:"燕文物流",en:"Yanwen Express",g:"xb",sc:"cb",desc:"老牌跨境小包与专线服务商，按克计费、无燃油附加费，适合轻小件直发。",site:"https://www.yw56.com.cn/",priceSite:"https://www.yw56.com.cn/webfile/yw-mid/",time:"欧美小包 7–15 天，专线 5–12 天",conv:"官网开户、API/ERP 对接、上门揽收、小包/专线/挂号多产品、轨迹查询",mode:"按克计费 + 体积重",div:8000,price:"按克计费、50g 或 30g 起重，无燃油附加费；1kg 发美国参考约 50–85 元，实际按分区价卡",note:"≤2kg 且泡重比≤1.5 时按实重计费，否则取实重与体积重较大者（长×宽×高÷8000）；>2kg 按实重/体积重取大；无燃油附加费。",fees:["挂号费","偏远/特殊目的地附加费","退件与改址费"],d:[4.6,3.6,4.0,4.4,4.1,3.8],pros:["小包按克计费，轻小件成本低","无燃油附加费，价格结构相对简单"],cons:["时效偏慢，妥投和轨迹体验弱于商业快递","≤2kg 免泡有条件，泡重比超标会计泡"],c:["k",8000,50,85,0.05],caseD:null,caseX:[50,85]},
+  {id:"yunexpress",name:"云途物流",en:"YunExpress",g:"xb",sc:"cb",desc:"跨境 B2C 专线头部服务商，重量段递减报价、不无条件进位，适合平台直发小包。",site:"https://www.yunexpress.cn/",priceSite:"https://www.yunexpress.cn/",time:"欧美专线 5–12 天，重点国家 7–10 天",conv:"官网开户、客户经理报价、API/ERP、全国多仓揽收、平台运费模板、轨迹",mode:"按公斤阶梯 + 挂号费",div:8000,price:"运费=计费重×重量段每公斤单价+挂号费；1kg 发美国参考约 50–85 元，按目的国与重量段递减",note:"按重量段递减报价，重量多少算多少、不无条件进位；基本公式为运费+挂号费；轻泡货按体积重取大，抛比以渠道为准。",fees:["挂号费","燃油/偏远附加费","特殊品类与退件费"],d:[4.2,3.9,4.3,4.7,3.9,4.1],pros:["欧美专线时效和价格均衡，平台认可度高","报价按重量段递减，1kg 以上单价下降明显"],cons:["需开户和客户经理报价，个人散单不便","不同渠道的抛比、挂号费和附加费需逐条确认"],c:["k",8000,50,85,0.1],caseD:null,caseX:[50,85]},
+  {id:"goodcang",name:"谷仓海外仓",en:"GoodCang",g:"xb",sc:"cb",desc:"纵腾集团旗下海外仓，全球仓网大，按仓租+操作+尾程分项计费，适合品牌备货。",site:"https://www.goodcang.com/",priceSite:"https://www.goodcang.com/service/warehouse",time:"入仓后本地派送 1–5 天，头程海运 20–35 天/空运 7–12 天",conv:"谷仓系统、头程+海外仓+一件代发、API/ERP、退货换标、大件与卡派",mode:"仓储 + 操作 + 尾程",div:null,price:"头程运费+入库上架费+仓租（按托盘/体积，美国托盘月费约 20–60 美元）+订单操作费+尾程派送+增值服务",note:"海外仓总成本=头程+入库+仓储+拣包+尾程+增值；仓租按托盘或体积月计，有最低消费和旺季加价；大件尾程按件重/体积或托盘计。",fees:["超期与旺季仓储费","退件换标/质检费","尾程偏远与超尺寸费"],d:[3.0,4.1,4.2,4.5,3.5,4.3],pros:["全球仓网和17年运营经验，品牌卖家案例多","头程+仓+尾程一站，适合备货型卖家"],cons:["分项费用多，低单量难摊薄仓租和操作费","报价需按 SKU 和仓库逐一核算，不适合纯试单"],c:["q"],caseD:null,caseX:null},
+  {id:"winit",name:"万邑通",en:"WINIT",g:"xb",sc:"cb",desc:"跨境海外仓与全美一口价尾程服务商，适合想简化美国尾程成本核算的卖家。",site:"https://www.winit.com.cn/",priceSite:"https://www.winit.com.cn/",time:"美国仓本地派送 1–5 天，头程 7–35 天",conv:"万邑联系统、海外仓一件代发、全美一口价、API、退货质检换标",mode:"仓储 + 操作 + 尾程",div:null,price:"WF 全美一口价=运费+续件费，宣称免出入库操作费、燃油费、住宅派送费；计费重≤50 lb，按经济/标准/快捷分档",note:"海外仓费用由头程、仓储、操作和尾程构成；WF 一口价把尾程简化为运费+续件费，但仓储、特殊处理与退货费用另计，以官网价卡为准。",fees:["仓储费","退货/换标/质检费","超重超尺寸费"],d:[3.0,4.0,4.0,4.4,3.5,4.1],pros:["全美一口价减少住宅、燃油等附加费不确定性","海外仓+尾程履约经验成熟，适合美国市场"],cons:["一口价有重量和尺寸上限（≤50 lb）","仓储和增值服务另计，整体门槛高于直发小包"],c:["q"],caseD:null,caseX:null},
+  {id:"sf_intl",name:"顺丰国际",en:"SF International",g:"xb",sc:"cb",desc:"顺丰国际快递与跨境专线，时效稳定、理赔规范，适合高客单和 B2B 跨境急件。",site:"https://www.sf-international.com/",priceSite:"https://www.sf-express.com/chn/sc/product-services",time:"亚洲 1–3 天，欧美 3–7 天",conv:"上门揽收、国际线路查询、清关协助、保价、全程轨迹、API",mode:"首重续重 + 体积重",div:5000,price:"国际快递按分区首重续重，1kg 发美国参考约 80–150 元；国际电商专线/小包另按公斤报价",note:"国际标快按首重续重与分区计价，体积重取实重/体积重较大者，抛比常见 5000；燃油、偏远、关税与清关费用另计。",fees:["燃油附加费","偏远附加费","清关与关税代垫费"],d:[3.1,4.6,4.4,4.8,3.7,4.6],pros:["时效和理赔接近国际商业快递，但价格略低","中文客服和清关协助对内地卖家友好"],cons:["整体价格仍高于跨境专线和小包","燃油、偏远和清关附加费需另核"],c:["d",5000,80,150,20,35,0.5,1],caseD:null,caseX:[80,150]},
+  {id:"cainiao_global",name:"菜鸟国际",en:"Cainiao Global",g:"xb",sc:"cb",desc:"菜鸟全球跨境物流网络，提供优先/标准/经济多档产品，重点国家一周至三周达。",site:"https://global.cainiao.com/",priceSite:"https://www.cainiao.com/index.html",time:"优先重点国家约一周，标准约两周，经济约三周",conv:"菜鸟商家后台、无忧物流、海外仓、API、全程轨迹、平台订单自动同步",mode:"按公斤/克 + 产品分档",div:6000,price:"优先/标准/经济三档按国家与重量段计价，1kg 发美国参考约 45–80 元；商家按平台单量与线路协议结算",note:"按产品档位、目的国和重量段计价，轻抛货取实重/体积重较大者；不同线路的抛比、挂号、燃油和偏远规则不同，以商家后台报价为准。",fees:["挂号费","偏远与住宅附加费","海外仓仓储与退件费"],d:[4.3,4.0,4.4,4.8,3.8,4.4],pros:["产品分档清晰，商家可按预算选时效","与阿里系平台和海外仓衔接紧密，覆盖国家多"],cons:["外部商家需开户和平台对接，散单不友好","不同线路计费规则差异大，需逐条核价"],c:["k",6000,45,80,0.5],caseD:null,caseX:[45,80]},
+  {id:"jd_intl",name:"京东国际物流",en:"JD Logistics International",g:"xb",sc:"cb",desc:"京东物流国际业务，提供跨境专线、海外仓与端到端履约，适合品牌出海。",site:"https://www.jdl.com/",priceSite:"https://www.jdl.com/",time:"欧美专线 7–15 天，海外仓本地派送 1–3 天",conv:"京东物流系统、跨境专线、海外仓、API/ERP、清关与尾程、退货处理",mode:"专线按公斤 + 仓储履约",div:6000,price:"跨境专线按国家与重量段报价，1kg 发美国参考约 55–95 元；海外仓按仓储+操作+尾程分项",note:"专线按重量段/体积重计价；海外仓按仓租、操作和尾程分项；头程和清关可打包报价，具体以客户经理方案为准。",fees:["燃油/偏远附加费","海外仓仓储与操作费","退件与清关费"],d:[3.6,4.1,4.1,4.5,3.5,4.4],pros:["京东品牌与仓配能力背书，适合品牌卖家","海外仓+专线组合可覆盖备货和直发"],cons:["公开价格少，需要客户经理报价","国际网络覆盖和线路丰富度不及菜鸟、4PX"],c:["k",6000,55,95,0.5],caseD:null,caseX:[55,95]},
+  {id:"jt_intl",name:"极兔国际",en:"J&T International",g:"xb",sc:"cb",desc:"极兔海外网络延伸，覆盖东南亚、中东、拉美等新兴市场，适合平台卖家直发。",site:"https://www.jtexpress.com/",priceSite:"https://www.jtexpress.com/",time:"东南亚 3–8 天，欧美 7–15 天",conv:"J&T 系统、跨境小包/专线、海外仓、API、轨迹查询、本地派送网络",mode:"按公斤 + 分区",div:6000,price:"按目的国与重量段计价，1kg 发美国参考约 45–80 元；东南亚线路更具价格优势",note:"按分区和重量段报价，轻抛货取体积重；不同国家清关、税费和偏远附加费另计，具体以开户报价为准。",fees:["偏远与燃油附加费","清关与税费","海外仓仓储/退件费"],d:[4.3,3.8,4.0,4.5,3.4,4.0],pros:["东南亚、中东等新兴市场网络强，价格有竞争力","适合 Shopee、TikTok Shop 等平台卖家"],cons:["欧美线路丰富度和时效不及老牌专线","公开价目少，依赖客户经理报价"],c:["k",6000,45,80,0.5],caseD:null,caseX:[45,80]},
+  {id:"sinotrans",name:"中国外运",en:"Sinotrans",g:"xb",sc:"cb",desc:"大型综合物流与货代央企，海运整柜/拼箱、空运、合同物流和跨境电商物流全覆盖。",site:"https://www.sinotrans.com/",priceSite:"https://www.sinotrans.com/",time:"海运整柜 20–40 天，空运 5–10 天，按线路",conv:"客户经理、线上订舱平台、报关报检、仓储、海运/空运/中欧班列、保险",mode:"询价制（海运/空运/合同物流）",div:null,price:"海运按柜型+航线+旺季附加费，空运按计费重+燃油+安检费，合同物流按仓+操作+运输分项，均一票一议",note:"国际货代费用=基础运费+燃油/旺季/低硫等附加费+报关报检+仓储+末端派送；整柜按柜计，拼箱按立方或吨取大。",fees:["燃油/低硫附加费","旺季附加费（PSS）","报关、仓储与派送费"],d:[3.6,3.6,4.0,4.8,3.4,4.7],pros:["央企网络与合规能力强，适合整柜和 B2B 大货","海运、空运、班列、报关一站搞定"],cons:["报价流程长，小卖家和小批量不友好","附加费名目多，需专业货代对接"],c:["q"],caseD:null,caseX:null},
+  {id:"huamao",name:"华贸物流",en:"CTS International Logistics",g:"xb",sc:"cb",desc:"国际货代与跨境电商物流服务商，空运、海运、海外仓和跨境专线能力完整。",site:"https://www.ctsfreight.com/",priceSite:"https://www.ctsfreight.com/",time:"空运 5–10 天，海运 20–40 天，按线路",conv:"客户经理、订舱与报关、空海运、跨境电商物流、海外仓、保险",mode:"询价制",div:null,price:"按航线、柜型/计费重、旺季和附加费一票一议；跨境电商物流按产品线报价",note:"费用构成与货代一致：基础运价+燃油/安保/旺季附加费+起运港/目的港杂费+清关派送；需确认是否含税和目的港费用。",fees:["燃油与安保附加费","目的港杂费","报关与派送费"],d:[3.4,3.6,3.9,4.6,3.4,4.4],pros:["央企背景、空运货代实力强，合规和保险完善","可承接大货和跨境电商头程"],cons:["小单议价空间小，线上化程度一般","报价与附加费需逐项确认"],c:["q"],caseD:null,caseX:null},
+  {id:"exou",name:"出口易",en:"Exou",g:"xb",sc:"cb",desc:"跨境电商物流与海外仓服务商，专线、小包、海外仓和 FBA 头程覆盖欧美澳。",site:"https://www.exoux.com/",priceSite:"https://www.exoux.com/",time:"专线 5–12 天，海外仓本地 1–5 天，头程 7–35 天",conv:"开户、系统下单、API、上门揽收、海外仓一件代发、FBA 头程、退件",mode:"按公斤 + 仓储履约",div:6000,price:"专线按国家与重量段报价，1kg 发美国参考约 50–85 元；海外仓按仓储+操作+尾程分项，需开户询价",note:"专线按公斤和分区报价，轻抛货计体积重；海外仓费用=头程+入库+仓租+操作+尾程+增值，具体以价卡为准。",fees:["偏远/住宅附加费","海外仓仓储与操作费","退件换标费"],d:[4.1,3.8,4.0,4.4,3.5,3.9],pros:["专线+海外仓+FBA 头程齐全，适合多平台卖家","欧美澳线路成熟，中文服务方便"],cons:["价格与时效需按渠道和仓库逐一确认","品牌与网络规模略逊于头部跨境物流"],c:["k",6000,50,85,0.5],caseD:null,caseX:[50,85]},
+  {id:"fba",name:"Amazon FBA",en:"Fulfillment by Amazon",g:"plat",sc:"cb",desc:"亚马逊官方仓配：卖家备货到亚马逊仓，平台按件收配送费并按体积收仓储费。",site:"https://sell.amazon.com/",priceSite:"https://sell.amazon.com/pricing#fulfillment-fees",time:"入仓后本地派送 1–3 天，Prime 次日/两日达",conv:"卖家后台自动同步订单、拣打包、客服、退货、Prime 标识、全球开店支持",mode:"按件履约费 + 月度仓储费",div:5000,price:"美国站小标准件（≤1 磅）约 3.22 美元/件，1–2 磅标准件约 4.75–5.40 美元/件；仓储费约 0.75 美元/立方英尺/月起，旺季上调",note:"FBA 配送费按尺寸层级和计费重量（实重与体积重取大，体积重=长×宽×高÷5000）计；月度仓储费按体积和季节计，长期仓储、入库配置、移除和退货处理另收。",fees:["月度/长期仓储费","入库配置服务费（如适用）","移除、弃置与退货处理费"],d:[2.5,4.5,4.8,4.8,3.8,4.8],pros:["Prime 流量和转化优势明显，售后由平台兜底","计费表和计算器公开，可逐 SKU 测算"],cons:["小件配送费不低，旺季和大件仓储费高","规则复杂，库容、入库配置和长期仓储容易超预算"],c:["q"],caseD:null,caseX:null},
+  {id:"agl",name:"Amazon AGL",en:"Amazon Global Logistics",g:"plat",sc:"cb",desc:"亚马逊官方头程物流，帮卖家把货从工厂/国内仓运到 FBA 仓，海运/空运/铁路可选。",site:"https://sell.amazon.com/tools/amazon-global-logistics",priceSite:"https://sell.amazon.com/tools/amazon-global-logistics",time:"海运 20–40 天，空运 7–12 天，按始发港与仓库",conv:"卖家后台下单、锁仓、完税交付（DDP）、入仓预约、全程追踪、与 FBA 入库衔接",mode:"询价制（头程）",div:null,price:"按始发港、目的国 FBA 仓、运输方式、柜型/计费重和旺季一票一议；DDP 含关税可简化核算",note:"AGL 报价通常含起运港费用、海/空运费、目的港清关与关税（DDP）及入仓运输；仓储、查验、超期和特殊处理另计。",fees:["旺季附加费","查验/仓储费","超重超长与特殊处理费"],d:[3.0,3.8,4.4,4.6,3.6,4.5],pros:["与 FBA 入库衔接顺，锁仓和入仓预约方便","DDP 含税报价便于预算，减少多头对接"],cons:["价格与舱位需按批次申请，旺季可能涨价","仅服务亚马逊入仓，不适合其他渠道"],c:["q"],caseD:null,caseX:null},
+  {id:"wfs",name:"Walmart WFS",en:"Walmart Fulfillment Services",g:"plat",sc:"cb",desc:"沃尔玛官方履约服务，卖家备货到 WFS 仓，由沃尔玛按件拣配和配送。",site:"https://marketplace.walmart.com/",priceSite:"https://marketplacelearn.walmart.com/guides/Walmart+Fulfillment+Services+(WFS)/WFS+basics/WFS-fees",time:"入仓后本地派送 2–4 天，部分区域两日达",conv:"卖家后台自动同步订单、仓储管理、配送、退货、客服、WFS 标识",mode:"按件履约费 + 月度仓储费",div:null,price:"美国站标准件基础履约费：≤1 磅 3.45 美元/件，2 磅 4.95 美元，3 磅 5.45 美元，4–20 磅 5.75 美元+超出 4 磅每磅 0.40 美元；仓储费约 0.75 美元/立方英尺/月起",note:"WFS 费用=单件履约费（按运输重量和尺寸）+月度仓储费+特殊处理/退货/移除等；运输重量按实重或体积重取大并向上取整到磅，危险品和低价商品可能加收。",fees:["月度仓储费（旺季上调）","退货、换标与移除费","危险品/低价商品附加费"],d:[3.1,4.3,4.4,4.4,3.9,4.5],pros:["履约费公开透明，计费器可直接算单件成本","沃尔玛平台流量和 WFS 标识有助于转化"],cons:["仅服务沃尔玛订单，生态不如 FBA 成熟","仓储、退货和入库规则需逐项核对"],c:["q"],caseD:null,caseX:null},
+  {id:"flexport",name:"Flexport",en:"Flexport",g:"plat",sc:"cb",desc:"数字化国际货代，专注海运整柜/拼箱与空运，提供在线追踪、报关和供应链金融。",site:"https://www.flexport.com/",priceSite:"https://www.flexport.com/pricing/",time:"海运 20–40 天，空运 5–10 天，按航线",conv:"在线平台报价、订舱、报关、货运保险、供应链金融、物流可视化",mode:"询价制（海空运）",div:null,price:"按航线、柜型/体积重、季节和附加费在线或客户经理报价；海运整柜/拼箱与空运分别计价",note:"货代费用=基础运价+燃油/旺季/安保等附加费+起运港和目的港杂费+关税与派送；需确认报价是否含目的港费用（DDP/DDU）。",fees:["旺季/燃油附加费","目的港杂费","报关、关税与派送费"],d:[3.2,3.8,4.5,4.6,4.0,4.3],pros:["数字化体验好，报价与轨迹透明","适合有稳定海运/空运需求的成长型品牌"],cons:["起运门槛和最低收费较高，小卖家不友好","跨境贸易条款复杂，需有专人对接"],c:["q"],caseD:null,caseX:null},
+  {id:"freightos",name:"Freightos",en:"Freightos",g:"plat",sc:"cb",desc:"国际货运在线比价与订舱平台，可比海运/空运报价并对接货代。",site:"https://www.freightos.com/",priceSite:"https://www.freightos.com/freight-resources/freight-rate-calculator/",time:"海运 20–40 天，空运 5–10 天，按航线",conv:"在线运费计算器、多家货代比价、在线订舱、追踪、保险",mode:"平台比价 + 货代报价",div:null,price:"免费使用比价工具，实际运费按货代报价（基础运价+附加费+目的港费用），平台不统一定价",note:"Freightos 展示多家货代报价，报价口径有 DDP/DDU、是否含目的港费用之分；下单前需核对计费重、体积、附加费和有效期。",fees:["燃油/旺季附加费","目的港费用","报关与派送费"],d:[3.8,3.8,4.5,4.4,4.4,4.1],pros:["免费快速对比多家货代报价，适合前期摸底","在线工具和英文/中文支持较友好"],cons:["最终履约仍由货代完成，服务质量不统一","低价报价可能不含目的港和关税，需细看条款"],c:["q"],caseD:null,caseX:null},
+  {id:"maersk",name:"Maersk",en:"Maersk",g:"plat",sc:"cb",desc:"全球集装箱航运与端到端物流巨头，海运整柜、拼箱、报关和陆运一体化。",site:"https://www.maersk.com/",priceSite:"https://www.maersk.com/",time:"海运 20–40 天，端到端按航线",conv:"在线订舱、即期/长约运价、报关、内陆运输、仓储、冷链、可视化追踪",mode:"询价制（海运/端到端）",div:null,price:"海运按航线、柜型、即期/长约和附加费（燃油、低硫、旺季、码头）计价；端到端另加陆运与报关",note:"整柜按柜计，拼箱按立方/吨取大；海运报价不含目的港费用的情况常见，需确认贸易条款与附加费清单。",fees:["燃油/低硫附加费","旺季附加费（PSS）","码头、报关与内陆运输费"],d:[3.3,3.6,4.2,4.7,3.8,4.8],pros:["船公司一手运力，舱位和班期稳定","端到端物流与可视化能力强，适合整柜大货"],cons:["小批量拼箱和空运不是强项","报价与附加费复杂，需专业操作"],c:["q"],caseD:null,caseX:null},
+  {id:"kn",name:"Kuehne+Nagel",en:"Kuehne+Nagel",g:"plat",sc:"cb",desc:"全球头部货代，海运、空运、陆运和合同物流全覆盖，适合 B2B 与品牌供应链。",site:"https://www.kuehne-nagel.com/",priceSite:"https://www.kuehne-nagel.com/",time:"海运 20–40 天，空运 5–10 天，合同物流按项目",conv:"全球网点、客户经理、海运/空运/陆运、报关、仓储合同物流、保险",mode:"询价制（货代/合同物流）",div:null,price:"按航线、柜型/计费重、服务范围和合同量一票一议；合同物流按仓+操作+运输报价",note:"货代费用=基础运价+燃油/安保/旺季附加费+起运港/目的港杂费+报关派送；合同物流另按仓储面积、操作量和 KPI 报价。",fees:["燃油/安保附加费","目的港杂费","仓储与操作费"],d:[3.0,3.7,4.1,4.7,3.6,4.7],pros:["全球网络和合规能力强，适合大型 B2B 供应链","海空运、报关、仓储一站式"],cons:["报价门槛高，小卖家难获得重视和低价","价格透明度低，依赖客户经理"],c:["q"],caseD:null,caseX:null},
+  {id:"dhl",name:"DHL Express",en:"DHL Express",g:"intl",sc:"os",desc:"国际限时快递标杆，全球网络密集，适合高价值、时效敏感和 B2B 国际件。",site:"https://www.dhl.com/cn-en/home/express.html",priceSite:"https://www.dhl.com/content/dam/dhl/global/dhl-express/documents/pdf/service_and_rate_guide_iq_en_2026.pdf",time:"亚洲 1–2 天，欧美 2–4 天，全球主要城市 3–5 天",conv:"上门取件、MyDHL+ 下单、API、保价、清关协助、全程轨迹、月结",mode:"首重续重 + 分区 + 附加费",div:5000,price:"按分区和计费重首重续重，1kg 从中国到美国参考约 160–280 元；另加燃油、偏远、超重超长和旺季附加费",note:"计费重取实重与体积重较大者，体积重=长×宽×高÷5000，按 0.5kg 进位；燃油附加费按月浮动，偏远派送约 0.5 美元/kg、最低 28.50 美元/票（以 2026 价目表为例）。",fees:["月度燃油附加费","偏远地区派送/取件费（最低约 28.50 美元/票）","超重、超长与非堆叠货附加费","旺季/需求附加费"],d:[1.9,4.9,4.6,4.9,4.1,4.7],pros:["全球时效和网络最强，高价值货物首选之一","清关和理赔流程规范，轨迹透明"],cons:["价格贵，1kg 以上续重和燃油附加费明显","任何超规、偏远、住宅地址都可能叠加高额附加费"],c:["k",5000,160,280,0.5],caseD:null,caseX:[160,280]},
+  {id:"ups",name:"UPS",en:"UPS",g:"intl",sc:"os",desc:"国际商业快递与供应链服务商，北美网络和 B2B 大货优势明显。",site:"https://www.ups.com/cn/zh/Home.page",priceSite:"https://www.ups.com/cn/zh/support/shipping-support/shipping-costs-rates.page",time:"北美 2–4 天，欧洲 2–4 天，全球主要城市 3–5 天",conv:"上门取件、UPS 官网/API、UPS My Choice、保价、清关协助、月结",mode:"首重续重 + 分区 + 附加费",div:5000,price:"按分区和计费重计价，1kg 从中国到美国参考约 150–260 元；另加燃油、偏远、住宅和高峰附加费",note:"计费重取实重与体积重较大者，国际件常见抛比 5000；燃油附加费按周/月浮动，住宅、偏远、超长、超重和旺季附加费另收。",fees:["燃油附加费","住宅/偏远派送费","超长超重与旺季附加费"],d:[2.0,4.8,4.6,4.9,4.1,4.7],pros:["北美网络强，B2B 与大货清关经验丰富","API 和物流追踪成熟，适合对接 ERP"],cons:["价格高，附加费项目多且每月调整","小卖家无协议折扣时报价昂贵"],c:["k",5000,150,260,0.5],caseD:null,caseX:[150,260]},
+  {id:"fedex",name:"FedEx",en:"FedEx Express",g:"intl",sc:"os",desc:"国际快递与供应链巨头，欧美线路和重货折扣有竞争力，适合 B2B 与品牌卖家。",site:"https://www.fedex.com/zh-cn/home.html",priceSite:"https://www.fedex.com/zh-cn/shipping/rates.html",time:"北美 2–4 天，欧洲 2–4 天，全球主要城市 3–5 天",conv:"上门取件、FedEx 官网/API、寄件预约、保价、清关、月结、退件服务",mode:"首重续重 + 分区 + 附加费",div:5000,price:"按分区和计费重计价，1kg 从中国到美国参考约 150–260 元；大货可谈折扣，另加燃油、偏远、住宅和旺季附加费",note:"计费重取实重与体积重较大者，抛比常见 5000；燃油附加费按月浮动，超长超重、住宅、偏远、旺季和特殊处理另收。",fees:["燃油附加费","住宅/偏远派送费","超长超重与旺季附加费"],d:[2.1,4.8,4.5,4.9,4.1,4.6],pros:["欧美网络强，大货/重货折扣空间大","清关和退件服务体系成熟"],cons:["散单价格高，附加费复杂","不同账号折扣差异大，需要月结谈判"],c:["k",5000,150,260,0.5],caseD:null,caseX:[150,260]},
+  {id:"usps",name:"USPS",en:"United States Postal Service",g:"intl",sc:"os",desc:"美国邮政，本土轻小件与偏远覆盖强，Ground Advantage 等产品价格亲民。",site:"https://www.usps.com/",priceSite:"https://www.usps.com/business/prices.htm",time:"美国本土 2–5 个工作日，偏远更长",conv:"美国邮局/官网/打单平台、住宅免费派送、PO Box、追踪、ePacket 历史渠道",mode:"按重量分档 + 区域",div:null,price:"美国本土 1 磅以下 Ground Advantage 约 6–9 美元；Priority Mail 另计；商业折扣价通过打单平台获取",note:"USPS 按重量分档（盎司/磅）与区域计价，无住宅附加费；尺寸超长、超重另收；国际邮件仅部分渠道可用，卖家多用于美国本土尾程。",fees:["超长超重附加费","签名确认/保险","国际渠道资费另计"],d:[4.5,3.6,4.0,4.2,4.3,4.0],pros:["美国本土轻小件便宜，住宅派送不加钱","覆盖全美包括偏远地区和 PO Box"],cons:["时效波动较大，丢件理赔流程慢","不适合从中国直发，主要作为美国本土尾程"],c:["q"],caseD:null,caseX:null},
+  {id:"dpd",name:"DPD",en:"DPD Group",g:"intl",sc:"os",desc:"欧洲领先包裹网络，本土与跨境陆运覆盖广，适合欧洲仓配和 B2C 尾程。",site:"https://www.dpd.com/",priceSite:"https://www.dpd.com/",time:"欧洲本土 1–3 天，跨境 2–5 天",conv:"英国/欧洲本地账号、转运中心、Predict 时段通知、退货服务、API",mode:"按重量/体积 + 分区",div:null,price:"按国家、重量和体积分档，欧洲本土 1–5kg 约 5–12 欧元/件；需本地账号或货代询价",note:"欧洲包裹按实重与体积重取大、分区计价；体积重规则和偏远海岛、住宅、退货、旺季附加费按各国 DPD 公司规则执行。",fees:["偏远地区附加费","超重超尺寸费","退货与旺季附加费"],d:[3.6,3.9,4.0,4.4,3.4,4.2],pros:["欧洲本土网络密集，价格比国际商业快递低","适合欧洲海外仓发货和本地退换货"],cons:["各国由不同子公司运营，价格和服务不统一","需本地账号或货代，个人卖家难直接开户"],c:["q"],caseD:null,caseX:null},
+  {id:"gls",name:"GLS",en:"GLS Group",g:"intl",sc:"os",desc:"欧洲老牌包裹网络，覆盖欧盟及周边国家，适合欧洲本地仓配和跨境 B2C。",site:"https://gls-group.com/",priceSite:"https://gls-group.com/",time:"欧洲本土 1–3 天，跨境 2–5 天",conv:"本地账号、GLS One 平台、退货服务、API、包裹店自寄",mode:"按重量/体积 + 分区",div:null,price:"按国家、重量和体积分档，需本地合同或货代报价；欧洲本土 1–5kg 参考约 5–12 欧元/件",note:"按分区、重量和体积重取大计费；偏远地区、超重超尺寸、退货和旺季附加费按各国 GLS 规则另计。",fees:["偏远地区附加费","超重超尺寸费","退货与旺季附加费"],d:[3.5,3.8,3.9,4.4,3.3,4.1],pros:["欧盟网络覆盖广，本地派送价格有优势","适合欧洲海外仓一件代发和退货"],cons:["B2C 时效与追踪体验一般","价格需本地合同，公开信息少"],c:["q"],caseD:null,caseX:null},
+  {id:"royalmail",name:"Royal Mail",en:"Royal Mail",g:"intl",sc:"os",desc:"英国皇家邮政，本土信件与小包裹覆盖全英，适合英国海外仓本地尾程。",site:"https://www.royalmail.com/",priceSite:"https://www.royalmail.com/business/prices",time:"英国本土 1–3 个工作日，偏远更长",conv:"英国本地账号、Click & Drop 打单、邮筒/邮局、追踪、退货、企业协议",mode:"按重量分档 + 服务",div:null,price:"英国本土 1kg Tracked 48 约 3–5 英镑、Tracked 24 约 4–7 英镑（协议价更低）；国际件另计",note:"按重量分档和服务等级（1st/2nd/Tracked 24/48）计价，有尺寸和重量上限；超长、超重、特殊品类和旺季附加费另计。",fees:["超长/超重附加费","签收与保价费","旺季与特殊品类附加费"],d:[4.2,3.8,4.1,4.2,4.2,4.1],pros:["英国本土覆盖最广，价格亲民","Tracked 产品适合电商尾程，打单工具成熟"],cons:["仅英国本土为主，不适合从中国直发","时效和理赔体验不如商业快递"],c:["q"],caseD:null,caseX:null},
+  {id:"auspost",name:"Australia Post",en:"Australia Post",g:"intl",sc:"os",desc:"澳大利亚邮政，覆盖全澳及偏远地区，适合澳洲海外仓本地配送。",site:"https://auspost.com.au/",priceSite:"https://auspost.com.au/business/shipping/rates-and-pricing",time:"澳洲主要城市 1–3 天，偏远 3–7 天",conv:"澳洲本地账号、MyPost Business、eParcel、API、追踪、退货、偏远覆盖",mode:"按重量 + 区域",div:null,price:"按重量、尺寸和目的地分区计价，1kg 澳洲本土包裹参考约 10–15 澳元；企业账号有折扣",note:"按重量分档与区域（同城/州内/跨州/偏远）计价，超长超重另收；企业协议价和追踪、签名、保价另计。",fees:["偏远地区附加费","超长超重费","签名与保价费"],d:[3.8,3.6,4.0,4.4,4.0,4.2],pros:["澳洲全境覆盖，偏远地区无盲区","本地账号与电商平台对接成熟"],cons:["价格高于国内快递，跨州时效一般","仅适合澳洲本地尾程，需海外仓配合"],c:["q"],caseD:null,caseX:null},
+  {id:"shipstation",name:"ShipStation",en:"ShipStation",g:"soft",sc:"os",desc:"海外常用打单与订单管理平台，聚合承运商折扣面单，适合多平台卖家。",site:"https://www.shipstation.com/",priceSite:"https://www.shipstation.com/pricing/",time:"按所选承运商，美国本土 1–5 天",conv:"多平台订单同步、批量打单、比价、自动规则、库存管理、API、Carrier 折扣",mode:"月费订阅 + 面单费",div:null,price:"月费约 9.99 美元/月起（约 50 单/月档），高单量档 29.99–199.99 美元/月；面单按承运商折扣价另付",note:"费用=月度订阅费（按年发货量分档）+实际面单费；USPS/UPS/FedEx 等折扣费率随承运商和账号变化，超量按附加包裹费计。",fees:["超量包裹费","附加用户/渠道费","承运商附加费"],d:[3.2,4.0,4.6,4.4,4.3,4.3],pros:["多平台订单和打单流程成熟，节省人工","承运商折扣面单集中比价，适合美国本土发货"],cons:["月费和超量费需按月单量算，小卖家可能不如 Pirate Ship 划算","不拥有运力，承运商附加费仍另计"],c:["q"],caseD:null,caseX:null},
+  {id:"shippo",name:"Shippo",en:"Shippo",g:"soft",sc:"os",desc:"面向开发者与中小卖家的物流 API 与打单平台，聚合多家承运商折扣价。",site:"https://goshippo.com/",priceSite:"https://goshippo.com/pricing/",time:"按所选承运商，美国本土 1–5 天，国际 3–10 天",conv:"API/SDK、订单打单、比价、追踪、退货、地址校验、批量发货",mode:"免费起 + 订阅费 + 面单费",div:null,price:"基础按量付费可免费开户，付费计划约 10 美元/月起；面单按承运商折扣价另付",note:"费用=平台月费（按单量档）+面单费；API 调用免费额度与超量费按计划不同，承运商附加费另计。",fees:["超量面单/API 费","承运商附加费","退件与地址校验费"],d:[3.7,4.0,4.6,4.4,4.4,4.2],pros:["API 友好，适合自建独立站和开发团队","免费起用门槛低，承运商聚合多"],cons:["高级功能和低面单价需要付费计划","不直接提供运力，服务仍取决于承运商"],c:["q"],caseD:null,caseX:null},
+  {id:"easyship",name:"Easyship",en:"Easyship",g:"soft",sc:"os",desc:"跨境卖家物流平台，聚合国际快递与专线，支持税费估算和 DDP 选项。",site:"https://www.easyship.com/",priceSite:"https://www.easyship.com/pricing",time:"国际 3–12 天，按承运商与线路",conv:"订单同步、运费与关税估算、比价、DDP 完税选项、追踪、退货、API",mode:"免费档 + 月费 + 面单费",div:null,price:"免费版可用，付费计划约 29 美元/月起；面单按承运商折扣价另付，国际商业快递另加燃油与偏远",note:"费用=平台月费（按单量）+面单费；国际件报价可能含税/不含税（DDP/DDU），需在下单前核对关税、燃油和住宅附加费。",fees:["超量订单费","承运商燃油/偏远费","关税与清关费"],d:[3.3,3.9,4.5,4.5,4.2,4.1],pros:["跨境税费和 DDP 估算清楚，适合独立站卖家","聚合国际快递与专线，比价方便"],cons:["月费对小卖家有门槛，免费版功能受限","国际附加费和关税仍可能让实付高于预估"],c:["q"],caseD:null,caseX:null},
+  {id:"pirateship",name:"Pirate Ship",en:"Pirate Ship",g:"soft",sc:"os",desc:"美国免费打单平台，无月费，主打 USPS 与 UPS 折扣面单，适合美国本土小卖家。",site:"https://www.pirateship.com/",priceSite:"https://www.pirateship.com/rates",time:"美国本土 1–5 天，按 USPS/UPS 服务",conv:"免费开户、批量打单、地址校验、USPS/UPS 折扣价、追踪、保险、报表",mode:"无月费 + 面单差价",div:null,price:"无月费和订阅费，按面单实际费用支付；USPS Ground Advantage 等折扣价通常低于邮局零售价",note:"平台通过批量邮资折扣赚取面单差价，用户看到的是含折扣的总面单价；超重、超尺寸、签名和保险等按 USPS/UPS 规则另计。",fees:["超重超尺寸费","签名/保险附加费","承运商旺季附加费"],d:[4.7,4.0,4.6,4.0,4.4,4.1],pros:["零月费零订阅，美国本土小卖家成本低","USPS/UPS 折扣面单和操作体验简洁"],cons:["仅支持美国发货，跨境能力弱","只聚合少数承运商，国际和欧洲尾程不适用"],c:["q"],caseD:null,caseX:null},
+  {id:"sendcloud",name:"Sendcloud",en:"Sendcloud",g:"soft",sc:"os",desc:"欧洲领先的物流打单平台，聚合欧洲承运商，适合欧盟独立站和本地仓卖家。",site:"https://www.sendcloud.com/",priceSite:"https://www.sendcloud.com/pricing/",time:"欧洲本土 1–4 天，跨境 2–6 天，按承运商",conv:"Shopify/WooCommerce 等集成、批量打单、承运商比价、退货门户、追踪、API",mode:"免费档 + 月费 + 面单费",div:null,price:"免费档可用，付费计划约 9 欧元/月起；面单按承运商协议价另付，DHL/DPD/GLS 等欧洲线路为主",note:"费用=订阅月费（按单量分档）+面单费；欧洲承运商的偏远、超重、住宅和旺季附加费另计，退货门户可能收附加费。",fees:["超量订单费","承运商附加费","退货门户附加费"],d:[3.8,3.9,4.4,4.2,4.2,4.1],pros:["欧洲承运商聚合全，DHL/DPD/GLS 等一站打单","与主流欧洲独立站系统集成成熟"],cons:["主要服务欧洲，美国和亚洲尾程覆盖弱","不同承运商计费规则差异大，需逐国核对"],c:["q"],caseD:null,caseX:null}
+];
+const LOGISTICS = RAW.concat(RAW2);
+const LOGISTICS_BY_ID = Object.fromEntries(LOGISTICS.map(p=>[p.id,p]));
+
+/* ===== 全球电商物流图谱 2026 交互与渲染 ===== */
+const DIM_KEYS = ["price","speed","conv","cov","trans","stab"];
+const DIM_SHORT = {price:"价格友好",speed:"运输速度",conv:"便捷度",cov:"覆盖能力",trans:"计费透明",stab:"履约稳定"};
+const GROUP_COLORS = {
+  exp:"#df4e2c",
+  frt:"#c9962e",
+  agg:"#2f5d8a",
+  wh:"#4c7c4f",
+  xb:"#16756e",
+  plat:"#7b5a9a",
+  intl:"#9a6b3f",
+  soft:"#5b6b7a"
+};
+const SORT_LABELS = {
+  rec:"推荐度",
+  speed:"运输速度",
+  conv:"便捷度",
+  price:"价格友好度",
+  cov:"覆盖能力",
+  trans:"计费透明度",
+  case:"1kg 参考价中值"
+};
+const MODE_FILTERS = [
+  {id:"all",name:"全部",test:()=>true},
+  {id:"first",name:"首重续重",test:p=>p.c && p.c[0]==="d"},
+  {id:"kg",name:"按重量 / 分区",test:p=>(p.c && p.c[0]==="k") || /每公斤|按公斤|按克/.test(p.mode)},
+  {id:"local",name:"同城里程",test:p=>/里程|距离|车型|同城/.test(p.mode)},
+  {id:"wh",name:"仓储履约",test:p=>/仓储|履约|操作|按件/.test(p.mode)},
+  {id:"quote",name:"询价 / 其他",test:p=>(p.c && p.c[0]==="q") || /询价|聚合|API|订阅|比价|格口|分区/.test(p.mode)}
+];
+
+const state = {
+  scope:"all",
+  group:"all",
+  mode:"all",
+  sort:"rec",
+  search:"",
+  preset:"all",
+  weights:{price:17,speed:17,conv:17,cov:17,trans:16,stab:16},
+  selectedId:null,
+  simScenario:"dom",
+  simPlatform:null,
+  caseTab:"dom"
+};
+
+/* ===== 工具函数 ===== */
+const $ = (sel, root=document) => root.querySelector(sel);
+const $$ = (sel, root=document) => [...root.querySelectorAll(sel)];
+const fmt = (n, d=1) => Number(n).toFixed(d);
+const pad = n => String(n).padStart(2,"0");
+const esc = s => String(s == null ? "" : s).replace(/[&<>"']/g, c=>({ "&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;" }[c]));
+function sourceHost(url){
+  try { return new URL(url).hostname.replace(/^www\./,""); } catch(e){ return ""; }
+}
+function weightTotal(){
+  return DIM_KEYS.reduce((s,k)=>s + (Number(state.weights[k]) || 0), 0);
+}
+function dimText(p){
+  return DIM_KEYS.map((k,i)=>`${DIM_SHORT[k]} ${p.d[i]}`).join(" / ");
+}
+function recScore(p){
+  const total = weightTotal();
+  if (!total) return 0;
+  let sum = 0;
+  DIM_KEYS.forEach((k,i)=> sum += (state.weights[k] || 0) * (p.d[i] / 5));
+  return sum / total * 100;
+}
+function presetObj(){
+  return PRESETS.find(p=>p.id === state.preset) || null;
+}
+function presetLabel(){
+  const p = presetObj();
+  return p ? p.name : "自定义权重";
+}
+function scopeLabel(sc=state.scope){
+  return sc === "all" ? "全部" : (SCOPES[sc] || sc);
+}
+function caseRange(p, which=state.caseTab){
+  if (which === "dom") return p.caseD || null;
+  return p.caseX || null;
+}
+function caseText(arr){
+  if (!arr) return "询价 / 不适用";
+  return `¥${arr[0]}–${arr[1]}`;
+}
+function caseMid(p, which=state.caseTab){
+  const a = caseRange(p, which);
+  return a ? (a[0] + a[1]) / 2 : Infinity;
+}
+function matchMode(p){
+  const f = MODE_FILTERS.find(x=>x.id === state.mode);
+  return !f || f.test(p);
+}
+
+/* ===== 过滤与排序 ===== */
+function filteredSorted(){
+  const q = state.search.trim().toLowerCase();
+  const rows = LOGISTICS.filter(p=>{
+    if (state.scope !== "all" && p.sc !== state.scope) return false;
+    if (state.group !== "all" && p.g !== state.group) return false;
+    if (!matchMode(p)) return false;
+    if (q){
+      const hay = `${p.name} ${p.en} ${p.mode} ${p.desc} ${p.price} ${GROUP_MAP[p.g].name}`.toLowerCase();
+      if (!hay.includes(q)) return false;
+    }
+    return true;
+  });
+  const dir = state.sort === "case" ? 1 : -1;
+  rows.sort((a,b)=>{
+    if (state.sort === "rec"){
+      return recScore(b) - recScore(a) || b.d[1] - a.d[1] || b.d[0] - a.d[0];
+    }
+    if (state.sort === "case"){
+      const ma = caseMid(a), mb = caseMid(b);
+      if (ma === mb) return recScore(b) - recScore(a);
+      return ma - mb;
+    }
+    const idx = DIM_KEYS.indexOf(state.sort);
+    if (idx < 0) return recScore(b) - recScore(a);
+    return b.d[idx] - a.d[idx] || recScore(b) - recScore(a);
+  });
+  return rows;
+}
+
+/* ===== 权重与筛选 UI ===== */
+function syncWeightUI(){
+  const ids = {price:"wPrice",speed:"wSpeed",conv:"wConv",cov:"wCov",trans:"wTrans",stab:"wStab"};
+  DIM_KEYS.forEach(k=>{
+    const id = ids[k];
+    const input = document.getElementById(id);
+    if (input) input.value = state.weights[k];
+    const out = document.getElementById(id + "Val");
+    if (out) out.textContent = state.weights[k] + "%";
+  });
+  const sum = weightTotal();
+  const ws = $("#weightSum");
+  if (ws){
+    ws.textContent = sum === 100
+      ? "当前权重合计 100%，按占比归一化计算"
+      : `当前权重合计 ${sum}%，按占比自动归一化`;
+  }
+  $$("#presetRow .preset").forEach(btn=>btn.classList.toggle("active", btn.dataset.preset === state.preset));
+  const tpl = $("#tablePresetLabel");
+  if (tpl) tpl.textContent = presetLabel();
+}
+function syncFilterUI(){
+  $$("#scopeControl button").forEach(b=>b.classList.toggle("active", b.dataset.scope === state.scope));
+  $$("#modeControl .chip").forEach(b=>b.classList.toggle("active", b.dataset.mode === state.mode));
+  const gs = $("#groupSelect");
+  if (gs) gs.value = state.group;
+  const ss = $("#sortSelect");
+  if (ss) ss.value = state.sort;
+  const tsl = $("#tableSortLabel");
+  if (tsl) tsl.textContent = SORT_LABELS[state.sort] || "推荐度";
+  const tsc = $("#tableScopeLabel");
+  if (tsc) tsc.textContent = scopeLabel();
+  const tpl = $("#tablePresetLabel");
+  if (tpl) tpl.textContent = presetLabel();
+}
+function applyPreset(id){
+  const p = PRESETS.find(x=>x.id === id);
+  if (!p) return;
+  state.preset = p.id;
+  state.weights = {};
+  DIM_KEYS.forEach((k,i)=> state.weights[k] = p.w[i]);
+  state.scope = p.scope || "all";
+  state.group = "all";
+  state.mode = "all";
+  state.sort = "rec";
+  state.search = "";
+  const search = $("#searchInput");
+  if (search) search.value = "";
+  syncWeightUI();
+  syncFilterUI();
+  renderAll(false);
+}
+let rafToken = null;
+function scheduleRender(keepScroll=true){
+  if (rafToken) return;
+  rafToken = requestAnimationFrame(()=>{
+    rafToken = null;
+    renderAll(keepScroll);
+  });
+}
+
+/* ===== 榜单 ===== */
+function renderRanking(keepScroll=false){
+  const listEl = $("#rankList");
+  const scrollTop = keepScroll ? listEl.scrollTop : 0;
+  const rows = filteredSorted();
+  if (!rows.length){
+    listEl.innerHTML = `<div class="empty-state"><b>没有匹配的物流平台</b>当前筛选组合没有结果，试试重置筛选或放宽分组与计费模式。</div>`;
+    $("#kpiRec").textContent = "—";
+    return rows;
+  }
+  if (!rows.some(d=>d.id === state.selectedId)) state.selectedId = rows[0].id;
+  listEl.innerHTML = rows.map((d, idx)=>{
+    const rec = recScore(d);
+    const cl = GROUP_MAP[d.g];
+    const color = GROUP_COLORS[d.g];
+    const selected = d.id === state.selectedId;
+    const ref = state.scope === "cn" || state.scope === "all"
+      ? (d.caseD ? "国内 1kg " + caseText(d.caseD) : (d.caseX ? "跨境 1kg " + caseText(d.caseX) : "按规则询价"))
+      : (d.caseX ? "跨境 1kg " + caseText(d.caseX) : "按规则询价");
+    return `<div class="rank-row${selected ? " selected" : ""}" data-id="${d.id}" role="button" tabindex="0" aria-pressed="${selected}">
+      <span class="rank-no">${pad(idx+1)}</span>
+      <span class="rank-main">
+        <span class="rank-name"><span>${d.name}</span><span class="rank-en">${d.en}</span></span>
+        <span class="rank-tags">
+          <span class="mini-tag region" style="border-left:3px solid ${color}">${cl.name}</span>
+          <span class="mini-tag">${SCOPES[d.sc]}</span>
+          <span class="mini-tag">${d.mode}</span>
+        </span>
+        <span class="rank-facts">${ref} · 时效 <b>${d.time.split("，")[0]}</b></span>
+        <span class="rank-links">
+          <a class="rank-link" href="${d.site}" target="_blank" rel="noopener noreferrer" title="打开${esc(d.name)}官网">官网<span class="rank-link-host">${esc(sourceHost(d.site))}</span></a>
+          ${d.priceSite && d.priceSite !== d.site ? `<a class="rank-link ghost" href="${d.priceSite}" target="_blank" rel="noopener noreferrer" title="打开${esc(d.name)}计费 / 服务页">计费页<span class="rank-link-host">${esc(sourceHost(d.priceSite))}</span></a>` : ""}
+        </span>
+      </span>
+      <span class="metric-cell">
+        <span class="metric-head"><b>${fmt(rec)}</b><small>${presetLabel()}</small></span>
+        <span class="metric-bar"><i style="width:${rec}%"></i></span>
+      </span>
+      <span class="metric-cell crowd${d.d[1] < 4 ? " low" : ""}">
+        <span class="metric-head"><b>${fmt(d.d[1])} / ${fmt(d.d[2])}</b><small>速度 / 便捷</small></span>
+        <span class="metric-bar"><i style="width:${d.d[2] * 20}%"></i></span>
+      </span>
+    </div>`;
+  }).join("");
+  listEl.scrollTop = scrollTop;
+  $("#kpiRec").textContent = rows[0].name;
+  return rows;
+}
+
+/* ===== 详情雷达 ===== */
+let radarChart = null;
+function renderRadar(p){
+  const el = $("#radarChart");
+  if (!el) return;
+  if (!window.echarts){
+    el.innerHTML = `<div style="padding:40px 0;text-align:center;color:rgba(243,238,228,.45);font-size:12px">雷达图组件未加载</div>`;
+    return;
+  }
+  if (!radarChart || radarChart.getDom() !== el){
+    if (radarChart) radarChart.dispose();
+    radarChart = echarts.init(el);
+  }
+  radarChart.setOption({
+    animationDuration:420,
+    radar:{
+      center:["50%","52%"],
+      radius:"64%",
+      splitNumber:5,
+      indicator:DIM_KEYS.map((k,i)=>({name:DIM_SHORT[k], max:5})),
+      axisName:{color:"rgba(243,238,228,.62)",fontSize:10},
+      splitLine:{lineStyle:{color:"rgba(255,255,255,.14)"}},
+      splitArea:{areaStyle:{color:["rgba(255,255,255,.02)","rgba(255,255,255,.045)"]}},
+      axisLine:{lineStyle:{color:"rgba(255,255,255,.14)"}}
+    },
+    series:[{
+      type:"radar",
+      symbol:"circle",
+      symbolSize:4,
+      data:[{
+        value:p.d.map(v=>Number(v.toFixed(2))),
+        name:p.name,
+        lineStyle:{color:"#ff7a55",width:2},
+        itemStyle:{color:"#ffb49d"},
+        areaStyle:{color:"rgba(223,78,44,.28)"}
+      }]
+    }]
+  }, true);
+  requestAnimationFrame(()=>radarChart && radarChart.resize());
+}
+
+/* ===== 详情 ===== */
+function renderDetail(rows){
+  const inner = $("#detailInner");
+  const p = LOGISTICS_BY_ID[state.selectedId];
+  if (!p){
+    inner.innerHTML = `<div class="detail-empty">当前筛选下没有可显示的物流平台。</div>`;
+    return;
+  }
+  const rankIdx = rows.findIndex(d=>d.id === p.id);
+  const rankText = rankIdx >= 0 ? "#" + pad(rankIdx + 1) : "—";
+  const cl = GROUP_MAP[p.g];
+  const rec = recScore(p);
+  const vol = p.div ? `长 × 宽 × 高 ÷ ${p.div}` : "按平台规则 / 询价";
+  const links = [];
+  links.push(`<a class="ext-link" href="${p.site}" target="_blank" rel="noopener noreferrer">访问官网 · ${esc(sourceHost(p.site))}</a>`);
+  if (p.priceSite && p.priceSite !== p.site){
+    links.push(`<a class="ext-link ghost" href="${p.priceSite}" target="_blank" rel="noopener noreferrer">计费 / 服务页 · ${esc(sourceHost(p.priceSite))}</a>`);
+  }
+  inner.innerHTML = `
+    <div class="detail-top">
+      <div class="detail-index"><b>${rankText}</b><span>${cl.name} / ${SCOPES[p.sc]}</span></div>
+      <button class="detail-close" id="detailClose" type="button">关闭</button>
+    </div>
+    <h3>${p.name}</h3>
+    <p class="detail-en">${p.en} / ${cl.en}</p>
+    <div class="detail-tags">
+      <span class="detail-tag">${p.mode}</span>
+      <span class="detail-tag">${SCOPES[p.sc]}</span>
+      <span class="detail-tag hot">${presetLabel()}视角</span>
+    </div>
+    <p class="detail-position">${p.desc}</p>
+    <div class="detail-stats">
+      <div class="detail-stat"><span>推荐度</span><b>${fmt(rec)}</b></div>
+      <div class="detail-stat"><span>运输速度</span><b>${fmt(p.d[1])}</b></div>
+      <div class="detail-stat"><span>便捷度</span><b>${fmt(p.d[2])}</b></div>
+    </div>
+    <div class="detail-radar" id="radarChart" role="img" aria-label="${p.name} 六维评分雷达图"></div>
+    <div class="detail-block">
+      <h4>计费规则与参考价格</h4>
+      <p class="bill-summary">${p.price}</p>
+      <div class="bill-rows">
+        <div class="bill-row"><span>计费模式</span><b>${p.mode}</b></div>
+        <div class="bill-row"><span>计费重量</span><b>${vol}</b></div>
+        <div class="bill-row"><span>参考时效</span><b>${p.time}</b></div>
+        <div class="bill-row"><span>便捷能力</span><b>${p.conv}</b></div>
+      </div>
+      <div class="fee-tags">${p.fees.map(f=>`<span class="fee-tag">${f}</span>`).join("")}</div>
+      <p class="detail-note">${p.note}</p>
+    </div>
+    <div class="detail-block">
+      <h4>1kg 参考费用与六维评分</h4>
+      <dl class="detail-kv">
+        <dt>内地跨省</dt><dd>1kg 约 ${caseText(p.caseD)}</dd>
+        <dt>跨境美国</dt><dd>1kg 约 ${caseText(p.caseX)}</dd>
+        <dt>六维评分</dt><dd>${dimText(p)}</dd>
+      </dl>
+      <p class="detail-note">参考费用为公开价目与编辑整理区间，不是平台实时报价；未列出的场景请按件型与目的地询价。</p>
+    </div>
+    <div class="detail-two">
+      <div><h4>适合场景</h4><ul>${p.pros.map(s=>`<li>${s}</li>`).join("")}</ul></div>
+      <div class="risks"><h4>注意点</h4><ul>${p.cons.map(s=>`<li>${s}</li>`).join("")}</ul></div>
+    </div>
+    <div class="detail-links">${links.join("")}</div>
+    <div class="detail-sources">
+      <span>官网</span>
+      <a href="${p.site}" target="_blank" rel="noopener noreferrer">${esc(sourceHost(p.site))}</a>
+      ${p.priceSite && p.priceSite !== p.site ? `<a href="${p.priceSite}" target="_blank" rel="noopener noreferrer">计费 / 服务页</a>` : ""}
+    </div>`;
+  renderRadar(p);
+  const close = $("#detailClose");
+  if (close) close.addEventListener("click", closeDrawer);
+}
+
+/* ===== 散点图 ===== */
+let scatterChart = null;
+function renderScatter(rows){
+  const el = $("#scatterChart");
+  if (!el) return;
+  const countEl = $("#scatterCount");
+  if (countEl) countEl.textContent = rows.length;
+  if (!window.echarts){
+    el.innerHTML = `<div style="padding:80px 20px;text-align:center;color:var(--muted)">散点图组件未加载，请检查网络后刷新。</div>`;
+    return;
+  }
+  if (!rows.length){
+    if (scatterChart){ scatterChart.dispose(); scatterChart = null; }
+    el.innerHTML = `<div style="padding:80px 20px;text-align:center;color:var(--muted);font-size:13px">当前筛选下没有可展示的物流平台。</div>`;
+    return;
+  }
+  if (!scatterChart || scatterChart.getDom() !== el){
+    if (scatterChart) scatterChart.dispose();
+    el.innerHTML = "";
+    scatterChart = echarts.init(el);
+    scatterChart.on("click", params=>{
+      if (params && params.data && params.data.id) pickFromChart(params.data.id);
+    });
+  }
+  const narrow = window.innerWidth <= 720;
+  const avgSpeed = rows.reduce((s,d)=>s + d.d[1], 0) / rows.length;
+  const avgPrice = rows.reduce((s,d)=>s + d.d[0], 0) / rows.length;
+  const topIds = [...rows].sort((a,b)=>recScore(b) - recScore(a)).slice(0,3).map(d=>d.id);
+  const points = rows.map(d=>{
+    const cl = GROUP_MAP[d.g];
+    const rec = recScore(d);
+    const isSelected = d.id === state.selectedId;
+    const base = (narrow ? 7 : 9) + (d.d[3] - 1) / 4 * (narrow ? 11 : 15);
+    const showLabel = isSelected || (!narrow && topIds.includes(d.id));
+    return {
+      id:d.id, name:d.name,
+      value:[d.d[1], d.d[0]],
+      symbolSize:isSelected ? base + 5 : base,
+      z:isSelected ? 6 : 2,
+      rec, groupName:cl.name, mode:d.mode, caseText:caseText(caseRange(d, d.sc === "cn" ? "dom" : "xb")),
+      itemStyle:{
+        color:GROUP_COLORS[d.g],
+        opacity:isSelected ? 1 : 0.82,
+        borderColor:isSelected ? "#0d1b28" : "rgba(255,253,248,.92)",
+        borderWidth:isSelected ? 2.5 : 1.2,
+        shadowBlur:isSelected ? 12 : 0,
+        shadowColor:"rgba(13,27,40,.35)"
+      },
+      label:{
+        show:showLabel,
+        formatter:d.name,
+        position:"top",
+        distance:isSelected ? 7 : 5,
+        fontSize:narrow ? 10 : 10.5,
+        fontWeight:isSelected ? 700 : 600,
+        color:"#1d2c39",
+        backgroundColor:isSelected ? "rgba(255,253,248,.94)" : "rgba(255,253,248,.8)",
+        padding:isSelected ? [2,4] : [1,3]
+      }
+    };
+  });
+  const axisText = {color:"#65717c",fontSize:11};
+  const quadStyle = {fill:"rgba(13,27,40,.36)",font:"10px 'Noto Sans SC', sans-serif"};
+  const grid = narrow ? {left:42,right:16,top:46,bottom:52} : {left:58,right:26,top:50,bottom:56};
+  const option = {
+    animationDuration:500,
+    grid,
+    graphic:[
+      {type:"text", silent:true, left:narrow?44:62, top:narrow?16:22, style:{...quadStyle, text:"慢 / 低价"}},
+      {type:"text", silent:true, right:narrow?16:26, top:narrow?16:22, style:{...quadStyle, text:"快 / 低价"}},
+      {type:"text", silent:true, left:narrow?44:62, bottom:narrow?64:72, style:{...quadStyle, text:"慢 / 高价"}},
+      {type:"text", silent:true, right:narrow?16:26, bottom:narrow?64:72, style:{...quadStyle, text:"快 / 高价"}}
+    ],
+    tooltip:{
+      trigger:"item",
+      backgroundColor:"#0d1b28",
+      borderWidth:0,
+      padding:[10,12],
+      textStyle:{color:"#f3eee4",fontSize:12},
+      extraCssText:"box-shadow:0 16px 40px rgba(0,0,0,.28);border-radius:0;",
+      formatter: params=>{
+        const d = params.data;
+        if (!d) return "";
+        return `<div style="font-family:var(--sans);min-width:210px">
+          <div style="font-weight:700;font-size:14px;margin-bottom:6px">${d.name}</div>
+          <div style="color:rgba(243,238,228,.68);font-size:11px;line-height:1.75">
+            ${d.groupName} / ${d.mode}<br>
+            推荐度 ${d.rec.toFixed(1)} · 速度 ${d.value[0]} · 价格友好 ${d.value[1]}<br>
+            1kg 参考 ${d.caseText}
+          </div>
+        </div>`;
+      }
+    },
+    xAxis:{
+      type:"value", min:2.5, max:5.1, name:"运输速度评分（越高越快）",
+      nameLocation:"middle", nameGap:narrow ? 30 : 34, nameTextStyle:axisText,
+      axisLine:{lineStyle:{color:"rgba(13,27,40,.35)"}},
+      axisTick:{show:false},
+      splitLine:{lineStyle:{color:"rgba(13,27,40,.08)"}},
+      axisLabel:{color:"#8b949c",fontSize:10}
+    },
+    yAxis:{
+      type:"value", min:1.5, max:5.1, name:"价格友好度评分（越高越便宜）",
+      nameLocation:"middle", nameGap:narrow ? 36 : 42, nameTextStyle:axisText,
+      axisLine:{show:false},
+      axisTick:{show:false},
+      splitLine:{lineStyle:{color:"rgba(13,27,40,.08)"}},
+      axisLabel:{color:"#8b949c",fontSize:10}
+    },
+    series:[{
+      type:"scatter",
+      data:points,
+      labelLayout:{hideOverlap:true},
+      emphasis:{scale:1.15,focus:"self"},
+      markLine:{
+        silent:true,
+        symbol:"none",
+        lineStyle:{color:"rgba(13,27,40,.26)",type:"dashed",width:1},
+        label:{show:false},
+        data:[{xAxis:avgSpeed},{yAxis:avgPrice}]
+      },
+      markArea:{silent:true,data:[
+        [{xAxis:2.5,yAxis:avgPrice,itemStyle:{color:"rgba(223,78,44,.04)"}},{xAxis:avgSpeed,yAxis:5.1}],
+        [{xAxis:avgSpeed,yAxis:avgPrice,itemStyle:{color:"rgba(22,117,110,.06)"}},{xAxis:5.1,yAxis:5.1}]
+      ]}
+    }]
+  };
+  scatterChart.setOption(option, true);
+  requestAnimationFrame(()=>scatterChart && scatterChart.resize());
+}
+
+/* ===== 图例与旁栏 ===== */
+function renderLegend(){
+  const el = $("#groupLegend");
+  if (!el) return;
+  el.innerHTML = GROUPS.map(g=>`<span class="legend-item"><i class="legend-dot" style="background:${GROUP_COLORS[g.id]}"></i>${g.name}</span>`).join("");
+}
+function renderMatrixAside(rows){
+  const mini = $("#selectedMini");
+  const p = LOGISTICS_BY_ID[state.selectedId];
+  if (mini){
+    if (!p){
+      mini.innerHTML = `<div class="detail-empty" style="padding:16px 0">未选中平台</div>`;
+    } else {
+      const rec = recScore(p);
+      const ref = caseText(caseRange(p, p.sc === "cn" ? "dom" : "xb"));
+      mini.innerHTML = `<div class="sm-k">${GROUP_MAP[p.g].name} / ${SCOPES[p.sc]}</div>
+        <div class="sm-name">${p.name}</div>
+        <div class="sm-sub">${p.en} · ${p.mode} · 1kg ${ref}</div>
+        <div class="sm-metrics">
+          <div><b>${fmt(rec)}</b><span>推荐度</span></div>
+          <div><b>${fmt(p.d[1])}</b><span>速度</span></div>
+          <div><b>${fmt(p.d[2])}</b><span>便捷</span></div>
+        </div>`;
+    }
+  }
+  const topRec = [...rows].sort((a,b)=>recScore(b) - recScore(a)).slice(0,5);
+  const topPrice = [...rows].sort((a,b)=>b.d[0] - a.d[0] || recScore(b) - recScore(a)).slice(0,5);
+  const elRec = $("#asideRec"), elPrice = $("#asidePrice");
+  const item = (d, idx, val) => `<button class="aside-item" type="button" data-id="${d.id}"><span>${pad(idx+1)}</span><b>${d.name}</b><em>${val}</em></button>`;
+  if (elRec) elRec.innerHTML = topRec.map((d,i)=>item(d,i,fmt(recScore(d)))).join("") || `<div class="aside-empty">当前筛选下没有平台</div>`;
+  if (elPrice) elPrice.innerHTML = topPrice.map((d,i)=>item(d,i,fmt(d.d[0]))).join("") || `<div class="aside-empty">当前筛选下没有平台</div>`;
+}
+
+/* ===== 1kg 参考费用条形 ===== */
+function renderCaseBars(rows){
+  const wrap = $("#caseBars");
+  const note = $("#caseNote");
+  if (!wrap) return;
+  const which = state.caseTab;
+  $$("#caseTabs .case-tab").forEach(b=>b.classList.toggle("active", b.dataset.case === which));
+  const list = rows.filter(d=>caseRange(d, which)).sort((a,b)=>((a.caseD && which==="dom") ? a.caseD[0] : a.caseX[0]) - ((b.caseD && which==="dom") ? b.caseD[0] : b.caseX[0]));
+  if (note){
+    note.textContent = which === "dom"
+      ? `当前筛选下共 ${list.length} 个平台有跨省 1kg 公开参考价；条形从 0 元到区间上限，单位元，仅用于比较计费结构。`
+      : `当前筛选下共 ${list.length} 个平台有跨境到美国 1kg 参考价；条形从 0 元到区间上限，单位元，含燃油等附加费会更高。`;
+  }
+  if (!list.length){
+    wrap.innerHTML = `<div class="empty-state">当前筛选下没有可比较的 1kg 参考价，切换范围或重置筛选试试。</div>`;
+    return;
+  }
+  const max = Math.max(...list.map(d=>caseRange(d, which)[1]), 1);
+  wrap.innerHTML = list.map(d=>{
+    const arr = caseRange(d, which);
+    const left = arr[0] / max * 100;
+    const width = Math.max((arr[1] - arr[0]) / max * 100, 1.5);
+    return `<div class="rate-row${d.id === state.selectedId ? " selected" : ""}" data-id="${d.id}" role="button" tabindex="0" title="${d.note}">
+      <span class="bar-name">${d.name}</span>
+      <span class="rate-track"><i style="left:${left}%;width:${width}%"></i></span>
+      <span class="rate-val">¥${arr[0]}–${arr[1]}</span>
+    </div>`;
+  }).join("");
+}
+
+/* ===== 便捷度与透明度图 ===== */
+let convChart = null;
+function renderConvChart(rows){
+  const el = $("#convChart");
+  if (!el) return;
+  if (!window.echarts){
+    el.innerHTML = `<div style="padding:80px 20px;text-align:center;color:var(--muted)">图表组件未加载，请检查网络后刷新。</div>`;
+    return;
+  }
+  const top = [...rows].sort((a,b)=>recScore(b) - recScore(a)).slice(0,12);
+  if (!top.length){
+    if (convChart){ convChart.dispose(); convChart = null; }
+    el.innerHTML = `<div style="padding:80px 20px;text-align:center;color:var(--muted);font-size:13px">当前筛选下没有可展示的物流平台。</div>`;
+    return;
+  }
+  if (!convChart || convChart.getDom() !== el){
+    if (convChart) convChart.dispose();
+    el.innerHTML = "";
+    convChart = echarts.init(el);
+  }
+  const names = top.map(d=>d.name);
+  const conv = top.map(d=>d.d[2]);
+  const trans = top.map(d=>({value:d.d[4], id:d.id}));
+  convChart.setOption({
+    animationDuration:420,
+    grid:{left:6,right:18,top:14,bottom:4,containLabel:true},
+    tooltip:{
+      trigger:"axis",
+      backgroundColor:"#0d1b28",
+      borderWidth:0,
+      textStyle:{color:"#f3eee4",fontSize:12},
+      formatter: params=>{
+        const i = params[0].dataIndex;
+        const d = top[i];
+        return `<div style="font-family:var(--sans);min-width:170px">
+          <div style="font-weight:700;margin-bottom:5px">${d.name}</div>
+          <div style="color:rgba(243,238,228,.72);font-size:11px;line-height:1.7">便捷度 ${d.d[2]} / 5<br>计费透明度 ${d.d[4]} / 5<br>推荐度 ${recScore(d).toFixed(1)}</div>
+        </div>`;
+      }
+    },
+    legend:{show:true,top:0,right:0,itemWidth:10,itemHeight:10,textStyle:{color:"#65717c",fontSize:10}},
+    xAxis:{type:"value",min:0,max:5,splitLine:{lineStyle:{color:"rgba(13,27,40,.08)"}},axisLabel:{color:"#8b949c",fontSize:10}},
+    yAxis:{type:"category",inverse:true,data:names,axisLine:{show:false},axisTick:{show:false},axisLabel:{color:"#2c3b47",fontSize:10.5,width:96,overflow:"truncate"}},
+    series:[
+      {name:"便捷度",type:"bar",data:conv,barWidth:9,itemStyle:{color:"#df4e2c",opacity:.85},label:{show:true,position:"right",color:"#65717c",fontSize:9.5,formatter:"{c}"}},
+      {name:"计费透明度",type:"scatter",data:trans,symbol:"diamond",symbolSize:10,itemStyle:{color:"#16756e"}}
+    ]
+  }, true);
+  requestAnimationFrame(()=>convChart && convChart.resize());
+}
+
+/* ===== 分组卡片 ===== */
+function renderGroups(rows){
+  const grid = $("#groupGrid");
+  if (!grid) return;
+  grid.innerHTML = GROUPS.map((g, gi)=>{
+    const all = LOGISTICS.filter(p=>p.g === g.id);
+    const list = rows.filter(p=>p.g === g.id).sort((a,b)=>recScore(b) - recScore(a));
+    const avgRec = list.length ? list.reduce((s,p)=>s + recScore(p), 0) / list.length : 0;
+    const avgSpeed = list.length ? list.reduce((s,p)=>s + p.d[1], 0) / list.length : 0;
+    const avgConv = list.length ? list.reduce((s,p)=>s + p.d[2], 0) / list.length : 0;
+    const active = state.group === g.id;
+    return `<article class="region-card group-card${active ? " active" : ""}" style="--region-color:${GROUP_COLORS[g.id]}" data-group="${g.id}">
+      <div class="group-head">
+        <h3>${g.name}</h3>
+        <span class="group-no">${pad(gi + 1)} / ${pad(all.length)} 个平台</span>
+      </div>
+      <p class="region-note">${g.desc}</p>
+      <div class="cat-stats">
+        <div class="cat-stat"><span>平均推荐</span><b>${list.length ? fmt(avgRec) : "—"}</b></div>
+        <div class="cat-stat"><span>平均速度</span><b>${list.length ? fmt(avgSpeed) : "—"}</b></div>
+        <div class="cat-stat"><span>平均便捷</span><b>${list.length ? fmt(avgConv) : "—"}</b></div>
+      </div>
+      <div class="category-list">
+        ${list.slice(0,3).map((d,i)=>`<div class="cat-item"><i>${pad(i+1)}</i><b>${d.name}</b><a class="cat-link" href="${d.site}" target="_blank" rel="noopener noreferrer" title="打开${esc(d.name)}官网">官网</a>${d.priceSite && d.priceSite !== d.site ? `<a class="cat-link ghost" href="${d.priceSite}" target="_blank" rel="noopener noreferrer" title="打开${esc(d.name)}计费 / 服务页">计费</a>` : `<span class="cat-link-none">—</span>`}<span>${fmt(recScore(d))}</span></div>`).join("") || `<div class="cat-item"><i>—</i><b>当前筛选下无平台</b><span>—</span></div>`}
+      </div>
+      <button class="category-filter" data-group="${g.id}" type="button">${active ? "已筛选 · 点击取消" : "筛选该分组"}</button>
+    </article>`;
+  }).join("");
+}
+
+/* ===== 完整数据表 ===== */
+function renderTable(rows){
+  const countEl = $("#tableCount");
+  if (countEl) countEl.textContent = rows.length;
+  const body = $("#tableBody");
+  if (!body) return;
+  if (!rows.length){
+    body.innerHTML = `<tr><td colspan="17" style="padding:36px;text-align:center;color:var(--muted)">当前筛选下没有物流平台</td></tr>`;
+    return;
+  }
+  body.innerHTML = rows.map((d, idx)=>{
+    const rec = recScore(d);
+    const cl = GROUP_MAP[d.g];
+    const divText = d.div ? `抛比 1:${d.div}` : "按平台规则";
+    return `<tr data-id="${d.id}" class="${d.id === state.selectedId ? "selected" : ""}">
+      <td class="num">${pad(idx+1)}</td>
+      <td class="name">${d.name}<br><span class="td-muted">${d.en}</span></td>
+      <td class="note">${cl.name}<br><span class="td-muted">${d.g}</span></td>
+      <td class="num">${SCOPES[d.sc]}</td>
+      <td class="num"><b>${fmt(rec)}</b></td>
+      <td class="note">${d.mode}</td>
+      <td class="note">${d.price}</td>
+      <td class="num">${divText}<br><span class="td-muted">实重与体积重取大</span></td>
+      <td class="note">${d.time}</td>
+      <td class="num">${fmt(d.d[1])}</td>
+      <td class="num">${fmt(d.d[2])}</td>
+      <td class="num">${fmt(d.d[0])}</td>
+      <td class="num">${fmt(d.d[3])}</td>
+      <td class="num">${fmt(d.d[4])}</td>
+      <td class="num">${fmt(d.d[5])}</td>
+      <td><a href="${d.site}" target="_blank" rel="noopener noreferrer">${esc(sourceHost(d.site))}</a></td>
+      <td>${d.priceSite && d.priceSite !== d.site ? `<a href="${d.priceSite}" target="_blank" rel="noopener noreferrer">${esc(sourceHost(d.priceSite))}</a>` : `<span class="td-muted">同官网</span>`}</td>
+    </tr>`;
+  }).join("");
+}
+
+/* ===== 研究结论动态部分 ===== */
+function renderOverview(rows){
+  const top = [...rows].sort((a,b)=>recScore(b) - recScore(a))[0];
+  const titleEl = $("#insRecTitle"), textEl = $("#insRecText"), statEl = $("#insRecStat"), noteEl = $("#insRecNote");
+  if (!titleEl || !top) return;
+  titleEl.textContent = `当前推荐第一：${top.name}`;
+  const ref = caseText(caseRange(top, top.sc === "cn" ? "dom" : "xb"));
+  textEl.innerHTML = `${GROUP_MAP[top.g].name}，推荐度 ${fmt(recScore(top))}/100。计费方式为${top.mode}，参考时效 ${top.time}；${top.sc === "cn" ? "内地跨省" : "跨境到美国"} 1kg 参考 ${ref}。${top.pros[0]}。`;
+  statEl.textContent = fmt(recScore(top));
+  noteEl.innerHTML = `综合推荐度 / 100<br>${top.name} · ${presetLabel()}`;
+}
+
+/* ===== 计费模拟器 ===== */
+function simCandidates(){
+  if (state.simScenario === "dom"){
+    return LOGISTICS.filter(p=>p.sc === "cn" && p.c && p.c[0] === "d");
+  }
+  return LOGISTICS.filter(p=>p.caseX && p.c && (p.c[0] === "k" || p.c[0] === "d"));
+}
+function populateSimPlatforms(){
+  const sel = $("#simPlatform");
+  if (!sel) return;
+  const list = simCandidates();
+  sel.innerHTML = list.map(p=>`<option value="${p.id}">${p.name}（${p.mode}）</option>`).join("");
+  if (!list.some(p=>p.id === state.simPlatform)){
+    const preferred = state.simScenario === "dom" ? "sf" : "4px";
+    state.simPlatform = list.some(p=>p.id === preferred) ? preferred : (list[0] ? list[0].id : null);
+  }
+  if (state.simPlatform) sel.value = state.simPlatform;
+}
+function renderSimulator(){
+  const p = LOGISTICS_BY_ID[state.simPlatform];
+  const feeEl = $("#simFee"), stepsEl = $("#simSteps");
+  if (!feeEl || !stepsEl) return;
+  $$("#simTabs .sim-tab").forEach(b=>b.classList.toggle("active", b.dataset.scenario === state.simScenario));
+  const tag = $("#simPlatformTag"), stag = $("#simScenarioTag"), simLinks = $("#simLinks");
+  if (tag) tag.textContent = p ? p.name : "未选择平台";
+  if (stag) stag.textContent = state.simScenario === "dom" ? "国内跨省" : "跨境到美国";
+  if (simLinks) simLinks.innerHTML = p
+    ? `<a class="sim-link" href="${p.site}" target="_blank" rel="noopener noreferrer">官网 · ${esc(sourceHost(p.site))}</a>` +
+      (p.priceSite && p.priceSite !== p.site ? `<a class="sim-link ghost" href="${p.priceSite}" target="_blank" rel="noopener noreferrer">计费页 · ${esc(sourceHost(p.priceSite))}</a>` : "")
+    : "";
+  const route = $("#simRoute");
+  if (route) route.textContent = state.simScenario === "dom" ? "测试路线：广州 → 杭州" : "测试路线：广州 → 美国";
+  if (!p || !p.c || p.c[0] === "q"){
+    feeEl.innerHTML = `—<small>元</small>`;
+    stepsEl.innerHTML = `<div class="sim-empty">该平台按询价或分项计费，不参与按重量估算。<br>请查看详情中的计费规则，或切换到顺丰、德邦、4PX、DHL 等可按重量估算的平台。</div>`;
+    return;
+  }
+  const weight = Math.max(0.01, Number($("#simWeight").value) || 0);
+  const L = Math.max(1, Number($("#simL").value) || 1);
+  const W = Math.max(1, Number($("#simW").value) || 1);
+  const H = Math.max(1, Number($("#simH").value) || 1);
+  const div = p.div || 6000;
+  const vol = (L * W * H) / div;
+  const hint = $("#simRuleHint");
+  if (hint) hint.textContent = `计费规则：${p.note}`;
+  let charge, lo, hi, ruleText;
+  if (p.c[0] === "d"){
+    const firstKg = p.c[7] || 1;
+    const stepKg = p.c[6] || 0.5;
+    charge = Math.max(weight, vol);
+    const extra = Math.max(0, charge - firstKg);
+    const steps = Math.ceil((extra - 1e-9) / stepKg);
+    lo = p.c[2] + steps * p.c[4];
+    hi = p.c[3] + steps * p.c[5];
+    ruleText = `首重 ${firstKg}kg ¥${p.c[2]}–${p.c[3]}，续重每 ${stepKg}kg ¥${p.c[4]}–${p.c[5]}，续重 ${steps} 个步长`;
+  } else {
+    const minKg = p.c[4] || 0;
+    charge = Math.max(weight, vol, minKg);
+    lo = charge * p.c[2];
+    hi = charge * p.c[3];
+    ruleText = `按 ${p.c[2]}–${p.c[3]} 元/kg 计，最低计费重 ${minKg}kg`;
+  }
+  const r = n => Math.round(n);
+  feeEl.innerHTML = `${r(lo)}–${r(hi)}<small>元 / 参考区间</small>`;
+  const vEl = $("#simVolume"), cEl = $("#simCharge");
+  if (vEl) vEl.textContent = `体积重 ${fmt(vol, 2)} kg`;
+  if (cEl) cEl.textContent = `计费重量 ${fmt(charge, 2)} kg`;
+  stepsEl.innerHTML = `
+    <div class="sim-step"><i>01</i><span>实际重量</span><b>${fmt(weight, 2)} kg</b></div>
+    <div class="sim-step"><i>02</i><span>体积重 = ${L} × ${W} × ${H} ÷ ${div}</span><b>${fmt(vol, 2)} kg</b></div>
+    <div class="sim-step"><i>03</i><span>计费重量 = max（实重，体积重${p.c[0] === "k" && p.c[4] ? "，最低计费重" : ""}）</span><b>${fmt(charge, 2)} kg</b></div>
+    <div class="sim-step"><i>04</i><span>计费规则</span><b style="max-width:300px;white-space:normal;text-align:right;font-weight:500">${ruleText}</b></div>
+    <div class="sim-step"><i>05</i><span>参考费用区间（不含偏远、保价、上楼等附加费）</span><b>¥${r(lo)}–${r(hi)}</b></div>`;
+}
+
+/* ===== 来源 ===== */
+function renderSources(){
+  const el = $("#sourceList");
+  if (!el) return;
+  const seen = new Set();
+  const items = [];
+  LOGISTICS.forEach(p=>{
+    if (p.site && !seen.has(p.site)){
+      seen.add(p.site);
+      items.push({url:p.site, label:`${p.name}｜官网`});
+    }
+    if (p.priceSite && !seen.has(p.priceSite)){
+      seen.add(p.priceSite);
+      items.push({url:p.priceSite, label:`${p.name}｜计费 / 服务页`});
+    }
+  });
+  el.innerHTML = items.map((s,i)=>`<li><i>${pad(i+1)}</i><a href="${s.url}" target="_blank" rel="noopener noreferrer">${esc(s.label)}</a><span>${esc(sourceHost(s.url))}</span></li>`).join("");
+}
+
+/* ===== 全局渲染 ===== */
+function renderAll(keepScroll=true){
+  const rows = renderRanking(keepScroll);
+  renderDetail(rows);
+  renderScatter(rows);
+  renderMatrixAside(rows);
+  renderCaseBars(rows);
+  renderConvChart(rows);
+  renderTable(rows);
+  renderGroups(rows);
+  renderOverview(rows);
+  syncFilterUI();
+}
+
+/* ===== 选择与抽屉 ===== */
+function selectPlatform(id, openDrawer){
+  if (!LOGISTICS_BY_ID[id]) return;
+  state.selectedId = id;
+  try { history.replaceState(null, "", "#platform=" + id); } catch(e){}
+  const rows = filteredSorted();
+  const listEl = $("#rankList");
+  const scrollTop = listEl ? listEl.scrollTop : 0;
+  $$("#rankList .rank-row").forEach(el=>{
+    const on = el.dataset.id === id;
+    el.classList.toggle("selected", on);
+    el.setAttribute("aria-pressed", on ? "true" : "false");
+  });
+  $$("#tableBody tr").forEach(el=>el.classList.toggle("selected", el.dataset.id === id));
+  $$("#caseBars .rate-row").forEach(el=>el.classList.toggle("selected", el.dataset.id === id));
+  if (listEl) listEl.scrollTop = scrollTop;
+  renderDetail(rows);
+  renderScatter(rows);
+  renderMatrixAside(rows);
+  if (openDrawer && window.innerWidth <= 980) openDrawerUI();
+}
+function pickFromChart(id){
+  const mobile = window.innerWidth <= 980;
+  selectPlatform(id, mobile);
+  if (!mobile){
+    const target = document.getElementById("ranking");
+    if (target) target.scrollIntoView({behavior:"smooth",block:"start"});
+  }
+}
+function openDrawerUI(){
+  const panel = $("#detailPanel");
+  if (!panel) return;
+  panel.classList.add("open");
+  $("#drawerBackdrop").classList.add("open");
+  document.body.classList.add("drawer-open");
+  requestAnimationFrame(()=>radarChart && radarChart.resize());
+}
+function closeDrawer(){
+  const panel = $("#detailPanel");
+  if (!panel) return;
+  panel.classList.remove("open");
+  $("#drawerBackdrop").classList.remove("open");
+  document.body.classList.remove("drawer-open");
+}
+
+/* ===== 初始化下拉与事件 ===== */
+function populateControls(){
+  const gs = $("#groupSelect");
+  if (gs){
+    gs.innerHTML = `<option value="all">全部分组</option>` + GROUPS.map(g=>`<option value="${g.id}">${g.name}（${LOGISTICS.filter(p=>p.g === g.id).length}）</option>`).join("");
+  }
+  const mc = $("#modeControl");
+  if (mc){
+    mc.innerHTML = MODE_FILTERS.map(f=>`<button class="chip${f.id === "all" ? " active" : ""}" data-mode="${f.id}">${f.name}</button>`).join("");
+  }
+  const cc = $("#convChart");
+  if (cc) cc.style.height = window.innerWidth <= 720 ? "420px" : "440px";
+}
+function bindEvents(){
+  $("#presetRow").addEventListener("click", e=>{
+    const btn = e.target.closest("[data-preset]");
+    if (!btn) return;
+    applyPreset(btn.dataset.preset);
+  });
+  $("#resetWeights").addEventListener("click", ()=>{
+    applyPreset("all");
+  });
+  $$(".sliders input[type=range]").forEach(input=>{
+    input.addEventListener("input", ()=>{
+      state.weights[input.dataset.weight] = Number(input.value);
+      state.preset = "custom";
+      syncWeightUI();
+      scheduleRender(true);
+    });
+  });
+  $("#scopeControl").addEventListener("click", e=>{
+    const btn = e.target.closest("[data-scope]");
+    if (!btn) return;
+    state.scope = btn.dataset.scope;
+    renderAll(false);
+  });
+  $("#groupSelect").addEventListener("change", e=>{
+    state.group = e.target.value;
+    renderAll(false);
+  });
+  $("#modeControl").addEventListener("click", e=>{
+    const btn = e.target.closest("[data-mode]");
+    if (!btn) return;
+    state.mode = btn.dataset.mode;
+    renderAll(false);
+  });
+  $("#sortSelect").addEventListener("change", e=>{
+    state.sort = e.target.value;
+    renderAll(false);
+  });
+  let searchTimer = null;
+  $("#searchInput").addEventListener("input", e=>{
+    state.search = e.target.value.trim().toLowerCase();
+    clearTimeout(searchTimer);
+    searchTimer = setTimeout(()=>renderAll(false), 120);
+  });
+  $("#resetFilters").addEventListener("click", ()=>{
+    state.scope = "all";
+    state.group = "all";
+    state.mode = "all";
+    state.sort = "rec";
+    state.search = "";
+    const search = $("#searchInput");
+    if (search) search.value = "";
+    renderAll(false);
+  });
+  $("#rankList").addEventListener("click", e=>{
+    if (e.target.closest("a")) return;
+    const row = e.target.closest(".rank-row");
+    if (row) selectPlatform(row.dataset.id, true);
+  });
+  $("#rankList").addEventListener("keydown", e=>{
+    if (e.key !== "Enter" && e.key !== " ") return;
+    if (e.target.closest("a")) return;
+    const row = e.target.closest(".rank-row");
+    if (!row) return;
+    e.preventDefault();
+    selectPlatform(row.dataset.id, true);
+  });
+  $("#tableBody").addEventListener("click", e=>{
+    if (e.target.closest("a")) return;
+    const row = e.target.closest("tr[data-id]");
+    if (row) selectPlatform(row.dataset.id, false);
+  });
+  ["#asideRec","#asidePrice"].forEach(sel=>{
+    const el = $(sel);
+    if (!el) return;
+    el.addEventListener("click", e=>{
+      const row = e.target.closest("[data-id]");
+      if (row) pickFromChart(row.dataset.id);
+    });
+  });
+  $("#caseBars").addEventListener("click", e=>{
+    const row = e.target.closest("[data-id]");
+    if (row) pickFromChart(row.dataset.id);
+  });
+  $("#caseBars").addEventListener("keydown", e=>{
+    if (e.key !== "Enter" && e.key !== " ") return;
+    const row = e.target.closest("[data-id]");
+    if (!row) return;
+    e.preventDefault();
+    pickFromChart(row.dataset.id);
+  });
+  $("#caseTabs").addEventListener("click", e=>{
+    const btn = e.target.closest("[data-case]");
+    if (!btn) return;
+    state.caseTab = btn.dataset.case;
+    if (state.sort === "case"){
+      renderAll(true);
+    } else {
+      renderCaseBars(filteredSorted());
+    }
+  });
+  $("#groupGrid").addEventListener("click", e=>{
+    const btn = e.target.closest("[data-group]");
+    if (!btn) return;
+    const key = btn.dataset.group;
+    state.group = state.group === key ? "all" : key;
+    syncFilterUI();
+    renderAll(false);
+    const target = document.getElementById("ranking");
+    if (target) target.scrollIntoView({behavior:"smooth",block:"start"});
+  });
+  $("#simTabs").addEventListener("click", e=>{
+    const btn = e.target.closest("[data-scenario]");
+    if (!btn) return;
+    state.simScenario = btn.dataset.scenario;
+    state.simPlatform = null;
+    populateSimPlatforms();
+    renderSimulator();
+  });
+  $("#simPlatform").addEventListener("change", e=>{
+    state.simPlatform = e.target.value;
+    renderSimulator();
+  });
+  ["#simWeight","#simL","#simW","#simH"].forEach(sel=>{
+    const el = $(sel);
+    if (el) el.addEventListener("input", renderSimulator);
+  });
+  $("#drawerBackdrop").addEventListener("click", closeDrawer);
+  document.addEventListener("keydown", e=>{
+    if (e.key === "Escape") closeDrawer();
+  });
+  let resizeTimer = null;
+  window.addEventListener("resize", ()=>{
+    clearTimeout(resizeTimer);
+    resizeTimer = setTimeout(()=>{
+      const cc = $("#convChart");
+      if (cc) cc.style.height = window.innerWidth <= 720 ? "420px" : "440px";
+      renderScatter(filteredSorted());
+      renderConvChart(filteredSorted());
+      if (scatterChart) scatterChart.resize();
+      if (convChart) convChart.resize();
+      if (radarChart) radarChart.resize();
+    }, 140);
+  });
+}
+
+/* ===== 初始化 ===== */
+function init(){
+  populateControls();
+  renderLegend();
+  renderSources();
+  const hashId = (location.hash.match(/^#platform=([a-z0-9_-]+)$/i) || [])[1];
+  state.selectedId = (hashId && LOGISTICS_BY_ID[hashId])
+    ? hashId
+    : [...LOGISTICS].sort((a,b)=>recScore(b) - recScore(a))[0].id;
+  if (window.innerWidth <= 420) state.scope = "all";
+  syncWeightUI();
+  syncFilterUI();
+  populateSimPlatforms();
+  bindEvents();
+  renderAll(false);
+  renderSimulator();
+  setTimeout(()=>{
+    if (scatterChart) scatterChart.resize();
+    if (convChart) convChart.resize();
+    if (radarChart) radarChart.resize();
+  }, 160);
+}
+document.addEventListener("DOMContentLoaded", init);
+</script>
+<script id="immersion-script">
+/* ===== 整屏吸附 + 半速视差景深（七页共用） =====
+   - 整屏：按视口高度切屏（学习台扣掉吸顶栏高度），不改页面内容分区，不插入占位；
+     每屏间隔一个视口，最后一屏落在页面底部。
+   - 松手吸附：滚轮一格一屏（方向感知、带缓动）；触屏 / 键盘翻页 / 锚点跳转松手后吸附最近一屏；
+     程序化滚动（筛选重绘、3D 沙盘、表格内部滚动）不拦截、不吸附。
+   - 半速视差：固定背景层（.depth-bg__tile）以滚动距离的 0.5 倍做 GPU 位移（1200px 无缝循环），
+     前景文字按正常速度滚动，形成景深；关闭开关后背景停止位移并隐藏。
+   - 手机可关闭：所有页面都有“整屏吸附：开 / 关”开关，状态存 localStorage；手机卡顿一键关闭。 */
+(function () {
+  "use strict";
+  if (window.__ecomImmersionLoaded) return;
+  window.__ecomImmersionLoaded = true;
+
+  var docEl = document.documentElement;
+  var body = document.body;
+  var isPlatform = !!document.getElementById("view-home");
+  var STORE_KEY = "ecom-immersion-v1";
+  var TILE = 1200;
+  var HALF = 0.5;
+
+  /* ---------- 背景景深层 ---------- */
+  var depth = document.querySelector(".depth-bg");
+  if (!depth) {
+    depth = document.createElement("div");
+    depth.className = "depth-bg";
+    depth.setAttribute("aria-hidden", "true");
+    depth.innerHTML = '<div class="depth-bg__tile"></div>';
+    body.insertBefore(depth, body.firstChild);
+  }
+  var tile = depth.querySelector(".depth-bg__tile");
+
+  /* ---------- 开关（学习台在顶栏模板里；六个图谱页自动在左下角生成） ---------- */
+  var btn = document.getElementById("immersionToggle");
+  if (!btn) {
+    btn = document.createElement("button");
+    btn.type = "button";
+    btn.id = "immersionToggle";
+    btn.className = "immersion-toggle";
+    btn.title = "整屏吸附与半速视差滚动开关：滚动松手后自动对齐最近一屏；手机卡顿时可关闭";
+    btn.innerHTML = '<span class="immersion-dot" aria-hidden="true"></span><span class="imm-long">整屏吸附</span><span class="imm-short">吸附</span>：<span class="immersion-state">开</span>';
+    body.appendChild(btn);
+  }
+  var stateEl = btn.querySelector(".immersion-state");
+
+  var enabled = true;
+  try {
+    if (localStorage.getItem(STORE_KEY) === "off") enabled = false;
+  } catch (err) {}
+
+  /* ---------- 状态 ---------- */
+  var anim = null;
+  var animSeq = 0;
+  var pxShift = 0;
+  var idleTimer = 0;
+  var idleSnapAllowedAt = 0;
+  var lastScrollAt = 0;
+  var gestureUntil = 0;
+  var touching = false;
+  var touchMoved = false;
+  var touchStartX = 0;
+  var touchStartY = 0;
+  var wheelActive = false;
+  var wheelTimer = 0;
+  var pxRaf = 0;
+  var exclCache = new WeakMap();
+
+  /* ---------- 工具 ---------- */
+  function clamp(v, a, b) { return v < a ? a : (v > b ? b : v); }
+  function now() { return Date.now(); }
+  function scrollY() { return window.scrollY || window.pageYOffset || docEl.scrollTop || 0; }
+  function maxScroll() {
+    return Math.max(0, Math.max(docEl.scrollHeight, body.scrollHeight) - window.innerHeight);
+  }
+  function topOffset() {
+    if (!isPlatform) return 0;
+    var tb = document.querySelector(".topbar");
+    if (!tb) return 0;
+    var r = tb.getBoundingClientRect();
+    return r.height > 0 ? Math.round(r.height) : 0;
+  }
+  function isEditable(t) {
+    if (!t || t.nodeType !== 1) return false;
+    var tag = t.tagName;
+    if (tag === "INPUT" || tag === "TEXTAREA" || tag === "SELECT" || tag === "OPTION") return true;
+    return !!t.isContentEditable;
+  }
+  function overlayOpen() {
+    if (body.classList.contains("drawer-open") || body.classList.contains("rx-lock")) return true;
+    return !!document.querySelector(".drawer.open, .drawer-mask.open, .detail-panel.open, .drawer-backdrop.open, .rx-backdrop.open, .rx-list-panel.open, .rx-panel.open");
+  }
+  function inExcludedArea(e) {
+    var t = e && e.target;
+    if (t && t.nodeType !== 1) t = t.parentElement;
+    if (!t || !t.closest) return false;
+    if (isEditable(t)) return true;
+    if (t.closest(".viewport-box, #sbViewportBox, .flow2d, .atlas-menu[open], [data-immersion-skip]")) return true;
+    var cached = exclCache.get(t);
+    if (cached !== undefined) return cached;
+    var res = false;
+    var el = t;
+    while (el && el !== body && el !== docEl) {
+      // 先读数值，绝大多数元素 scrollHeight == clientHeight，不必调用 getComputedStyle
+      if (el.scrollHeight > el.clientHeight + 4 && el.clientHeight > 40) {
+        var oy = window.getComputedStyle(el).overflowY;
+        if (oy === "auto" || oy === "scroll") { res = true; break; }
+      }
+      el = el.parentElement;
+    }
+    exclCache.set(t, res);
+    return res;
+  }
+  function resetExclCache() { exclCache = new WeakMap(); }
+
+  /* ---------- 整屏吸附点：纯按视口高度切屏，不改动页面内容分区 ----------
+     每屏 = 一个视口（学习台扣掉吸顶栏高度，对齐到顶栏下方）；
+     最后一屏落到页面底部；页尾残尾过短（< 35% 屏高）时并进上一屏，避免碎屏。
+     纯数学计算，不查询 DOM，每次手势只读一次 scrollHeight，性能零负担。 */
+  function getPoints() {
+    var vh = window.innerHeight || docEl.clientHeight || 900;
+    var off = topOffset();
+    var step = Math.max(320, vh - off);
+    var maxY = Math.round(maxScroll());
+    if (maxY <= 8) return [0, Math.max(0, maxY)];
+    var pts = [0];
+    var y = step;
+    while (y < maxY - step * 0.25) {
+      pts.push(Math.round(y));
+      y += step;
+    }
+    var last = pts[pts.length - 1];
+    var tail = maxY - last;
+    if (tail < step * 0.35 && pts.length > 1) {
+      // 残尾太短：丢弃最后一个整屏点，把上一屏直接延到页面底部（最多约 1.35 屏，平滑不突兀）
+      pts[pts.length - 1] = maxY;
+    } else {
+      pts.push(maxY);
+    }
+    // 去重，保证严格递增
+    var out = [pts[0]];
+    for (var i = 1; i < pts.length; i++) {
+      if (pts[i] - out[out.length - 1] >= 8) out.push(pts[i]);
+    }
+    return out;
+  }
+
+  /* ---------- 半速视差：rAF 合帧，一帧最多写一次 transform，空闲时零开销 ---------- */
+  function updateParallax() {
+    if (!enabled) return;
+    var shift = ((scrollY() * HALF) % TILE + TILE) % TILE;
+    pxShift = shift;
+    if (tile) tile.style.transform = "translate3d(0," + shift.toFixed(2) + "px,0)";
+  }
+  function scheduleParallax() {
+    if (!enabled || pxRaf) return;
+    pxRaf = requestAnimationFrame(function () {
+      pxRaf = 0;
+      updateParallax();
+    });
+  }
+  function cancelParallaxFrame() {
+    if (pxRaf) { cancelAnimationFrame(pxRaf); pxRaf = 0; }
+  }
+
+  /* ---------- 缓动滚动 ---------- */
+  function cancelAnim() {
+    animSeq += 1;
+    if (anim) {
+      anim = null;
+      docEl.classList.remove("immersion-animating");
+      docEl.style.removeProperty("scroll-behavior");
+    }
+  }
+  function stepAnim(ts, id) {
+    if (!anim || anim.id !== id) return;
+    var t = clamp((ts - anim.start) / anim.dur, 0, 1);
+    var e = t < 0.5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2;
+    var y = anim.from + (anim.to - anim.from) * e;
+    window.scrollTo({ top: y, left: 0, behavior: "instant" });
+    if (t < 1) {
+      requestAnimationFrame(function (ts2) { stepAnim(ts2, id); });
+      return;
+    }
+    var to = anim.to;
+    anim = null;
+    window.scrollTo({ top: to, left: 0, behavior: "instant" });
+    docEl.classList.remove("immersion-animating");
+    docEl.style.removeProperty("scroll-behavior");
+    idleSnapAllowedAt = now() + 90;
+  }
+  function animateTo(target, dur) {
+    target = clamp(Math.round(target), 0, maxScroll());
+    var from = scrollY();
+    if (Math.abs(target - from) < 1) return;
+    cancelAnim();
+    var id = ++animSeq;
+    anim = { id: id, from: from, to: target, dur: Math.max(180, dur || 520), start: 0 };
+    docEl.style.setProperty("scroll-behavior", "auto", "important");
+    docEl.classList.add("immersion-animating");
+    requestAnimationFrame(function (ts) {
+      if (!anim || anim.id !== id) return;
+      if (!anim.start) anim.start = ts;
+      stepAnim(ts, id);
+    });
+  }
+  function durationFor(dist, base, factor, min, max) {
+    return clamp(base + dist * factor, min, max);
+  }
+  function goStep(dir) {
+    if (anim) return;
+    var pts = getPoints();
+    if (!pts.length) return;
+    var y = scrollY();
+    var target;
+    var i;
+    if (dir > 0) {
+      target = pts[pts.length - 1];
+      for (i = 0; i < pts.length; i++) {
+        if (pts[i] > y + 2) { target = pts[i]; break; }
+      }
+    } else {
+      target = pts[0];
+      for (i = pts.length - 1; i >= 0; i--) {
+        if (pts[i] < y - 2) { target = pts[i]; break; }
+      }
+    }
+    if (Math.abs(target - y) < 1) return;
+    animateTo(target, durationFor(Math.abs(target - y), 360, 0.22, 420, 760));
+  }
+  function nearestPoint(pts, y) {
+    var best = pts[0];
+    var bd = Math.abs(best - y);
+    for (var i = 1; i < pts.length; i++) {
+      var d = Math.abs(pts[i] - y);
+      if (d < bd) { bd = d; best = pts[i]; }
+    }
+    return best;
+  }
+
+  /* ---------- 松手吸附 ---------- */
+  function onIdle() {
+    idleTimer = 0;
+    if (!enabled || anim || touching) return;
+    if (overlayOpen()) return;
+    if (now() < idleSnapAllowedAt) return;
+    if (now() - lastScrollAt < 100) {
+      idleTimer = setTimeout(onIdle, 110);
+      return;
+    }
+    var pts = getPoints();
+    if (!pts.length) return;
+    var y = scrollY();
+    var best = nearestPoint(pts, y);
+    var d = Math.abs(best - y);
+    if (d > 5) animateTo(best, durationFor(d, 220, 0.28, 260, 520));
+  }
+  function scheduleIdle(delay) {
+    clearTimeout(idleTimer);
+    idleTimer = setTimeout(onIdle, delay || 140);
+  }
+  function onScroll() {
+    lastScrollAt = now();
+    scheduleParallax();
+    if (!enabled || anim) return;
+    if (!(touching || now() < gestureUntil)) return;
+    scheduleIdle(140);
+  }
+
+  /* ---------- 滚轮：一格一屏 ---------- */
+  function resetWheelTimer() {
+    clearTimeout(wheelTimer);
+    wheelTimer = setTimeout(function () { wheelActive = false; resetExclCache(); }, 160);
+  }
+  function onWheel(e) {
+    if (!enabled) return;
+    if (e.ctrlKey || e.metaKey) return;
+    var dx = e.deltaX || 0;
+    var dy = e.deltaY || 0;
+    if (Math.abs(dy) < 1) return;
+    if (Math.abs(dx) > Math.abs(dy) * 1.2) return;
+    if (overlayOpen()) return;
+    // 3D 沙盘 / 流程画布：滚轮归画布自己（缩放、拖拽），不允许带动整页滚动
+    var et = e.target && e.target.nodeType === 1 ? e.target : (e.target && e.target.parentElement);
+    if (et && et.closest && et.closest(".viewport-box, #sbViewportBox, .flow2d")) {
+      if (e.cancelable) e.preventDefault();
+      return;
+    }
+    if (inExcludedArea(e)) return;
+    if (e.cancelable) e.preventDefault();
+    resetWheelTimer();
+    if (anim) { wheelActive = true; return; }
+    if (wheelActive) return;
+    wheelActive = true;
+    goStep(dy > 0 ? 1 : -1);
+  }
+
+  /* ---------- 触屏：手指离开、惯性停止后吸附 ---------- */
+  function onTouchStart(e) {
+    if (!enabled || !e.touches || e.touches.length !== 1) return;
+    if (overlayOpen()) return;
+    var tt = e.target && e.target.nodeType === 1 ? e.target : (e.target && e.target.parentElement);
+    if (tt && tt.closest && tt.closest(".viewport-box, #sbViewportBox, .flow2d")) return; // 画布手势留给 3D 沙盘
+    if (inExcludedArea(e)) return;
+    touchMoved = false;
+    touchStartX = e.touches[0].clientX;
+    touchStartY = e.touches[0].clientY;
+    cancelAnim();
+    touching = true;
+  }
+  function onTouchMove(e) {
+    if (!enabled || !touching || !e.touches || e.touches.length !== 1) return;
+    if (!touchMoved) {
+      var mx = Math.abs(e.touches[0].clientX - touchStartX);
+      var my = Math.abs(e.touches[0].clientY - touchStartY);
+      if (mx + my > 6) touchMoved = true;
+    }
+    if (touchMoved) gestureUntil = now() + 6000;
+  }
+  function onTouchEnd() {
+    if (!touching) return;
+    touching = false;
+    if (touchMoved) {
+      gestureUntil = now() + 4000;
+      if (enabled && !overlayOpen()) scheduleIdle(180);
+    }
+    touchMoved = false;
+  }
+
+  /* ---------- 键盘翻页：自己接管，避免页面全局 smooth 让翻页拖泥带水 ---------- */
+  function onKeyDown(e) {
+    if (!enabled || overlayOpen()) return;
+    var k = e.key;
+    var isSpace = k === " " || k === "Spacebar";
+    var isDown = k === "PageDown" || (isSpace && !e.shiftKey);
+    var isUp = k === "PageUp" || (isSpace && e.shiftKey);
+    if (!(isDown || isUp || k === "Home" || k === "End")) return;
+    if (e.ctrlKey || e.metaKey || e.altKey) return;
+    if (isEditable(e.target)) return;
+    var t = e.target;
+    if (isSpace && t && t.closest && t.closest("button, a, summary, input, label, [role='button']")) return;
+    if (e.cancelable) e.preventDefault();
+    if (e.repeat) return;
+    gestureUntil = now() + 2500;
+    clearTimeout(idleTimer);
+    idleTimer = 0;
+    cancelAnim();
+    if (k === "Home") { animateTo(0, 520); return; }
+    if (k === "End") { animateTo(maxScroll(), 620); return; }
+    goStep(isDown ? 1 : -1);
+  }
+
+  /* ---------- 页内锚点：原生平滑滚完后对齐到准确章节屏 ---------- */
+  function onDocClick(e) {
+    if (!enabled) return;
+    var t = e.target;
+    if (!t || !t.closest) return;
+    var a = t.closest('a[href^="#"]');
+    if (!a) return;
+    var href = a.getAttribute("href") || "";
+    if (href.length < 2) return;
+    if (a.hasAttribute("data-view") || a.hasAttribute("data-scroll") || a.hasAttribute("data-jump-anchor")) return;
+    // 学习台的页内快捷锚点（[data-scroll]）由站点自己的平滑滚动定位到卡片，不参与整屏吸附
+    cancelAnim();
+    gestureUntil = now() + 3200;
+    scheduleIdle(200);
+  }
+
+  /* ---------- 指针按下：兼容滚动条拖动（只认根元素空白处的按下） ---------- */
+  function onPointerDown(e) {
+    if (!enabled) return;
+    if (e.target === docEl || e.target === body) gestureUntil = now() + 2500;
+  }
+
+  /* ---------- 开关状态 ---------- */
+  function applyState(persist) {
+    docEl.classList.toggle("immersion-on", enabled);
+    docEl.classList.toggle("immersion-off", !enabled);
+    btn.classList.toggle("is-off", !enabled);
+    btn.setAttribute("aria-pressed", enabled ? "true" : "false");
+    if (stateEl) stateEl.textContent = enabled ? "开" : "关";
+    if (enabled) {
+      updateParallax();
+    } else {
+      cancelAnim();
+      cancelParallaxFrame();
+      clearTimeout(idleTimer);
+      idleTimer = 0;
+      wheelActive = false;
+      clearTimeout(wheelTimer);
+      touching = false;
+      resetExclCache();
+    }
+    if (persist !== false) {
+      try { localStorage.setItem(STORE_KEY, enabled ? "on" : "off"); } catch (err) {}
+    }
+  }
+  btn.addEventListener("click", function () {
+    enabled = !enabled;
+    applyState(true);
+  });
+
+  /* ---------- 路由切换（学习台 SPA）：停止旧动画，避免带到新视图 ---------- */
+  function onRouteChange() {
+    cancelAnim();
+    cancelParallaxFrame();
+    clearTimeout(idleTimer);
+    idleTimer = 0;
+    wheelActive = false;
+    clearTimeout(wheelTimer);
+    touching = false;
+    gestureUntil = 0;
+    resetExclCache();
+    updateParallax();
+  }
+
+  window.addEventListener("scroll", onScroll, { passive: true });
+  window.addEventListener("wheel", onWheel, { passive: false });
+  window.addEventListener("touchstart", onTouchStart, { passive: true });
+  window.addEventListener("touchmove", onTouchMove, { passive: true });
+  window.addEventListener("touchend", onTouchEnd, { passive: true });
+  window.addEventListener("touchcancel", onTouchEnd, { passive: true });
+  window.addEventListener("keydown", onKeyDown);
+  window.addEventListener("hashchange", onRouteChange);
+  window.addEventListener("resize", function () { resetExclCache(); updateParallax(); });
+  document.addEventListener("click", onDocClick, true);
+  window.addEventListener("pointerdown", onPointerDown, true);
+
+  applyState(false);
+
+  /* ---------- 调试 / 自动化测试接口 ---------- */
+  window.__immersion = {
+    isEnabled: function () { return enabled; },
+    setEnabled: function (v) { enabled = !!v; applyState(true); },
+    getPoints: getPoints,
+    goStep: goStep,
+    nearestPoint: nearestPoint,
+    getShift: function () { return pxShift; },
+    isAnimating: function () { return !!anim; },
+    topOffset: topOffset,
+    tile: function () { return tile; }
+  };
+})();
+</script>
+
+<!-- ===== 专题互跳导航（全站统一注入，可单独删除本段） ===== -->
+<div id="atlasNavRoot" data-current="logistics">
+<style>
+#atlasNavRoot{position:fixed;right:16px;bottom:18px;z-index:2147483000;font-family:"Noto Sans SC","PingFang SC","Microsoft YaHei",system-ui,sans-serif;line-height:1.5;text-align:left;color:#2a241c}
+#atlasNavRoot *{box-sizing:border-box}
+#atlasNavFab{display:inline-flex;align-items:center;gap:8px;height:42px;padding:0 16px;border-radius:999px;border:1px solid rgba(255,255,255,.18);background:#2f2a22;color:#fbf7ef;font:600 13px/1 inherit;cursor:pointer;box-shadow:0 8px 24px rgba(32,24,12,.28);letter-spacing:.02em}
+#atlasNavFab:hover{background:#3b3428}
+#atlasNavFab .an-dot{width:8px;height:8px;border-radius:50%;background:#e26a3d;box-shadow:0 0 0 3px rgba(226,106,61,.25)}
+#atlasNavFab .an-caret{font-size:11px;opacity:.75;transition:transform .16s ease}
+#atlasNavRoot.an-open #atlasNavFab .an-caret{transform:rotate(180deg)}
+#atlasNavPanel{display:none;position:absolute;right:0;bottom:54px;width:min(378px,calc(100vw - 24px));max-height:min(72vh,640px);overflow:auto;background:#fbf7ef;border:1px solid #e4d8c2;border-radius:16px;box-shadow:0 18px 48px rgba(32,24,12,.26);padding:12px}
+#atlasNavRoot.an-open #atlasNavPanel{display:block}
+#atlasNavPanel .an-head{display:flex;align-items:flex-start;justify-content:space-between;gap:10px;padding:2px 2px 10px;border-bottom:1px dashed #e2d5be;margin-bottom:10px}
+#atlasNavPanel .an-head b{display:block;font-size:15px;color:#2a241c}
+#atlasNavPanel .an-head small{display:block;font-size:11.5px;color:#7a6f60;margin-top:2px;line-height:1.55}
+#atlasNavClose{flex:none;width:28px;height:28px;border-radius:50%;border:1px solid #dfd2bb;background:#fffdf8;color:#5b5042;font:700 15px/1 inherit;cursor:pointer}
+#atlasNavPanel .an-quick{display:flex;gap:6px;margin-bottom:10px}
+.an-quick-btn{flex:1;display:flex;align-items:center;justify-content:center;min-height:36px;padding:6px 8px;border-radius:9px;border:1px solid #d9cbb2;background:#fffdf8;color:#3a3228;font:600 12.5px/1.3 inherit;text-decoration:none;text-align:center}
+.an-quick-btn.sim{background:#df4e2c;border-color:#df4e2c;color:#fff}
+.an-quick-btn:hover{border-color:#df4e2c;color:#b53a18}
+.an-quick-btn.sim:hover{background:#c64222;color:#fff}
+.an-quick-btn.is-cur{background:#f1e8d8;color:#7a6f60;border-style:dashed}
+.an-item{display:flex;align-items:center;gap:10px;padding:8px 9px;border-radius:10px;text-decoration:none;color:#2a241c;transition:background .12s ease}
+a.an-item:hover{background:#f3eadb}
+.an-item.is-cur{background:#f6eee0;border:1px dashed #ddcdb1}
+.an-no{flex:none;width:24px;font:700 11px/1 ui-monospace,SFMono-Regular,Menlo,monospace;color:#b84925;letter-spacing:.02em}
+.an-tx{flex:1;min-width:0}
+.an-tx b{display:block;font-size:13px;font-weight:600;color:#2a241c;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.an-tx small{display:block;font-size:11px;color:#7a6f60;margin-top:1px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.an-go{flex:none;color:#a79a86;font-size:13px}
+.an-now{flex:none;font-size:10.5px;font-weight:700;color:#b84925;background:#fbe9df;border-radius:6px;padding:2px 6px}
+#atlasNavPanel .an-foot{margin-top:9px;padding-top:9px;border-top:1px dashed #e2d5be;font-size:11px;color:#8a7e6d;line-height:1.6}
+@media(max-width:520px){#atlasNavRoot{right:12px;bottom:14px}#atlasNavFab{height:40px;padding:0 14px;font-size:12.5px}#atlasNavPanel{bottom:50px;padding:10px;max-height:70vh}}
+</style>
+<button type="button" id="atlasNavFab" aria-expanded="false" aria-controls="atlasNavPanel" aria-label="打开专题互跳导航"><span class="an-dot"></span><span>专题导航</span><span class="an-caret">▲</span></button>
+<div id="atlasNavPanel" role="dialog" aria-label="专题互跳导航" aria-hidden="true">
+  <div class="an-head"><div><b>电商学习台 · 专题导航</b><small>11 张专题图谱 + 经营模拟器，随时互相跳转；点空白处或按 Esc 收起。</small></div><button type="button" id="atlasNavClose" aria-label="收起专题导航">×</button></div>
+  <div class="an-quick"><a class="an-quick-btn" href="../../" target="_blank" rel="noopener">返回学习台</a><a class="an-quick-btn sim" href="../../simulator/" target="_blank" rel="noopener">打开经营模拟器</a></div>
+  <a class="an-item" href="../issues/" target="_blank" rel="noopener"><span class="an-no">01</span><span class="an-tx"><b>电商全流程问题图谱</b><small>12 站全流程 · 72 个真实问题 · 售后急救</small></span><span class="an-go">→</span></a><a class="an-item" href="../platforms/" target="_blank" rel="noopener"><span class="an-no">02</span><span class="an-tx"><b>全球电商平台图谱</b><small>38 个国内/跨境零售平台</small></span><span class="an-go">→</span></a><a class="an-item" href="../sourcing/" target="_blank" rel="noopener"><span class="an-no">03</span><span class="an-tx"><b>全球货源平台图谱</b><small>36 个供应链与货源平台</small></span><span class="an-go">→</span></a><a class="an-item" href="../tracks/" target="_blank" rel="noopener"><span class="an-no">04</span><span class="an-tx"><b>全球电商赛道图谱</b><small>53 个赛道与需求判断</small></span><span class="an-go">→</span></a><div class="an-item is-cur" aria-current="page"><span class="an-no">05</span><span class="an-tx"><b>全球电商物流图谱</b><small>64 个物流平台与计费规则</small></span><span class="an-now">当前</span></div><a class="an-item" href="../traffic/" target="_blank" rel="noopener"><span class="an-no">06</span><span class="an-tx"><b>全球流量转化图谱</b><small>54 种转化方式与难度</small></span><span class="an-go">→</span></a><a class="an-item" href="../loop/" target="_blank" rel="noopener"><span class="an-no">07</span><span class="an-tx"><b>全链路经营闭环图谱</b><small>从选品到复购的闭环</small></span><span class="an-go">→</span></a><a class="an-item" href="../middle/" target="_blank" rel="noopener"><span class="an-no">08</span><span class="an-tx"><b>电商中台与增长图谱</b><small>中台能力与增长实操</small></span><span class="an-go">→</span></a><a class="an-item" href="../ledger/" target="_blank" rel="noopener"><span class="an-no">09</span><span class="an-tx"><b>经营账本与现金流图谱</b><small>利润、账本与现金流</small></span><span class="an-go">→</span></a><a class="an-item" href="../compliance/" target="_blank" rel="noopener"><span class="an-no">10</span><span class="an-tx"><b>合规与风险防控图谱</b><small>平台规则与合规红线</small></span><span class="an-go">→</span></a><a class="an-item" href="../selection/" target="_blank" rel="noopener"><span class="an-no">11</span><span class="an-tx"><b>选品测款与商品页图谱</b><small>选品测款与详情页转化</small></span><span class="an-go">→</span></a>
+  <div class="an-foot">专题按「问题 → 平台/货源/赛道/物流/流量 → 经营闭环/中台/账本/合规/选品」排列。模拟器里有真实市场季节、竞争与存储卡行情，以及一键批量代发和 AI 买家试买。</div>
+</div>
+</div>
+<script>
+(function(){
+  var root=document.getElementById('atlasNavRoot'); if(!root||root.dataset.ready==='1') return; root.dataset.ready='1';
+  var btn=document.getElementById('atlasNavFab'), panel=document.getElementById('atlasNavPanel'), close=document.getElementById('atlasNavClose');
+  function setOpen(open){ root.classList.toggle('an-open',!!open); btn.setAttribute('aria-expanded',String(!!open)); panel.setAttribute('aria-hidden',String(!open)); }
+  btn.addEventListener('click',function(e){ e.stopPropagation(); setOpen(!root.classList.contains('an-open')); });
+  if(close) close.addEventListener('click',function(e){ e.stopPropagation(); setOpen(false); });
+  panel.addEventListener('click',function(e){ e.stopPropagation(); });
+  document.addEventListener('click',function(){ if(root.classList.contains('an-open')) setOpen(false); });
+  document.addEventListener('keydown',function(e){ if(e.key==='Escape'&&root.classList.contains('an-open')) setOpen(false); });
+})();
+</script>
+<!-- ===== /专题互跳导航 ===== -->
+
+</body>
+</html>

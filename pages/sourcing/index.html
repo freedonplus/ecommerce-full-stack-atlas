@@ -1,0 +1,4009 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>全球货源平台图谱 2026</title>
+<meta name="description" content="36 个国内外 B2B 货源平台的流量、推荐度与采购条款双维图谱，数据截至 2026 年 12 月 24 日。">
+<link rel="preconnect" href="https://miaoda.feishu.cn">
+<link rel="stylesheet" href="https://miaoda.feishu.cn/fonts/css2?family=Noto+Sans+SC:wght@300;400;500;600;700;800&family=Noto+Serif+SC:wght@500;600;700;900&display=swap">
+<script src="https://fastly.jsdelivr.net/npm/echarts@5.5.1/dist/echarts.min.js"></script>
+<style>
+
+:root{
+  --ink:#0d1b28;
+  --ink-2:#142738;
+  --ink-3:#1c3448;
+  --paper:#f3eee4;
+  --paper-2:#fbf8f1;
+  --paper-3:#e9e2d4;
+  --line:rgba(13,27,40,.16);
+  --line-strong:rgba(13,27,40,.34);
+  --muted:#65717c;
+  --muted-2:#8b949c;
+  --orange:#df4e2c;
+  --orange-dark:#b83a1e;
+  --teal:#16756e;
+  --gold:#b5852a;
+  --blue:#255f89;
+  --plum:#744b95;
+  --rose:#a54868;
+  --white:#fffdf8;
+  --display:"Noto Serif SC","Songti SC","SimSun",serif;
+  --sans:"Noto Sans SC","PingFang SC","Microsoft YaHei",sans-serif;
+  --mono:ui-monospace,"SFMono-Regular",Menlo,Consolas,monospace;
+  --shadow:0 24px 70px rgba(10,25,38,.12);
+}
+*{box-sizing:border-box;}
+html{scroll-behavior:smooth;}
+body{
+  margin:0;
+  background:var(--paper);
+  color:var(--ink);
+  font-family:var(--sans);
+  font-size:15px;
+  line-height:1.6;
+  -webkit-font-smoothing:antialiased;
+  position:relative;
+  overflow-x:hidden;
+}
+body::before{
+  content:"";
+  position:fixed;
+  inset:0;
+  pointer-events:none;
+  z-index:-1;
+  background-image:
+    linear-gradient(rgba(13,27,40,.032) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(13,27,40,.032) 1px, transparent 1px);
+  background-size:52px 52px;
+}
+body.drawer-open{overflow:hidden;}
+a{color:inherit;}
+button,select,input{font:inherit;}
+button{color:inherit;}
+::selection{background:var(--orange);color:#fff;}
+
+.shell{width:min(1480px, calc(100% - 64px));margin:0 auto;}
+
+/* ===== Hero ===== */
+.masthead{
+  background:var(--ink);
+  color:var(--paper);
+  position:relative;
+  overflow:hidden;
+  border-bottom:1px solid rgba(255,255,255,.12);
+}
+.masthead::before{
+  content:"";
+  position:absolute;
+  right:-8vw;
+  top:-26vh;
+  width:64vw;
+  height:64vw;
+  border-radius:50%;
+  background:radial-gradient(circle, rgba(223,78,44,.20) 0%, rgba(223,78,44,.05) 42%, transparent 70%);
+  pointer-events:none;
+}
+.masthead::after{
+  content:"";
+  position:absolute;
+  inset:0;
+  pointer-events:none;
+  background-image:linear-gradient(90deg, transparent 49.8%, rgba(255,255,255,.06) 50%, transparent 50.2%);
+  background-size:25% 100%;
+}
+.mast-top{
+  position:relative;
+  z-index:2;
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:24px;
+  padding:20px 0;
+  border-bottom:1px solid rgba(255,255,255,.14);
+  font-size:12px;
+  letter-spacing:.12em;
+  text-transform:uppercase;
+}
+.brandmark{
+  display:flex;
+  align-items:center;
+  gap:10px;
+  font-family:var(--mono);
+  font-size:13px;
+  letter-spacing:.08em;
+  color:var(--paper);
+  white-space:nowrap;
+}
+.brandmark i{
+  display:inline-block;
+  width:9px;
+  height:9px;
+  background:var(--orange);
+  box-shadow:9px 9px 0 rgba(223,78,44,.35);
+  margin-right:6px;
+}
+.mast-nav{display:flex;gap:26px;flex-wrap:wrap;}
+.mast-nav a{
+  text-decoration:none;
+  color:rgba(243,238,228,.64);
+  transition:color .2s;
+}
+.mast-nav a:hover{color:#fff;}
+.cutoff{
+  font-family:var(--mono);
+  color:rgba(243,238,228,.58);
+  white-space:nowrap;
+}
+.hero{
+  position:relative;
+  z-index:2;
+  display:grid;
+  grid-template-columns:minmax(0,1.42fr) minmax(320px,.58fr);
+  gap:48px;
+  padding:66px 0 56px;
+  align-items:end;
+}
+.eyebrow{
+  margin:0 0 20px;
+  font-family:var(--mono);
+  font-size:11px;
+  letter-spacing:.14em;
+  color:rgba(243,238,228,.54);
+  text-transform:uppercase;
+}
+.hero h1{
+  margin:0;
+  font-family:var(--display);
+  font-weight:900;
+  font-size:clamp(58px, 7.2vw, 116px);
+  line-height:.96;
+  letter-spacing:-.035em;
+}
+.hero h1 em{
+  color:var(--orange);
+  font-style:normal;
+  position:relative;
+  display:inline-block;
+}
+.hero h1 em::after{
+  content:"";
+  position:absolute;
+  left:4px;
+  right:-4px;
+  bottom:.02em;
+  height:.08em;
+  background:var(--orange);
+  opacity:.4;
+}
+.dek{
+  max-width:740px;
+  margin:28px 0 0;
+  font-size:clamp(15px,1.2vw,18px);
+  line-height:1.85;
+  color:rgba(243,238,228,.72);
+}
+.dek strong{color:#fff;font-weight:600;}
+.hero-meta{
+  display:flex;
+  flex-wrap:wrap;
+  gap:12px 30px;
+  margin-top:32px;
+  font-family:var(--mono);
+  font-size:11px;
+  color:rgba(243,238,228,.5);
+  letter-spacing:.06em;
+}
+.hero-meta span{display:inline-flex;align-items:center;gap:9px;}
+.hero-meta span::before{
+  content:"";
+  width:18px;
+  height:1px;
+  background:rgba(243,238,228,.36);
+}
+.hero-board{
+  position:relative;
+  border:1px solid rgba(255,255,255,.16);
+  background:rgba(255,255,255,.035);
+  padding:0;
+  box-shadow:0 22px 60px rgba(0,0,0,.18);
+}
+.hero-board::before{
+  content:"38";
+  position:absolute;
+  right:-8px;
+  bottom:-46px;
+  font-family:var(--display);
+  font-weight:900;
+  font-size:170px;
+  line-height:1;
+  color:rgba(243,238,228,.045);
+  pointer-events:none;
+}
+.board-head{
+  padding:16px 20px;
+  border-bottom:1px solid rgba(255,255,255,.13);
+  font-family:var(--mono);
+  font-size:10px;
+  letter-spacing:.14em;
+  color:rgba(243,238,228,.46);
+}
+.board-row{
+  display:grid;
+  grid-template-columns:96px 1fr;
+  gap:16px;
+  align-items:center;
+  padding:16px 20px;
+  border-bottom:1px solid rgba(255,255,255,.1);
+}
+.board-row:last-child{border-bottom:0;}
+.board-row span{
+  font-size:12px;
+  color:rgba(243,238,228,.48);
+}
+.board-row strong{
+  text-align:right;
+  font-family:var(--display);
+  font-weight:700;
+  font-size:26px;
+  line-height:1.1;
+  color:#fff;
+  overflow-wrap:anywhere;
+}
+.board-row strong small{
+  font-family:var(--mono);
+  font-size:11px;
+  font-weight:400;
+  color:rgba(243,238,228,.46);
+  margin-left:5px;
+}
+
+/* ===== Shared sections ===== */
+main{padding-bottom:0;}
+section{padding:88px 0 0;scroll-margin-top:76px;}
+.section-head{
+  display:flex;
+  align-items:flex-end;
+  justify-content:space-between;
+  gap:24px;
+  padding-top:18px;
+  border-top:1px solid var(--line-strong);
+  margin-bottom:34px;
+}
+.section-title-wrap{display:flex;align-items:baseline;gap:20px;flex-wrap:wrap;}
+.section-no{
+  font-family:var(--mono);
+  font-size:12px;
+  color:var(--orange);
+  letter-spacing:.08em;
+}
+.section-head h2{
+  margin:0;
+  font-family:var(--display);
+  font-weight:900;
+  font-size:clamp(30px,3.2vw,46px);
+  letter-spacing:-.02em;
+  line-height:1.15;
+}
+.section-desc{
+  max-width:560px;
+  margin:0;
+  color:var(--muted);
+  font-size:13px;
+  line-height:1.75;
+  text-align:right;
+}
+.eyebrow-dark{
+  margin:0;
+  font-family:var(--mono);
+  font-size:10px;
+  letter-spacing:.12em;
+  color:var(--muted);
+  text-transform:uppercase;
+}
+.rule-note{
+  display:flex;
+  gap:12px;
+  align-items:flex-start;
+  padding:14px 16px;
+  border-left:3px solid var(--orange);
+  background:rgba(223,78,44,.06);
+  color:#5c4b43;
+  font-size:12.5px;
+  line-height:1.7;
+  margin-bottom:22px;
+}
+.rule-note strong{color:var(--ink);}
+.rule-note span{
+  flex:0 0 auto;
+  white-space:nowrap;
+  padding-top:2px;
+  font-family:var(--mono);
+  font-size:10px;
+  letter-spacing:.08em;
+  color:var(--orange-dark);
+}
+
+/* ===== Insights ===== */
+.insight-grid{
+  display:grid;
+  grid-template-columns:repeat(3,minmax(0,1fr));
+  gap:18px;
+}
+.insight{
+  background:var(--paper-2);
+  border:1px solid var(--line);
+  border-top:3px solid var(--ink);
+  padding:26px 24px 24px;
+  min-height:300px;
+  display:flex;
+  flex-direction:column;
+  position:relative;
+  overflow:hidden;
+}
+.insight:nth-child(2){border-top-color:var(--orange);}
+.insight:nth-child(3){border-top-color:var(--teal);}
+.insight-no{
+  font-family:var(--mono);
+  font-size:11px;
+  color:var(--muted-2);
+  letter-spacing:.08em;
+}
+.insight h3{
+  margin:18px 0 10px;
+  font-family:var(--display);
+  font-weight:700;
+  font-size:25px;
+  line-height:1.3;
+  letter-spacing:-.01em;
+}
+.insight p{
+  margin:0;
+  color:var(--muted);
+  font-size:13.5px;
+  line-height:1.85;
+}
+.insight-stat{
+  margin-top:auto;
+  padding-top:22px;
+  display:flex;
+  align-items:flex-end;
+  justify-content:space-between;
+  gap:12px;
+  border-top:1px solid var(--line);
+}
+.insight-stat b{
+  font-family:var(--display);
+  font-size:38px;
+  line-height:1;
+  font-weight:900;
+  letter-spacing:-.03em;
+}
+.insight-stat span{
+  font-family:var(--mono);
+  font-size:10px;
+  color:var(--muted);
+  text-align:right;
+  line-height:1.5;
+}
+.insight:nth-child(1) .insight-stat b{color:var(--orange);}
+.insight:nth-child(3) .insight-stat b{color:var(--teal);}
+
+/* ===== Weight studio ===== */
+.weight-studio{
+  background:var(--ink);
+  color:var(--paper);
+  padding:22px 24px;
+  display:grid;
+  grid-template-columns:270px minmax(0,1fr);
+  gap:24px;
+  align-items:center;
+  margin-bottom:24px;
+  border:1px solid rgba(255,255,255,.12);
+}
+.studio-label .k{
+  font-family:var(--mono);
+  font-size:10px;
+  letter-spacing:.12em;
+  color:rgba(243,238,228,.46);
+}
+.studio-label h3{
+  margin:7px 0 4px;
+  font-family:var(--display);
+  font-size:22px;
+  font-weight:700;
+  letter-spacing:-.01em;
+}
+.studio-label p{
+  margin:0;
+  font-size:11.5px;
+  line-height:1.6;
+  color:rgba(243,238,228,.56);
+}
+.preset-row{
+  display:flex;
+  flex-wrap:wrap;
+  gap:7px;
+  margin-bottom:16px;
+}
+.preset{
+  border:1px solid rgba(255,255,255,.2);
+  background:transparent;
+  color:rgba(243,238,228,.72);
+  padding:7px 11px;
+  font-size:12px;
+  cursor:pointer;
+  transition:all .18s;
+}
+.preset:hover{border-color:rgba(255,255,255,.52);color:#fff;}
+.preset.active{
+  background:var(--orange);
+  border-color:var(--orange);
+  color:#fff;
+}
+.sliders{
+  display:grid;
+  grid-template-columns:repeat(5,minmax(0,1fr));
+  gap:16px;
+}
+.slider-item label{
+  display:flex;
+  justify-content:space-between;
+  gap:8px;
+  align-items:baseline;
+  font-size:11.5px;
+  color:rgba(243,238,228,.62);
+  margin-bottom:6px;
+}
+.slider-item label b{
+  font-family:var(--mono);
+  font-weight:400;
+  color:#fff;
+  font-size:11px;
+}
+.slider-item input[type=range]{
+  width:100%;
+  height:18px;
+  margin:0;
+  accent-color:var(--orange);
+  cursor:pointer;
+}
+.studio-foot{
+  display:flex;
+  justify-content:space-between;
+  gap:14px;
+  margin-top:12px;
+  font-family:var(--mono);
+  font-size:10px;
+  color:rgba(243,238,228,.4);
+}
+.studio-foot button{
+  background:none;
+  border:0;
+  padding:0;
+  color:rgba(243,238,228,.62);
+  cursor:pointer;
+  text-decoration:underline;
+  text-underline-offset:3px;
+}
+.studio-foot button:hover{color:#fff;}
+
+/* ===== Control deck ===== */
+.control-deck{
+  position:sticky;
+  top:0;
+  z-index:40;
+  display:flex;
+  flex-wrap:wrap;
+  align-items:center;
+  justify-content:space-between;
+  gap:14px 20px;
+  padding:14px 0;
+  background:rgba(243,238,228,.94);
+  backdrop-filter:blur(10px);
+  border-top:1px solid var(--line-strong);
+  border-bottom:1px solid var(--line);
+  margin-bottom:18px;
+}
+.control-group{display:flex;align-items:center;gap:10px;flex-wrap:wrap;}
+.control-label{
+  font-family:var(--mono);
+  font-size:10px;
+  letter-spacing:.08em;
+  color:var(--muted);
+  white-space:nowrap;
+}
+.segmented{
+  display:inline-flex;
+  border:1px solid var(--line-strong);
+  background:rgba(255,253,248,.62);
+}
+.segmented button{
+  border:0;
+  border-right:1px solid var(--line);
+  background:transparent;
+  padding:8px 13px;
+  font-size:12.5px;
+  cursor:pointer;
+  color:var(--muted);
+  transition:all .16s;
+  white-space:nowrap;
+}
+.segmented button:last-child{border-right:0;}
+.segmented button:hover{color:var(--ink);background:rgba(13,27,40,.04);}
+.segmented button.active{
+  background:var(--ink);
+  color:var(--paper);
+}
+.select-wrap{position:relative;display:inline-flex;align-items:center;}
+.select-wrap select{
+  appearance:none;
+  border:1px solid var(--line-strong);
+  background:rgba(255,253,248,.62);
+  padding:8px 32px 8px 12px;
+  font-size:12.5px;
+  color:var(--ink);
+  cursor:pointer;
+}
+.select-wrap::after{
+  content:"";
+  position:absolute;
+  right:12px;
+  width:6px;
+  height:6px;
+  border-right:1px solid var(--ink);
+  border-bottom:1px solid var(--ink);
+  transform:rotate(45deg) translateY(-2px);
+  pointer-events:none;
+}
+.chips{display:flex;flex-wrap:wrap;gap:6px;}
+.chip{
+  border:1px solid var(--line);
+  background:transparent;
+  padding:6px 10px;
+  font-size:11.5px;
+  cursor:pointer;
+  color:var(--muted);
+  transition:all .16s;
+}
+.chip:hover{border-color:var(--line-strong);color:var(--ink);}
+.chip.active{background:var(--orange);border-color:var(--orange);color:#fff;}
+.reset-btn{
+  border:0;
+  background:transparent;
+  font-size:11.5px;
+  color:var(--muted);
+  text-decoration:underline;
+  text-underline-offset:3px;
+  cursor:pointer;
+  padding:6px 2px;
+}
+.reset-btn:hover{color:var(--orange);}
+
+/* ===== Ranking layout ===== */
+.rank-layout{
+  display:grid;
+  grid-template-columns:minmax(0,1.55fr) minmax(380px,.85fr);
+  gap:20px;
+  align-items:start;
+}
+.rank-panel{
+  background:var(--paper-2);
+  border:1px solid var(--line);
+  min-width:0;
+}
+.rank-header{
+  display:grid;
+  grid-template-columns:44px minmax(0,1fr) 138px 132px;
+  gap:12px;
+  align-items:center;
+  padding:11px 16px;
+  border-bottom:1px solid var(--line-strong);
+  background:rgba(13,27,40,.035);
+  font-family:var(--mono);
+  font-size:10px;
+  letter-spacing:.08em;
+  color:var(--muted);
+}
+.rank-list{
+  max-height:790px;
+  overflow-y:auto;
+  scrollbar-width:thin;
+  scrollbar-color:var(--line-strong) transparent;
+}
+.rank-list::-webkit-scrollbar{width:7px;}
+.rank-list::-webkit-scrollbar-thumb{background:var(--line-strong);}
+.rank-row{
+  width:100%;
+  border:0;
+  border-bottom:1px solid var(--line);
+  background:transparent;
+  text-align:left;
+  display:grid;
+  grid-template-columns:44px minmax(0,1fr) 138px 132px;
+  gap:12px;
+  align-items:center;
+  padding:13px 16px;
+  cursor:pointer;
+  position:relative;
+  transition:background .16s;
+}
+.rank-row:last-child{border-bottom:0;}
+.rank-row:hover{background:rgba(13,27,40,.045);}
+.rank-row.selected{
+  background:#fff;
+  box-shadow:inset 4px 0 0 var(--orange);
+}
+.rank-no{
+  font-family:var(--display);
+  font-size:23px;
+  line-height:1;
+  font-weight:700;
+  color:var(--muted-2);
+  font-variant-numeric:tabular-nums;
+}
+.rank-row:nth-child(1) .rank-no,
+.rank-row:nth-child(2) .rank-no,
+.rank-row:nth-child(3) .rank-no{color:var(--orange);}
+.rank-main{min-width:0;}
+.rank-name{
+  display:flex;
+  align-items:baseline;
+  gap:8px;
+  flex-wrap:wrap;
+  font-size:15px;
+  font-weight:700;
+  line-height:1.35;
+}
+.rank-en{
+  font-family:var(--mono);
+  font-size:10px;
+  font-weight:400;
+  color:var(--muted-2);
+  white-space:nowrap;
+  overflow:hidden;
+  text-overflow:ellipsis;
+  max-width:220px;
+}
+.rank-tags{
+  display:flex;
+  gap:5px;
+  flex-wrap:wrap;
+  margin-top:5px;
+}
+.mini-tag{
+  font-size:10px;
+  line-height:1;
+  padding:4px 6px;
+  border:1px solid var(--line);
+  color:var(--muted);
+  background:rgba(255,255,255,.34);
+}
+.mini-tag.region{color:var(--ink);border-color:rgba(13,27,40,.24);}
+.metric-cell{
+  min-width:0;
+}
+.metric-head{
+  display:flex;
+  justify-content:space-between;
+  align-items:baseline;
+  gap:6px;
+  margin-bottom:5px;
+}
+.metric-head b{
+  font-family:var(--mono);
+  font-size:12.5px;
+  font-weight:600;
+  font-variant-numeric:tabular-nums;
+}
+.metric-head small{
+  font-family:var(--mono);
+  font-size:9px;
+  color:var(--muted-2);
+  white-space:nowrap;
+}
+.metric-bar{
+  height:3px;
+  background:rgba(13,27,40,.10);
+  overflow:hidden;
+}
+.metric-bar i{
+  display:block;
+  height:100%;
+  background:var(--teal);
+  transition:width .35s ease;
+}
+.metric-cell.traffic .metric-bar i{background:var(--orange);}
+.empty-state{
+  padding:56px 24px;
+  text-align:center;
+  color:var(--muted);
+}
+.empty-state b{
+  display:block;
+  font-family:var(--display);
+  font-size:24px;
+  color:var(--ink);
+  margin-bottom:8px;
+}
+
+/* ===== Detail panel ===== */
+.detail-panel{
+  position:sticky;
+  top:72px;
+  background:var(--ink);
+  color:var(--paper);
+  border:1px solid rgba(255,255,255,.12);
+  box-shadow:var(--shadow);
+  max-height:calc(100vh - 90px);
+  overflow-y:auto;
+  scrollbar-width:thin;
+  scrollbar-color:rgba(255,255,255,.2) transparent;
+}
+.detail-panel::-webkit-scrollbar{width:6px;}
+.detail-panel::-webkit-scrollbar-thumb{background:rgba(255,255,255,.2);}
+.detail-inner{padding:24px 24px 26px;}
+.detail-top{
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  gap:12px;
+}
+.detail-index{
+  display:flex;
+  align-items:center;
+  gap:10px;
+  font-family:var(--mono);
+  font-size:10px;
+  letter-spacing:.08em;
+  color:rgba(243,238,228,.48);
+}
+.detail-index b{color:var(--orange);font-weight:600;}
+.detail-close{
+  display:none;
+  border:1px solid rgba(255,255,255,.24);
+  background:transparent;
+  color:var(--paper);
+  padding:6px 10px;
+  font-size:12px;
+  cursor:pointer;
+}
+.detail-panel h3{
+  margin:14px 0 2px;
+  font-family:var(--display);
+  font-size:34px;
+  line-height:1.15;
+  font-weight:900;
+  letter-spacing:-.02em;
+}
+.detail-en{
+  margin:0 0 14px;
+  font-family:var(--mono);
+  font-size:10.5px;
+  color:rgba(243,238,228,.44);
+  letter-spacing:.04em;
+}
+.detail-position{
+  margin:0;
+  font-size:13.5px;
+  line-height:1.8;
+  color:rgba(243,238,228,.76);
+}
+.detail-stats{
+  display:grid;
+  grid-template-columns:repeat(3,1fr);
+  gap:1px;
+  margin:20px 0 10px;
+  background:rgba(255,255,255,.12);
+  border:1px solid rgba(255,255,255,.12);
+}
+.detail-stat{
+  background:var(--ink);
+  padding:12px 11px;
+}
+.detail-stat span{
+  display:block;
+  font-size:10px;
+  color:rgba(243,238,228,.46);
+  margin-bottom:4px;
+}
+.detail-stat b{
+  font-family:var(--display);
+  font-size:25px;
+  line-height:1;
+  font-weight:700;
+  color:#fff;
+}
+.detail-stat:nth-child(1) b{color:#ff8a67;}
+.detail-stat:nth-child(2) b{color:#f0c778;}
+.detail-stat:nth-child(3) b{color:#8fd2c9;}
+.detail-radar{
+  width:100%;
+  height:238px;
+  margin:0 -4px;
+}
+.detail-block{
+  border-top:1px solid rgba(255,255,255,.12);
+  padding-top:14px;
+  margin-top:12px;
+}
+.detail-block h4{
+  margin:0 0 8px;
+  font-family:var(--mono);
+  font-size:10px;
+  font-weight:500;
+  letter-spacing:.1em;
+  color:rgba(243,238,228,.42);
+  text-transform:uppercase;
+}
+.detail-kv{
+  display:grid;
+  grid-template-columns:64px 1fr;
+  gap:6px 10px;
+  font-size:12px;
+  line-height:1.65;
+}
+.detail-kv dt{color:rgba(243,238,228,.42);}
+.detail-kv dd{margin:0;color:rgba(243,238,228,.78);}
+.detail-fit{
+  margin:0;
+  font-size:13px;
+  line-height:1.75;
+  color:rgba(243,238,228,.8);
+}
+.detail-two{
+  display:grid;
+  grid-template-columns:1fr 1fr;
+  gap:16px;
+  border-top:1px solid rgba(255,255,255,.12);
+  padding-top:14px;
+  margin-top:14px;
+}
+.detail-two h4{
+  margin:0 0 8px;
+  font-family:var(--mono);
+  font-size:10px;
+  font-weight:500;
+  letter-spacing:.1em;
+  color:rgba(243,238,228,.42);
+}
+.detail-two ul{
+  margin:0;
+  padding:0;
+  list-style:none;
+}
+.detail-two li{
+  position:relative;
+  padding-left:12px;
+  margin-bottom:6px;
+  font-size:12px;
+  line-height:1.65;
+  color:rgba(243,238,228,.76);
+}
+.detail-two li::before{
+  content:"";
+  position:absolute;
+  left:0;
+  top:.68em;
+  width:4px;
+  height:4px;
+  background:var(--teal);
+}
+.detail-two .risks li::before{background:var(--orange);}
+.detail-tip{
+  margin-top:14px;
+  padding:14px 15px;
+  background:rgba(223,78,44,.12);
+  border-left:3px solid var(--orange);
+}
+.detail-tip span{
+  display:block;
+  font-family:var(--mono);
+  font-size:9.5px;
+  letter-spacing:.1em;
+  color:rgba(255,164,137,.9);
+  margin-bottom:4px;
+}
+.detail-tip p{
+  margin:0;
+  font-size:12.5px;
+  line-height:1.75;
+  color:rgba(243,238,228,.86);
+}
+.detail-sources{
+  margin-top:14px;
+  padding-top:12px;
+  border-top:1px solid rgba(255,255,255,.12);
+  display:flex;
+  flex-wrap:wrap;
+  gap:6px 12px;
+  align-items:center;
+}
+.detail-sources span{
+  font-family:var(--mono);
+  font-size:9.5px;
+  color:rgba(243,238,228,.38);
+  letter-spacing:.08em;
+}
+.detail-sources a{
+  font-size:11px;
+  color:rgba(243,238,228,.62);
+  text-decoration:none;
+  border-bottom:1px solid rgba(243,238,228,.2);
+}
+.detail-sources a:hover{color:#fff;border-color:#fff;}
+.detail-empty{
+  padding:80px 24px;
+  text-align:center;
+  color:rgba(243,238,228,.56);
+}
+.drawer-backdrop{
+  display:none;
+}
+
+/* ===== Matrix ===== */
+.matrix-grid{
+  display:grid;
+  grid-template-columns:minmax(0,1.55fr) minmax(300px,.55fr);
+  gap:18px;
+  align-items:stretch;
+}
+.chart-card{
+  background:var(--paper-2);
+  border:1px solid var(--line);
+  padding:16px 18px 8px;
+  position:relative;
+  min-width:0;
+}
+.chart-top{
+  display:flex;
+  justify-content:space-between;
+  gap:14px;
+  align-items:flex-start;
+  margin-bottom:4px;
+}
+.chart-top h3{
+  margin:0;
+  font-family:var(--display);
+  font-size:20px;
+  font-weight:700;
+}
+.chart-top p{
+  margin:4px 0 0;
+  font-size:11.5px;
+  color:var(--muted);
+}
+.legend-inline{
+  display:flex;
+  flex-wrap:wrap;
+  gap:6px 11px;
+  justify-content:flex-end;
+  max-width:380px;
+}
+.legend-item{
+  display:inline-flex;
+  align-items:center;
+  gap:5px;
+  font-size:10px;
+  color:var(--muted);
+  white-space:nowrap;
+}
+.legend-dot{width:7px;height:7px;display:inline-block;}
+#scatterChart{width:100%;height:610px;}
+.matrix-aside{
+  background:var(--ink);
+  color:var(--paper);
+  padding:24px 22px;
+  display:flex;
+  flex-direction:column;
+  min-width:0;
+}
+.matrix-aside .k{
+  font-family:var(--mono);
+  font-size:10px;
+  letter-spacing:.12em;
+  color:rgba(243,238,228,.42);
+}
+.matrix-aside h3{
+  margin:10px 0 8px;
+  font-family:var(--display);
+  font-size:26px;
+  line-height:1.25;
+  font-weight:700;
+}
+.matrix-aside > p{
+  margin:0 0 18px;
+  font-size:12.5px;
+  line-height:1.8;
+  color:rgba(243,238,228,.6);
+}
+.selected-mini{
+  border:1px solid rgba(255,255,255,.16);
+  background:rgba(255,255,255,.04);
+  padding:14px;
+  margin-bottom:18px;
+}
+.selected-mini .sm-k{
+  font-family:var(--mono);
+  font-size:9.5px;
+  letter-spacing:.08em;
+  color:rgba(243,238,228,.38);
+}
+.selected-mini .sm-name{
+  font-family:var(--display);
+  font-size:23px;
+  font-weight:700;
+  margin:4px 0 2px;
+}
+.selected-mini .sm-sub{
+  font-size:11px;
+  color:rgba(243,238,228,.5);
+}
+.sm-metrics{
+  display:flex;
+  gap:18px;
+  margin-top:10px;
+  padding-top:10px;
+  border-top:1px solid rgba(255,255,255,.1);
+}
+.sm-metrics b{
+  display:block;
+  font-family:var(--mono);
+  font-size:17px;
+  color:#fff;
+}
+.sm-metrics span{
+  font-size:10px;
+  color:rgba(243,238,228,.42);
+}
+.sm-jump{
+  margin-top:12px;
+  border:0;
+  background:var(--orange);
+  color:#fff;
+  padding:7px 12px;
+  font-size:11.5px;
+  cursor:pointer;
+}
+.sm-jump:hover{background:var(--orange-dark);}
+.aside-list-title{
+  font-family:var(--mono);
+  font-size:10px;
+  letter-spacing:.1em;
+  color:rgba(243,238,228,.4);
+  margin:0 0 8px;
+}
+.aside-list{
+  display:grid;
+  gap:6px;
+  margin-bottom:16px;
+}
+.aside-item{
+  display:grid;
+  grid-template-columns:22px minmax(0,1fr) auto;
+  gap:8px;
+  align-items:baseline;
+  padding-bottom:6px;
+  border-bottom:1px solid rgba(255,255,255,.08);
+  font-size:12px;
+}
+.aside-item span{font-family:var(--mono);font-size:10px;color:rgba(243,238,228,.36);}
+.aside-item b{font-weight:500;color:rgba(243,238,228,.82);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;}
+.aside-item em{font-family:var(--mono);font-style:normal;font-size:11px;color:rgba(243,238,228,.56);}
+.aside-foot{
+  margin-top:auto;
+  padding-top:12px;
+  border-top:1px solid rgba(255,255,255,.1);
+  font-size:10.5px;
+  line-height:1.65;
+  color:rgba(243,238,228,.38);
+}
+
+/* ===== Regions ===== */
+.region-grid{
+  display:grid;
+  grid-template-columns:repeat(3,minmax(0,1fr));
+  gap:16px;
+}
+.region-card{
+  background:var(--paper-2);
+  border:1px solid var(--line);
+  padding:22px 20px 18px;
+  position:relative;
+  display:flex;
+  flex-direction:column;
+  min-height:280px;
+}
+.region-card::before{
+  content:"";
+  position:absolute;
+  left:0;
+  top:0;
+  width:42px;
+  height:3px;
+  background:var(--region-color,var(--orange));
+}
+.region-card-top{
+  display:flex;
+  justify-content:space-between;
+  gap:10px;
+  align-items:flex-start;
+}
+.region-name{
+  font-family:var(--display);
+  font-size:24px;
+  font-weight:700;
+  line-height:1.2;
+}
+.region-count{
+  font-family:var(--mono);
+  font-size:10px;
+  color:var(--muted-2);
+  white-space:nowrap;
+}
+.region-note{
+  margin:10px 0 16px;
+  font-size:12px;
+  line-height:1.75;
+  color:var(--muted);
+  min-height:42px;
+}
+.region-list{display:grid;gap:8px;}
+.region-item{
+  display:grid;
+  grid-template-columns:18px minmax(0,1fr) 40px;
+  gap:8px;
+  align-items:center;
+  font-size:12.5px;
+}
+.region-item i{
+  font-family:var(--mono);
+  font-style:normal;
+  font-size:10px;
+  color:var(--muted-2);
+}
+.region-item b{font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;}
+.region-item span{font-family:var(--mono);font-size:11.5px;text-align:right;color:var(--muted);}
+.region-bar{
+  grid-column:2 / 4;
+  height:2px;
+  background:rgba(13,27,40,.08);
+  margin-top:-3px;
+}
+.region-bar i{
+  display:block;
+  height:100%;
+  background:var(--region-color,var(--orange));
+  opacity:.72;
+}
+.region-filter{
+  margin-top:15px;
+  align-self:flex-start;
+  border:0;
+  border-bottom:1px solid var(--line-strong);
+  background:transparent;
+  padding:3px 0;
+  font-size:11.5px;
+  cursor:pointer;
+  color:var(--muted);
+}
+.region-filter:hover{color:var(--orange);border-color:var(--orange);}
+
+/* ===== Table ===== */
+.table-shell{
+  background:var(--paper-2);
+  border:1px solid var(--line);
+}
+.table-toolbar{
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  gap:16px;
+  padding:14px 16px;
+  border-bottom:1px solid var(--line-strong);
+}
+.table-toolbar p{margin:0;font-size:12px;color:var(--muted);}
+.table-toolbar b{color:var(--ink);}
+.table-scroll{overflow-x:auto;}
+table{
+  width:100%;
+  border-collapse:collapse;
+  min-width:1140px;
+  font-size:12px;
+}
+thead th{
+  position:sticky;
+  top:0;
+  z-index:2;
+  text-align:left;
+  font-family:var(--mono);
+  font-size:10px;
+  font-weight:500;
+  letter-spacing:.05em;
+  color:var(--muted);
+  background:#efe9dd;
+  border-bottom:1px solid var(--line-strong);
+  padding:11px 12px;
+  white-space:nowrap;
+}
+tbody td{
+  border-bottom:1px solid var(--line);
+  padding:11px 12px;
+  vertical-align:middle;
+  color:#35424d;
+}
+tbody tr{cursor:pointer;transition:background .15s;}
+tbody tr:hover{background:rgba(13,27,40,.045);}
+tbody tr.selected{background:#fff;box-shadow:inset 3px 0 0 var(--orange);}
+td.num{font-family:var(--mono);font-variant-numeric:tabular-nums;white-space:nowrap;}
+td.name{font-weight:700;color:var(--ink);white-space:nowrap;}
+td.note{color:var(--muted);font-size:11px;white-space:nowrap;}
+.conf{
+  display:inline-block;
+  font-family:var(--mono);
+  font-size:9.5px;
+  padding:2px 5px;
+  border:1px solid var(--line);
+  color:var(--muted);
+}
+.conf.A{border-color:rgba(22,117,110,.4);color:var(--teal);}
+.conf.B{border-color:rgba(181,133,42,.45);color:#8c6520;}
+.conf.C{border-color:rgba(223,78,44,.4);color:var(--orange-dark);}
+
+/* ===== Method ===== */
+.method{
+  margin-top:88px;
+  background:var(--ink);
+  color:var(--paper);
+  padding:68px 0 54px;
+  position:relative;
+  overflow:hidden;
+}
+.method::before{
+  content:"METHOD";
+  position:absolute;
+  right:-12px;
+  bottom:-42px;
+  font-family:var(--display);
+  font-weight:900;
+  font-size:160px;
+  line-height:1;
+  color:rgba(243,238,228,.035);
+  letter-spacing:-.04em;
+  pointer-events:none;
+}
+.method .section-head{
+  border-top-color:rgba(255,255,255,.22);
+  position:relative;
+  z-index:2;
+}
+.method .section-desc{color:rgba(243,238,228,.5);}
+.method .section-no{color:#ff8a67;}
+.method-grid{
+  position:relative;
+  z-index:2;
+  display:grid;
+  grid-template-columns:minmax(0,1fr) minmax(0,1.05fr);
+  gap:48px;
+}
+.method h3{
+  margin:0 0 12px;
+  font-family:var(--display);
+  font-size:24px;
+  font-weight:700;
+}
+.method p, .method li{
+  font-size:12.5px;
+  line-height:1.85;
+  color:rgba(243,238,228,.64);
+}
+.method p{margin:0 0 14px;}
+.formula{
+  margin:16px 0;
+  padding:16px 18px;
+  border:1px solid rgba(255,255,255,.14);
+  background:rgba(255,255,255,.035);
+  font-family:var(--mono);
+  font-size:12px;
+  line-height:1.8;
+  color:rgba(243,238,228,.82);
+  overflow-x:auto;
+}
+.formula b{color:#ffb49d;font-weight:500;}
+.weight-legend{
+  display:grid;
+  grid-template-columns:repeat(2,minmax(0,1fr));
+  gap:8px 16px;
+  margin:14px 0 18px;
+  padding:0;
+  list-style:none;
+}
+.weight-legend li{
+  display:flex;
+  justify-content:space-between;
+  gap:10px;
+  border-bottom:1px solid rgba(255,255,255,.1);
+  padding:6px 0;
+}
+.weight-legend b{color:#fff;font-family:var(--mono);font-weight:400;}
+.source-list{
+  display:grid;
+  gap:0;
+  margin:0;
+  padding:0;
+  list-style:none;
+  border-top:1px solid rgba(255,255,255,.14);
+}
+.source-list li{
+  display:grid;
+  grid-template-columns:26px 1fr auto;
+  gap:10px;
+  padding:10px 0;
+  border-bottom:1px solid rgba(255,255,255,.1);
+  align-items:baseline;
+}
+.source-list i{
+  font-family:var(--mono);
+  font-style:normal;
+  font-size:10px;
+  color:rgba(243,238,228,.34);
+}
+.source-list a{
+  color:rgba(243,238,228,.82);
+  text-decoration:none;
+  font-size:12px;
+  line-height:1.65;
+}
+.source-list a:hover{color:#fff;text-decoration:underline;text-underline-offset:3px;}
+.source-list span{
+  font-family:var(--mono);
+  font-size:9.5px;
+  color:rgba(243,238,228,.34);
+  white-space:nowrap;
+}
+.boundary{
+  margin-top:20px;
+  padding:15px 16px;
+  border-left:3px solid var(--gold);
+  background:rgba(181,133,42,.1);
+  font-size:11.5px;
+  line-height:1.8;
+  color:rgba(243,238,228,.62);
+}
+.boundary b{color:#f0cf91;}
+
+/* ===== Footer ===== */
+footer{
+  background:var(--ink);
+  border-top:1px solid rgba(255,255,255,.12);
+  color:rgba(243,238,228,.4);
+  padding:20px 0 26px;
+  font-family:var(--mono);
+  font-size:10px;
+  letter-spacing:.04em;
+}
+.footer-inner{
+  display:flex;
+  justify-content:space-between;
+  gap:20px;
+  flex-wrap:wrap;
+}
+
+/* ===== Responsive ===== */
+@media (max-width:1180px){
+  .shell{width:min(100% - 40px, 1100px);}
+  .hero{grid-template-columns:1fr;gap:38px;padding-top:50px;}
+  .hero-board{max-width:640px;}
+  .rank-layout{grid-template-columns:minmax(0,1fr) 360px;}
+  .matrix-grid{grid-template-columns:minmax(0,1fr) 320px;}
+  .insight-grid{grid-template-columns:1fr 1fr;}
+  .region-grid{grid-template-columns:1fr 1fr;}
+  .insight:last-child{grid-column:1 / -1;min-height:240px;}
+}
+@media (max-width:980px){
+  .mast-nav{display:none;}
+  .weight-studio{grid-template-columns:1fr;gap:16px;}
+  .rank-layout{grid-template-columns:1fr;}
+  .detail-panel{
+    position:fixed;
+    top:0;
+    left:0;
+    right:0;
+    bottom:0;
+    z-index:90;
+    max-height:none;
+    transform:translateY(104%);
+    transition:transform .28s cubic-bezier(.22,.8,.25,1);
+    border:0;
+  }
+  .detail-panel.open{transform:translateY(0);}
+  .detail-close{display:inline-flex;align-items:center;}
+  .drawer-backdrop{
+    display:block;
+    position:fixed;
+    inset:0;
+    z-index:80;
+    background:rgba(7,16,24,.55);
+    opacity:0;
+    pointer-events:none;
+    transition:opacity .24s;
+  }
+  .drawer-backdrop.open{opacity:1;pointer-events:auto;}
+  .matrix-grid{grid-template-columns:1fr;}
+  .matrix-aside{min-height:0;}
+  .method-grid{grid-template-columns:1fr;gap:32px;}
+  .rank-list{max-height:680px;}
+}
+@media (max-width:720px){
+  .shell{width:calc(100% - 28px);}
+  .mast-top{padding:16px 0;font-size:10px;}
+  .cutoff{font-size:10px;}
+  .hero{padding:40px 0 36px;gap:28px;}
+  .hero h1{font-size:50px;}
+  .dek{font-size:14.5px;margin-top:20px;}
+  .hero-meta{gap:8px 14px;font-size:10px;margin-top:22px;}
+  .hero-board{max-width:none;}
+  .board-row{padding:13px 15px;grid-template-columns:84px 1fr;}
+  .board-row strong{font-size:22px;}
+  section{padding-top:62px;}
+  .section-head{align-items:flex-start;flex-direction:column;gap:12px;margin-bottom:24px;}
+  .section-desc{text-align:left;max-width:none;}
+  .insight-grid,.region-grid{grid-template-columns:1fr;}
+  .insight:last-child{grid-column:auto;}
+  .insight{min-height:0;}
+  .weight-studio{padding:18px 16px;}
+  .sliders{grid-template-columns:1fr 1fr;}
+  .studio-foot{flex-direction:column;gap:6px;}
+  .control-deck{position:static;padding:12px 0;}
+  .control-group{gap:7px;}
+  .rank-header,.rank-row{grid-template-columns:34px minmax(0,1fr) 92px 78px;gap:8px;padding-left:11px;padding-right:11px;}
+  .rank-no{font-size:19px;}
+  .rank-name{font-size:13.5px;gap:5px;}
+  .rank-en{display:none;}
+  .mini-tag{font-size:9px;padding:3px 5px;}
+  .metric-head{flex-direction:column;gap:1px;margin-bottom:3px;}
+  .metric-head b{font-size:11px;}
+  .metric-head small{font-size:8px;}
+  .rank-list{max-height:none;overflow:visible;}
+  .rank-panel{overflow:visible;}
+  #scatterChart{height:480px;}
+  .chart-top{flex-direction:column;gap:10px;}
+  .legend-inline{justify-content:flex-start;max-width:none;}
+  .detail-inner{padding:20px 18px 28px;}
+  .detail-panel h3{font-size:30px;}
+  .detail-two{grid-template-columns:1fr;gap:12px;}
+  .detail-radar{height:220px;}
+  .region-card{min-height:0;}
+  .table-toolbar{align-items:flex-start;flex-direction:column;gap:6px;}
+  .method{padding:52px 0 42px;margin-top:62px;}
+  .weight-legend{grid-template-columns:1fr;}
+  .source-list li{grid-template-columns:22px 1fr;}
+  .source-list span{display:none;}
+  footer{padding-bottom:22px;}
+}
+@media (max-width:420px){
+  .rank-header,.rank-row{grid-template-columns:30px minmax(0,1fr) 80px 68px;gap:6px;}
+  .rank-header{padding:9px 8px;font-size:9px;}
+  .rank-row{padding:11px 8px;}
+  .rank-name{font-size:13px;}
+  .metric-head b{font-size:10.5px;}
+}
+
+/* ===== Platform links ===== */
+.rank-row{font-family:inherit;color:inherit;}
+.rank-row:focus-visible{outline:2px solid var(--orange);outline-offset:-2px;}
+.platform-link{
+  display:inline-flex;
+  align-items:center;
+  justify-content:center;
+  padding:3px 6px;
+  border:1px solid rgba(22,117,110,.38);
+  background:rgba(22,117,110,.06);
+  color:var(--teal);
+  font-family:var(--mono);
+  font-size:9.5px;
+  line-height:1.2;
+  font-weight:500;
+  letter-spacing:.02em;
+  text-decoration:none;
+  white-space:nowrap;
+  transition:background .16s,color .16s,border-color .16s;
+}
+.platform-link:hover{background:var(--teal);border-color:var(--teal);color:#fff;}
+.platform-link:focus-visible{outline:2px solid var(--orange);outline-offset:2px;}
+.detail-site{
+  display:grid;
+  grid-template-columns:auto minmax(0,1fr) auto;
+  align-items:center;
+  gap:10px;
+  margin:14px 0 2px;
+  padding:10px 12px;
+  border:1px solid rgba(255,255,255,.18);
+  background:rgba(255,255,255,.045);
+  color:#f3eee4;
+  text-decoration:none;
+  transition:border-color .16s,background .16s;
+}
+.detail-site:hover{border-color:#ff8a67;background:rgba(255,255,255,.085);}
+.detail-site:focus-visible{outline:2px solid #ff8a67;outline-offset:2px;}
+.detail-site span{font-size:11px;color:rgba(243,238,228,.55);white-space:nowrap;}
+.detail-site b{font-family:var(--mono);font-size:11px;font-weight:500;color:#fff;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;}
+.detail-site em{font-style:normal;font-size:11px;font-weight:600;color:#ffb49d;white-space:nowrap;}
+td.site{white-space:nowrap;}
+.table-site{font-family:var(--mono);font-size:10.5px;color:var(--teal);text-decoration:none;border-bottom:1px solid rgba(22,117,110,.32);padding-bottom:1px;transition:color .16s,border-color .16s;}
+.table-site:hover{color:var(--orange-dark);border-color:var(--orange);}
+.table-site:focus-visible{outline:2px solid var(--orange);outline-offset:2px;}
+.region-link{color:inherit;text-decoration:none;border-bottom:1px dotted rgba(13,27,40,.28);transition:color .16s,border-color .16s;}
+.region-link:hover{color:var(--orange-dark);border-color:var(--orange);}
+.region-link:focus-visible{outline:2px solid var(--orange);outline-offset:2px;}
+
+/* ===== 货源图谱补充样式 ===== */
+.search-input{height:34px;min-width:180px;padding:0 11px;border:1px solid var(--line);background:var(--white);color:var(--ink);font-family:var(--sans);font-size:12px;outline:none;border-radius:0}
+.search-input:focus{border-color:var(--orange)}
+.search-input::placeholder{color:var(--muted-2)}
+.search-group{min-width:200px}
+.legend-shape{width:8px;height:8px;display:inline-block;background:var(--ink);flex:0 0 auto}
+.legend-shape.circle{border-radius:50%}
+.legend-shape.diamond{transform:rotate(45deg);margin-left:2px;margin-right:2px}
+.legend-sep{width:1px;height:12px;background:var(--line-strong);display:inline-block;margin:0 2px}
+.metric-cell.na b{font-size:12px;letter-spacing:0;color:var(--muted)}
+.metric-cell.na .metric-bar i{width:0 !important}
+.rank-en{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.split-grid{display:grid;grid-template-columns:1fr 1fr;gap:18px;margin-top:18px}
+.bar-card{background:var(--white);border:1px solid var(--line);padding:24px 26px}
+.bar-card-head h3{margin:0;font-family:var(--display);font-size:20px;color:var(--ink)}
+.bar-card-head p{margin:6px 0 0;font-size:12px;line-height:1.7;color:var(--muted)}
+.bar-list{display:flex;flex-direction:column;gap:13px;margin-top:20px}
+.bar-row{display:grid;grid-template-columns:minmax(96px,140px) 1fr auto;gap:12px;align-items:center}
+.bar-name{font-size:12.5px;font-weight:600;color:var(--ink);line-height:1.35;min-width:0;overflow-wrap:anywhere}
+.bar-track{height:8px;background:rgba(13,27,40,.09);overflow:hidden}
+.bar-track i{display:block;height:100%;background:var(--orange)}
+.bar-row.traffic .bar-track i{background:var(--teal)}
+.bar-value{font-size:11.5px;color:var(--muted);white-space:nowrap;text-align:right;font-variant-numeric:tabular-nums}
+.bar-value b{color:var(--ink);font-size:12.5px}
+.table-scroll table{min-width:1440px}
+.table-scroll table th{white-space:nowrap}
+.table-scroll table td:nth-child(4){white-space:nowrap}
+.table-scroll table td.note{white-space:normal;min-width:230px;max-width:340px;line-height:1.55}
+.table-scroll table td.fit{white-space:normal;min-width:170px;max-width:240px;line-height:1.55}
+.table-scroll table td .td-muted{display:inline-block;margin-top:3px;color:var(--muted);font-size:11px;line-height:1.5}
+.table-scroll table td .td-fit{color:var(--muted);font-size:11.5px;line-height:1.55}
+@media(max-width:720px){
+  .split-grid{grid-template-columns:1fr}
+  .bar-card{padding:20px 18px}
+  .bar-row{grid-template-columns:minmax(84px,112px) 1fr auto;gap:9px}
+  .search-group{flex:1 1 100%}
+  .search-input{width:100%;min-width:0}
+}
+</style>
+<style id="immersion-style">
+/* ===== 整屏吸附 + 半速视差景深（七页共用） ===== */
+.depth-bg {
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  overflow: hidden;
+  pointer-events: none;
+  background-image: repeating-linear-gradient(118deg, rgba(13, 27, 40, .022) 0 1px, transparent 1px 54px);
+}
+html.immersion-off .depth-bg { display: none; }
+.depth-bg__tile {
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: -1200px;
+  height: calc(100vh + 1200px + 1px);
+  background-color: transparent;
+  background-image:
+    radial-gradient(circle at 86% 12%, rgba(223, 78, 44, .13) 0, rgba(223, 78, 44, .05) 6%, transparent 17%),
+    radial-gradient(circle at 8% 58%, rgba(22, 117, 110, .105) 0, rgba(22, 117, 110, .04) 6%, transparent 16%),
+    radial-gradient(circle at 88% 82%, transparent 0 206px, rgba(13, 27, 40, .075) 207px 209px, transparent 210px),
+    radial-gradient(circle at 12% 24%, transparent 0 116px, rgba(181, 133, 42, .12) 117px 119px, transparent 120px);
+  background-size: 100% 1200px, 100% 1200px, 100% 1200px, 100% 1200px;
+  background-repeat: repeat-y;
+  will-change: transform;
+  transform: translate3d(0, 0, 0);
+  contain: layout paint;
+  pointer-events: none;
+}
+html.immersion-off .depth-bg__tile { will-change: auto; }
+
+/* 通用按钮零件（图谱页悬浮按钮 + 学习台顶栏按钮共用） */
+.immersion-dot {
+  width: 7px;
+  height: 7px;
+  display: inline-block;
+  flex: none;
+  background: var(--orange, #df4e2c);
+  transition: background .18s ease;
+}
+.immersion-state { font-variant-numeric: tabular-nums; }
+
+/* 图谱页：左下角悬浮开关（层级低于详情抽屉 90，不遮挡弹层） */
+.immersion-toggle {
+  position: fixed;
+  left: 18px;
+  bottom: 18px;
+  z-index: 60;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0;
+  padding: 8px 12px;
+  border: 1px solid rgba(13, 27, 40, .34);
+  background: var(--ink, #0d1b28);
+  color: var(--paper, #f3eee4);
+  font-family: ui-monospace, "SFMono-Regular", Menlo, Consolas, var(--mono, monospace);
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: .04em;
+  line-height: 1;
+  cursor: pointer;
+  border-radius: 0;
+  box-shadow: 0 10px 26px rgba(10, 25, 38, .22);
+  transition: background .18s ease, color .18s ease, border-color .18s ease;
+  white-space: nowrap;
+  -webkit-tap-highlight-color: transparent;
+  user-select: none;
+}
+.immersion-toggle .immersion-dot { margin-right: 7px; }
+.immersion-toggle .imm-short { display: none; }
+.immersion-toggle:hover {
+  background: var(--orange, #df4e2c);
+  border-color: var(--orange, #df4e2c);
+  color: #fff;
+}
+.immersion-toggle:hover .immersion-dot { background: #fff; }
+.immersion-toggle.is-off {
+  background: var(--paper-2, #fbf8f1);
+  color: var(--ink, #0d1b28);
+  border-color: rgba(13, 27, 40, .34);
+}
+.immersion-toggle.is-off .immersion-dot { background: rgba(13, 27, 40, .28); }
+.immersion-toggle.is-off:hover {
+  background: var(--ink, #0d1b28);
+  color: var(--paper, #f3eee4);
+  border-color: var(--ink, #0d1b28);
+}
+.immersion-toggle.is-off:hover .immersion-dot { background: var(--orange, #df4e2c); }
+
+/* 学习台：顶栏墨色按钮 */
+.immersion-top-btn {
+  display: inline-flex !important;
+  align-items: center;
+  gap: 6px;
+  white-space: nowrap;
+}
+.immersion-top-btn .immersion-dot { width: 6px; height: 6px; margin-right: 0; background: var(--orange, #df4e2c); }
+.immersion-top-btn .imm-long { display: inline; }
+.immersion-top-btn .imm-short { display: none; }
+.immersion-top-btn.is-off { color: rgba(243, 238, 228, .55); border-color: rgba(243, 238, 228, .18); }
+.immersion-top-btn.is-off .immersion-dot { background: rgba(243, 238, 228, .3); }
+.immersion-top-btn:hover .immersion-dot { background: #fff; }
+.immersion-top-btn.is-off:hover { color: #fff; border-color: rgba(223, 78, 44, .72); }
+
+.immersion-toggle:focus-visible,
+.immersion-top-btn:focus-visible {
+  outline: 2px solid var(--orange, #df4e2c);
+  outline-offset: 2px;
+}
+
+@media (max-width: 760px) {
+  .immersion-toggle { left: 10px; bottom: 12px; padding: 7px 10px; font-size: 10.5px; }
+  .immersion-top-btn .imm-long { display: none; }
+  .immersion-top-btn .imm-short { display: inline; }
+}
+</style>
+</head>
+<body>
+
+<header class="masthead">
+  <div class="shell">
+    <div class="mast-top">
+      <div class="brandmark"><i></i>SOURCE / ATLAS 2026</div>
+      <nav class="mast-nav" aria-label="页内导航">
+        <a href="#overview">研究结论</a>
+        <a href="#ranking">双维榜单</a>
+        <a href="#matrix">双维象限</a>
+        <a href="#regions">区域与类型</a>
+        <a href="#table">完整数据</a>
+        <a href="#method">方法与来源</a>
+      </nav>
+      <div class="cutoff">调研截止 2026.12.24</div>
+    </div>
+    <div class="hero">
+      <div>
+        <p class="eyebrow">Global wholesale &amp; sourcing marketplace research / seller-entry view</p>
+        <h1>全球货源平台<br><em>图谱</em> 2026</h1>
+        <p class="dek">把国内外 <strong>36 个批发、产业带、独立零售批发与代发平台</strong> 放在同一张坐标系：一轴看流量，一轴看推荐度。1688 等供应链平台归位到这里，不再混入零售电商榜；网页访问量与 App 活跃用户不伪装成同一把尺子。</p>
+        <div class="hero-meta">
+          <span>36 个平台</span>
+          <span>6 个区域</span>
+          <span>8 类模式</span>
+          <span>5 维推荐模型</span>
+        </div>
+      </div>
+      <aside class="hero-board" aria-label="关键数据">
+        <div class="board-head">DATA SNAPSHOT / 2026</div>
+        <div class="board-row"><span>平台样本</span><strong id="kpiCount">36<small>个</small></strong></div>
+        <div class="board-row"><span>国内 / 海外</span><strong>13<small> / </small>23<small>个</small></strong></div>
+        <div class="board-row"><span>流量第一</span><strong id="kpiTraffic">Alibaba.com</strong></div>
+        <div class="board-row"><span>当前推荐第一</span><strong id="kpiRec">Alibaba.com 国际站</strong></div>
+      </aside>
+    </div>
+  </div>
+</header>
+
+<main>
+  <div class="shell">
+
+    <!-- ===== 01 研究结论 ===== -->
+    <section id="overview">
+      <div class="section-head">
+        <div class="section-title-wrap">
+          <span class="section-no">01 / INSIGHT</span>
+          <h2>三个不能忽略的结论</h2>
+        </div>
+        <p class="section-desc">先看格局，再谈从哪批货开始。流量、推荐度和采购门槛，往往不是同一件事。</p>
+      </div>
+      <div class="insight-grid">
+        <article class="insight">
+          <span class="insight-no">01 / 流量</span>
+          <h3>流量高度集中，前五名拿走已披露网页流量的近九成</h3>
+          <p>2026 年 11 月，Alibaba.com 约 9484 万次月访问，IndiaMART 约 3015 万，DHgate 约 2990 万，1688 网页口径约 2889 万，Made-in-China 约 2825 万。五个平台合计约 2.12 亿次，占 24 个已披露月访问平台合计的 88.8%。</p>
+          <div class="insight-stat"><b>88.8%</b><span>前五名流量占比<br>SEMRUSH / 2026.11</span></div>
+        </article>
+        <article class="insight">
+          <span class="insight-no">02 / 口径</span>
+          <h3>1688 的网页流量只是冰山一角，国内批发主战场在 App</h3>
+          <p>1688 网页月访问 2889 万，只排第 4；但阿里 2026 财年报告称其按净收入计为中国最大的综合型内贸线上批发平台。第三方估算 1688 App MAU 约 7500 万以上。用纯网页口径会系统性低估国内产业带平台。</p>
+          <div class="insight-stat"><b>28.89M</b><span>1688 网页月访问<br>APP 流量未计入</span></div>
+        </article>
+        <article class="insight">
+          <span class="insight-no">03 / 选择</span>
+          <h3>流量不是推荐度：12 个平台没有同口径月访问，仍值得按场景选</h3>
+          <p>网商园、包牛牛、开山网、91家纺网、织里童装网、衣联网、惠农网、一亩田、震坤行、Chinagoods、Creoate 与 JOOR 缺少同口径月访问。它们不进入散点，但仍参与推荐度排序；目录型平台流量高，也不等于交易保障强。</p>
+          <div class="insight-stat"><b>12 个</b><span>未披露同口径月访问<br>不进入散点</span></div>
+        </article>
+      </div>
+    </section>
+
+    <!-- ===== 02 双维榜单 ===== -->
+    <section id="ranking">
+      <div class="section-head">
+        <div class="section-title-wrap">
+          <span class="section-no">02 / RANKING</span>
+          <h2>双维榜单</h2>
+        </div>
+        <p class="section-desc">推荐度面向采购与转售卖家，不等于平台官方评级。流量度是已披露月访问量的对数归一化指数；未披露平台在流量排序中置后，但仍参与推荐度排序。每个平台均附官网链接，点击榜单或表格中的“官网”会在新标签页打开。</p>
+      </div>
+
+      <div class="weight-studio" aria-label="推荐权重调整">
+        <div class="studio-label">
+          <div class="k">WEIGHT MODEL / SOURCING FIT</div>
+          <h3>推荐度由你定义</h3>
+          <p>选择画像会同时切换市场与品类筛选，例如欧美独立零售只看欧美批发，国内一件代发只看国内平台；也可以手动拖动滑块。权重合计超过 100 时按占比自动归一化。</p>
+        </div>
+        <div>
+          <div class="preset-row" id="presetRow">
+            <button class="preset active" data-preset="comprehensive">综合均衡</button>
+            <button class="preset" data-preset="crossNew">跨境新手</button>
+            <button class="preset" data-preset="domesticDrop">国内一件代发</button>
+            <button class="preset" data-preset="euRetail">欧美独立零售</button>
+            <button class="preset" data-preset="industrial">工业与大宗采购</button>
+          </div>
+          <div class="sliders">
+            <div class="slider-item">
+              <label for="wBreadth">品类广度 <b id="wBreadthVal">20%</b></label>
+              <input id="wBreadth" data-weight="breadth" type="range" min="0" max="50" step="1" value="20">
+            </div>
+            <div class="slider-item">
+              <label for="wMoq">价格与起订门槛 <b id="wMoqVal">20%</b></label>
+              <input id="wMoq" data-weight="moq" type="range" min="0" max="50" step="1" value="20">
+            </div>
+            <div class="slider-item">
+              <label for="wTrust">交易保障与履约 <b id="wTrustVal">20%</b></label>
+              <input id="wTrust" data-weight="trust" type="range" min="0" max="50" step="1" value="20">
+            </div>
+            <div class="slider-item">
+              <label for="wCross">跨境与代发能力 <b id="wCrossVal">20%</b></label>
+              <input id="wCross" data-weight="cross" type="range" min="0" max="50" step="1" value="20">
+            </div>
+            <div class="slider-item">
+              <label for="wEase">上手与费用透明度 <b id="wEaseVal">20%</b></label>
+              <input id="wEase" data-weight="ease" type="range" min="0" max="50" step="1" value="20">
+            </div>
+          </div>
+          <div class="studio-foot">
+            <span id="weightSum">当前权重合计 100%，按占比归一化计算</span>
+            <button id="resetWeights" type="button">恢复默认权重</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="rule-note">
+        <span>口径</span>
+        <div><strong>流量度不是成交额，也不是买家数。</strong> 主口径为 Semrush 2026 年 11 月网站月访问量；1688、义乌购等网页口径会低估 App 与线下市场，已单独标注。未披露同口径月访问的平台显示“未披露”，不进入散点，也不参与精确流量排序。</div>
+      </div>
+
+      <div class="control-deck" aria-label="筛选与排序">
+        <div class="control-group">
+          <span class="control-label">市场</span>
+          <div class="segmented" id="scopeControl">
+            <button class="active" data-scope="all">全部</button>
+            <button data-scope="domestic">国内</button>
+            <button data-scope="overseas">海外</button>
+          </div>
+        </div>
+        <div class="control-group">
+          <span class="control-label">区域</span>
+          <div class="select-wrap">
+            <select id="regionSelect" aria-label="按区域筛选">
+              <option value="all">全部区域</option>
+              <option value="中国">中国</option>
+              <option value="跨区域">跨区域</option>
+              <option value="欧洲">欧洲</option>
+              <option value="北美">北美</option>
+              <option value="南亚">南亚</option>
+              <option value="东亚/东南亚">东亚/东南亚</option>
+            </select>
+          </div>
+        </div>
+        <div class="control-group">
+          <span class="control-label">类型</span>
+          <div class="chips" id="typeControl">
+            <button class="chip active" data-type="all">全部</button>
+            <button class="chip" data-type="综合B2B">综合B2B</button>
+            <button class="chip" data-type="产业带">产业带</button>
+            <button class="chip" data-type="跨境B2B">跨境B2B</button>
+            <button class="chip" data-type="欧美批发">欧美批发</button>
+            <button class="chip" data-type="区域B2B">区域B2B</button>
+            <button class="chip" data-type="目录线索">目录线索</button>
+            <button class="chip" data-type="一件代发">一件代发</button>
+            <button class="chip" data-type="工业B2B">工业B2B</button>
+          </div>
+        </div>
+        <div class="control-group">
+          <span class="control-label">排序</span>
+          <div class="segmented" id="sortControl">
+            <button class="active" data-sort="rec">推荐度</button>
+            <button data-sort="traffic">流量度</button>
+            <button data-sort="name">名称</button>
+          </div>
+          <button class="reset-btn" id="resetFilters" type="button">重置筛选</button>
+        </div>
+        <div class="control-group search-group">
+          <span class="control-label">搜索</span>
+          <input id="searchInput" class="search-input" type="search" placeholder="平台名称或英文名" autocomplete="off" aria-label="搜索平台">
+        </div>
+      </div>
+
+      <div class="rank-layout">
+        <div class="rank-panel">
+          <div class="rank-header">
+            <span>名次</span>
+            <span>平台 / 区域 / 类型</span>
+            <span>推荐度</span>
+            <span>流量度</span>
+          </div>
+          <div class="rank-list" id="rankList"></div>
+        </div>
+        <aside class="detail-panel" id="detailPanel" aria-live="polite">
+          <div class="detail-inner" id="detailInner"></div>
+        </aside>
+      </div>
+    </section>
+
+    <!-- ===== 03 双维象限 ===== -->
+    <section id="matrix">
+      <div class="section-head">
+        <div class="section-title-wrap">
+          <span class="section-no">03 / MATRIX</span>
+          <h2>双维象限</h2>
+        </div>
+        <p class="section-desc">横轴是流量指数，纵轴是当前权重下的推荐度；颜色区分主要市场，圆点与菱形区分交易型与目录型平台。仅展示有已披露月访问量的平台，未披露平台不进入散点。</p>
+      </div>
+      <div class="matrix-grid" id="matrixGrid">
+        <div class="chart-card">
+          <div class="chart-top">
+            <div>
+              <h3>流量与推荐度，不总是同向</h3>
+              <p>点击气泡查看档案；高流量不等于高推荐，低流量也可能因起订低、费用透明而值得试。当前散点展示 <b id="scatterCount">24</b> 个平台。</p>
+            </div>
+            <div class="legend-inline" id="regionLegend"></div>
+          </div>
+          <div id="scatterChart" role="img" aria-label="货源平台流量度与推荐度散点图"></div>
+        </div>
+        <aside class="matrix-aside">
+          <div class="k">READING THE MATRIX</div>
+          <h3>先看象限，再决定从哪批货源试起</h3>
+          <p>右上角是流量与推荐度都高的平台，通常也意味着竞争最激烈；左上有低门槛或垂直产业带平台，适合作为补充渠道；右下则是流量大但交易保障偏弱的目录线索平台。</p>
+          <div class="selected-mini" id="selectedMini"></div>
+          <p class="aside-list-title">CURRENT TOP 5 / RECOMMENDATION</p>
+          <div class="aside-list" id="asideRec"></div>
+          <p class="aside-list-title">CURRENT TOP 5 / TRAFFIC</p>
+          <div class="aside-list" id="asideTraffic"></div>
+          <div class="aside-foot">象限线与排序会随筛选与权重实时变化。散点只展示有同口径月访问的平台；未披露平台仍出现在榜单、表格与区域卡中。</div>
+        </aside>
+      </div>
+    </section>
+
+    <!-- ===== 04 区域与类型 ===== -->
+    <section id="regions">
+      <div class="section-head">
+        <div class="section-title-wrap">
+          <span class="section-no">04 / REGIONS</span>
+          <h2>区域与类型格局</h2>
+        </div>
+        <p class="section-desc">按当前推荐度列出各区域前三名。跨区域平台单独归类，不重复计入区域榜单；下方同时给出平台类型分布与流量前五。</p>
+      </div>
+      <div class="region-grid" id="regionGrid"></div>
+      <div class="split-grid">
+        <div class="bar-card">
+          <div class="bar-card-head">
+            <h3>平台类型分布</h3>
+            <p>按主类型计数；右侧数字为当前推荐度均值。</p>
+          </div>
+          <div class="bar-list" id="typeBars"></div>
+        </div>
+        <div class="bar-card">
+          <div class="bar-card-head">
+            <h3>流量前五</h3>
+            <p>已披露月访问量，单位：万；不含未披露平台。</p>
+          </div>
+          <div class="bar-list" id="trafficBars"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===== 05 完整数据表 ===== -->
+    <section id="table">
+      <div class="section-head">
+        <div class="section-title-wrap">
+          <span class="section-no">05 / DATA</span>
+          <h2>完整数据表</h2>
+        </div>
+        <p class="section-desc">表格跟随当前筛选、排序和权重变化。点击任意行可选中平台；平台链接列可直接跳转官网。数据等级 A 为官方披露，B 为第三方估算或媒体引用，C 为平台营销口径或低置信度整理。</p>
+      </div>
+      <div class="table-shell">
+        <div class="table-toolbar">
+          <p>当前显示 <b id="tableCount">36</b> 个平台；排序：<b id="tableSortLabel">推荐度</b>；权重：<b id="tablePresetLabel">综合均衡</b></p>
+          <p>流量口径：Semrush 2026-11 为主；未披露不参与精确流量排序</p>
+        </div>
+        <div class="table-scroll">
+          <table>
+            <thead>
+              <tr>
+                <th>排名</th>
+                <th>平台</th>
+                <th>平台链接</th>
+                <th>地区</th>
+                <th>类型</th>
+                <th>推荐度</th>
+                <th>流量原始值</th>
+                <th>流量指数</th>
+                <th>起订与费用摘要</th>
+                <th>适合场景</th>
+                <th>数据等级</th>
+              </tr>
+            </thead>
+            <tbody id="tableBody"></tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+  </div>
+
+  <!-- ===== 06 方法与来源 ===== -->
+  <section class="method" id="method">
+    <div class="shell">
+      <div class="section-head">
+        <div class="section-title-wrap">
+          <span class="section-no">06 / METHOD</span>
+          <h2>方法与来源</h2>
+        </div>
+        <p class="section-desc">流量与规模尽量来自官方披露或可核验第三方；推荐分的五个维度属于编辑评分，不冒充统计数据。</p>
+      </div>
+      <div class="method-grid">
+        <div>
+          <h3>流量度怎么算</h3>
+          <p>对已披露的月访问量取常用对数 log10，再映射到 0 至 100；下限锚点 0.01M（1 万），上限 94.84M（Alibaba.com）。未披露同口径月访问的平台返回空值，不参与散点与精确流量排序，只在流量排序中置后。</p>
+          <div class="formula">TrafficIndex = 100 × ( log<sub>10</sub> V − log<sub>10</sub> V<sub>min</sub> ) / ( log<sub>10</sub> V<sub>max</sub> − log<sub>10</sub> V<sub>min</sub> )<br><b>V</b> = 月访问量（百万）<br><b>V<sub>min</sub></b> = 0.01M（1 万，下限锚点）<br><b>V<sub>max</sub></b> = 94.84M（Alibaba.com，2026-11）</div>
+          <p>口径差异：多数平台为 Semrush 2026 年 11 月网站月访问；Spocket 为 2026 年 10 月；Zendrop 为 MRRTrack 2026 年 11 月估算；Europages 为英法西三个子站合计。1688 网页 2889 万、义乌购网页 51.5 万均会低估 App 与线下市场，详情中并列官方口径，不与网页访问量相加。</p>
+          <h3 style="margin-top:28px">推荐度怎么算</h3>
+          <p>推荐度面向“是否值得作为货源平台使用”，由五个 1 至 5 分的维度加权得到 0 至 100 分。它是可调权重的编辑模型，不是平台官方评级。</p>
+          <div class="formula">Recommendation = Σ [ w<sub>i</sub> × ( s<sub>i</sub> / 5 ) ] / Σ w<sub>i</sub> × 100<br><b>s<sub>i</sub></b> = 品类广度、价格与起订门槛、交易保障与履约、跨境与代发能力、上手与费用透明度<br><b>w<sub>i</sub></b> = 页面滑块权重，默认 20 / 20 / 20 / 20 / 20</div>
+          <ul class="weight-legend">
+            <li><span>品类广度</span><b>20</b></li>
+            <li><span>价格与起订门槛</span><b>20</b></li>
+            <li><span>交易保障与履约</span><b>20</b></li>
+            <li><span>跨境与代发能力</span><b>20</b></li>
+            <li><span>上手与费用透明度</span><b>20</b></li>
+          </ul>
+          <p style="margin-bottom:0">权重可在 02 双维榜单顶部实时调整；预设会同时切换市场与类型筛选：跨境新手只看海外，国内一件代发只看国内，欧美独立零售只看欧美批发。</p>
+          <p>平台链接口径：优先链接各平台官方首页或官方商家入口，核对日期为 2026-12-24。原“织里童装网”域名已失效并被无关站点占用，本页替换为仍在运营的织里童装产业带平台“生意网（3e3e.cn）”，避免误跳。</p>
+          <div class="boundary"><b>覆盖边界：</b>主榜纳入 36 个面向转售、批发、代发与采购的货源平台，分为综合 B2B、产业带垂直、跨境 B2B、欧美独立零售批发、区域 B2B、目录线索、一件代发与工业 B2B 八类。零售电商平台不纳入；淘工厂、拼多多批发等依附于综合平台的子渠道不单独建卡；Amazon Business 等企业自用采购、建站 SaaS、已停运的 Tundra、Handshake 与被 Carro 收购后不再独立运营的 Abound 不纳入。目录型平台（Europages、Kompass、Thomasnet、DirectIndustry、EC21、SaleHoo）只提供企业或供应商线索，不等同于担保交易市场。</div>
+        </div>
+        <div>
+          <h3>主要来源</h3>
+          <ul class="source-list" id="sourceList"></ul>
+          <div class="boundary" style="border-left-color:var(--teal);background:rgba(22,117,110,.12)"><b>阅读提醒：</b>流量与费用均为第三方估算或公开资料整理，平台费率、起订量与政策会变化；实际合作前以平台最新条款与官方报价为准。推荐度分数是编辑模型，不是平台官方评级或投资建议。</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <footer>
+    <div class="shell footer-inner">
+      <span>全球货源平台图谱 2026 / B2B 批发与供应链研究</span>
+      <span>调研截止 2026-12-24 / 36 个平台 / 不含零售电商</span>
+    </div>
+  </footer>
+</main>
+
+<div class="drawer-backdrop" id="drawerBackdrop"></div>
+
+<script>
+/* ===== 货源平台数据：调研截止 2026-12-24 ===== */
+const SOURCES = {
+  semrush_1688:{label:"Semrush｜1688.com 2026-11 流量",url:"https://zh.semrush.com/website/1688.com/overview/"},
+  semrush_alibaba:{label:"Semrush｜Alibaba.com 2026-11 流量",url:"https://www.semrush.com/website/alibaba.com/overview/"},
+  semrush_indiamart:{label:"Semrush｜IndiaMART 2026-11 流量",url:"https://es.semrush.com/website/indiamart.com/overview/"},
+  semrush_dhgate:{label:"Semrush｜DHgate 2026-11 流量",url:"https://www.semrush.com/website/dhgate.com/overview/"},
+  semrush_mic:{label:"Semrush｜Made-in-China.com 2026-11 流量",url:"https://www.semrush.com/website/made-in-china.com/overview/"},
+  semrush_faire:{label:"Semrush｜Faire 2026-11 流量",url:"https://www.semrush.com/website/faire.com/overview/"},
+  semrush_tradeindia:{label:"Semrush｜TradeIndia 2026-11 流量",url:"https://www.semrush.com/website/tradeindia.com/overview/"},
+  semrush_cj:{label:"Semrush｜CJ Dropshipping 2026-11 流量",url:"https://www.semrush.com/website/cjdropshipping.com/overview/"},
+  semrush_kompass:{label:"Semrush｜Kompass 2026-11 流量",url:"https://www.semrush.com/website/kompass.com/overview/"},
+  semrush_thomasnet:{label:"Semrush｜Thomasnet 2026-11 流量",url:"https://www.semrush.com/website/thomasnet.com/overview/"},
+  semrush_gs:{label:"Semrush｜Global Sources 2026-11 流量",url:"https://www.semrush.com/website/globalsources.com/competitors/"},
+  semrush_directindustry:{label:"Semrush｜DirectIndustry 2026-11 流量",url:"https://www.semrush.com/website/directindustry.com/overview/"},
+  semrush_qogita:{label:"Semrush｜Qogita 2026-11 流量",url:"https://www.semrush.com/website/qogita.com/competitors/"},
+  semrush_europages:{label:"Semrush｜Europages 英法西子站 2026-11 流量",url:"https://www.semrush.com/website/europages.co.uk/overview/"},
+  semrush_ankorstore:{label:"Semrush｜Ankorstore 2026-11 流量",url:"https://www.semrush.com/website/ankorstore.com/competitors/"},
+  semrush_yiwugo:{label:"Semrush｜义乌购 2026-11 流量",url:"https://www.semrush.com/website/yiwugo.com/overview/"},
+  semrush_hktdc:{label:"Semrush｜香港进口出口站点榜 2026-11",url:"https://www.semrush.com/trending-websites/hk/import-and-export"},
+  semrush_spocket:{label:"Semrush｜Spocket 2026-10 流量",url:"https://www.semrush.com/website/spocket.co/competitors/"},
+  semrush_orderchamp:{label:"Semrush｜Orderchamp 2026-11 流量",url:"https://es.semrush.com/website/orderchamp.com/overview/"},
+  semrush_ec21:{label:"Semrush｜EC21 2026-11 流量",url:"https://www.semrush.com/website/ec21.com/overview/"},
+  semrush_vvic:{label:"Semrush｜搜款网 2026-11 流量",url:"https://www.semrush.com/website/vvic.com/overview/"},
+  semrush_tradekey:{label:"Semrush｜TradeKey 2026-11 流量",url:"https://www.semrush.com/website/ec21.com/competitors/"},
+  semrush_salehoo:{label:"Semrush｜SaleHoo 2026-11 流量",url:"https://www.semrush.com/website/salehoo.com/competitors/"},
+  mrr_zendrop:{label:"MRRTrack｜Zendrop 2026-11 流量估算",url:"https://mrrtrack.com/saas/zendrop.com"},
+  alibaba_ar2026:{label:"阿里巴巴集团｜2026 财务年度报告（繁体中文版）",url:"https://data.alibabagroup.com/ecms-files/1514443390/d15d9f78-5ca8-4704-aaa7-c6dc5c1db674/%E9%98%BF%E9%87%8C%E5%B7%B4%E5%B7%B4%E9%9B%86%E5%9B%A2%E6%8E%A7%E8%82%A1%E6%9C%89%E9%99%90%E5%85%AC%E5%8F%B82026%E8%B4%A2%E5%8A%A1%E5%B9%B4%E5%BA%A6%E6%8A%A5%E5%91%8A%EF%BC%88%E7%B9%81%E4%BD%93%E4%B8%AD%E6%96%87%E7%89%88%EF%BC%89.pdf"},
+  alibaba_1688_wiki:{label:"1688｜哇噢快返规则与起订说明",url:"https://www.1688.com/wiki/zh/WKfjtjy54r71ts"},
+  ecomeye:{label:"EcomEye｜2026 中国购物 App 与 1688 MAU 估算",url:"https://ecomeye.com/china/10-china-online-shopping-apps/"},
+  yiwugo_about:{label:"义乌购｜平台介绍与运营数据",url:"https://www.yiwugo.com/about/detail/1901/1.html"},
+  chinagoods_about:{label:"Chinagoods｜义乌小商品城平台介绍",url:"https://m.chinagoods.com/articles/20261016144070"},
+  chinagoods_ir:{label:"小商品城｜投资者关系活动记录 2026-09",url:"http://notice.10jqka.com.cn/api/pdf/7daf8bea917855b8.pdf"},
+  vvic_app:{label:"小米应用商店｜搜款网应用介绍",url:"https://m.app.mi.com/details?id=com.weisheng.vvic"},
+  wsy_sohu:{label:"搜狐｜28 个电商常用批发货源网站",url:"https://m.sohu.com/coo/sg/786945025_121123886"},
+  bao66_home:{label:"包牛牛｜白沟箱包货源平台",url:"https://www.bao66.cn/"},
+  cifnews_sources:{label:"雨果跨境｜做电商或跨境电商常用货源网站",url:"https://www.cifnews.com/article/118913"},
+  "91jf_home":{label:"91家纺网｜今日数据与首页",url:"http://91jf.com.cn/index.html"},
+  shengyi_help:{label:"生意网｜平台代发服务与织里档口规模",url:"https://www.3e3e.cn/help/getContent/429"},
+  eelly_sources:{label:"AsiaECS｜卖货拿货的 40 个网站汇总",url:"https://www.asiaecs.com/blog-index-detail-1086.html"},
+  hnw_home:{label:"惠农网｜官网入口与平台介绍",url:"https://news.cnhnb.com/qw/2026050619.html"},
+  ymt_faq:{label:"一亩田｜常见问题与平台规模",url:"https://www.ymt.com/faq"},
+  zkh_fy2025:{label:"ZKH Group｜2025 财年业绩公告",url:"https://www.nasdaq.com/press-release/zkh-group-limited-announces-fourth-quarter-and-fiscal-year-2025-unaudited-financial"},
+  zkh_cnstock:{label:"上海证券报｜震坤行 2025 年客户与 SKU 数据",url:"http://www.cnstock.com/commonDetail/655492"},
+  faire_home:{label:"Faire｜官网与品牌规模",url:"https://www.faire.com/fr-fr/"},
+  shopify_wholesale:{label:"Shopify UK｜16 Best Wholesale Marketplaces（2026-11）",url:"https://www.shopify.com/uk/blog/wholesale-marketplace"},
+  shopify_b2b:{label:"Shopify Enterprise｜Largest B2B Marketplaces",url:"https://www.shopify.com/za/enterprise/blog/largest-b2b-marketplaces"},
+  alibaba_b2b_guide:{label:"Alibaba Seller｜Global B2B Influence Guide 2026",url:"https://seller.alibaba.com/blogs/2026/global/b2b-ecommerce/alibaba-com-global-influence-guide-2026"},
+  alibaba_lowmoq:{label:"Alibaba Seller｜Low MOQ Wholesale Websites 2026",url:"https://seller.alibaba.com/businessblogs/10-best-wholesale-websites-for-startups-with-low-moq-2026-px002dnbr"},
+  alibaba_safety:{label:"Alibaba Seller｜Safest B2B Sourcing Platforms 2026",url:"https://seller.alibaba.com/businessblogs/safest-b2b-sourcing-platforms-supplier-vetting--trust-ratings-compared-2026-px002dh4y"},
+  alibaba_platform_choice:{label:"Alibaba Seller｜Wholesale Platform Choice 2026",url:"https://seller.alibaba.com/businessblogs/choosing-a-wholesale-platform-in-2026-marketplace-saas-or-your-own-store-px002dnaf"},
+  alibaba_us_wholesale:{label:"Alibaba Seller｜US Wholesale Platforms Fees & Protection 2026",url:"https://seller.alibaba.com/businessblogs/10-best-wholesale-platforms-for-us-retailers-fees-buyer-protection-and-supplier-ratings-compared-2026-px002dp2x"},
+  creoate_fees:{label:"Creoate｜卖家佣金与结算规则",url:"https://www.creoate.com/blog/brand-statement-payments-creoate"},
+  creoate_blog:{label:"Creoate｜Wholesale Marketplaces 对比与平台规模",url:"https://www.creoate.com/blog/best-wholesale-marketplaces"},
+  ankorstore_blog:{label:"Ankorstore｜平台对零售商的价值与品牌规模",url:"https://blog.ankorstore.com/ankorstore-benefits-retailers/"},
+  qogita_source:{label:"European Purpose｜欧洲批发平台 Qogita 说明",url:"https://europeanpurpose.com/category/wholesale-marketplaces"},
+  joor_swim:{label:"JOOR｜平台买手、品牌与覆盖市场",url:"https://www.joor.com/industry/swimwear"},
+  joor_market:{label:"JOOR Discover｜品牌买手名录与佣金说明",url:"https://zh.joor.com/marketplace"},
+  indiamart_q4:{label:"IndiaMART｜Q4 FY26 业绩演示",url:"https://investor.indiamart.com/files/IndiaMART_Q4FY26_Earnings_Presentation_%20v9.pdf"},
+  globalsir_b2b:{label:"外贸先生｜十大 B2B 平台流量与特点对比",url:"https://www.globalsir.com/b2blist/"},
+  ec21_home:{label:"EC21｜官网会员、产品与买家规模",url:"https://www.ec21.com/"},
+  gtsetu_tradekey:{label:"GTSetu｜Global Sources 替代平台评估",url:"https://gtsetu.com/blogs/alternatives-to-global-sources/"},
+  wonnda_b2b:{label:"Wonnda｜B2B Marketplaces 概览",url:"https://wonnda.com/magazine/b2b-marketplaces/"},
+  ecopy_dropship:{label:"Ecopy｜Best Dropshipping Suppliers USA 2026",url:"https://ecopy.app/blog/best-dropshipping-suppliers-usa/"},
+  catalist_b2b:{label:"Catalist AI｜B2B Wholesale Marketplace Comparison 2026",url:"https://catalistai.com/blog/b2b-wholesale-marketplace-comparison-2026/"},
+  cjdropshipping_official:{label:"CJ Dropshipping｜官网",url:"https://www.cjdropshipping.com/"},
+  spocket_official:{label:"Spocket｜官网",url:"https://www.spocket.co/"},
+  salehoo_official:{label:"SaleHoo｜官网",url:"https://www.salehoo.com/"},
+  zendrop_official:{label:"Zendrop｜官网",url:"https://www.zendrop.com/"}
+};
+
+const DATA = [
+  {
+    id:"1688", name:"1688", en:"1688.com", region:"中国", domestic:true, types:["综合B2B","产业带"], directory:false, url:"https://www.1688.com/",
+    traffic:28.8938, trafficText:"2889 万", trafficBasis:"Semrush 网页月访问（2026-11）", trafficSource:"Semrush 2026-11", trafficKey:"semrush_1688",
+    trafficDetail:"Pages/Visit 10.14 · 平均时长 19:42 · 跳出率 24.47% · 中国 35.49% / 美国 21.99% / 新加坡 8.09%",
+    conf:"A",
+    scale:"阿里 2026 财年报告称 1688 按净收入计为中国最大的综合型内贸线上批发平台；第三方估算 App MAU 约 7500 万以上（C 级，未计入流量值）。",
+    moq:"一件起批与混批常见；哇噢快返工厂可 50 件起订、7 至 15 天返单，传统批发市场常见 300 件起订、20 至 30 天返单。",
+    fees:"注册与开店免费；诚信通等会员、推广与增值服务另计；无统一交易佣金，具体以商家后台为准。",
+    trust:"担保交易、买家保障与退货规则覆盖多数订单；跨店统一售后有限，大货仍需核对工厂资质与验厂。",
+    cross:"以国内批发为主；跨境采购通常转 Alibaba.com 或由货代承接，平台提供部分跨境专供与代发工具。",
+    fit:"国内电商卖家、直播与社群团长、实体店、需要一件代发或小单快反的创业者",
+    scores:{breadth:5,moq:5,trust:4.5,cross:3.5,ease:4.5},
+    position:"中国内贸批发的绝对基本盘，覆盖全品类工厂、贸易商与产业带，App 端流量远高于网页口径。",
+    strengths:["品类与供应商密度最高，找货与比价效率高","一件代发、混批与小单快反体系成熟","中文后台、ERP 与代发工具生态完整"],
+    risks:["同质化与经销商混卖严重，需要筛工厂","低价广告位与会员竞争，真实获客成本不低","跨店售后与品质一致性依赖卖家自控"],
+    tip:"先在 App 与网页两端交叉搜同款，优先筛牛头工厂与深度验厂标签；小单测款后再谈账期与返单。",
+    sourceKeys:["semrush_1688","alibaba_ar2026","alibaba_1688_wiki","ecomeye"]
+  },
+  {
+    id:"yiwugo", name:"义乌购", en:"Yiwugo", region:"中国", domestic:true, types:["产业带","综合B2B"], directory:false, url:"https://www.yiwugo.com/",
+    traffic:0.51527, trafficText:"51.5 万", trafficBasis:"Semrush 网页月访问（2026-11）", trafficSource:"Semrush 2026-11", trafficKey:"semrush_yiwugo",
+    trafficDetail:"Pages/Visit 7.77 · 平均时长 13:14 · 跳出率 46.71% · 美国 37.25% / 中国 20.1% / 印度 11.69%",
+    conf:"B",
+    scale:"官方介绍：5.5 万入驻商家、日 UV 80 万、注册采购商 1800 万、在线商品 800 万、26 大类；日 UV 为官方口径，与月访问不可直接换算。",
+    moq:"以义乌市场商位现货批发为主，起订量按商户；支持小单混批与市场代采购。",
+    fees:"注册与基础开店免费；国际站、排名推广、代采与物流增值服务另计。",
+    trust:"线上店铺与义乌国际商贸城实体商位对应，平台介入纠纷；跨境交易仍以样品确认与合同条款为准。",
+    cross:"小商品出口导向明显，支持英文站与外贸采购；国际物流与报关多由商户或货代完成。",
+    fit:"小商品跨境卖家、实体店、需要义乌市场现货与多品类混批的采购商",
+    scores:{breadth:4.5,moq:4.5,trust:4,cross:4,ease:4},
+    position:"义乌小商品市场线上入口，核心价值是商位与线上店对应，适合找小商品现货和混批。",
+    strengths:["小商品 SKU 极多，饰品、日用、玩具、节庆用品强","商位对应实体市场，可线下看样验货","外贸买家占比高，小单混批灵活"],
+    risks:["网页流量被 Semrush 明显低估，需结合 App 与线下市场判断","商户数字化程度参差，价格与库存更新不一定及时","小商品质量差异大，需要明确验货标准"],
+    tip:"把义乌购当现货选品池；先小单拿样，确认包装、认证与装箱率，再决定是否整柜或空运。",
+    sourceKeys:["semrush_yiwugo","yiwugo_about"]
+  },
+  {
+    id:"chinagoods", name:"Chinagoods", en:"Chinagoods", region:"中国", domestic:true, types:["产业带","跨境B2B"], directory:false, url:"https://www.chinagoods.com/",
+    traffic:null, trafficText:"未披露", trafficBasis:"未披露同口径月访问", trafficSource:"未披露", trafficKey:null,
+    trafficDetail:"未披露同口径月访问；规模与注册采购商数据见下方。",
+    conf:"A",
+    scale:"义乌市场官方平台：8 万家实体商铺、210 万上游中小微企业、26 大类、210 万单品；累计注册采购商超 603 万人（2026-08 投资者记录）。",
+    moq:"按市场商户与品类，小单混批与样品单常见；支持线上预约导购与线下看样。",
+    fees:"注册与基础展示免费；交易、物流、仓储、金融、关检汇税等增值服务按平台规则计价。",
+    trust:"电子合同、支付、履约保障与市场商户审核；跨境条款、验货与索赔仍需合同约定。",
+    cross:"中英阿西俄等多语言站，覆盖国际物流、海外仓、关检汇税与海外数字贸易枢纽。",
+    fit:"义乌市场采购商、跨境中小买家、需要市场官方背书与贸易服务的采购者",
+    scores:{breadth:4.5,moq:4,trust:4,cross:5,ease:3.5},
+    position:"义乌小商品城官方数字化贸易平台，优势在实体市场一一对应与全链路贸易服务。",
+    strengths:["官方平台与实体市场强绑定，商户真实性高","多语言与外贸服务链完整，适合小商品出海","提供展示、支付、物流、金融等一体化服务"],
+    risks:["网页与 App 流量口径不透明，难以与纯线上平台直接比","入驻与增值服务规则偏复杂，学习成本高","交易仍以线下看样和贸易合同为核心"],
+    tip:"需要义乌现货和外贸服务时优先用 Chinagoods 找商位，再线下看样；先确认商户与商位号是否一致。",
+    sourceKeys:["chinagoods_about","chinagoods_ir"]
+  },
+  {
+    id:"vvic", name:"搜款网", en:"Vvic", region:"中国", domestic:true, types:["产业带"], directory:false, url:"https://www.vvic.com/",
+    traffic:0.15986, trafficText:"16.0 万", trafficBasis:"Semrush 网页月访问（2026-11）", trafficSource:"Semrush 2026-11", trafficKey:"semrush_vvic",
+    trafficDetail:"Pages/Visit 7.87 · 平均时长 15:04 · 跳出率 25.04% · 中国 42.16% / 韩国 20.33% / 美国 16.85% · 桌面 89.68%",
+    conf:"B",
+    scale:"覆盖广州沙河、十三行、白马、万佳、南城、解放南鞋城、普宁、杭州四季青、四季星座、深圳南油等服饰市场，支持一件起批与代发。",
+    moq:"一件起批，支持一件代发；不同档口与品类有各自起订与代发规则。",
+    fees:"注册与浏览免费；代发、质检、仓储与档口服务费按商家或平台规则另计。",
+    trust:"档口直采与平台规则约束，支持代发订单；退换货、瑕疵与断码按档口规则处理。",
+    cross:"以国内服装批发为主，韩国、美国、日本买家有一定占比；跨境物流需自行或通过货代。",
+    fit:"女装、男装、鞋包、童装网店与直播卖家，尤其适合广州杭州档口一件代发",
+    scores:{breadth:4,moq:5,trust:3.5,cross:3.5,ease:4},
+    position:"广州杭州服装批发市场的线上货源平台，覆盖核心档口与一件代发，上新速度快。",
+    strengths:["广州杭州核心服装市场覆盖广，上新快","一件起批与代发降低库存压力","韩国买手流量占比高，款式与国际审美接轨"],
+    risks:["档口供给分散，质量与发货时效不稳定","爆款同质化与图片盗用常见","退换货成本与短周期断货需要预留缓冲"],
+    tip:"按市场与档口维度筛选，先拿样拍实物图；把发货时效、次品率和退换规则写进合作约定。",
+    sourceKeys:["semrush_vvic","vvic_app"]
+  },
+  {
+    id:"wsy", name:"网商园", en:"Wangshangyuan", region:"中国", domestic:true, types:["产业带"], directory:false, url:"https://www.wsy.com/",
+    traffic:null, trafficText:"未披露", trafficBasis:"未披露同口径月访问", trafficSource:"未披露", trafficKey:null,
+    trafficDetail:"未披露同口径月访问；站点以国内服装批发与代发为主。",
+    conf:"C",
+    scale:"杭州女装与四季青等产业带货源，支持一键上传、一件代发、15 天可退；公开资料未披露活跃买家规模。",
+    moq:"一件起批与一件代发为主，部分档口设最低混批件数。",
+    fees:"注册与浏览免费；代发与增值服务费按档口或平台规则另计。",
+    trust:"平台对档口有基本审核，支持 15 天可退（公开资料口径）；实际售后按档口规则执行。",
+    cross:"以国内女装批发为主，跨境代发能力有限。",
+    fit:"淘宝、拼多多、抖音女装卖家与需要杭州四季青货源的代发商家",
+    scores:{breadth:3.5,moq:4.5,trust:3.5,cross:3.5,ease:4},
+    position:"杭州女装产业带货源平台，核心是四季青与周边市场的档口代发。",
+    strengths:["杭州女装款式更新快，适合测款","一键上传与一件代发工具对网店友好","15 天可退降低小卖家试错成本"],
+    risks:["平台数据透明度低，流量与商家规模难核验","质量与发货高度依赖档口，售后不统一","款式同质化，价格竞争激烈"],
+    tip:"先选 3 至 5 个稳定档口小批量测款，按退货率和发货时效逐步集中采购，不要一次铺太多档口。",
+    sourceKeys:["wsy_sohu","eelly_sources"]
+  },
+  {
+    id:"bao66", name:"包牛牛", en:"Bao66", region:"中国", domestic:true, types:["产业带"], directory:false, url:"https://www.bao66.cn/",
+    traffic:null, trafficText:"未披露", trafficBasis:"未披露同口径月访问", trafficSource:"未披露", trafficKey:null,
+    trafficDetail:"未披露同口径月访问；平台聚焦白沟与狮岭箱包产业带。",
+    conf:"C",
+    scale:"白沟、狮岭箱包产业带货源，工厂直供与网供为主，支持一件代发；公开资料未披露活跃买家规模。",
+    moq:"一件代发常见，混批与定制单按工厂起订量。",
+    fees:"注册与浏览免费；代发、打样与定制服务费按商家规则。",
+    trust:"工厂与网供入驻审核，平台提供基础纠纷协调；箱包材质、五金与色差需样品确认。",
+    cross:"以国内箱包批发为主，可承接外贸订单与贴牌定制，跨境物流由商家或货代安排。",
+    fit:"箱包网店、直播卖家、礼品定制与需要白沟狮岭工厂货源的采购商",
+    scores:{breadth:3,moq:4.5,trust:3.5,cross:3.5,ease:4},
+    position:"箱包垂直货源平台，覆盖白沟与狮岭产业带的工厂和网供。",
+    strengths:["箱包品类集中，双肩包、女包、旅行包供给全","工厂直供与一件代发适合轻库存卖家","支持贴牌、 logo 与礼品定制"],
+    risks:["平台规模与流量透明度低，需要自行核验商家","材质、五金与做工差异大，样品成本不可省","同款比价激烈，定制交期容易延误"],
+    tip:"先按用途与材质筛选工厂，拿样检查拉链、五金、车线与气味，再小单试销或定制。",
+    sourceKeys:["bao66_home","eelly_sources"]
+  },
+  {
+    id:"k3", name:"开山网", en:"Kaishan / K3", region:"中国", domestic:true, types:["产业带"], directory:false, url:"https://www.k3.cn/",
+    traffic:null, trafficText:"未披露", trafficBasis:"未披露同口径月访问", trafficSource:"未披露", trafficKey:null,
+    trafficDetail:"未披露同口径月访问；平台聚焦温岭女鞋产业带。",
+    conf:"C",
+    scale:"台州温岭女鞋产业带，公开资料称约 7000 家实体认证女鞋工厂，支持一件代发（2022 媒体口径，需以平台最新数据为准）。",
+    moq:"一件起批与一件代发为主，定制单按工厂起订量。",
+    fees:"注册与浏览免费；代发、质检与定制服务费按工厂规则。",
+    trust:"实体工厂认证与平台基础协调；鞋码、鞋楦、胶水与色差需看样确认。",
+    cross:"以国内女鞋批发为主，可承接外贸与贴牌，跨境物流由商家或货代安排。",
+    fit:"女鞋网店、直播卖家、需要温岭工厂一手货源的鞋类采购商",
+    scores:{breadth:2.5,moq:4.5,trust:3.5,cross:3.5,ease:4},
+    position:"温岭女鞋产业带垂直平台，主打工厂货源与一件代发。",
+    strengths:["女鞋工厂集中，单鞋、凉鞋、靴子等品类齐","一件代发与网供模式成熟","源头工厂价格有优势，适合快反测款"],
+    risks:["品类单一，跨品类采购需多平台组合","鞋类尺码与舒适度退货率高","平台流量与商家活跃度缺少公开数据"],
+    tip:"先确认工厂是否支持退换与补码，拿样试穿后再上架；把断码率和发货时效作为核心指标。",
+    sourceKeys:["cifnews_sources","eelly_sources"]
+  },
+  {
+    id:"91jf", name:"91家纺网", en:"91 Home Textile", region:"中国", domestic:true, types:["产业带"], directory:false, url:"https://www.91jf.com/",
+    traffic:null, trafficText:"未披露", trafficBasis:"未披露同口径月访问", trafficSource:"未披露", trafficKey:null,
+    trafficDetail:"未披露同口径月访问；官网首页披露商家、会员、商品与代发数据。",
+    conf:"C",
+    scale:"南通叠石桥家纺产业带；官网今日数据：商家 3468、注册会员 67057、商品 373939、代发总数 457596。",
+    moq:"一件代发与网销供货为主，批量采购按商家起订量。",
+    fees:"注册与浏览免费；一件代发、质检、包装与物流服务费按商家规则。",
+    trust:"本地家纺商户与平台审核，支持代发；面料、克重、缩水与色差需样品确认。",
+    cross:"以国内家纺网销供货为主，跨境能力有限。",
+    fit:"家纺网店、微商、直播与社区团购，需要叠石桥四件套、被芯、枕芯货源的卖家",
+    scores:{breadth:3,moq:4.5,trust:3.5,cross:3,ease:4},
+    position:"南通叠石桥家纺产业带垂直平台，服务网销卖家与一件代发。",
+    strengths:["家纺四件套、被芯、枕芯等品类齐全","一件代发与网销供货体系成熟","产业带价格透明，适合高频上新"],
+    risks:["平台网页流量与活跃度缺少公开数据","面料成分、克重与缩水率容易货不对板","旺季爆单时发货与品控容易失控"],
+    tip:"先看成分标与克重，拿到实物水洗测试；旺季提前锁库存与发货时效，避免临时换厂。",
+    sourceKeys:["91jf_home","cifnews_sources"]
+  },
+  {
+    id:"zhili", name:"生意网（织里童装）", en:"3e3e.cn", region:"中国", domestic:true, types:["产业带"], directory:false, url:"https://www.3e3e.cn/",
+    traffic:null, trafficText:"未披露", trafficBasis:"未披露同口径月访问", trafficSource:"未披露", trafficKey:null,
+    trafficDetail:"未披露同口径月访问；平台聚焦湖州织里童装产业带，提供一件代发、统一质检与发货服务。",
+    conf:"C",
+    scale:"湖州织里童装产业带网供平台，官方称拥有上万个真实入驻档口，提供一件代发、质检、仓储与统一发货服务；公开资料未披露活跃买家规模。",
+    moq:"童装批发与一件代发为主，混批与定制单按档口或厂家起订量。",
+    fees:"注册与浏览免费；代发、质检、仓储与物流服务费按平台或商家规则。",
+    trust:"档口实名认证与平台统一代发、质检和售后协调；童装安全标准、面料与色差仍需样品确认。",
+    cross:"以国内童装批发与一件代发为主，跨境能力有限。",
+    fit:"童装网店、直播卖家与需要织里童装档口一手货源的采购商",
+    scores:{breadth:2.5,moq:4,trust:3,cross:2.5,ease:3.5},
+    position:"湖州织里童装产业带网供平台，核心是本地档口货源、一件代发与统一质检发货。",
+    strengths:["织里童装产业带档口集中，款式与上新速度快","一件代发、质检与统一发货降低小卖家拿货门槛","本地档口直供，价格与补货效率有优势"],
+    risks:["网页流量与活跃买家规模缺少公开数据","童装安全标准与面料合规风险高","档口缺货、色差与交期波动需要预留缓冲"],
+    tip:"优先选支持平台质检与代发的档口，先小单测款；童装类目务必核对安全标准、面料成分与吊牌。",
+    sourceKeys:["shengyi_help","cifnews_sources"]
+  },
+  {
+    id:"eelly", name:"衣联网", en:"Eelly", region:"中国", domestic:true, types:["产业带"], directory:false, url:"https://www.eelly.com/",
+    traffic:null, trafficText:"未披露", trafficBasis:"未披露同口径月访问", trafficSource:"未披露", trafficKey:null,
+    trafficDetail:"未披露同口径月访问；平台覆盖广州十三行、杭州四季青等服装批发市场。",
+    conf:"C",
+    scale:"广州十三行、杭州四季青等服装批发市场货源，支持网店代理与一件代发；公开资料未披露活跃买家规模。",
+    moq:"一件起批与一件代发为主，部分档口设混批要求。",
+    fees:"注册与浏览免费；代发与增值服务费按档口规则。",
+    trust:"档口入驻与平台基础协调；退换货与质量按档口规则。",
+    cross:"以国内服装批发为主，跨境代发能力有限。",
+    fit:"女装、男装网店与直播卖家，需要广州杭州档口货源的采购商",
+    scores:{breadth:4,moq:4.5,trust:3,cross:3,ease:3.5},
+    position:"老牌服装批发货源网站，覆盖广州与杭州核心服装市场。",
+    strengths:["服装批发市场覆盖广，女装与男装款式多","一件代发与网店代理模式成熟","适合中小卖家低门槛拿货"],
+    risks:["平台界面与数据透明度偏弱","档口质量与发货时效不稳定","同款比价与图片同质化严重"],
+    tip:"把它当广州杭州档口的补充选品池；先拿样，确认档口是否稳定发货，再谈长期合作。",
+    sourceKeys:["eelly_sources"]
+  },
+  {
+    id:"cnhnb", name:"惠农网", en:"Huinong", region:"中国", domestic:true, types:["产业带","区域B2B"], directory:false, url:"https://www.cnhnb.com/",
+    traffic:null, trafficText:"未披露", trafficBasis:"未披露同口径月访问", trafficSource:"未披露", trafficKey:null,
+    trafficDetail:"未披露同口径月访问；平台为农产品 B2B 交易与信息撮合平台。",
+    conf:"C",
+    scale:"农产品 B2B 平台，服务 2000 万以上农业用户，覆盖全国 31 个省市自治区；支持供应发布、采购对接与交易撮合。",
+    moq:"农产品按产地、规格与季节议价；支持产地直发与批量采购。",
+    fees:"基础注册与信息发布免费；会员、推广、检测与物流等增值服务另计。",
+    trust:"平台撮合与交易保障规则；农产品非标、损耗与价格波动大，需合同与验货。",
+    cross:"以国内农产品流通为主，跨境能力有限。",
+    fit:"生鲜电商、社区团购、餐饮供应链与农产品贸易商",
+    scores:{breadth:3.5,moq:4,trust:2.5,cross:2,ease:3.5},
+    position:"农业 B2B 信息与交易撮合平台，覆盖产地供应商与全国采购商。",
+    strengths:["产地与品类覆盖广，农产品货源集中","支持供应发布、行情与采购对接","适合产地直采与批量撮合"],
+    risks:["农产品非标，品质与损耗难标准化","价格波动与天气风险大","平台交易保障弱于工业品与标品平台"],
+    tip:"先小批量试单，明确等级、含水率、损耗与物流责任；大宗采购尽量走产地验货与分批结算。",
+    sourceKeys:["hnw_home"]
+  },
+  {
+    id:"ymt", name:"一亩田", en:"Yimutian", region:"中国", domestic:true, types:["产业带","区域B2B"], directory:false, url:"https://www.ymt.com/",
+    traffic:null, trafficText:"未披露", trafficBasis:"未披露同口径月访问", trafficSource:"未披露", trafficKey:null,
+    trafficDetail:"未披露同口径月访问；平台为农业 B2B 信息与交易对接平台。",
+    conf:"A",
+    scale:"覆盖 2800 多个县域、340 多个城市，累计服务近 5600 万农业生意人，约 2100 万 SKU、1.5 万以上农产品品类（官方 FAQ 与招股书口径）。",
+    moq:"农产品按产地与规格议价；支持产地直发、批量采购与线下豆牛代卖。",
+    fees:"基础信息发布免费；会员、推广、行情与线下代卖等增值服务另计。",
+    trust:"信息撮合与交易对接为主，提供行情、合同模板与纠纷流程；大额交易仍需自行验货与结算。",
+    cross:"以国内农产品流通为主，跨境能力有限。",
+    fit:"农产品采购商、餐饮与生鲜供应链、产地合作社与经纪人",
+    scores:{breadth:4,moq:4,trust:2.5,cross:2,ease:3.5},
+    position:"中国头部农业 B2B 信息平台，覆盖县域广，以撮合、行情与线下代卖为核心。",
+    strengths:["县域与品类覆盖广，产地信息密度高","行情数据与撮合工具成熟","线下豆牛代卖网络补充履约"],
+    risks:["以信息撮合为主，交易与履约保障有限","农产品价格、天气与品质波动大","大额交易依赖线下信任与合同"],
+    tip:"先用平台行情与电话沟通筛产地，再小批试单；大宗采购务必产地验货并分阶段付款。",
+    sourceKeys:["ymt_faq"]
+  },
+  {
+    id:"zkh", name:"震坤行", en:"ZKH Group", region:"中国", domestic:true, types:["工业B2B"], directory:false, url:"https://www.zkh.com/",
+    traffic:null, trafficText:"未披露", trafficBasis:"未披露同口径月访问", trafficSource:"未披露", trafficKey:null,
+    trafficDetail:"未披露同口径月访问；2025 年 GMV 101.33 亿元、营收 89.88 亿元（年报）。",
+    conf:"A",
+    scale:"2025 年 GMV 101.33 亿元、营收 89.88 亿元、服务客户 15.58 万家、SKU 2300 万、合作供应商近 2 万家；30 个总仓、100 多个中转仓。",
+    moq:"企业工业品采购，按合同与库存；MRO 长尾与专业品类支持小批量。",
+    fees:"自营 1P 与 3P 平台结合；商品价格、账期、配送与技术服务按企业协议。",
+    trust:"自营供应链与上市企业履约体系，支持对账、开票与售后；3P 商品需核对供应商与质保。",
+    cross:"服务中国制造业企业出海，履约网络拓展至 17 个国家；以企业采购与企业协议为主。",
+    fit:"制造业企业、央国企集采、工厂 MRO 与工业品贸易商",
+    scores:{breadth:4,moq:2.5,trust:4.5,cross:3,ease:3.5},
+    position:"中国 MRO 工业用品采购平台，自营为主、平台为辅，服务企业集采与工厂长尾采购。",
+    strengths:["SKU 与工业品类覆盖深，专业品牌与长尾件齐","自营仓配与上市企业合规体系强","服务大量制造业与央国企客户"],
+    risks:["企业采购流程与准入周期长，个人卖家不适用","比价与集采压价，毛利空间有限","部分专业品类交期与库存不稳定"],
+    tip:"企业采购先做品类梳理与供应商准入，优先把高频长尾件打包给平台；再逐步谈年度协议与账期。",
+    sourceKeys:["zkh_fy2025","zkh_cnstock"]
+  },
+  {
+    id:"alibaba", name:"Alibaba.com 国际站", en:"Alibaba.com", region:"跨区域", domestic:false, types:["综合B2B","跨境B2B"], directory:false, url:"https://www.alibaba.com/",
+    traffic:94.84, trafficText:"9484 万", trafficBasis:"Semrush 网页月访问（2026-11）", trafficSource:"Semrush 2026-11", trafficKey:"semrush_alibaba",
+    trafficDetail:"Pages/Visit 5.57 · 平均时长 12:15 · 跳出率 47.51% · 美国 23.65% / 中国 5.43% / 印度 3.66% · 月环比 -9.62%",
+    conf:"B",
+    scale:"4000 万以上注册买家、20 万以上认证供应商、覆盖 200 多个国家与地区（2026 平台资料估算）。",
+    moq:"Ready to Ship 支持 1 至 50 件起订；定制与大宗订单按工厂 MOQ 与打样条款。",
+    fees:"Gold Supplier 会员费 + P4P 等推广费；Trade Assurance 担保交易，具体费率以商家后台为准。",
+    trust:"Trade Assurance 货款担保、供应商认证、争议调解与第三方验厂可选；大货仍需合同与质检。",
+    cross:"国际物流、海外仓、多语言站点与 FOB/EXW 等贸易条款成熟，覆盖全球买家。",
+    fit:"跨境卖家、贸易商、海外采购商与需要中国工厂货源的品牌",
+    scores:{breadth:5,moq:3.5,trust:5,cross:5,ease:4},
+    position:"全球流量最大的中国供应链 B2B 平台，全品类覆盖，适合从样品到批量订单。",
+    strengths:["网页流量全球第一，买家覆盖 200 多个国家","Trade Assurance 与供应商认证降低跨境信任成本","全品类供给与定制能力完整"],
+    risks:["会员与广告成本高，新商家获客慢","同质化询盘与低价竞争严重","大货质量与交期仍需验厂与第三方质检"],
+    tip:"先用 Ready to Ship 与小样测买家，再用 Trade Assurance 走大货；定制单坚持打样确认与第三方验厂。",
+    sourceKeys:["semrush_alibaba","alibaba_b2b_guide","alibaba_lowmoq"]
+  },
+  {
+    id:"mic", name:"Made-in-China.com 中国制造网", en:"Made-in-China.com", region:"跨区域", domestic:false, types:["综合B2B","跨境B2B"], directory:false, url:"https://www.made-in-china.com/",
+    traffic:28.25, trafficText:"2825 万", trafficBasis:"Semrush 网页月访问（2026-11）", trafficSource:"Semrush 2026-11", trafficKey:"semrush_mic",
+    trafficDetail:"Pages/Visit 3.7 · 跳出率 55.36% · 工业品与出口采购为主",
+    conf:"B",
+    scale:"约 200 万买家（平台资料估算，Alibaba 2026 卖家指南引用）；聚焦中国工业品出口与大宗采购。",
+    moq:"按工厂与品类，支持样品单、批量与定制；工业设备起订与交期按项目。",
+    fees:"供应商会员与广告推广套餐；买家免费发布询盘。",
+    trust:"供应商认证与审核，提供贸易服务与纠纷调解；不如担保交易强，大货需合同与验厂。",
+    cross:"中国工业品出口导向，覆盖机械、五金、工业设备、建材、电子等，支持多语言站点。",
+    fit:"工业品工厂、外贸公司、机械设备与建材采购商",
+    scores:{breadth:4.5,moq:3.5,trust:3.5,cross:5,ease:3.5},
+    position:"中国老牌工业品出口 B2B 平台，机械、五金、建材与工业设备优势明显。",
+    strengths:["工业品与机械类目深，工厂型供应商多","国际买家精准，适合大宗与项目询盘","老牌平台规则稳定，推广工具成熟"],
+    risks:["流量与询盘质量低于 Alibaba.com","中小买家与现货小单少，起订门槛高","买家保护弱，依赖合同与验厂"],
+    tip:"适合有工厂资质与出口经验的工业品卖家；把产品参数、认证与交期写全，询盘后坚持验厂。",
+    sourceKeys:["semrush_mic","alibaba_b2b_guide"]
+  },
+  {
+    id:"globalsources", name:"Global Sources 环球资源", en:"Global Sources", region:"跨区域", domestic:false, types:["综合B2B","跨境B2B"], directory:false, url:"https://www.globalsources.com/",
+    traffic:1.15, trafficText:"115 万", trafficBasis:"Semrush 网页月访问（2026-11）", trafficSource:"Semrush 2026-11", trafficKey:"semrush_gs",
+    trafficDetail:"Pages/Visit 4.0 · 跳出率 51.3% · Authority 47",
+    conf:"B",
+    scale:"约 150 万买家（平台资料估算，Alibaba 2026 卖家指南引用）；香港展会 + 线上，电子、硬件、礼品家居强。",
+    moq:"按供应商与品类，电子与礼品支持样品、批发与定制；大型订单按项目。",
+    fees:"供应商会员 + 展会与线上推广；买家免费。",
+    trust:"供应商审核与展会背书，提供采购服务；交易与验货需自行或通过第三方。",
+    cross:"香港与亚洲供应商集中，国际买家与展会资源强，适合外贸出口。",
+    fit:"电子硬件、礼品家居、消费电子工厂与外贸公司",
+    scores:{breadth:4,moq:3.5,trust:3.5,cross:4.5,ease:3.5},
+    position:"香港起家的亚洲老牌 B2B 采购平台，展会与线上结合，电子与礼品家居强。",
+    strengths:["电子、硬件、礼品家居类目有历史积累","香港展会与线上联动，买家偏专业","供应商审核与展商体系较成熟"],
+    risks:["网页流量仅为头部平台零头，获客依赖展会与会员","交易保障中等，需自行验货","小单与代发能力弱"],
+    tip:"适合作为展会前置与补充渠道；用线下展会看厂、线上维护老客户，不要把环球资源当唯一流量来源。",
+    sourceKeys:["semrush_gs","alibaba_b2b_guide"]
+  },
+  {
+    id:"dhgate", name:"DHgate 敦煌网", en:"DHgate", region:"跨区域", domestic:false, types:["跨境B2B","一件代发"], directory:false, url:"https://www.dhgate.com/",
+    traffic:29.9, trafficText:"2990 万", trafficBasis:"Semrush 网页月访问（2026-11）", trafficSource:"Semrush 2026-11", trafficKey:"semrush_dhgate",
+    trafficDetail:"Pages/Visit 3.7 · 跳出率 64.58% · Authority 69",
+    conf:"B",
+    scale:"官网自称 5000 万以上活跃买家（营销口径）；跨境小额批发与一件代发，覆盖电子、配饰、服装、家居等。",
+    moq:"支持 1 至 10 件起订，单件购买常见；100 件以上有阶梯价。",
+    fees:"免费开店；订单佣金按类目阶梯；提现与增值服务另计。",
+    trust:"Escrow 担保交易、买家保护与纠纷处理；卖家质量与发货时效参差。",
+    cross:"跨境小额批发与代发为主，覆盖全球买家，国际物流与多语言站点成熟。",
+    fit:"跨境小卖家、独立站与代发卖家、需要小额批发的海外买家",
+    scores:{breadth:4.5,moq:5,trust:3.5,cross:5,ease:4},
+    position:"中国跨境小额批发与一件代发平台，流量全球前四，适合低起订测试。",
+    strengths:["1 至 10 件起订，测款成本低","跨境流量大，覆盖全球中小买家","Escrow 担保交易降低小额风险"],
+    risks:["低价与仿品风险，合规与知识产权要自查","物流时效与质量波动大，纠纷率偏高","平台流量向低价倾斜，利润薄"],
+    tip:"只做有合规授权的轻小件，先小单测物流时效与纠纷率；把供应商评分、发货天数与评价看全。",
+    sourceKeys:["semrush_dhgate","alibaba_lowmoq"]
+  },
+  {
+    id:"faire", name:"Faire", en:"Faire", region:"跨区域", domestic:false, types:["欧美批发"], directory:false, url:"https://www.faire.com/",
+    traffic:7.9, trafficText:"790 万", trafficBasis:"Semrush 网页月访问（2026-11）", trafficSource:"Semrush 2026-11", trafficKey:"semrush_faire",
+    trafficDetail:"Pages/Visit 7.39 · 平均时长 09:22 · 跳出率 40.19% · 直接访问 46.36% · 月环比 +0.87%",
+    conf:"B",
+    scale:"10 万以上品牌（官网）；服务北美与欧洲独立零售商，合资格买家享 Net 60 账期。",
+    moq:"多数品牌 100 至 150 美元起订；首单可享免费退货（按品牌规则）。",
+    fees:"市场订单 15% 佣金 + 每个新客户一次性 10 美元；Faire Direct 订单 0% 佣金；支付处理费另计。",
+    trust:"Faire 承担多数订单运费，首单免费退货与 Net 60 账期降低零售商风险；品牌质量需看评价。",
+    cross:"以美国、加拿大、英国与欧洲独立零售为主，本地履约强，跨境卖家需本地仓或合作履约。",
+    fit:"欧美独立零售商、精品店、生活方式与家居美妆品牌",
+    scores:{breadth:4,moq:3,trust:4.5,cross:4,ease:4.5},
+    position:"欧美独立零售批发的头部平台，品牌与精品店匹配效率高，账期与退货体系完善。",
+    strengths:["10 万以上品牌，家居、美妆、服饰、礼品丰富","Net 60 与首单免费退货显著降低零售商试错","Faire Direct 0% 佣金，适合沉淀自有客户"],
+    risks:["市场订单 15% 佣金 + 获客费，利润需精算","品牌审核与供货稳定性要求高","跨境卖家需要本地库存与履约"],
+    tip:"把 Faire Direct 当利润渠道、Faire 市场当获客渠道；先算 15% 佣金与退货后的净利再定价。",
+    sourceKeys:["semrush_faire","faire_home","shopify_wholesale","alibaba_lowmoq"]
+  },
+  {
+    id:"ankorstore", name:"Ankorstore", en:"Ankorstore", region:"欧洲", domestic:false, types:["欧美批发"], directory:false, url:"https://www.ankorstore.com/",
+    traffic:0.59168, trafficText:"59.2 万", trafficBasis:"Semrush 网页月访问（2026-11）", trafficSource:"Semrush 2026-11", trafficKey:"semrush_ankorstore",
+    trafficDetail:"Pages/Visit 4.0 · 跳出率 57.43% · Authority 49",
+    conf:"B",
+    scale:"3 万以上欧洲品牌（官方）；聚焦欧洲独立零售商，100 欧元起订。",
+    moq:"100 欧元起订，按品牌与品类可更低或更高。",
+    fees:"2025-12 起公开口径为 0% 佣金 + 约 3% 支付费 + 新买家一次性获客费；以平台最新条款为准。",
+    trust:"欧洲品牌审核与本地履约，支持退货与支付保障；跨境条款按品牌与平台规则。",
+    cross:"欧洲多国本地零售网络，语言与支付本地化强；非欧洲卖家需解决本地库存与合规。",
+    fit:"欧洲独立零售商、精品店、家居生活方式与美妆品牌",
+    scores:{breadth:3.5,moq:3.5,trust:4,cross:3.5,ease:4.5},
+    position:"欧洲独立零售批发平台，强调本地品牌与低门槛起订，与 Faire 在欧洲正面竞争。",
+    strengths:["3 万以上欧洲品牌，本地供给丰富","100 欧元起订，独立零售商试错成本低","0% 佣金口径对品牌有吸引力（需核对支付费）"],
+    risks:["规模小于 Faire，流量与买家池有限","费用政策变化快，需以最新条款核算","跨境卖家进入欧洲本地供给难度高"],
+    tip:"适合有欧洲本地库存或本地合作仓的品牌；先小批量测试退货率与复购，再扩大 SKU。",
+    sourceKeys:["semrush_ankorstore","ankorstore_blog","alibaba_platform_choice"]
+  },
+  {
+    id:"orderchamp", name:"Orderchamp", en:"Orderchamp", region:"欧洲", domestic:false, types:["欧美批发"], directory:false, url:"https://www.orderchamp.com/",
+    traffic:0.20438, trafficText:"20.4 万", trafficBasis:"Semrush 网页月访问（2026-11）", trafficSource:"Semrush 2026-11", trafficKey:"semrush_orderchamp",
+    trafficDetail:"Pages/Visit 5.57 · 平均时长 11:26 · 跳出率 53.4% · 德国 37.03% / 荷兰 22.14% / 美国 11.48% · 月环比 +27.74%",
+    conf:"B",
+    scale:"7000 以上品牌、100 万以上产品；多数品牌 100 欧元以内起订，荷兰、德国、比利时为核心市场。",
+    moq:"多数品牌 100 欧元以内起订，按品牌设置。",
+    fees:"卖家月订阅 79 欧元起 + 阶梯佣金（Shopify 2026-11 口径）；买家免费，满 250 欧元免运费。",
+    trust:"平台审核品牌与订单，卖家发货完成后结算；欧洲本地退货与支付规则较完善。",
+    cross:"欧洲大陆本地批发为主，荷兰、德国、比利时强；跨境卖家需本地库存与合规。",
+    fit:"欧洲大陆独立零售商、儿童家居、美妆健康与生活方式品牌",
+    scores:{breadth:3.5,moq:4,trust:3.5,cross:3.5,ease:4},
+    position:"荷兰起家的欧洲批发平台，低起订与本地化强，适合欧洲大陆精品店。",
+    strengths:["7000 以上品牌、100 万以上产品，欧洲本地供给多","多数品牌 100 欧元以内起订，试单门槛低","德国、荷兰、比利时买家集中"],
+    risks:["月订阅 + 佣金，卖家固定成本不低","规模小于 Faire，流量与买家池有限","跨国退货与税务需逐国核对"],
+    tip:"先算月订阅与佣金保本单量；集中做德国、荷兰、比利时，别一开始铺满全欧。",
+    sourceKeys:["semrush_orderchamp","shopify_wholesale","alibaba_platform_choice"]
+  },
+  {
+    id:"creoate", name:"Creoate", en:"Creoate", region:"跨区域", domestic:false, types:["欧美批发"], directory:false, url:"https://www.creoate.com/",
+    traffic:null, trafficText:"未披露", trafficBasis:"未披露同口径月访问", trafficSource:"未披露", trafficKey:null,
+    trafficDetail:"未披露 2026 年同口径月访问；公开资料仅有 2023 年旧估算，未采用。",
+    conf:"A",
+    scale:"6500 以上独立品牌、25 万以上活跃零售商（官方与 Shopify 2026 口径）；覆盖英国、欧洲、美国与加拿大。",
+    moq:"按品牌设置起订额，多数独立品牌门槛较低；新品牌首单可退，以品牌与平台规则为准。",
+    fees:"无入驻费与年费；首单 20%、返单 15%、引荐零售商订单 0% 佣金；平台承担多数订单运费。",
+    trust:"首单 60 天可退未售库存，平台承担多数运费与跨境手续；30 天结算，合资格买家可享 60 天账期。",
+    cross:"英国、欧洲、美国、加拿大跨境履约与清关由平台网络处理，适合独立品牌出海。",
+    fit:"英国、欧洲、美国独立零售商与家居、美妆、聚会、礼品品牌",
+    scores:{breadth:3.5,moq:4,trust:4.5,cross:4,ease:4.5},
+    position:"英国起家的独立品牌批发平台，首单退货与运费承担是主要差异。",
+    strengths:["无入驻费与年费，首单 20% 佣金透明","首单 60 天退货与平台承担多数运费，零售商敢试新品牌","6500 以上独立品牌，设计感与可持续品类强"],
+    risks:["流量透明度低，缺乏 2026 同口径月访问","首单 20% 佣金不低，品牌利润需精算","独立品牌供货不稳定，断货与交期需管理"],
+    tip:"把 Creoate 当欧美独立零售的新品试销渠道；用首单退货政策吸引买家，复单再逐步放量。",
+    sourceKeys:["creoate_fees","creoate_blog","shopify_wholesale"]
+  },
+  {
+    id:"qogita", name:"Qogita", en:"Qogita", region:"欧洲", domestic:false, types:["欧美批发"], directory:false, url:"https://www.qogita.com/",
+    traffic:0.70447, trafficText:"70.4 万", trafficBasis:"Semrush 网页月访问（2026-11）", trafficSource:"Semrush 2026-11", trafficKey:"semrush_qogita",
+    trafficDetail:"Pages/Visit 6.9 · 跳出率 44.58% · Authority 37",
+    conf:"B",
+    scale:"欧洲美妆、健康、个护与家居日用批发平台，聚合品牌与分销商库存；公开资料显示单笔起订约 300 欧元。",
+    moq:"约 300 欧元起订，按品牌与库存批次。",
+    fees:"买家承担商品、运费与税费；平台服务费与物流费按结算页，卖家佣金以平台条款为准。",
+    trust:"平台审核供应商与批次，提供发票与物流；美妆保质期、批次与授权需核对。",
+    cross:"欧洲本地批发与履约，跨境卖家需欧洲合规与库存。",
+    fit:"欧洲美妆店、药妆店、电商卖家与需要品牌尾货/分销库存的采购商",
+    scores:{breadth:3,moq:2.5,trust:3.5,cross:4,ease:3.5},
+    position:"欧洲美妆健康批发平台，优势是品牌库存聚合与欧洲本地履约。",
+    strengths:["美妆、健康、个护品牌与分销库存集中","欧洲本地履约，适合补货与尾货采购","单笔 300 欧元起订，适合中小美妆店"],
+    risks:["起订门槛高于 Faire 与 Orderchamp","美妆批次、保质期与授权风险高","价格与库存波动大，需实时比价"],
+    tip:"只采购可核验授权与保质期的批次，先小单试卖；把批次、效期与退货规则写进采购单。",
+    sourceKeys:["semrush_qogita","qogita_source"]
+  },
+  {
+    id:"joor", name:"JOOR", en:"JOOR", region:"跨区域", domestic:false, types:["欧美批发"], directory:false, url:"https://www.joor.com/",
+    traffic:null, trafficText:"未披露", trafficBasis:"未披露同口径月访问", trafficSource:"未披露", trafficKey:null,
+    trafficDetail:"未披露同口径月访问；平台为时尚批发与买手订货平台。",
+    conf:"B",
+    scale:"70 万以上买手、1.4 万以上品牌、150 多个国家（官方 2026 口径）；以时尚、鞋履、配饰与生活方式品牌为主。",
+    moq:"按品牌与季度订货会，通常为批发订单与期货，起订额按品牌。",
+    fees:"品牌年费订阅（按用户数与套餐报价）；JOOR Discover 订单 0% 佣金；买家免费。",
+    trust:"平台审核买手与品牌，提供订单管理、发票与 JOOR Pay；物流与退货由品牌与买家约定。",
+    cross:"覆盖北美、欧洲、中东与亚太，支持 150 个国家与 135 种货币结算，适合时尚品牌出海。",
+    fit:"中高端时尚品牌、鞋履配饰品牌与大型买手店、百货采购",
+    scores:{breadth:3,moq:2,trust:3.5,cross:4.5,ease:2.5},
+    position:"全球时尚批发与买手订货平台，偏品牌化与订单管理，不是低门槛清货市场。",
+    strengths:["70 万以上买手与 1.4 万以上品牌，时尚买家质量高","订单、发票、支付与买手名录工具完整","覆盖 150 多个国家与 135 种货币"],
+    risks:["品牌年费高，不适合小卖家与试水品牌","以季度订货与期货为主，起订与备货压力大","流量不透明，获客依赖品牌自身与买手关系"],
+    tip:"已有稳定买手渠道的品牌再用 JOOR 做订单管理与拓展；小品牌先在 Faire 或 Creoate 验证再升级。",
+    sourceKeys:["joor_swim","joor_market","creoate_blog"]
+  },
+  {
+    id:"indiamart", name:"IndiaMART", en:"IndiaMART", region:"南亚", domestic:false, types:["区域B2B"], directory:false, url:"https://www.indiamart.com/",
+    traffic:30.15, trafficText:"3015 万", trafficBasis:"Semrush 网页月访问（2026-11）", trafficSource:"Semrush 2026-11", trafficKey:"semrush_indiamart",
+    trafficDetail:"Pages/Visit 4.8 · 平均时长 09:29 · 跳出率 54.84% · 印度 83.36% / 美国 6.06% · 月环比 -13.32%",
+    conf:"B",
+    scale:"印度最大 B2B 平台之一；约 9.8 万品类、5000 万产品、470 万供应商、5900 万买家（Q4 FY26 资料口径）。",
+    moq:"按供应商与品类，支持批发、样品与定制；本地小额采购常见。",
+    fees:"供应商付费会员、线索包与广告；买家免费发布询盘。",
+    trust:"以供应商目录与询盘撮合为主，平台提供审核与纠纷协调；无统一担保交易，大货需合同与验货。",
+    cross:"以印度本土买卖为主，跨境卖家进入需本地主体、税务与物流；印度买家跨境采购可通过平台询盘。",
+    fit:"印度本土供应商、面向印度市场的跨境卖家与采购商",
+    scores:{breadth:4.5,moq:4,trust:2.5,cross:3,ease:3},
+    position:"印度 B2B 流量龙头，品类与供应商极多，但交易保障与线索质量参差。",
+    strengths:["印度 B2B 流量第一，买家和供应商规模大","品类覆盖广，本地批发与小额采购活跃","供应商会员与线索工具成熟"],
+    risks:["询盘与线索质量参差，获客成本需测试","交易保障弱，拖欠与质量纠纷风险高","跨境卖家需解决印度主体、税务与物流"],
+    tip:"先买小包线索测试转化，再决定是否做会员；跨境进入印度优先找本地代理与仓储，不要直接压货。",
+    sourceKeys:["semrush_indiamart","indiamart_q4"]
+  },
+  {
+    id:"tradeindia", name:"TradeIndia", en:"TradeIndia", region:"南亚", domestic:false, types:["区域B2B"], directory:false, url:"https://www.tradeindia.com/",
+    traffic:6.6, trafficText:"660 万", trafficBasis:"Semrush 网页月访问（2026-11）", trafficSource:"Semrush 2026-11", trafficKey:"semrush_tradeindia",
+    trafficDetail:"Pages/Visit 2.9 · 跳出率 67.69% · Authority 71",
+    conf:"B",
+    scale:"印度老牌 B2B 平台，覆盖工业品、消费品与出口供应商；以目录展示与询盘撮合为主。",
+    moq:"按供应商与品类，支持样品、批发与定制。",
+    fees:"供应商会员与广告；买家免费。",
+    trust:"供应商目录与询盘撮合为主，平台提供基础审核；无强担保交易，大货需验厂与合同。",
+    cross:"印度供应商与全球买家对接，跨境卖家本地化要求高。",
+    fit:"印度供应商、工业品与消费品买家、需要印度市场询盘的出口商",
+    scores:{breadth:4,moq:4,trust:2,cross:2.5,ease:2.5},
+    position:"印度 B2B 第二梯队头部，流量约为 IndiaMART 的五分之一，线索与目录属性强。",
+    strengths:["印度市场认知度高，工业品与消费品供应多","平台历史长，供应商目录与询盘工具完整","Authority 分高，搜索可见度较好"],
+    risks:["跳出率高，线索质量与匹配度参差","交易保障弱，依赖线下合同与验货","流量与活跃度明显低于 IndiaMART"],
+    tip:"适合作为 IndiaMART 之外的补充线索渠道；先用小预算测试行业词与询盘质量，再决定是否续费。",
+    sourceKeys:["semrush_tradeindia","globalsir_b2b"]
+  },
+  {
+    id:"tradekey", name:"TradeKey", en:"TradeKey", region:"南亚", domestic:false, types:["区域B2B"], directory:false, url:"https://www.tradekey.com/",
+    traffic:0.15179, trafficText:"15.2 万", trafficBasis:"Semrush 网页月访问（2026-11）", trafficSource:"Semrush 2026-11", trafficKey:"semrush_tradekey",
+    trafficDetail:"Pages/Visit 5.0 · 跳出率 64.02% · Authority 35",
+    conf:"B",
+    scale:"面向中东与南亚的 B2B 贸易线索平台，以供需信息与付费会员为主；公开资料称中东与南亚线索较多，但质量参差。",
+    moq:"按供应商与品类，贸易询盘为主。",
+    fees:"付费会员与优质询盘；买家免费。",
+    trust:"以信息撮合为主，无强担保交易；买家需自行核验供应商与合同。",
+    cross:"中东、南亚与部分非洲买家线索为主，适合外贸业务员补充询盘。",
+    fit:"外贸业务员、中小贸易商、面向中东与南亚的供应商",
+    scores:{breadth:3.5,moq:4,trust:1.5,cross:2,ease:2},
+    position:"中东与南亚导向的 B2B 线索平台，流量小，线索质量参差。",
+    strengths:["中东与南亚买家有一定积累","会员门槛低，适合补充询盘","平台操作简单，外贸业务员上手快"],
+    risks:["流量与线索质量低，诈骗与无效询盘风险高","交易保障弱，几乎无平台担保","网站体验与数据透明度一般"],
+    tip:"只把 TradeKey 当免费或低成本的补充线索源；任何预付、样品费与账号信息都要二次核验。",
+    sourceKeys:["semrush_tradekey","gtsetu_tradekey"]
+  },
+  {
+    id:"ec21", name:"EC21", en:"EC21", region:"东亚/东南亚", domestic:false, types:["区域B2B","目录线索"], directory:true, url:"https://www.ec21.com/",
+    traffic:0.1811, trafficText:"18.1 万", trafficBasis:"Semrush 网页月访问（2026-11）", trafficSource:"Semrush 2026-11", trafficKey:"semrush_ec21",
+    trafficDetail:"Pages/Visit 7.27 · 平均时长 07:57 · 跳出率 28.91% · Authority 34 · 月环比 +18.78%",
+    conf:"B",
+    scale:"官网称 700 万以上产品、300 万以上全球买家、250 万以上会员；韩国起家的全球 B2B 目录与询盘平台。",
+    moq:"按供应商与品类，询盘与小批量贸易为主。",
+    fees:"供应商会员与广告；买家免费。",
+    trust:"目录与询盘撮合为主，平台提供基础供应商展示；无统一担保交易，需自行验厂与合同。",
+    cross:"韩国与全球贸易线索，适合补充欧美与亚洲询盘；跨境履约由买卖双方约定。",
+    fit:"中小外贸商、韩国与亚洲买家、需要补充询盘的供应商",
+    scores:{breadth:3.5,moq:4,trust:1.5,cross:2.5,ease:2.5},
+    position:"韩国起家的老牌全球 B2B 目录，产品与会员规模大，但流量已跌至中小平台量级。",
+    strengths:["全球产品与会员目录规模大","韩国与亚洲买家有一定积累","会员费用相对低，适合补充询盘"],
+    risks:["流量仅 18.1 万，获客效率有限","目录属性强，交易保障弱","大量长期未更新产品与重复信息"],
+    tip:"适合低成本补充询盘，先测试 1 至 2 个细分品类；不要把 EC21 当主获客渠道。",
+    sourceKeys:["semrush_ec21","ec21_home"]
+  },
+  {
+    id:"europages", name:"Europages", en:"Europages", region:"欧洲", domestic:false, types:["目录线索"], directory:true, url:"https://www.europages.com/",
+    traffic:0.6793, trafficText:"67.9 万", trafficBasis:"Semrush 英法西子站月访问合计（2026-11）", trafficSource:"Semrush 2026-11", trafficKey:"semrush_europages",
+    trafficDetail:"子站口径：co.uk 408.48K、fr 192.77K、es 78.05K；co.uk 平均时长 12:48、跳出率 53.24%。",
+    conf:"B",
+    scale:"200 万以上注册企业、21 种语言（公开资料）；2023 年起 Alibaba.com 多数持股。",
+    moq:"企业目录与询盘，无统一起订；按供应商合同。",
+    fees:"企业目录展示与询盘服务订阅；买家免费。",
+    trust:"企业目录与询盘线索，无交易担保；需自行核验企业资质与合同。",
+    cross:"欧洲多语言企业目录，适合找欧洲本地供应商与买家；跨境履约由双方约定。",
+    fit:"需要欧洲本地供应商、工业品与服务的采购商，以及想做欧洲曝光的欧企",
+    scores:{breadth:3.5,moq:4,trust:1,cross:3,ease:3},
+    position:"欧洲老牌企业目录，覆盖 21 种语言，流量靠多国子站分散承接。",
+    strengths:["欧洲本地企业覆盖广，多语言入口完整","适合找细分工业品、服务与本地供应商","200 万以上企业名录，长尾丰富"],
+    risks:["目录属性强，无担保交易","多国子站流量分散，单一域名数据不完整","企业信息陈旧与重复较多，需要交叉核验"],
+    tip:"用它找欧洲本地供应商和线索，不当中介担保；所有报价与资质回到企业官网与视频验厂核实。",
+    sourceKeys:["semrush_europages","wonnda_b2b"]
+  },
+  {
+    id:"kompass", name:"Kompass", en:"Kompass", region:"欧洲", domestic:false, types:["目录线索"], directory:true, url:"https://www.kompass.com/",
+    traffic:1.63, trafficText:"163 万", trafficBasis:"Semrush 网页月访问（2026-11）", trafficSource:"Semrush 2026-11", trafficKey:"semrush_kompass",
+    trafficDetail:"Pages/Visit 8.82 · 平均时长 11:01 · 跳出率 55.24% · 美国 17.47% / 法国 14.35% · 月环比 -15.61%",
+    conf:"B",
+    scale:"全球企业目录与商业数据服务，覆盖 100 多个国家与地区，按行业、地区与产品检索企业。",
+    moq:"企业目录与询盘，无统一起订。",
+    fees:"企业目录订阅与线索服务；买家免费。",
+    trust:"企业目录与商业数据，无交易担保；需自行核验企业资质与付款。",
+    cross:"全球多国企业目录，欧洲与法语区更强；跨境履约由买卖双方约定。",
+    fit:"找海外企业信息、工业供应商与 B2B 线索的采购与销售团队",
+    scores:{breadth:3.5,moq:4,trust:1,cross:2.5,ease:3},
+    position:"全球老牌企业目录，流量在目录型平台中最高，适合查企业与行业线索。",
+    strengths:["全球企业目录数据丰富，可按国家与行业筛选","流量 163 万，目录类第一","适合销售找线索与采购找企业"],
+    risks:["无交易与履约保障，只是目录","企业信息更新与覆盖不均","付费订阅与线索质量需评估"],
+    tip:"把它当企业信息数据库而非货源市场；先验证官网、电话与海关记录，再进入报价与样品环节。",
+    sourceKeys:["semrush_kompass","globalsir_b2b"]
+  },
+  {
+    id:"thomasnet", name:"Thomasnet", en:"Thomasnet", region:"北美", domestic:false, types:["目录线索","工业B2B"], directory:true, url:"https://www.thomasnet.com/",
+    traffic:1.24, trafficText:"124 万", trafficBasis:"Semrush 网页月访问（2026-11）", trafficSource:"Semrush 2026-11", trafficKey:"semrush_thomasnet",
+    trafficDetail:"Pages/Visit 4.07 · 平均时长 12:30 · 跳出率 52.7% · 美国 83.09% / 印度 2.83% / 中国 2.0% · 月环比 +12.29%",
+    conf:"B",
+    scale:"北美工业供应商目录，覆盖机械加工、零部件、材料与服务；以供应商筛选与 RFQ 询价为核心。",
+    moq:"按供应商与项目，工业定制与批量采购为主。",
+    fees:"买家免费；供应商广告、目录展示与 RFQ 服务付费。",
+    trust:"供应商目录与 RFQ 线索，无统一交易担保；买家需自行验厂、审合同与质检。",
+    cross:"以北美本地工业供应链为主，跨境卖家进入需美国本地资质与履约。",
+    fit:"北美制造企业、工程师与工业采购商；希望进入北美供应链的工业供应商",
+    scores:{breadth:3.5,moq:3.5,trust:1.5,cross:2,ease:3.5},
+    position:"北美工业采购目录，适合找本地加工、零部件与材料供应商。",
+    strengths:["北美工业供应商覆盖深，RFQ 流程成熟","买家以工程师与制造企业为主，专业度高","流量 124 万，北美占比 83%，线索精准"],
+    risks:["目录与线索属性，无交易担保","对跨境供应商不友好，需本地资质","RFQ 竞争与响应速度要求高"],
+    tip:"跨境工业品想进北美，先用 Thomasnet 找本地代理或分销，再通过本地主体报价；不要直接以海外工厂身份硬投。",
+    sourceKeys:["semrush_thomasnet","alibaba_safety","wonnda_b2b"]
+  },
+  {
+    id:"directindustry", name:"DirectIndustry", en:"DirectIndustry", region:"欧洲", domestic:false, types:["目录线索","工业B2B"], directory:true, url:"https://www.directindustry.com/",
+    traffic:0.73963, trafficText:"74.0 万", trafficBasis:"Semrush 网页月访问（2026-11）", trafficSource:"Semrush 2026-11", trafficKey:"semrush_directindustry",
+    trafficDetail:"Pages/Visit 3.51 · 平均时长 08:40 · 跳出率 56.64% · 月环比 +23.31%",
+    conf:"B",
+    scale:"工业设备与零部件在线目录，覆盖机械设备、自动化、电气、材料与服务；以产品展示与询盘为主。",
+    moq:"按供应商与项目，工业设备与零部件起订按合同。",
+    fees:"买家免费；供应商展位、目录展示与询盘服务付费。",
+    trust:"目录与询盘线索，无统一交易担保；设备验收、质保与跨境物流需合同约定。",
+    cross:"欧洲与全球工业买家，多语言站点；跨境设备交付需报关、安装与售后安排。",
+    fit:"工业设备出口商、机械零部件供应商与全球工业采购商",
+    scores:{breadth:3.5,moq:3.5,trust:1.5,cross:2.5,ease:3.5},
+    position:"欧洲工业设备目录，工业视觉与机械类目强，适合设备出口与询盘。",
+    strengths:["工业设备与零部件目录专业，欧洲买家多","产品页与参数展示规范，适合设备出口","流量 74 万，月环比增长 23.31%"],
+    risks:["目录属性，无交易担保","设备跨境涉及报关、安装与售后，链路长","询盘质量与响应要求高"],
+    tip:"适合有外贸与售后团队的设备工厂；把参数、认证、案例与交期写全，再用询盘引导视频验厂。",
+    sourceKeys:["semrush_directindustry","globalsir_b2b"]
+  },
+  {
+    id:"hktdc", name:"HKTDC Marketplace", en:"HKTDC Marketplace", region:"东亚/东南亚", domestic:false, types:["区域B2B","跨境B2B"], directory:false, url:"https://www.hktdc.com/",
+    traffic:0.48627, trafficText:"48.6 万", trafficBasis:"Semrush 网页月访问（2026-11）", trafficSource:"Semrush 2026-11", trafficKey:"semrush_hktdc",
+    trafficDetail:"桌面 75.19% · 月环比 +9.29% · 同比 +16.65% · 搜索为主要来源（Semrush 香港进口出口榜）",
+    conf:"B",
+    scale:"香港贸发局线上采购平台与全球展会网络，连接亚洲供应商与全球买家；电子、礼品、家居、时尚与珠宝展会资源强。",
+    moq:"按供应商与品类，样品、批发与定制；展会订单与批量采购常见。",
+    fees:"供应商会员、展会与线上推广；买家免费。",
+    trust:"贸发局背书与展商审核，提供采购与商贸配对；交易与验货由买卖双方约定。",
+    cross:"香港与亚洲供应链枢纽，国际买家与展会资源强，适合跨境出口与区域采购。",
+    fit:"亚洲供应商、电子礼品家居工厂、需要展会与线上结合的外贸企业",
+    scores:{breadth:4,moq:3.5,trust:2.5,cross:4,ease:3},
+    position:"香港贸发局线上采购与展会平台，亚洲供应商与全球买家连接，展会属性强。",
+    strengths:["香港贸发局背书，买家与展商质量较稳","电子、礼品、家居、珠宝与时尚展会资源强","线上平台与线下展会联动，适合外贸"],
+    risks:["网页流量仅 48.6 万，纯线上获客有限","交易保障一般，依赖展会与合同","供应商会员与展会费用不低"],
+    tip:"把 HKTDC 当展会前置与买家邀约工具；展前在线上建档，展中看样，展后跟进，不要只买会员等询盘。",
+    sourceKeys:["semrush_hktdc","wonnda_b2b"]
+  },
+  {
+    id:"cj", name:"CJ Dropshipping", en:"CJ Dropshipping", region:"跨区域", domestic:false, types:["一件代发","跨境B2B"], directory:false, url:"https://www.cjdropshipping.com/",
+    traffic:3.07, trafficText:"307 万", trafficBasis:"Semrush 网页月访问（2026-11）", trafficSource:"Semrush 2026-11", trafficKey:"semrush_cj",
+    trafficDetail:"Pages/Visit 10.49 · 平均时长 17:49 · 跳出率 22.0% · 美国 41.67% / 尼日利亚 4.5% / 法国 4.15% · 月环比 +6.39%",
+    conf:"B",
+    scale:"中国一件代发与履约服务商，支持产品采购、质检、仓储、打包与全球发货；对接 Shopify、WooCommerce 等。",
+    moq:"无起订量，一件代发；批量采购按供应商。",
+    fees:"免费注册、无月费；按订单收商品费、运费与履约服务费。",
+    trust:"平台代采与质检、物流追踪；质量与时效取决于供应商与物流线路，售后需按平台规则。",
+    cross:"中国与海外仓发货，覆盖全球主要市场；支持拆包、定制包装与品牌化履约。",
+    fit:"独立站与 Shopify 代发卖家、需要中国供应链与履约服务的跨境新手",
+    scores:{breadth:4.5,moq:4.5,trust:3,cross:5,ease:4.5},
+    position:"流量最大的中国一件代发与履约平台之一，适合独立站卖家从选品到发货一体化。",
+    strengths:["无月费，一件代发，测品成本低","选品、质检、仓储与物流一体化","对接主流独立站与 ERP，履约工具成熟"],
+    risks:["商品质量与物流时效波动，售后责任需分清","运费与附加费不透明，需逐单核算","同款供应商多，价格与库存变化快"],
+    tip:"先把运费、时效与次品率跑通，再扩品；重要 SKU 优先海外仓或备货，不要全部走直发。",
+    sourceKeys:["semrush_cj","ecopy_dropship","cjdropshipping_official"]
+  },
+  {
+    id:"spocket", name:"Spocket", en:"Spocket", region:"北美", domestic:false, types:["一件代发"], directory:false, url:"https://www.spocket.co/",
+    traffic:0.27287, trafficText:"27.3 万", trafficBasis:"Semrush 网页月访问（2026-10）", trafficSource:"Semrush 2026-10", trafficKey:"semrush_spocket",
+    trafficDetail:"Pages/Visit 5.8 · 跳出率 56.5% · Authority 47；2026-08 为 395.27K，10 月回落至 272.87K。",
+    conf:"B",
+    scale:"美国、欧洲与全球供应商的一件代发平台，支持品牌发票与主要独立站集成；公开资料未披露供应商总数。",
+    moq:"无起订量，一件代发；按平台与供应商库存。",
+    fees:"Starter 39.99 美元/月起，7 天试用；按独特产品数与功能分层。",
+    trust:"供应商审核与平台代发，提供发票与物流追踪；欧美本地供应商履约较稳，全球商品时效差异大。",
+    cross:"美国与欧洲本地供应商为主，适合欧美本地发货；全球商品可补充但时效需核对。",
+    fit:"北美与欧洲独立站卖家、需要本地发货与品牌发票的代发商家",
+    scores:{breadth:3.5,moq:4,trust:3.5,cross:5,ease:4},
+    position:"主打美国与欧洲本地供应商的一件代发平台，适合需要本地发货与品牌发票的卖家。",
+    strengths:["欧美本地供应商与本地发货，时效较稳","支持品牌发票与主流独立站集成","7 天试用，适合测试代发链路"],
+    risks:["月费 39.99 美元起，单量少时不划算","供应商与产品数量少于 CJ，价格偏高","全球商品仍可能长时效与高运费"],
+    tip:"先试用 7 天，只选美国或欧洲本地仓 SKU；跑通 20 单后再升级套餐，别为产品数冲动付费。",
+    sourceKeys:["semrush_spocket","ecopy_dropship","spocket_official"]
+  },
+  {
+    id:"salehoo", name:"SaleHoo", en:"SaleHoo", region:"北美", domestic:false, types:["目录线索","一件代发"], directory:true, url:"https://www.salehoo.com/",
+    traffic:0.08674, trafficText:"8.67 万", trafficBasis:"Semrush 网页月访问（2026-11）", trafficSource:"Semrush 2026-11", trafficKey:"semrush_salehoo",
+    trafficDetail:"Pages/Visit 2.3 · 跳出率 50.29% · Authority 40 · 美国 59.62% / 英国 5.28% / 加拿大 3.89%",
+    conf:"B",
+    scale:"供应商目录（非交易市场），收录全球批发供应商与产品；公开资料未披露 2026 年供应商总数。",
+    moq:"按供应商，一件代发与批发起订量各不相同。",
+    fees:"年费 67 美元或终身 127 美元；平台不处理付款。",
+    trust:"仅提供供应商目录与筛选，无交易担保、无付款托管；买家需自行核验供应商。",
+    cross:"以美国、加拿大、英国等英语市场供应商为主，适合找本地批发与代发线索。",
+    fit:"跨境电商新手、独立站卖家、需要供应商名录与选品线索的采购者",
+    scores:{breadth:3,moq:3.5,trust:1,cross:3,ease:3.5},
+    position:"老牌供应商目录，卖点是便宜的年费与供应商名录，不是交易市场。",
+    strengths:["年费低，供应商名录与筛选工具实用","覆盖美国、加拿大、英国等英语市场","适合作为早期选品与供应商线索池"],
+    risks:["不处理付款，无交易保护与纠纷介入","供应商质量与活跃度参差，需自行核验","目录信息可能过时，需逐家联系确认"],
+    tip:"把它当供应商线索数据库，不当交易平台；先按品类筛 10 家，逐一查官网、电话与样品再合作。",
+    sourceKeys:["semrush_salehoo","alibaba_us_wholesale","salehoo_official"]
+  },
+  {
+    id:"zendrop", name:"Zendrop", en:"Zendrop", region:"北美", domestic:false, types:["一件代发"], directory:false, url:"https://www.zendrop.com/",
+    traffic:0.450439, trafficText:"45.0 万", trafficBasis:"MRRTrack 月访问估算（2026-11）", trafficSource:"MRRTrack 2026-11", trafficKey:"mrr_zendrop",
+    trafficDetail:"MRRTrack 估算：2026-11 访问 450,439，环比 -14.9%；2026-10 为 529,063，2026-09 为 637,889。",
+    conf:"B",
+    scale:"一件代发与 POD 平台，覆盖美国仓、美国供应商与全球商品；支持 Shopify、TikTok Shop 等集成。",
+    moq:"无起订量，一件代发；按 SKU 与供应商库存。",
+    fees:"免费计划；Pro 49 美元/月起；按订单收商品、运费与增值服务费。",
+    trust:"平台审核供应商与履约，提供物流追踪与客服；POD 与本地仓质量较稳，全球商品时效差异大。",
+    cross:"美国仓与美国供应商为主，支持全球发货；POD 与品牌包装适合独立站。",
+    fit:"独立站、TikTok Shop 与 POD 卖家，想用美国本地库存降低时效的代发商家",
+    scores:{breadth:3.5,moq:4,trust:3.5,cross:5,ease:4},
+    position:"北美一件代发与 POD 平台，主打美国仓、快速发货与独立站集成。",
+    strengths:["美国仓与美国供应商，时效优于直发","POD 与品牌包装适合做差异化","免费计划可先测试，Pro 49 美元/月功能更全"],
+    risks:["流量与规模小于 CJ，SKU 数量有限","Pro 月费与商品溢价需算清利润","部分商品仍为全球采购，时效与质量波动"],
+    tip:"先用免费计划测 5 至 10 个美国仓 SKU，算清单件总成本；POD 适合做品牌溢价，不要只拼低价。",
+    sourceKeys:["mrr_zendrop","ecopy_dropship","zendrop_official"]
+  }
+];
+
+const REGION_META = {
+  "中国":{color:"#D94A2B"},
+  "跨区域":{color:"#2A7F78"},
+  "欧洲":{color:"#4C7A57"},
+  "北美":{color:"#245B86"},
+  "南亚":{color:"#7A4E9E"},
+  "东亚/东南亚":{color:"#B8862B"}
+};
+
+/* ===== 交互与渲染 ===== */
+const PRESETS = {
+  comprehensive:{label:"综合均衡",weights:{breadth:20,moq:20,trust:20,cross:20,ease:20}},
+  crossNew:{label:"跨境新手",weights:{breadth:15,moq:20,trust:20,cross:25,ease:20}},
+  domesticDrop:{label:"国内一件代发",weights:{breadth:15,moq:30,trust:20,cross:15,ease:20}},
+  euRetail:{label:"欧美独立零售",weights:{breadth:20,moq:15,trust:25,cross:15,ease:25}},
+  industrial:{label:"工业与大宗采购",weights:{breadth:15,moq:15,trust:25,cross:15,ease:30}}
+};
+
+const PRESET_FILTERS = {
+  comprehensive:{scope:"all",region:"all",type:"all"},
+  crossNew:{scope:"overseas",region:"all",type:"all"},
+  domesticDrop:{scope:"domestic",region:"all",type:"all"},
+  euRetail:{scope:"overseas",region:"all",type:"欧美批发"},
+  industrial:{scope:"all",region:"all",type:"all"}
+};
+
+const DIM_LABELS = {
+  breadth:"品类广度", moq:"价格与起订门槛", trust:"交易保障与履约", cross:"跨境与代发能力", ease:"上手与费用透明度"
+};
+const DIM_SHORT = {
+  breadth:"品类广度", moq:"起订门槛", trust:"交易保障", cross:"跨境代发", ease:"费用透明"
+};
+
+const state = {
+  scope:"all", region:"all", type:"all", sort:"rec", search:"",
+  preset:"comprehensive",
+  weights:{...PRESETS.comprehensive.weights},
+  selectedId:null
+};
+
+/* ===== 工具函数 ===== */
+const $ = (sel, root=document) => root.querySelector(sel);
+const $$ = (sel, root=document) => [...root.querySelectorAll(sel)];
+const fmt = (n, d=1) => Number(n).toFixed(d);
+function siteHost(url){
+  try { return new URL(url).hostname.replace(/^www\./,""); } catch(e) { return url || "未提供"; }
+}
+const rawTraffic = p => p.traffic == null ? -1 : p.traffic;
+const shortKpiName = p => p.name.replace(" 国际站","").replace(" 中国制造网","").replace(" 敦煌网","");
+const weightTotal = () => Object.values(state.weights).reduce((a,b)=>a+b,0);
+
+const TRAFFIC_STATS = (() => {
+  const vals = DATA.filter(d=>d.traffic != null).map(d=>d.traffic);
+  return {lo: Math.log10(0.01), hi: Math.log10(Math.max(...vals)), count: vals.length};
+})();
+
+const trafficIndex = p => {
+  if (p.traffic == null) return null;
+  const v = (Math.log10(p.traffic) - TRAFFIC_STATS.lo) / (TRAFFIC_STATS.hi - TRAFFIC_STATS.lo) * 100;
+  return Math.max(0, Math.min(100, v));
+};
+
+const recScore = (p, weights=state.weights) => {
+  const total = Object.values(weights).reduce((a,b)=>a+b,0);
+  if (!total) return 0;
+  let sum = 0;
+  Object.keys(DIM_LABELS).forEach(k=>{
+    sum += (weights[k] || 0) * ((p.scores[k] || 0) / 5);
+  });
+  return sum / total * 100;
+};
+
+function filteredSorted(){
+  const q = state.search;
+  let arr = DATA.filter(p=>{
+    if (state.scope === "domestic" && !p.domestic) return false;
+    if (state.scope === "overseas" && p.domestic) return false;
+    if (state.region !== "all" && p.region !== state.region) return false;
+    if (state.type !== "all" && !p.types.includes(state.type)) return false;
+    if (q){
+      const hay = `${p.name} ${p.en} ${p.region} ${p.types.join(" ")}`.toLowerCase();
+      if (!hay.includes(q)) return false;
+    }
+    return true;
+  });
+  arr.sort((a,b)=>{
+    let diff = 0;
+    if (state.sort === "rec") diff = recScore(b) - recScore(a);
+    else if (state.sort === "traffic") diff = rawTraffic(b) - rawTraffic(a);
+    else return a.name.localeCompare(b.name, "zh-Hans-CN");
+    if (Math.abs(diff) > 1e-9) return diff;
+    return (recScore(b) - recScore(a))
+      || (rawTraffic(b) - rawTraffic(a))
+      || a.name.localeCompare(b.name, "zh-Hans-CN");
+  });
+  return arr;
+}
+
+/* ===== 图例 ===== */
+function renderLegend(){
+  const regions = Object.entries(REGION_META).map(([name,meta]) =>
+    `<span class="legend-item"><i class="legend-dot" style="background:${meta.color}"></i>${name}</span>`
+  ).join("");
+  const shapes = `<span class="legend-item"><i class="legend-shape circle"></i>交易型</span><span class="legend-item"><i class="legend-shape diamond"></i>目录型</span>`;
+  $("#regionLegend").innerHTML = regions + `<span class="legend-sep"></span>` + shapes;
+}
+
+/* ===== 权重 UI ===== */
+function syncWeightUI(){
+  const ids = {breadth:"wBreadth",moq:"wMoq",trust:"wTrust",cross:"wCross",ease:"wEase"};
+  Object.entries(ids).forEach(([k,id])=>{
+    const input = document.getElementById(id);
+    if (input) input.value = state.weights[k];
+    const out = document.getElementById(id + "Val");
+    if (out) out.textContent = state.weights[k] + "%";
+  });
+  const sum = weightTotal();
+  $("#weightSum").textContent = sum === 100
+    ? "当前权重合计 100%，按占比归一化计算"
+    : `当前权重合计 ${sum}%，按占比自动归一化`;
+  $$("#presetRow .preset").forEach(btn=>btn.classList.toggle("active", btn.dataset.preset === state.preset));
+  $("#tablePresetLabel").textContent = state.preset === "custom" ? "自定义" : PRESETS[state.preset].label;
+}
+
+function syncFilterUI(){
+  $$("#scopeControl button").forEach(b=>b.classList.toggle("active", b.dataset.scope === state.scope));
+  $$("#typeControl .chip").forEach(b=>b.classList.toggle("active", b.dataset.type === state.type));
+  $$("#sortControl button").forEach(b=>b.classList.toggle("active", b.dataset.sort === state.sort));
+  $("#regionSelect").value = state.region;
+}
+
+function applyPreset(name){
+  if (!PRESETS[name]) return;
+  state.preset = name;
+  state.weights = {...PRESETS[name].weights};
+  const pf = PRESET_FILTERS[name];
+  state.scope = pf.scope;
+  state.region = pf.region;
+  state.type = pf.type;
+  state.search = "";
+  const search = $("#searchInput");
+  if (search) search.value = "";
+  syncFilterUI();
+  syncWeightUI();
+  renderAll(false);
+}
+
+let rafToken = null;
+function scheduleRender(keepScroll=true){
+  if (rafToken) return;
+  rafToken = requestAnimationFrame(()=>{
+    rafToken = null;
+    renderAll(keepScroll);
+  });
+}
+
+/* ===== 榜单 ===== */
+function renderRanking(keepScroll=false){
+  const listEl = $("#rankList");
+  const scrollTop = keepScroll ? listEl.scrollTop : 0;
+  const rows = filteredSorted();
+  if (!rows.length){
+    listEl.innerHTML = `<div class="empty-state"><b>没有匹配的平台</b>当前筛选组合没有结果，试试重置筛选或放宽区域与类型。</div>`;
+    $("#kpiRec").textContent = "—";
+    return rows;
+  }
+  if (!rows.some(p=>p.id === state.selectedId)) state.selectedId = rows[0].id;
+  listEl.innerHTML = rows.map((p, idx)=>{
+    const rec = recScore(p), ti = trafficIndex(p);
+    const selected = p.id === state.selectedId;
+    const hasTraffic = ti != null;
+    return `<div class="rank-row${selected ? " selected" : ""}" data-id="${p.id}" role="button" tabindex="0" aria-pressed="${selected}">
+      <span class="rank-no">${String(idx+1).padStart(2,"0")}</span>
+      <span class="rank-main">
+        <span class="rank-name"><span>${p.name}</span>
+          <span class="rank-en">${p.en}</span>
+          <a class="platform-link" href="${p.url}" target="_blank" rel="noopener noreferrer" title="打开 ${p.name} 官网：${p.url}" aria-label="打开 ${p.name} 官网（新标签页）">官网</a>
+        </span>
+        <span class="rank-tags">
+          <span class="mini-tag region">${p.region}</span>
+          ${p.types.map(t=>`<span class="mini-tag">${t}</span>`).join("")}
+          <span class="mini-tag">${p.conf} 级数据</span>
+        </span>
+      </span>
+      <span class="metric-cell">
+        <span class="metric-head"><b>${fmt(rec)}</b><small>${state.preset === "custom" ? "自定义" : PRESETS[state.preset].label}</small></span>
+        <span class="metric-bar"><i style="width:${rec}%"></i></span>
+      </span>
+      <span class="metric-cell traffic${hasTraffic ? "" : " na"}">
+        <span class="metric-head"><b>${hasTraffic ? fmt(ti) : "未披露"}</b><small>${hasTraffic ? p.trafficText : "月访问"}</small></span>
+        <span class="metric-bar"><i style="width:${hasTraffic ? ti : 0}%"></i></span>
+      </span>
+    </div>`;
+  }).join("");
+  listEl.scrollTop = scrollTop;
+  $("#kpiRec").textContent = shortKpiName(rows[0]);
+  return rows;
+}
+
+/* ===== 详情 ===== */
+function shortSourceLabel(s){
+  const parts = s.label.split("｜");
+  return parts.length > 1 ? parts[1].trim() : s.label;
+}
+
+function renderDetail(rows){
+  const inner = $("#detailInner");
+  const p = DATA.find(d=>d.id === state.selectedId);
+  if (!p){
+    inner.innerHTML = `<div class="detail-empty">当前筛选下没有可显示的平台。</div>`;
+    return;
+  }
+  const row = rows.find(d=>d.id === p.id);
+  const rank = row ? rows.indexOf(row) + 1 : "—";
+  const rec = recScore(p), ti = trafficIndex(p);
+  const rawSources = p.sourceKeys.map(k=>({key:k, ...SOURCES[k]})).filter(s=>s.label);
+  const seen = new Set();
+  const allSources = [{label:"官网", url:p.url}, ...rawSources].filter(s=>{
+    if (!s.url || seen.has(s.url)) return false;
+    seen.add(s.url);
+    return true;
+  });
+  inner.innerHTML = `
+    <div class="detail-top">
+      <div class="detail-index"><b>${typeof rank === "number" ? "#" + String(rank).padStart(2,"0") : "—"}</b><span>${p.region} / ${p.types.join(" · ")}</span></div>
+      <button class="detail-close" id="detailClose" type="button">关闭</button>
+    </div>
+    <h3>${p.name}</h3>
+    <p class="detail-en">${p.en} / ${p.domestic ? "国内平台" : "海外平台"}</p>
+    <a class="detail-site" href="${p.url}" target="_blank" rel="noopener noreferrer" title="打开 ${p.name} 官网：${p.url}">
+      <span>平台官网</span><b>${siteHost(p.url)}</b><em>打开</em>
+    </a>
+    <p class="detail-position">${p.position}</p>
+    <div class="detail-stats">
+      <div class="detail-stat"><span>推荐度</span><b>${fmt(rec)}</b></div>
+      <div class="detail-stat"><span>流量度</span><b>${ti == null ? "—" : fmt(ti)}</b></div>
+      <div class="detail-stat"><span>月访问</span><b style="font-size:14px">${p.trafficText}</b></div>
+    </div>
+    <div class="detail-radar" id="radarChart" role="img" aria-label="${p.name} 五维评分雷达图"></div>
+    <div class="detail-block">
+      <h4>流量与规模</h4>
+      <dl class="detail-kv">
+        <dt>月访问量</dt><dd>${p.trafficText}<br>${p.trafficBasis} / ${p.trafficSource}</dd>
+        <dt>流量详情</dt><dd>${p.trafficDetail}</dd>
+        <dt>规模口径</dt><dd>${p.scale}</dd>
+      </dl>
+    </div>
+    <div class="detail-block">
+      <h4>采购条款</h4>
+      <dl class="detail-kv">
+        <dt>起订门槛</dt><dd>${p.moq}</dd>
+        <dt>费用结构</dt><dd>${p.fees}</dd>
+        <dt>交易保障</dt><dd>${p.trust}</dd>
+        <dt>跨境代发</dt><dd>${p.cross}</dd>
+        <dt>数据等级</dt><dd>${p.conf} 级；五维评分为编辑模型 C 级</dd>
+      </dl>
+    </div>
+    <div class="detail-block">
+      <h4>适合谁</h4>
+      <p class="detail-fit">${p.fit}</p>
+    </div>
+    <div class="detail-two">
+      <div><h4>优势</h4><ul>${p.strengths.map(s=>`<li>${s}</li>`).join("")}</ul></div>
+      <div class="risks"><h4>风险</h4><ul>${p.risks.map(s=>`<li>${s}</li>`).join("")}</ul></div>
+    </div>
+    <div class="detail-tip"><span>入场建议</span><p>${p.tip}</p></div>
+    <div class="detail-sources">
+      <span>来源</span>
+      ${allSources.map(s=>`<a href="${s.url}" target="_blank" rel="noopener">${shortSourceLabel(s)}</a>`).join("")}
+    </div>`;
+  renderRadar(p);
+  const close = $("#detailClose");
+  if (close) close.addEventListener("click", closeDrawer);
+}
+
+let radarChart = null;
+function renderRadar(p){
+  const el = $("#radarChart");
+  if (!el) return;
+  if (!window.echarts){
+    el.innerHTML = `<div style="padding:40px 0;text-align:center;color:rgba(243,238,228,.45);font-size:12px">雷达图组件未加载</div>`;
+    return;
+  }
+  if (!radarChart || radarChart.getDom() !== el){
+    if (radarChart) radarChart.dispose();
+    radarChart = echarts.init(el);
+  }
+  radarChart.setOption({
+    animationDuration:420,
+    radar:{
+      center:["50%","52%"],
+      radius:"64%",
+      splitNumber:5,
+      indicator:[
+        {name:DIM_SHORT.breadth,max:5},
+        {name:DIM_SHORT.moq,max:5},
+        {name:DIM_SHORT.trust,max:5},
+        {name:DIM_SHORT.cross,max:5},
+        {name:DIM_SHORT.ease,max:5}
+      ],
+      axisName:{color:"rgba(243,238,228,.62)",fontSize:10},
+      splitLine:{lineStyle:{color:"rgba(255,255,255,.14)"}},
+      splitArea:{areaStyle:{color:["rgba(255,255,255,.02)","rgba(255,255,255,.045)"]}},
+      axisLine:{lineStyle:{color:"rgba(255,255,255,.14)"}}
+    },
+    series:[{
+      type:"radar",
+      symbol:"circle",
+      symbolSize:4,
+      data:[{
+        value:[p.scores.breadth,p.scores.moq,p.scores.trust,p.scores.cross,p.scores.ease],
+        name:p.name,
+        lineStyle:{color:"#ff7a55",width:2},
+        itemStyle:{color:"#ffb49d"},
+        areaStyle:{color:"rgba(223,78,44,.28)"}
+      }]
+    }]
+  }, true);
+  requestAnimationFrame(()=>radarChart && radarChart.resize());
+}
+
+/* ===== 散点图 ===== */
+let scatterChart = null;
+function renderScatter(rows){
+  const el = $("#scatterChart");
+  if (!window.echarts){
+    el.innerHTML = `<div style="padding:80px 20px;text-align:center;color:var(--muted)">散点图组件未加载，请检查网络后刷新。</div>`;
+    return;
+  }
+  const pointsRows = rows.filter(p=>p.traffic != null);
+  $("#scatterCount").textContent = pointsRows.length;
+  if (!pointsRows.length){
+    if (scatterChart){ scatterChart.dispose(); scatterChart = null; }
+    el.innerHTML = `<div style="padding:80px 20px;text-align:center;color:var(--muted);font-size:13px">当前筛选下没有已披露月访问量的平台。</div>`;
+    return;
+  }
+  if (el.firstElementChild) el.innerHTML = "";
+  if (!scatterChart || scatterChart.getDom() !== el){
+    if (scatterChart) scatterChart.dispose();
+    scatterChart = echarts.init(el);
+    scatterChart.on("click", params=>{
+      if (params && params.data && params.data.id){
+        selectPlatform(params.data.id, false);
+      }
+    });
+  }
+  const recVals = pointsRows.map(p=>recScore(p));
+  const avgRec = recVals.reduce((a,b)=>a+b,0) / recVals.length;
+  const avgTraffic = pointsRows.reduce((a,p)=>a+trafficIndex(p),0) / pointsRows.length;
+  const narrow = window.innerWidth <= 720;
+  const baseSize = narrow ? 8 : 10;
+  const points = pointsRows.map(p=>{
+    const rec = recScore(p), ti = trafficIndex(p);
+    const isSelected = p.id === state.selectedId;
+    const showLabel = isSelected || (!narrow && (rec >= 86 || ti >= 90));
+    return {
+      id:p.id, name:p.name, value:[ti, rec],
+      trafficText:p.trafficText, trafficBasis:p.trafficBasis,
+      region:p.region, types:p.types, directory:p.directory,
+      symbol: p.directory ? "diamond" : "circle",
+      symbolSize: isSelected ? (narrow ? 12 : 15) : baseSize,
+      z: isSelected ? 6 : 2,
+      itemStyle:{
+        color:REGION_META[p.region].color,
+        opacity: isSelected ? 1 : .84,
+        borderColor: isSelected ? "#0d1b28" : "rgba(255,253,248,.9)",
+        borderWidth: isSelected ? 2.5 : 1.2,
+        shadowBlur: isSelected ? 12 : 0,
+        shadowColor:"rgba(13,27,40,.35)"
+      },
+      label:{
+        show: showLabel,
+        formatter: p.name,
+        position: isSelected ? "top" : "right",
+        distance: isSelected ? 7 : 5,
+        fontSize: narrow ? 10 : 10.5,
+        fontWeight: isSelected ? 700 : 500,
+        color:"#1d2c39",
+        backgroundColor: isSelected ? "rgba(255,253,248,.9)" : "transparent",
+        padding: isSelected ? [2,4] : 0
+      }
+    };
+  });
+  const axisText = {color:"#65717c",fontSize:11};
+  const quadStyle = {fill:"rgba(13,27,40,.34)",font:"10px 'Noto Sans SC', sans-serif"};
+  const option = {
+    animationDuration:500,
+    grid: narrow ? {left:42,right:18,top:50,bottom:50} : {left:58,right:132,top:54,bottom:58},
+    graphic: [
+      {type:"text", silent:true, left:narrow?44:62, top:narrow?20:28, style:{...quadStyle, text:"低流量 / 高推荐"}},
+      {type:"text", silent:true, right:narrow?16:136, top:narrow?20:28, style:{...quadStyle, text:"高流量 / 高推荐"}},
+      {type:"text", silent:true, left:narrow?44:62, bottom:narrow?62:74, style:{...quadStyle, text:"低流量 / 低推荐"}},
+      {type:"text", silent:true, right:narrow?16:136, bottom:narrow?62:74, style:{...quadStyle, text:"高流量 / 低推荐"}}
+    ],
+    tooltip:{
+      trigger:"item",
+      backgroundColor:"#0d1b28",
+      borderWidth:0,
+      padding:[10,12],
+      textStyle:{color:"#f3eee4",fontSize:12},
+      extraCssText:"box-shadow:0 16px 40px rgba(0,0,0,.28);border-radius:0;",
+      formatter: params=>{
+        const d = params.data;
+        return `<div style="font-family:var(--sans);min-width:190px">
+          <div style="font-weight:700;font-size:14px;margin-bottom:6px">${d.name}</div>
+          <div style="color:rgba(243,238,228,.62);font-size:11px;line-height:1.7">
+          推荐度 ${d.value[1].toFixed(1)} / 流量度 ${d.value[0].toFixed(1)}<br>
+          月访问 ${d.trafficText}<br>
+          ${d.trafficBasis}<br>
+          ${d.types.join(" / ")}
+          </div>
+        </div>`;
+      }
+    },
+    xAxis:{
+      type:"value", min:0, max:100, name:"流量指数",
+      nameLocation:"middle", nameGap: narrow ? 30 : 34, nameTextStyle: axisText,
+      axisLine:{lineStyle:{color:"rgba(13,27,40,.35)"}},
+      axisTick:{show:false},
+      splitLine:{lineStyle:{color:"rgba(13,27,40,.08)"}},
+      axisLabel:{color:"#8b949c",fontSize:10}
+    },
+    yAxis:{
+      type:"value", min:0, max:100, name:"推荐度",
+      nameLocation:"middle", nameGap: narrow ? 34 : 38, nameTextStyle: axisText,
+      axisLine:{show:false},
+      axisTick:{show:false},
+      splitLine:{lineStyle:{color:"rgba(13,27,40,.08)"}},
+      axisLabel:{color:"#8b949c",fontSize:10}
+    },
+    series:[{
+      type:"scatter",
+      data:points,
+      labelLayout:{hideOverlap:true},
+      emphasis:{scale:1.18,focus:"self"},
+      markLine:{
+        silent:true,
+        symbol:"none",
+        lineStyle:{color:"rgba(13,27,40,.26)",type:"dashed",width:1},
+        label:{show:false},
+        data:[{xAxis:avgTraffic},{yAxis:avgRec}]
+      },
+      markArea:{silent:true,data:[
+        [{xAxis:avgTraffic,yAxis:avgRec,itemStyle:{color:"rgba(22,117,110,.055)"}},{xAxis:100,yAxis:100}],
+        [{xAxis:0,yAxis:0,itemStyle:{color:"rgba(13,27,40,.035)"}},{xAxis:avgTraffic,yAxis:avgRec}]
+      ]}
+    }]
+  };
+  scatterChart.setOption(option, true);
+  requestAnimationFrame(()=>scatterChart && scatterChart.resize());
+}
+
+function renderMatrixAside(rows){
+  const topRec = [...rows].sort((a,b)=>recScore(b)-recScore(a) || rawTraffic(b)-rawTraffic(a)).slice(0,5);
+  const topTraffic = rows.filter(p=>p.traffic != null).sort((a,b)=>b.traffic-a.traffic).slice(0,5);
+  const p = DATA.find(d=>d.id===state.selectedId);
+  const selected = $("#selectedMini");
+  if (p && rows.some(d=>d.id===p.id)){
+    const ti = trafficIndex(p);
+    selected.innerHTML = `
+      <div class="sm-k">SELECTED / 当前选中</div>
+      <div class="sm-name">${p.name}</div>
+      <div class="sm-sub">${p.region} / ${p.types.join(" · ")}</div>
+      <div class="sm-metrics">
+        <div><b>${fmt(recScore(p))}</b><span>推荐度</span></div>
+        <div><b>${ti == null ? "—" : fmt(ti)}</b><span>流量度</span></div>
+        <div><b style="font-size:12px">${p.trafficText}</b><span>月访问</span></div>
+      </div>
+      <button class="sm-jump" id="matrixJump" type="button">查看完整档案</button>`;
+    const jump = $("#matrixJump");
+    if (jump) jump.addEventListener("click", ()=>document.getElementById("ranking").scrollIntoView({behavior:"smooth",block:"start"}));
+  } else {
+    selected.innerHTML = `<div class="sm-k">SELECTED</div><div class="sm-sub" style="margin-top:8px">当前筛选无选中平台</div>`;
+  }
+  $("#asideRec").innerHTML = topRec.map((p,i)=>`<div class="aside-item"><span>${String(i+1).padStart(2,"0")}</span><b>${p.name}</b><em>${fmt(recScore(p))}</em></div>`).join("") || `<div class="aside-item"><span>—</span><b>暂无数据</b><em>—</em></div>`;
+  $("#asideTraffic").innerHTML = topTraffic.map((p,i)=>`<div class="aside-item"><span>${String(i+1).padStart(2,"0")}</span><b>${p.name}</b><em>${fmt(trafficIndex(p))}</em></div>`).join("") || `<div class="aside-item"><span>—</span><b>暂无数据</b><em>—</em></div>`;
+}
+
+/* ===== 表格 ===== */
+function renderTable(rows){
+  $("#tableCount").textContent = rows.length;
+  $("#tableSortLabel").textContent = state.sort === "rec" ? "推荐度" : state.sort === "traffic" ? "流量度" : "名称";
+  const body = $("#tableBody");
+  if (!rows.length){
+    body.innerHTML = `<tr><td colspan="11" style="padding:36px;text-align:center;color:var(--muted)">当前筛选无平台</td></tr>`;
+    return;
+  }
+  body.innerHTML = rows.map((p, idx)=>{
+    const rec = recScore(p), ti = trafficIndex(p);
+    return `<tr data-id="${p.id}" class="${p.id === state.selectedId ? "selected" : ""}">
+      <td class="num">${String(idx+1).padStart(2,"0")}</td>
+      <td class="name">${p.name}<br><span class="td-muted">${p.en}</span></td>
+      <td class="site"><a class="table-site" href="${p.url}" target="_blank" rel="noopener noreferrer" title="打开 ${p.name} 官网：${p.url}">${siteHost(p.url)}</a></td>
+      <td>${p.region}</td>
+      <td class="note">${p.types.join(" / ")}</td>
+      <td class="num">${fmt(rec)}</td>
+      <td class="note">${p.trafficText}<span class="td-muted" style="display:block">${p.trafficBasis}</span></td>
+      <td class="num">${ti == null ? "—" : fmt(ti)}</td>
+      <td class="note">${p.moq}<span class="td-muted" style="display:block">费用：${p.fees}</span></td>
+      <td class="fit"><span class="td-fit">${p.fit}</span></td>
+      <td><span class="conf ${p.conf}">${p.conf}</span></td>
+    </tr>`;
+  }).join("");
+}
+
+/* ===== 区域与类型 ===== */
+const REGION_ORDER = ["中国","跨区域","欧洲","北美","南亚","东亚/东南亚"];
+const REGION_NOTES = {
+  "中国":"1688 一家独大，产业带平台按品类分工；网页口径低估 App 与线下市场。",
+  "跨区域":"Alibaba.com、DHgate、CJ 等把中国供给接向全球；流量与推荐度均居前列。",
+  "欧洲":"Faire、Ankorstore、Orderchamp、Creoate 服务独立零售；起订门槛与费用决定适配。",
+  "北美":"Thomasnet 守工业目录，Spocket 与 Zendrop 做代发，SaleHoo 提供供应商线索。",
+  "南亚":"IndiaMART 体量最大，TradeIndia 与 TradeKey 更偏线索，交易保障整体偏弱。",
+  "东亚/东南亚":"HKTDC 连接香港与亚洲供应商，EC21 以韩国与全球贸易线索为主。"
+};
+
+function renderRegions(){
+  const grid = $("#regionGrid");
+  if (!grid) return;
+  grid.innerHTML = REGION_ORDER.map((region, idx)=>{
+    const all = DATA.filter(p=>p.region===region);
+    const items = [...all].sort((a,b)=>recScore(b)-recScore(a) || rawTraffic(b)-rawTraffic(a)).slice(0,3);
+    const color = REGION_META[region].color;
+    const max = items.length ? recScore(items[0]) : 1;
+    return `<article class="region-card" style="--region-color:${color}">
+      <div class="region-card-top">
+        <div class="region-name">${region}</div>
+        <span class="region-count">${String(all.length).padStart(2,"0")} 个 / TOP 3</span>
+      </div>
+      <p class="region-note">${REGION_NOTES[region]}</p>
+      <div class="region-list">
+        ${items.map((p,i)=>`<div class="region-item"><i>${String(i+1).padStart(2,"0")}</i><b><a class="region-link" href="${p.url}" target="_blank" rel="noopener noreferrer" title="打开 ${p.name} 官网：${p.url}">${p.name}</a></b><span>${fmt(recScore(p))}</span><div class="region-bar" style="grid-column:2 / 4"><i style="width:${recScore(p)/max*100}%"></i></div></div>`).join("")}
+      </div>
+      <button class="region-filter" data-region="${region}" type="button">筛选该区域</button>
+    </article>`;
+  }).join("");
+
+  const types = ["综合B2B","产业带","跨境B2B","欧美批发","区域B2B","目录线索","一件代发","工业B2B"];
+  const typeStats = types.map(t=>{
+    const arr = DATA.filter(p=>p.types[0]===t);
+    const avg = arr.length ? arr.reduce((s,p)=>s+recScore(p),0) / arr.length : 0;
+    return {t, count:arr.length, avg};
+  }).filter(x=>x.count > 0);
+  const maxCount = Math.max(...typeStats.map(x=>x.count), 1);
+  $("#typeBars").innerHTML = typeStats.map(x=>`
+    <div class="bar-row">
+      <div class="bar-name">${x.t}</div>
+      <div class="bar-track"><i style="width:${x.count/maxCount*100}%"></i></div>
+      <div class="bar-value"><b>${x.count}</b> 个 · ${fmt(x.avg)}</div>
+    </div>`).join("");
+
+  const topTraffic = DATA.filter(p=>p.traffic != null).sort((a,b)=>b.traffic-a.traffic).slice(0,5);
+  const maxTraffic = topTraffic.length ? topTraffic[0].traffic : 1;
+  $("#trafficBars").innerHTML = topTraffic.map(p=>`
+    <div class="bar-row traffic">
+      <div class="bar-name">${p.name}</div>
+      <div class="bar-track"><i style="width:${p.traffic/maxTraffic*100}%"></i></div>
+      <div class="bar-value"><b>${p.trafficText}</b></div>
+    </div>`).join("");
+}
+
+/* ===== 来源 ===== */
+function renderSources(){
+  const items = Object.values(SOURCES);
+  $("#sourceList").innerHTML = items.map((s,i)=>{
+    let host = "";
+    try { host = new URL(s.url).hostname.replace("www.",""); } catch(e) { host = ""; }
+    return `<li><i>${String(i+1).padStart(2,"0")}</i><a href="${s.url}" target="_blank" rel="noopener">${s.label}</a><span>${host}</span></li>`;
+  }).join("");
+}
+
+/* ===== 全局渲染 ===== */
+function renderAll(keepScroll=true){
+  const rows = renderRanking(keepScroll);
+  renderDetail(rows);
+  renderScatter(rows);
+  renderMatrixAside(rows);
+  renderTable(rows);
+  renderRegions();
+}
+
+/* ===== 选择与抽屉 ===== */
+function selectPlatform(id, openDrawer){
+  if (!DATA.some(p=>p.id===id)) return;
+  state.selectedId = id;
+  try { history.replaceState(null, "", "#platform=" + id); } catch(e) {}
+  const listEl = $("#rankList");
+  const scrollTop = listEl.scrollTop;
+  const rows = filteredSorted();
+  $$("#rankList .rank-row").forEach(el=>{
+    const on = el.dataset.id === id;
+    el.classList.toggle("selected", on);
+    el.setAttribute("aria-pressed", on ? "true" : "false");
+  });
+  $$("#tableBody tr").forEach(el=>el.classList.toggle("selected", el.dataset.id === id));
+  listEl.scrollTop = scrollTop;
+  renderDetail(rows);
+  renderScatter(rows);
+  renderMatrixAside(rows);
+  if (openDrawer && window.innerWidth <= 980) openDrawerUI();
+}
+function openDrawerUI(){
+  $("#detailPanel").classList.add("open");
+  $("#drawerBackdrop").classList.add("open");
+  document.body.classList.add("drawer-open");
+  requestAnimationFrame(()=>radarChart && radarChart.resize());
+}
+function closeDrawer(){
+  $("#detailPanel").classList.remove("open");
+  $("#drawerBackdrop").classList.remove("open");
+  document.body.classList.remove("drawer-open");
+}
+
+/* ===== 事件绑定 ===== */
+function bindEvents(){
+  $("#presetRow").addEventListener("click", e=>{
+    const btn = e.target.closest("[data-preset]");
+    if (!btn) return;
+    applyPreset(btn.dataset.preset);
+  });
+  $("#resetWeights").addEventListener("click", ()=>{
+    state.preset = "comprehensive";
+    state.weights = {...PRESETS.comprehensive.weights};
+    syncWeightUI();
+    renderAll(true);
+  });
+
+  $$(".sliders input[type=range]").forEach(input=>{
+    input.addEventListener("input", ()=>{
+      state.weights[input.dataset.weight] = Number(input.value);
+      state.preset = "custom";
+      syncWeightUI();
+      scheduleRender(true);
+    });
+  });
+
+  $("#scopeControl").addEventListener("click", e=>{
+    const btn = e.target.closest("[data-scope]");
+    if (!btn) return;
+    state.scope = btn.dataset.scope;
+    state.region = "all";
+    $("#regionSelect").value = "all";
+    $$("#scopeControl button").forEach(b=>b.classList.toggle("active", b===btn));
+    renderAll(false);
+  });
+  $("#regionSelect").addEventListener("change", e=>{
+    state.region = e.target.value;
+    renderAll(false);
+  });
+  $("#typeControl").addEventListener("click", e=>{
+    const btn = e.target.closest("[data-type]");
+    if (!btn) return;
+    state.type = btn.dataset.type;
+    $$("#typeControl .chip").forEach(b=>b.classList.toggle("active", b===btn));
+    renderAll(false);
+  });
+  $("#sortControl").addEventListener("click", e=>{
+    const btn = e.target.closest("[data-sort]");
+    if (!btn) return;
+    state.sort = btn.dataset.sort;
+    $$("#sortControl button").forEach(b=>b.classList.toggle("active", b===btn));
+    renderAll(false);
+  });
+
+  let searchTimer = null;
+  $("#searchInput").addEventListener("input", e=>{
+    state.search = e.target.value.trim().toLowerCase();
+    clearTimeout(searchTimer);
+    searchTimer = setTimeout(()=>renderAll(false), 120);
+  });
+
+  $("#resetFilters").addEventListener("click", ()=>{
+    state.scope = "all"; state.region = "all"; state.type = "all"; state.sort = "rec"; state.search = "";
+    const search = $("#searchInput");
+    if (search) search.value = "";
+    syncFilterUI();
+    renderAll(false);
+  });
+
+  $("#rankList").addEventListener("click", e=>{
+    if (e.target.closest("a")) return;
+    const row = e.target.closest(".rank-row");
+    if (row) selectPlatform(row.dataset.id, true);
+  });
+  $("#rankList").addEventListener("keydown", e=>{
+    if (e.key !== "Enter" && e.key !== " ") return;
+    if (e.target.closest("a")) return;
+    const row = e.target.closest(".rank-row");
+    if (!row) return;
+    e.preventDefault();
+    selectPlatform(row.dataset.id, true);
+  });
+  $("#tableBody").addEventListener("click", e=>{
+    if (e.target.closest("a")) return;
+    const row = e.target.closest("tr[data-id]");
+    if (row) selectPlatform(row.dataset.id, false);
+  });
+  $("#regionGrid").addEventListener("click", e=>{
+    const btn = e.target.closest("[data-region]");
+    if (!btn) return;
+    state.scope = "all";
+    state.region = btn.dataset.region;
+    state.type = "all";
+    $$("#scopeControl button").forEach(b=>b.classList.toggle("active", b.dataset.scope==="all"));
+    $$("#typeControl .chip").forEach(b=>b.classList.toggle("active", b.dataset.type==="all"));
+    $("#regionSelect").value = state.region;
+    renderAll(false);
+    document.getElementById("ranking").scrollIntoView({behavior:"smooth", block:"start"});
+  });
+
+  $("#drawerBackdrop").addEventListener("click", closeDrawer);
+  document.addEventListener("keydown", e=>{
+    if (e.key === "Escape") closeDrawer();
+  });
+  window.addEventListener("resize", ()=>{
+    if (scatterChart) scatterChart.resize();
+    if (radarChart) radarChart.resize();
+  });
+}
+
+/* ===== 初始化 ===== */
+function init(){
+  renderLegend();
+  renderSources();
+  const hashId = (location.hash.match(/^#platform=([a-z0-9_-]+)$/) || [])[1];
+  state.selectedId = (hashId && DATA.some(p=>p.id===hashId))
+    ? hashId
+    : [...DATA].sort((a,b)=>recScore(b)-recScore(a) || rawTraffic(b)-rawTraffic(a))[0].id;
+  syncWeightUI();
+  syncFilterUI();
+  bindEvents();
+  renderAll(false);
+  setTimeout(()=>{
+    if (scatterChart) scatterChart.resize();
+    if (radarChart) radarChart.resize();
+  }, 120);
+}
+document.addEventListener("DOMContentLoaded", init);
+</script>
+<script id="immersion-script">
+/* ===== 整屏吸附 + 半速视差景深（七页共用） =====
+   - 整屏：按视口高度切屏（学习台扣掉吸顶栏高度），不改页面内容分区，不插入占位；
+     每屏间隔一个视口，最后一屏落在页面底部。
+   - 松手吸附：滚轮一格一屏（方向感知、带缓动）；触屏 / 键盘翻页 / 锚点跳转松手后吸附最近一屏；
+     程序化滚动（筛选重绘、3D 沙盘、表格内部滚动）不拦截、不吸附。
+   - 半速视差：固定背景层（.depth-bg__tile）以滚动距离的 0.5 倍做 GPU 位移（1200px 无缝循环），
+     前景文字按正常速度滚动，形成景深；关闭开关后背景停止位移并隐藏。
+   - 手机可关闭：所有页面都有“整屏吸附：开 / 关”开关，状态存 localStorage；手机卡顿一键关闭。 */
+(function () {
+  "use strict";
+  if (window.__ecomImmersionLoaded) return;
+  window.__ecomImmersionLoaded = true;
+
+  var docEl = document.documentElement;
+  var body = document.body;
+  var isPlatform = !!document.getElementById("view-home");
+  var STORE_KEY = "ecom-immersion-v1";
+  var TILE = 1200;
+  var HALF = 0.5;
+
+  /* ---------- 背景景深层 ---------- */
+  var depth = document.querySelector(".depth-bg");
+  if (!depth) {
+    depth = document.createElement("div");
+    depth.className = "depth-bg";
+    depth.setAttribute("aria-hidden", "true");
+    depth.innerHTML = '<div class="depth-bg__tile"></div>';
+    body.insertBefore(depth, body.firstChild);
+  }
+  var tile = depth.querySelector(".depth-bg__tile");
+
+  /* ---------- 开关（学习台在顶栏模板里；六个图谱页自动在左下角生成） ---------- */
+  var btn = document.getElementById("immersionToggle");
+  if (!btn) {
+    btn = document.createElement("button");
+    btn.type = "button";
+    btn.id = "immersionToggle";
+    btn.className = "immersion-toggle";
+    btn.title = "整屏吸附与半速视差滚动开关：滚动松手后自动对齐最近一屏；手机卡顿时可关闭";
+    btn.innerHTML = '<span class="immersion-dot" aria-hidden="true"></span><span class="imm-long">整屏吸附</span><span class="imm-short">吸附</span>：<span class="immersion-state">开</span>';
+    body.appendChild(btn);
+  }
+  var stateEl = btn.querySelector(".immersion-state");
+
+  var enabled = true;
+  try {
+    if (localStorage.getItem(STORE_KEY) === "off") enabled = false;
+  } catch (err) {}
+
+  /* ---------- 状态 ---------- */
+  var anim = null;
+  var animSeq = 0;
+  var pxShift = 0;
+  var idleTimer = 0;
+  var idleSnapAllowedAt = 0;
+  var lastScrollAt = 0;
+  var gestureUntil = 0;
+  var touching = false;
+  var touchMoved = false;
+  var touchStartX = 0;
+  var touchStartY = 0;
+  var wheelActive = false;
+  var wheelTimer = 0;
+  var pxRaf = 0;
+  var exclCache = new WeakMap();
+
+  /* ---------- 工具 ---------- */
+  function clamp(v, a, b) { return v < a ? a : (v > b ? b : v); }
+  function now() { return Date.now(); }
+  function scrollY() { return window.scrollY || window.pageYOffset || docEl.scrollTop || 0; }
+  function maxScroll() {
+    return Math.max(0, Math.max(docEl.scrollHeight, body.scrollHeight) - window.innerHeight);
+  }
+  function topOffset() {
+    if (!isPlatform) return 0;
+    var tb = document.querySelector(".topbar");
+    if (!tb) return 0;
+    var r = tb.getBoundingClientRect();
+    return r.height > 0 ? Math.round(r.height) : 0;
+  }
+  function isEditable(t) {
+    if (!t || t.nodeType !== 1) return false;
+    var tag = t.tagName;
+    if (tag === "INPUT" || tag === "TEXTAREA" || tag === "SELECT" || tag === "OPTION") return true;
+    return !!t.isContentEditable;
+  }
+  function overlayOpen() {
+    if (body.classList.contains("drawer-open") || body.classList.contains("rx-lock")) return true;
+    return !!document.querySelector(".drawer.open, .drawer-mask.open, .detail-panel.open, .drawer-backdrop.open, .rx-backdrop.open, .rx-list-panel.open, .rx-panel.open");
+  }
+  function inExcludedArea(e) {
+    var t = e && e.target;
+    if (t && t.nodeType !== 1) t = t.parentElement;
+    if (!t || !t.closest) return false;
+    if (isEditable(t)) return true;
+    if (t.closest(".viewport-box, #sbViewportBox, .flow2d, .atlas-menu[open], [data-immersion-skip]")) return true;
+    var cached = exclCache.get(t);
+    if (cached !== undefined) return cached;
+    var res = false;
+    var el = t;
+    while (el && el !== body && el !== docEl) {
+      // 先读数值，绝大多数元素 scrollHeight == clientHeight，不必调用 getComputedStyle
+      if (el.scrollHeight > el.clientHeight + 4 && el.clientHeight > 40) {
+        var oy = window.getComputedStyle(el).overflowY;
+        if (oy === "auto" || oy === "scroll") { res = true; break; }
+      }
+      el = el.parentElement;
+    }
+    exclCache.set(t, res);
+    return res;
+  }
+  function resetExclCache() { exclCache = new WeakMap(); }
+
+  /* ---------- 整屏吸附点：纯按视口高度切屏，不改动页面内容分区 ----------
+     每屏 = 一个视口（学习台扣掉吸顶栏高度，对齐到顶栏下方）；
+     最后一屏落到页面底部；页尾残尾过短（< 35% 屏高）时并进上一屏，避免碎屏。
+     纯数学计算，不查询 DOM，每次手势只读一次 scrollHeight，性能零负担。 */
+  function getPoints() {
+    var vh = window.innerHeight || docEl.clientHeight || 900;
+    var off = topOffset();
+    var step = Math.max(320, vh - off);
+    var maxY = Math.round(maxScroll());
+    if (maxY <= 8) return [0, Math.max(0, maxY)];
+    var pts = [0];
+    var y = step;
+    while (y < maxY - step * 0.25) {
+      pts.push(Math.round(y));
+      y += step;
+    }
+    var last = pts[pts.length - 1];
+    var tail = maxY - last;
+    if (tail < step * 0.35 && pts.length > 1) {
+      // 残尾太短：丢弃最后一个整屏点，把上一屏直接延到页面底部（最多约 1.35 屏，平滑不突兀）
+      pts[pts.length - 1] = maxY;
+    } else {
+      pts.push(maxY);
+    }
+    // 去重，保证严格递增
+    var out = [pts[0]];
+    for (var i = 1; i < pts.length; i++) {
+      if (pts[i] - out[out.length - 1] >= 8) out.push(pts[i]);
+    }
+    return out;
+  }
+
+  /* ---------- 半速视差：rAF 合帧，一帧最多写一次 transform，空闲时零开销 ---------- */
+  function updateParallax() {
+    if (!enabled) return;
+    var shift = ((scrollY() * HALF) % TILE + TILE) % TILE;
+    pxShift = shift;
+    if (tile) tile.style.transform = "translate3d(0," + shift.toFixed(2) + "px,0)";
+  }
+  function scheduleParallax() {
+    if (!enabled || pxRaf) return;
+    pxRaf = requestAnimationFrame(function () {
+      pxRaf = 0;
+      updateParallax();
+    });
+  }
+  function cancelParallaxFrame() {
+    if (pxRaf) { cancelAnimationFrame(pxRaf); pxRaf = 0; }
+  }
+
+  /* ---------- 缓动滚动 ---------- */
+  function cancelAnim() {
+    animSeq += 1;
+    if (anim) {
+      anim = null;
+      docEl.classList.remove("immersion-animating");
+      docEl.style.removeProperty("scroll-behavior");
+    }
+  }
+  function stepAnim(ts, id) {
+    if (!anim || anim.id !== id) return;
+    var t = clamp((ts - anim.start) / anim.dur, 0, 1);
+    var e = t < 0.5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2;
+    var y = anim.from + (anim.to - anim.from) * e;
+    window.scrollTo({ top: y, left: 0, behavior: "instant" });
+    if (t < 1) {
+      requestAnimationFrame(function (ts2) { stepAnim(ts2, id); });
+      return;
+    }
+    var to = anim.to;
+    anim = null;
+    window.scrollTo({ top: to, left: 0, behavior: "instant" });
+    docEl.classList.remove("immersion-animating");
+    docEl.style.removeProperty("scroll-behavior");
+    idleSnapAllowedAt = now() + 90;
+  }
+  function animateTo(target, dur) {
+    target = clamp(Math.round(target), 0, maxScroll());
+    var from = scrollY();
+    if (Math.abs(target - from) < 1) return;
+    cancelAnim();
+    var id = ++animSeq;
+    anim = { id: id, from: from, to: target, dur: Math.max(180, dur || 520), start: 0 };
+    docEl.style.setProperty("scroll-behavior", "auto", "important");
+    docEl.classList.add("immersion-animating");
+    requestAnimationFrame(function (ts) {
+      if (!anim || anim.id !== id) return;
+      if (!anim.start) anim.start = ts;
+      stepAnim(ts, id);
+    });
+  }
+  function durationFor(dist, base, factor, min, max) {
+    return clamp(base + dist * factor, min, max);
+  }
+  function goStep(dir) {
+    if (anim) return;
+    var pts = getPoints();
+    if (!pts.length) return;
+    var y = scrollY();
+    var target;
+    var i;
+    if (dir > 0) {
+      target = pts[pts.length - 1];
+      for (i = 0; i < pts.length; i++) {
+        if (pts[i] > y + 2) { target = pts[i]; break; }
+      }
+    } else {
+      target = pts[0];
+      for (i = pts.length - 1; i >= 0; i--) {
+        if (pts[i] < y - 2) { target = pts[i]; break; }
+      }
+    }
+    if (Math.abs(target - y) < 1) return;
+    animateTo(target, durationFor(Math.abs(target - y), 360, 0.22, 420, 760));
+  }
+  function nearestPoint(pts, y) {
+    var best = pts[0];
+    var bd = Math.abs(best - y);
+    for (var i = 1; i < pts.length; i++) {
+      var d = Math.abs(pts[i] - y);
+      if (d < bd) { bd = d; best = pts[i]; }
+    }
+    return best;
+  }
+
+  /* ---------- 松手吸附 ---------- */
+  function onIdle() {
+    idleTimer = 0;
+    if (!enabled || anim || touching) return;
+    if (overlayOpen()) return;
+    if (now() < idleSnapAllowedAt) return;
+    if (now() - lastScrollAt < 100) {
+      idleTimer = setTimeout(onIdle, 110);
+      return;
+    }
+    var pts = getPoints();
+    if (!pts.length) return;
+    var y = scrollY();
+    var best = nearestPoint(pts, y);
+    var d = Math.abs(best - y);
+    if (d > 5) animateTo(best, durationFor(d, 220, 0.28, 260, 520));
+  }
+  function scheduleIdle(delay) {
+    clearTimeout(idleTimer);
+    idleTimer = setTimeout(onIdle, delay || 140);
+  }
+  function onScroll() {
+    lastScrollAt = now();
+    scheduleParallax();
+    if (!enabled || anim) return;
+    if (!(touching || now() < gestureUntil)) return;
+    scheduleIdle(140);
+  }
+
+  /* ---------- 滚轮：一格一屏 ---------- */
+  function resetWheelTimer() {
+    clearTimeout(wheelTimer);
+    wheelTimer = setTimeout(function () { wheelActive = false; resetExclCache(); }, 160);
+  }
+  function onWheel(e) {
+    if (!enabled) return;
+    if (e.ctrlKey || e.metaKey) return;
+    var dx = e.deltaX || 0;
+    var dy = e.deltaY || 0;
+    if (Math.abs(dy) < 1) return;
+    if (Math.abs(dx) > Math.abs(dy) * 1.2) return;
+    if (overlayOpen()) return;
+    // 3D 沙盘 / 流程画布：滚轮归画布自己（缩放、拖拽），不允许带动整页滚动
+    var et = e.target && e.target.nodeType === 1 ? e.target : (e.target && e.target.parentElement);
+    if (et && et.closest && et.closest(".viewport-box, #sbViewportBox, .flow2d")) {
+      if (e.cancelable) e.preventDefault();
+      return;
+    }
+    if (inExcludedArea(e)) return;
+    if (e.cancelable) e.preventDefault();
+    resetWheelTimer();
+    if (anim) { wheelActive = true; return; }
+    if (wheelActive) return;
+    wheelActive = true;
+    goStep(dy > 0 ? 1 : -1);
+  }
+
+  /* ---------- 触屏：手指离开、惯性停止后吸附 ---------- */
+  function onTouchStart(e) {
+    if (!enabled || !e.touches || e.touches.length !== 1) return;
+    if (overlayOpen()) return;
+    var tt = e.target && e.target.nodeType === 1 ? e.target : (e.target && e.target.parentElement);
+    if (tt && tt.closest && tt.closest(".viewport-box, #sbViewportBox, .flow2d")) return; // 画布手势留给 3D 沙盘
+    if (inExcludedArea(e)) return;
+    touchMoved = false;
+    touchStartX = e.touches[0].clientX;
+    touchStartY = e.touches[0].clientY;
+    cancelAnim();
+    touching = true;
+  }
+  function onTouchMove(e) {
+    if (!enabled || !touching || !e.touches || e.touches.length !== 1) return;
+    if (!touchMoved) {
+      var mx = Math.abs(e.touches[0].clientX - touchStartX);
+      var my = Math.abs(e.touches[0].clientY - touchStartY);
+      if (mx + my > 6) touchMoved = true;
+    }
+    if (touchMoved) gestureUntil = now() + 6000;
+  }
+  function onTouchEnd() {
+    if (!touching) return;
+    touching = false;
+    if (touchMoved) {
+      gestureUntil = now() + 4000;
+      if (enabled && !overlayOpen()) scheduleIdle(180);
+    }
+    touchMoved = false;
+  }
+
+  /* ---------- 键盘翻页：自己接管，避免页面全局 smooth 让翻页拖泥带水 ---------- */
+  function onKeyDown(e) {
+    if (!enabled || overlayOpen()) return;
+    var k = e.key;
+    var isSpace = k === " " || k === "Spacebar";
+    var isDown = k === "PageDown" || (isSpace && !e.shiftKey);
+    var isUp = k === "PageUp" || (isSpace && e.shiftKey);
+    if (!(isDown || isUp || k === "Home" || k === "End")) return;
+    if (e.ctrlKey || e.metaKey || e.altKey) return;
+    if (isEditable(e.target)) return;
+    var t = e.target;
+    if (isSpace && t && t.closest && t.closest("button, a, summary, input, label, [role='button']")) return;
+    if (e.cancelable) e.preventDefault();
+    if (e.repeat) return;
+    gestureUntil = now() + 2500;
+    clearTimeout(idleTimer);
+    idleTimer = 0;
+    cancelAnim();
+    if (k === "Home") { animateTo(0, 520); return; }
+    if (k === "End") { animateTo(maxScroll(), 620); return; }
+    goStep(isDown ? 1 : -1);
+  }
+
+  /* ---------- 页内锚点：原生平滑滚完后对齐到准确章节屏 ---------- */
+  function onDocClick(e) {
+    if (!enabled) return;
+    var t = e.target;
+    if (!t || !t.closest) return;
+    var a = t.closest('a[href^="#"]');
+    if (!a) return;
+    var href = a.getAttribute("href") || "";
+    if (href.length < 2) return;
+    if (a.hasAttribute("data-view") || a.hasAttribute("data-scroll") || a.hasAttribute("data-jump-anchor")) return;
+    // 学习台的页内快捷锚点（[data-scroll]）由站点自己的平滑滚动定位到卡片，不参与整屏吸附
+    cancelAnim();
+    gestureUntil = now() + 3200;
+    scheduleIdle(200);
+  }
+
+  /* ---------- 指针按下：兼容滚动条拖动（只认根元素空白处的按下） ---------- */
+  function onPointerDown(e) {
+    if (!enabled) return;
+    if (e.target === docEl || e.target === body) gestureUntil = now() + 2500;
+  }
+
+  /* ---------- 开关状态 ---------- */
+  function applyState(persist) {
+    docEl.classList.toggle("immersion-on", enabled);
+    docEl.classList.toggle("immersion-off", !enabled);
+    btn.classList.toggle("is-off", !enabled);
+    btn.setAttribute("aria-pressed", enabled ? "true" : "false");
+    if (stateEl) stateEl.textContent = enabled ? "开" : "关";
+    if (enabled) {
+      updateParallax();
+    } else {
+      cancelAnim();
+      cancelParallaxFrame();
+      clearTimeout(idleTimer);
+      idleTimer = 0;
+      wheelActive = false;
+      clearTimeout(wheelTimer);
+      touching = false;
+      resetExclCache();
+    }
+    if (persist !== false) {
+      try { localStorage.setItem(STORE_KEY, enabled ? "on" : "off"); } catch (err) {}
+    }
+  }
+  btn.addEventListener("click", function () {
+    enabled = !enabled;
+    applyState(true);
+  });
+
+  /* ---------- 路由切换（学习台 SPA）：停止旧动画，避免带到新视图 ---------- */
+  function onRouteChange() {
+    cancelAnim();
+    cancelParallaxFrame();
+    clearTimeout(idleTimer);
+    idleTimer = 0;
+    wheelActive = false;
+    clearTimeout(wheelTimer);
+    touching = false;
+    gestureUntil = 0;
+    resetExclCache();
+    updateParallax();
+  }
+
+  window.addEventListener("scroll", onScroll, { passive: true });
+  window.addEventListener("wheel", onWheel, { passive: false });
+  window.addEventListener("touchstart", onTouchStart, { passive: true });
+  window.addEventListener("touchmove", onTouchMove, { passive: true });
+  window.addEventListener("touchend", onTouchEnd, { passive: true });
+  window.addEventListener("touchcancel", onTouchEnd, { passive: true });
+  window.addEventListener("keydown", onKeyDown);
+  window.addEventListener("hashchange", onRouteChange);
+  window.addEventListener("resize", function () { resetExclCache(); updateParallax(); });
+  document.addEventListener("click", onDocClick, true);
+  window.addEventListener("pointerdown", onPointerDown, true);
+
+  applyState(false);
+
+  /* ---------- 调试 / 自动化测试接口 ---------- */
+  window.__immersion = {
+    isEnabled: function () { return enabled; },
+    setEnabled: function (v) { enabled = !!v; applyState(true); },
+    getPoints: getPoints,
+    goStep: goStep,
+    nearestPoint: nearestPoint,
+    getShift: function () { return pxShift; },
+    isAnimating: function () { return !!anim; },
+    topOffset: topOffset,
+    tile: function () { return tile; }
+  };
+})();
+</script>
+
+<!-- ===== 专题互跳导航（全站统一注入，可单独删除本段） ===== -->
+<div id="atlasNavRoot" data-current="sourcing">
+<style>
+#atlasNavRoot{position:fixed;right:16px;bottom:18px;z-index:2147483000;font-family:"Noto Sans SC","PingFang SC","Microsoft YaHei",system-ui,sans-serif;line-height:1.5;text-align:left;color:#2a241c}
+#atlasNavRoot *{box-sizing:border-box}
+#atlasNavFab{display:inline-flex;align-items:center;gap:8px;height:42px;padding:0 16px;border-radius:999px;border:1px solid rgba(255,255,255,.18);background:#2f2a22;color:#fbf7ef;font:600 13px/1 inherit;cursor:pointer;box-shadow:0 8px 24px rgba(32,24,12,.28);letter-spacing:.02em}
+#atlasNavFab:hover{background:#3b3428}
+#atlasNavFab .an-dot{width:8px;height:8px;border-radius:50%;background:#e26a3d;box-shadow:0 0 0 3px rgba(226,106,61,.25)}
+#atlasNavFab .an-caret{font-size:11px;opacity:.75;transition:transform .16s ease}
+#atlasNavRoot.an-open #atlasNavFab .an-caret{transform:rotate(180deg)}
+#atlasNavPanel{display:none;position:absolute;right:0;bottom:54px;width:min(378px,calc(100vw - 24px));max-height:min(72vh,640px);overflow:auto;background:#fbf7ef;border:1px solid #e4d8c2;border-radius:16px;box-shadow:0 18px 48px rgba(32,24,12,.26);padding:12px}
+#atlasNavRoot.an-open #atlasNavPanel{display:block}
+#atlasNavPanel .an-head{display:flex;align-items:flex-start;justify-content:space-between;gap:10px;padding:2px 2px 10px;border-bottom:1px dashed #e2d5be;margin-bottom:10px}
+#atlasNavPanel .an-head b{display:block;font-size:15px;color:#2a241c}
+#atlasNavPanel .an-head small{display:block;font-size:11.5px;color:#7a6f60;margin-top:2px;line-height:1.55}
+#atlasNavClose{flex:none;width:28px;height:28px;border-radius:50%;border:1px solid #dfd2bb;background:#fffdf8;color:#5b5042;font:700 15px/1 inherit;cursor:pointer}
+#atlasNavPanel .an-quick{display:flex;gap:6px;margin-bottom:10px}
+.an-quick-btn{flex:1;display:flex;align-items:center;justify-content:center;min-height:36px;padding:6px 8px;border-radius:9px;border:1px solid #d9cbb2;background:#fffdf8;color:#3a3228;font:600 12.5px/1.3 inherit;text-decoration:none;text-align:center}
+.an-quick-btn.sim{background:#df4e2c;border-color:#df4e2c;color:#fff}
+.an-quick-btn:hover{border-color:#df4e2c;color:#b53a18}
+.an-quick-btn.sim:hover{background:#c64222;color:#fff}
+.an-quick-btn.is-cur{background:#f1e8d8;color:#7a6f60;border-style:dashed}
+.an-item{display:flex;align-items:center;gap:10px;padding:8px 9px;border-radius:10px;text-decoration:none;color:#2a241c;transition:background .12s ease}
+a.an-item:hover{background:#f3eadb}
+.an-item.is-cur{background:#f6eee0;border:1px dashed #ddcdb1}
+.an-no{flex:none;width:24px;font:700 11px/1 ui-monospace,SFMono-Regular,Menlo,monospace;color:#b84925;letter-spacing:.02em}
+.an-tx{flex:1;min-width:0}
+.an-tx b{display:block;font-size:13px;font-weight:600;color:#2a241c;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.an-tx small{display:block;font-size:11px;color:#7a6f60;margin-top:1px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.an-go{flex:none;color:#a79a86;font-size:13px}
+.an-now{flex:none;font-size:10.5px;font-weight:700;color:#b84925;background:#fbe9df;border-radius:6px;padding:2px 6px}
+#atlasNavPanel .an-foot{margin-top:9px;padding-top:9px;border-top:1px dashed #e2d5be;font-size:11px;color:#8a7e6d;line-height:1.6}
+@media(max-width:520px){#atlasNavRoot{right:12px;bottom:14px}#atlasNavFab{height:40px;padding:0 14px;font-size:12.5px}#atlasNavPanel{bottom:50px;padding:10px;max-height:70vh}}
+</style>
+<button type="button" id="atlasNavFab" aria-expanded="false" aria-controls="atlasNavPanel" aria-label="打开专题互跳导航"><span class="an-dot"></span><span>专题导航</span><span class="an-caret">▲</span></button>
+<div id="atlasNavPanel" role="dialog" aria-label="专题互跳导航" aria-hidden="true">
+  <div class="an-head"><div><b>电商学习台 · 专题导航</b><small>11 张专题图谱 + 经营模拟器，随时互相跳转；点空白处或按 Esc 收起。</small></div><button type="button" id="atlasNavClose" aria-label="收起专题导航">×</button></div>
+  <div class="an-quick"><a class="an-quick-btn" href="../../" target="_blank" rel="noopener">返回学习台</a><a class="an-quick-btn sim" href="../../simulator/" target="_blank" rel="noopener">打开经营模拟器</a></div>
+  <a class="an-item" href="../issues/" target="_blank" rel="noopener"><span class="an-no">01</span><span class="an-tx"><b>电商全流程问题图谱</b><small>12 站全流程 · 72 个真实问题 · 售后急救</small></span><span class="an-go">→</span></a><a class="an-item" href="../platforms/" target="_blank" rel="noopener"><span class="an-no">02</span><span class="an-tx"><b>全球电商平台图谱</b><small>38 个国内/跨境零售平台</small></span><span class="an-go">→</span></a><div class="an-item is-cur" aria-current="page"><span class="an-no">03</span><span class="an-tx"><b>全球货源平台图谱</b><small>36 个供应链与货源平台</small></span><span class="an-now">当前</span></div><a class="an-item" href="../tracks/" target="_blank" rel="noopener"><span class="an-no">04</span><span class="an-tx"><b>全球电商赛道图谱</b><small>53 个赛道与需求判断</small></span><span class="an-go">→</span></a><a class="an-item" href="../logistics/" target="_blank" rel="noopener"><span class="an-no">05</span><span class="an-tx"><b>全球电商物流图谱</b><small>64 个物流平台与计费规则</small></span><span class="an-go">→</span></a><a class="an-item" href="../traffic/" target="_blank" rel="noopener"><span class="an-no">06</span><span class="an-tx"><b>全球流量转化图谱</b><small>54 种转化方式与难度</small></span><span class="an-go">→</span></a><a class="an-item" href="../loop/" target="_blank" rel="noopener"><span class="an-no">07</span><span class="an-tx"><b>全链路经营闭环图谱</b><small>从选品到复购的闭环</small></span><span class="an-go">→</span></a><a class="an-item" href="../middle/" target="_blank" rel="noopener"><span class="an-no">08</span><span class="an-tx"><b>电商中台与增长图谱</b><small>中台能力与增长实操</small></span><span class="an-go">→</span></a><a class="an-item" href="../ledger/" target="_blank" rel="noopener"><span class="an-no">09</span><span class="an-tx"><b>经营账本与现金流图谱</b><small>利润、账本与现金流</small></span><span class="an-go">→</span></a><a class="an-item" href="../compliance/" target="_blank" rel="noopener"><span class="an-no">10</span><span class="an-tx"><b>合规与风险防控图谱</b><small>平台规则与合规红线</small></span><span class="an-go">→</span></a><a class="an-item" href="../selection/" target="_blank" rel="noopener"><span class="an-no">11</span><span class="an-tx"><b>选品测款与商品页图谱</b><small>选品测款与详情页转化</small></span><span class="an-go">→</span></a>
+  <div class="an-foot">专题按「问题 → 平台/货源/赛道/物流/流量 → 经营闭环/中台/账本/合规/选品」排列。模拟器里有真实市场季节、竞争与存储卡行情，以及一键批量代发和 AI 买家试买。</div>
+</div>
+</div>
+<script>
+(function(){
+  var root=document.getElementById('atlasNavRoot'); if(!root||root.dataset.ready==='1') return; root.dataset.ready='1';
+  var btn=document.getElementById('atlasNavFab'), panel=document.getElementById('atlasNavPanel'), close=document.getElementById('atlasNavClose');
+  function setOpen(open){ root.classList.toggle('an-open',!!open); btn.setAttribute('aria-expanded',String(!!open)); panel.setAttribute('aria-hidden',String(!open)); }
+  btn.addEventListener('click',function(e){ e.stopPropagation(); setOpen(!root.classList.contains('an-open')); });
+  if(close) close.addEventListener('click',function(e){ e.stopPropagation(); setOpen(false); });
+  panel.addEventListener('click',function(e){ e.stopPropagation(); });
+  document.addEventListener('click',function(){ if(root.classList.contains('an-open')) setOpen(false); });
+  document.addEventListener('keydown',function(e){ if(e.key==='Escape'&&root.classList.contains('an-open')) setOpen(false); });
+})();
+</script>
+<!-- ===== /专题互跳导航 ===== -->
+
+</body>
+</html>

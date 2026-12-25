@@ -1,0 +1,4440 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>全球电商赛道图谱 2026</title>
+<meta name="description" content="48 条国内外电商商品与细分品类赛道的竞争人数、利润、规模增速与推荐度可视化图谱，数据截至 2026 年 12 月 24 日。">
+<link rel="preconnect" href="https://miaoda.feishu.cn">
+<link rel="stylesheet" href="https://miaoda.feishu.cn/fonts/css2?family=Noto+Sans+SC:wght@300;400;500;600;700;800&family=Noto+Serif+SC:wght@500;600;700;900&display=swap">
+<script src="https://fastly.jsdelivr.net/npm/echarts@5.5.1/dist/echarts.min.js"></script>
+<style>
+
+:root{
+  --ink:#0d1b28;
+  --ink-2:#142738;
+  --ink-3:#1c3448;
+  --paper:#f3eee4;
+  --paper-2:#fbf8f1;
+  --paper-3:#e9e2d4;
+  --line:rgba(13,27,40,.16);
+  --line-strong:rgba(13,27,40,.34);
+  --muted:#65717c;
+  --muted-2:#8b949c;
+  --orange:#df4e2c;
+  --orange-dark:#b83a1e;
+  --teal:#16756e;
+  --gold:#b5852a;
+  --blue:#255f89;
+  --plum:#744b95;
+  --rose:#a54868;
+  --white:#fffdf8;
+  --display:"Noto Serif SC","Songti SC","SimSun",serif;
+  --sans:"Noto Sans SC","PingFang SC","Microsoft YaHei",sans-serif;
+  --mono:ui-monospace,"SFMono-Regular",Menlo,Consolas,monospace;
+  --shadow:0 24px 70px rgba(10,25,38,.12);
+}
+*{box-sizing:border-box;}
+html{scroll-behavior:smooth;}
+body{
+  margin:0;
+  background:var(--paper);
+  color:var(--ink);
+  font-family:var(--sans);
+  font-size:15px;
+  line-height:1.6;
+  -webkit-font-smoothing:antialiased;
+  position:relative;
+  overflow-x:hidden;
+}
+body::before{
+  content:"";
+  position:fixed;
+  inset:0;
+  pointer-events:none;
+  z-index:-1;
+  background-image:
+    linear-gradient(rgba(13,27,40,.032) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(13,27,40,.032) 1px, transparent 1px);
+  background-size:52px 52px;
+}
+body.drawer-open{overflow:hidden;}
+a{color:inherit;}
+button,select,input{font:inherit;}
+button{color:inherit;}
+::selection{background:var(--orange);color:#fff;}
+
+.shell{width:min(1480px, calc(100% - 64px));margin:0 auto;}
+
+/* ===== Hero ===== */
+.masthead{
+  background:var(--ink);
+  color:var(--paper);
+  position:relative;
+  overflow:hidden;
+  border-bottom:1px solid rgba(255,255,255,.12);
+}
+.masthead::before{
+  content:"";
+  position:absolute;
+  right:-8vw;
+  top:-26vh;
+  width:64vw;
+  height:64vw;
+  border-radius:50%;
+  background:radial-gradient(circle, rgba(223,78,44,.20) 0%, rgba(223,78,44,.05) 42%, transparent 70%);
+  pointer-events:none;
+}
+.masthead::after{
+  content:"";
+  position:absolute;
+  inset:0;
+  pointer-events:none;
+  background-image:linear-gradient(90deg, transparent 49.8%, rgba(255,255,255,.06) 50%, transparent 50.2%);
+  background-size:25% 100%;
+}
+.mast-top{
+  position:relative;
+  z-index:2;
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:24px;
+  padding:20px 0;
+  border-bottom:1px solid rgba(255,255,255,.14);
+  font-size:12px;
+  letter-spacing:.12em;
+  text-transform:uppercase;
+}
+.brandmark{
+  display:flex;
+  align-items:center;
+  gap:10px;
+  font-family:var(--mono);
+  font-size:13px;
+  letter-spacing:.08em;
+  color:var(--paper);
+  white-space:nowrap;
+}
+.brandmark i{
+  display:inline-block;
+  width:9px;
+  height:9px;
+  background:var(--orange);
+  box-shadow:9px 9px 0 rgba(223,78,44,.35);
+  margin-right:6px;
+}
+.mast-nav{display:flex;gap:26px;flex-wrap:wrap;}
+.mast-nav a{
+  text-decoration:none;
+  color:rgba(243,238,228,.64);
+  transition:color .2s;
+}
+.mast-nav a:hover{color:#fff;}
+.cutoff{
+  font-family:var(--mono);
+  color:rgba(243,238,228,.58);
+  white-space:nowrap;
+}
+.hero{
+  position:relative;
+  z-index:2;
+  display:grid;
+  grid-template-columns:minmax(0,1.42fr) minmax(320px,.58fr);
+  gap:48px;
+  padding:66px 0 56px;
+  align-items:end;
+}
+.eyebrow{
+  margin:0 0 20px;
+  font-family:var(--mono);
+  font-size:11px;
+  letter-spacing:.14em;
+  color:rgba(243,238,228,.54);
+  text-transform:uppercase;
+}
+.hero h1{
+  margin:0;
+  font-family:var(--display);
+  font-weight:900;
+  font-size:clamp(58px, 7.2vw, 116px);
+  line-height:.96;
+  letter-spacing:-.035em;
+}
+.hero h1 em{
+  color:var(--orange);
+  font-style:normal;
+  position:relative;
+  display:inline-block;
+}
+.hero h1 em::after{
+  content:"";
+  position:absolute;
+  left:4px;
+  right:-4px;
+  bottom:.02em;
+  height:.08em;
+  background:var(--orange);
+  opacity:.4;
+}
+.dek{
+  max-width:740px;
+  margin:28px 0 0;
+  font-size:clamp(15px,1.2vw,18px);
+  line-height:1.85;
+  color:rgba(243,238,228,.72);
+}
+.dek strong{color:#fff;font-weight:600;}
+.hero-meta{
+  display:flex;
+  flex-wrap:wrap;
+  gap:12px 30px;
+  margin-top:32px;
+  font-family:var(--mono);
+  font-size:11px;
+  color:rgba(243,238,228,.5);
+  letter-spacing:.06em;
+}
+.hero-meta span{display:inline-flex;align-items:center;gap:9px;}
+.hero-meta span::before{
+  content:"";
+  width:18px;
+  height:1px;
+  background:rgba(243,238,228,.36);
+}
+.hero-board{
+  position:relative;
+  border:1px solid rgba(255,255,255,.16);
+  background:rgba(255,255,255,.035);
+  padding:0;
+  box-shadow:0 22px 60px rgba(0,0,0,.18);
+}
+.hero-board::before{
+  content:"38";
+  position:absolute;
+  right:-8px;
+  bottom:-46px;
+  font-family:var(--display);
+  font-weight:900;
+  font-size:170px;
+  line-height:1;
+  color:rgba(243,238,228,.045);
+  pointer-events:none;
+}
+.board-head{
+  padding:16px 20px;
+  border-bottom:1px solid rgba(255,255,255,.13);
+  font-family:var(--mono);
+  font-size:10px;
+  letter-spacing:.14em;
+  color:rgba(243,238,228,.46);
+}
+.board-row{
+  display:grid;
+  grid-template-columns:96px 1fr;
+  gap:16px;
+  align-items:center;
+  padding:16px 20px;
+  border-bottom:1px solid rgba(255,255,255,.1);
+}
+.board-row:last-child{border-bottom:0;}
+.board-row span{
+  font-size:12px;
+  color:rgba(243,238,228,.48);
+}
+.board-row strong{
+  text-align:right;
+  font-family:var(--display);
+  font-weight:700;
+  font-size:26px;
+  line-height:1.1;
+  color:#fff;
+  overflow-wrap:anywhere;
+}
+.board-row strong small{
+  font-family:var(--mono);
+  font-size:11px;
+  font-weight:400;
+  color:rgba(243,238,228,.46);
+  margin-left:5px;
+}
+
+/* ===== Shared sections ===== */
+main{padding-bottom:0;}
+section{padding:88px 0 0;scroll-margin-top:76px;}
+.section-head{
+  display:flex;
+  align-items:flex-end;
+  justify-content:space-between;
+  gap:24px;
+  padding-top:18px;
+  border-top:1px solid var(--line-strong);
+  margin-bottom:34px;
+}
+.section-title-wrap{display:flex;align-items:baseline;gap:20px;flex-wrap:wrap;}
+.section-no{
+  font-family:var(--mono);
+  font-size:12px;
+  color:var(--orange);
+  letter-spacing:.08em;
+}
+.section-head h2{
+  margin:0;
+  font-family:var(--display);
+  font-weight:900;
+  font-size:clamp(30px,3.2vw,46px);
+  letter-spacing:-.02em;
+  line-height:1.15;
+}
+.section-desc{
+  max-width:560px;
+  margin:0;
+  color:var(--muted);
+  font-size:13px;
+  line-height:1.75;
+  text-align:right;
+}
+.eyebrow-dark{
+  margin:0;
+  font-family:var(--mono);
+  font-size:10px;
+  letter-spacing:.12em;
+  color:var(--muted);
+  text-transform:uppercase;
+}
+.rule-note{
+  display:flex;
+  gap:12px;
+  align-items:flex-start;
+  padding:14px 16px;
+  border-left:3px solid var(--orange);
+  background:rgba(223,78,44,.06);
+  color:#5c4b43;
+  font-size:12.5px;
+  line-height:1.7;
+  margin-bottom:22px;
+}
+.rule-note strong{color:var(--ink);}
+.rule-note span{
+  flex:0 0 auto;
+  white-space:nowrap;
+  padding-top:2px;
+  font-family:var(--mono);
+  font-size:10px;
+  letter-spacing:.08em;
+  color:var(--orange-dark);
+}
+
+/* ===== Insights ===== */
+.insight-grid{
+  display:grid;
+  grid-template-columns:repeat(3,minmax(0,1fr));
+  gap:18px;
+}
+.insight{
+  background:var(--paper-2);
+  border:1px solid var(--line);
+  border-top:3px solid var(--ink);
+  padding:26px 24px 24px;
+  min-height:300px;
+  display:flex;
+  flex-direction:column;
+  position:relative;
+  overflow:hidden;
+}
+.insight:nth-child(2){border-top-color:var(--orange);}
+.insight:nth-child(3){border-top-color:var(--teal);}
+.insight-no{
+  font-family:var(--mono);
+  font-size:11px;
+  color:var(--muted-2);
+  letter-spacing:.08em;
+}
+.insight h3{
+  margin:18px 0 10px;
+  font-family:var(--display);
+  font-weight:700;
+  font-size:25px;
+  line-height:1.3;
+  letter-spacing:-.01em;
+}
+.insight p{
+  margin:0;
+  color:var(--muted);
+  font-size:13.5px;
+  line-height:1.85;
+}
+.insight-stat{
+  margin-top:auto;
+  padding-top:22px;
+  display:flex;
+  align-items:flex-end;
+  justify-content:space-between;
+  gap:12px;
+  border-top:1px solid var(--line);
+}
+.insight-stat b{
+  font-family:var(--display);
+  font-size:38px;
+  line-height:1;
+  font-weight:900;
+  letter-spacing:-.03em;
+}
+.insight-stat span{
+  font-family:var(--mono);
+  font-size:10px;
+  color:var(--muted);
+  text-align:right;
+  line-height:1.5;
+}
+.insight:nth-child(1) .insight-stat b{color:var(--orange);}
+.insight:nth-child(3) .insight-stat b{color:var(--teal);}
+
+/* ===== Weight studio ===== */
+.weight-studio{
+  background:var(--ink);
+  color:var(--paper);
+  padding:22px 24px;
+  display:grid;
+  grid-template-columns:270px minmax(0,1fr);
+  gap:24px;
+  align-items:center;
+  margin-bottom:24px;
+  border:1px solid rgba(255,255,255,.12);
+}
+.studio-label .k{
+  font-family:var(--mono);
+  font-size:10px;
+  letter-spacing:.12em;
+  color:rgba(243,238,228,.46);
+}
+.studio-label h3{
+  margin:7px 0 4px;
+  font-family:var(--display);
+  font-size:22px;
+  font-weight:700;
+  letter-spacing:-.01em;
+}
+.studio-label p{
+  margin:0;
+  font-size:11.5px;
+  line-height:1.6;
+  color:rgba(243,238,228,.56);
+}
+.preset-row{
+  display:flex;
+  flex-wrap:wrap;
+  gap:7px;
+  margin-bottom:16px;
+}
+.preset{
+  border:1px solid rgba(255,255,255,.2);
+  background:transparent;
+  color:rgba(243,238,228,.72);
+  padding:7px 11px;
+  font-size:12px;
+  cursor:pointer;
+  transition:all .18s;
+}
+.preset:hover{border-color:rgba(255,255,255,.52);color:#fff;}
+.preset.active{
+  background:var(--orange);
+  border-color:var(--orange);
+  color:#fff;
+}
+.sliders{
+  display:grid;
+  grid-template-columns:repeat(5,minmax(0,1fr));
+  gap:16px;
+}
+.slider-item label{
+  display:flex;
+  justify-content:space-between;
+  gap:8px;
+  align-items:baseline;
+  font-size:11.5px;
+  color:rgba(243,238,228,.62);
+  margin-bottom:6px;
+}
+.slider-item label b{
+  font-family:var(--mono);
+  font-weight:400;
+  color:#fff;
+  font-size:11px;
+}
+.slider-item input[type=range]{
+  width:100%;
+  height:18px;
+  margin:0;
+  accent-color:var(--orange);
+  cursor:pointer;
+}
+.studio-foot{
+  display:flex;
+  justify-content:space-between;
+  gap:14px;
+  margin-top:12px;
+  font-family:var(--mono);
+  font-size:10px;
+  color:rgba(243,238,228,.4);
+}
+.studio-foot button{
+  background:none;
+  border:0;
+  padding:0;
+  color:rgba(243,238,228,.62);
+  cursor:pointer;
+  text-decoration:underline;
+  text-underline-offset:3px;
+}
+.studio-foot button:hover{color:#fff;}
+
+/* ===== Control deck ===== */
+.control-deck{
+  position:sticky;
+  top:0;
+  z-index:40;
+  display:flex;
+  flex-wrap:wrap;
+  align-items:center;
+  justify-content:space-between;
+  gap:14px 20px;
+  padding:14px 0;
+  background:rgba(243,238,228,.94);
+  backdrop-filter:blur(10px);
+  border-top:1px solid var(--line-strong);
+  border-bottom:1px solid var(--line);
+  margin-bottom:18px;
+}
+.control-group{display:flex;align-items:center;gap:10px;flex-wrap:wrap;}
+.control-label{
+  font-family:var(--mono);
+  font-size:10px;
+  letter-spacing:.08em;
+  color:var(--muted);
+  white-space:nowrap;
+}
+.segmented{
+  display:inline-flex;
+  border:1px solid var(--line-strong);
+  background:rgba(255,253,248,.62);
+}
+.segmented button{
+  border:0;
+  border-right:1px solid var(--line);
+  background:transparent;
+  padding:8px 13px;
+  font-size:12.5px;
+  cursor:pointer;
+  color:var(--muted);
+  transition:all .16s;
+  white-space:nowrap;
+}
+.segmented button:last-child{border-right:0;}
+.segmented button:hover{color:var(--ink);background:rgba(13,27,40,.04);}
+.segmented button.active{
+  background:var(--ink);
+  color:var(--paper);
+}
+.select-wrap{position:relative;display:inline-flex;align-items:center;}
+.select-wrap select{
+  appearance:none;
+  border:1px solid var(--line-strong);
+  background:rgba(255,253,248,.62);
+  padding:8px 32px 8px 12px;
+  font-size:12.5px;
+  color:var(--ink);
+  cursor:pointer;
+}
+.select-wrap::after{
+  content:"";
+  position:absolute;
+  right:12px;
+  width:6px;
+  height:6px;
+  border-right:1px solid var(--ink);
+  border-bottom:1px solid var(--ink);
+  transform:rotate(45deg) translateY(-2px);
+  pointer-events:none;
+}
+.chips{display:flex;flex-wrap:wrap;gap:6px;}
+.chip{
+  border:1px solid var(--line);
+  background:transparent;
+  padding:6px 10px;
+  font-size:11.5px;
+  cursor:pointer;
+  color:var(--muted);
+  transition:all .16s;
+}
+.chip:hover{border-color:var(--line-strong);color:var(--ink);}
+.chip.active{background:var(--orange);border-color:var(--orange);color:#fff;}
+.reset-btn{
+  border:0;
+  background:transparent;
+  font-size:11.5px;
+  color:var(--muted);
+  text-decoration:underline;
+  text-underline-offset:3px;
+  cursor:pointer;
+  padding:6px 2px;
+}
+.reset-btn:hover{color:var(--orange);}
+
+/* ===== Ranking layout ===== */
+.rank-layout{
+  display:grid;
+  grid-template-columns:minmax(0,1.55fr) minmax(380px,.85fr);
+  gap:20px;
+  align-items:start;
+}
+.rank-panel{
+  background:var(--paper-2);
+  border:1px solid var(--line);
+  min-width:0;
+}
+.rank-header{
+  display:grid;
+  grid-template-columns:44px minmax(0,1fr) 138px 132px;
+  gap:12px;
+  align-items:center;
+  padding:11px 16px;
+  border-bottom:1px solid var(--line-strong);
+  background:rgba(13,27,40,.035);
+  font-family:var(--mono);
+  font-size:10px;
+  letter-spacing:.08em;
+  color:var(--muted);
+}
+.rank-list{
+  max-height:790px;
+  overflow-y:auto;
+  scrollbar-width:thin;
+  scrollbar-color:var(--line-strong) transparent;
+}
+.rank-list::-webkit-scrollbar{width:7px;}
+.rank-list::-webkit-scrollbar-thumb{background:var(--line-strong);}
+.rank-row{
+  width:100%;
+  border:0;
+  border-bottom:1px solid var(--line);
+  background:transparent;
+  text-align:left;
+  display:grid;
+  grid-template-columns:44px minmax(0,1fr) 138px 132px;
+  gap:12px;
+  align-items:center;
+  padding:13px 16px;
+  cursor:pointer;
+  position:relative;
+  transition:background .16s;
+}
+.rank-row:last-child{border-bottom:0;}
+.rank-row:hover{background:rgba(13,27,40,.045);}
+.rank-row.selected{
+  background:#fff;
+  box-shadow:inset 4px 0 0 var(--orange);
+}
+.rank-no{
+  font-family:var(--display);
+  font-size:23px;
+  line-height:1;
+  font-weight:700;
+  color:var(--muted-2);
+  font-variant-numeric:tabular-nums;
+}
+.rank-row:nth-child(1) .rank-no,
+.rank-row:nth-child(2) .rank-no,
+.rank-row:nth-child(3) .rank-no{color:var(--orange);}
+.rank-main{min-width:0;}
+.rank-name{
+  display:flex;
+  align-items:baseline;
+  gap:8px;
+  flex-wrap:wrap;
+  font-size:15px;
+  font-weight:700;
+  line-height:1.35;
+}
+.rank-en{
+  font-family:var(--mono);
+  font-size:10px;
+  font-weight:400;
+  color:var(--muted-2);
+  white-space:nowrap;
+  overflow:hidden;
+  text-overflow:ellipsis;
+  max-width:220px;
+}
+.rank-tags{
+  display:flex;
+  gap:5px;
+  flex-wrap:wrap;
+  margin-top:5px;
+}
+.mini-tag{
+  font-size:10px;
+  line-height:1;
+  padding:4px 6px;
+  border:1px solid var(--line);
+  color:var(--muted);
+  background:rgba(255,255,255,.34);
+}
+.mini-tag.region{color:var(--ink);border-color:rgba(13,27,40,.24);}
+.metric-cell{
+  min-width:0;
+}
+.metric-head{
+  display:flex;
+  justify-content:space-between;
+  align-items:baseline;
+  gap:6px;
+  margin-bottom:5px;
+}
+.metric-head b{
+  font-family:var(--mono);
+  font-size:12.5px;
+  font-weight:600;
+  font-variant-numeric:tabular-nums;
+}
+.metric-head small{
+  font-family:var(--mono);
+  font-size:9px;
+  color:var(--muted-2);
+  white-space:nowrap;
+}
+.metric-bar{
+  height:3px;
+  background:rgba(13,27,40,.10);
+  overflow:hidden;
+}
+.metric-bar i{
+  display:block;
+  height:100%;
+  background:var(--teal);
+  transition:width .35s ease;
+}
+.metric-cell.traffic .metric-bar i{background:var(--orange);}
+.empty-state{
+  padding:56px 24px;
+  text-align:center;
+  color:var(--muted);
+}
+.empty-state b{
+  display:block;
+  font-family:var(--display);
+  font-size:24px;
+  color:var(--ink);
+  margin-bottom:8px;
+}
+
+/* ===== Detail panel ===== */
+.detail-panel{
+  position:sticky;
+  top:72px;
+  background:var(--ink);
+  color:var(--paper);
+  border:1px solid rgba(255,255,255,.12);
+  box-shadow:var(--shadow);
+  max-height:calc(100vh - 90px);
+  overflow-y:auto;
+  scrollbar-width:thin;
+  scrollbar-color:rgba(255,255,255,.2) transparent;
+}
+.detail-panel::-webkit-scrollbar{width:6px;}
+.detail-panel::-webkit-scrollbar-thumb{background:rgba(255,255,255,.2);}
+.detail-inner{padding:24px 24px 26px;}
+.detail-top{
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  gap:12px;
+}
+.detail-index{
+  display:flex;
+  align-items:center;
+  gap:10px;
+  font-family:var(--mono);
+  font-size:10px;
+  letter-spacing:.08em;
+  color:rgba(243,238,228,.48);
+}
+.detail-index b{color:var(--orange);font-weight:600;}
+.detail-close{
+  display:none;
+  border:1px solid rgba(255,255,255,.24);
+  background:transparent;
+  color:var(--paper);
+  padding:6px 10px;
+  font-size:12px;
+  cursor:pointer;
+}
+.detail-panel h3{
+  margin:14px 0 2px;
+  font-family:var(--display);
+  font-size:34px;
+  line-height:1.15;
+  font-weight:900;
+  letter-spacing:-.02em;
+}
+.detail-en{
+  margin:0 0 14px;
+  font-family:var(--mono);
+  font-size:10.5px;
+  color:rgba(243,238,228,.44);
+  letter-spacing:.04em;
+}
+.detail-position{
+  margin:0;
+  font-size:13.5px;
+  line-height:1.8;
+  color:rgba(243,238,228,.76);
+}
+.detail-stats{
+  display:grid;
+  grid-template-columns:repeat(3,1fr);
+  gap:1px;
+  margin:20px 0 10px;
+  background:rgba(255,255,255,.12);
+  border:1px solid rgba(255,255,255,.12);
+}
+.detail-stat{
+  background:var(--ink);
+  padding:12px 11px;
+}
+.detail-stat span{
+  display:block;
+  font-size:10px;
+  color:rgba(243,238,228,.46);
+  margin-bottom:4px;
+}
+.detail-stat b{
+  font-family:var(--display);
+  font-size:25px;
+  line-height:1;
+  font-weight:700;
+  color:#fff;
+}
+.detail-stat:nth-child(1) b{color:#ff8a67;}
+.detail-stat:nth-child(2) b{color:#f0c778;}
+.detail-stat:nth-child(3) b{color:#8fd2c9;}
+.detail-radar{
+  width:100%;
+  height:238px;
+  margin:0 -4px;
+}
+.detail-block{
+  border-top:1px solid rgba(255,255,255,.12);
+  padding-top:14px;
+  margin-top:12px;
+}
+.detail-block h4{
+  margin:0 0 8px;
+  font-family:var(--mono);
+  font-size:10px;
+  font-weight:500;
+  letter-spacing:.1em;
+  color:rgba(243,238,228,.42);
+  text-transform:uppercase;
+}
+.detail-kv{
+  display:grid;
+  grid-template-columns:64px 1fr;
+  gap:6px 10px;
+  font-size:12px;
+  line-height:1.65;
+}
+.detail-kv dt{color:rgba(243,238,228,.42);}
+.detail-kv dd{margin:0;color:rgba(243,238,228,.78);}
+.detail-fit{
+  margin:0;
+  font-size:13px;
+  line-height:1.75;
+  color:rgba(243,238,228,.8);
+}
+.detail-two{
+  display:grid;
+  grid-template-columns:1fr 1fr;
+  gap:16px;
+  border-top:1px solid rgba(255,255,255,.12);
+  padding-top:14px;
+  margin-top:14px;
+}
+.detail-two h4{
+  margin:0 0 8px;
+  font-family:var(--mono);
+  font-size:10px;
+  font-weight:500;
+  letter-spacing:.1em;
+  color:rgba(243,238,228,.42);
+}
+.detail-two ul{
+  margin:0;
+  padding:0;
+  list-style:none;
+}
+.detail-two li{
+  position:relative;
+  padding-left:12px;
+  margin-bottom:6px;
+  font-size:12px;
+  line-height:1.65;
+  color:rgba(243,238,228,.76);
+}
+.detail-two li::before{
+  content:"";
+  position:absolute;
+  left:0;
+  top:.68em;
+  width:4px;
+  height:4px;
+  background:var(--teal);
+}
+.detail-two .risks li::before{background:var(--orange);}
+.detail-tip{
+  margin-top:14px;
+  padding:14px 15px;
+  background:rgba(223,78,44,.12);
+  border-left:3px solid var(--orange);
+}
+.detail-tip span{
+  display:block;
+  font-family:var(--mono);
+  font-size:9.5px;
+  letter-spacing:.1em;
+  color:rgba(255,164,137,.9);
+  margin-bottom:4px;
+}
+.detail-tip p{
+  margin:0;
+  font-size:12.5px;
+  line-height:1.75;
+  color:rgba(243,238,228,.86);
+}
+.detail-sources{
+  margin-top:14px;
+  padding-top:12px;
+  border-top:1px solid rgba(255,255,255,.12);
+  display:flex;
+  flex-wrap:wrap;
+  gap:6px 12px;
+  align-items:center;
+}
+.detail-sources span{
+  font-family:var(--mono);
+  font-size:9.5px;
+  color:rgba(243,238,228,.38);
+  letter-spacing:.08em;
+}
+.detail-sources a{
+  font-size:11px;
+  color:rgba(243,238,228,.62);
+  text-decoration:none;
+  border-bottom:1px solid rgba(243,238,228,.2);
+}
+.detail-sources a:hover{color:#fff;border-color:#fff;}
+.detail-empty{
+  padding:80px 24px;
+  text-align:center;
+  color:rgba(243,238,228,.56);
+}
+.drawer-backdrop{
+  display:none;
+}
+
+/* ===== Matrix ===== */
+.matrix-grid{
+  display:grid;
+  grid-template-columns:minmax(0,1.55fr) minmax(300px,.55fr);
+  gap:18px;
+  align-items:stretch;
+}
+.chart-card{
+  background:var(--paper-2);
+  border:1px solid var(--line);
+  padding:16px 18px 8px;
+  position:relative;
+  min-width:0;
+}
+.chart-top{
+  display:flex;
+  justify-content:space-between;
+  gap:14px;
+  align-items:flex-start;
+  margin-bottom:4px;
+}
+.chart-top h3{
+  margin:0;
+  font-family:var(--display);
+  font-size:20px;
+  font-weight:700;
+}
+.chart-top p{
+  margin:4px 0 0;
+  font-size:11.5px;
+  color:var(--muted);
+}
+.legend-inline{
+  display:flex;
+  flex-wrap:wrap;
+  gap:6px 11px;
+  justify-content:flex-end;
+  max-width:380px;
+}
+.legend-item{
+  display:inline-flex;
+  align-items:center;
+  gap:5px;
+  font-size:10px;
+  color:var(--muted);
+  white-space:nowrap;
+}
+.legend-dot{width:7px;height:7px;display:inline-block;}
+#scatterChart{width:100%;height:610px;}
+.matrix-aside{
+  background:var(--ink);
+  color:var(--paper);
+  padding:24px 22px;
+  display:flex;
+  flex-direction:column;
+  min-width:0;
+}
+.matrix-aside .k{
+  font-family:var(--mono);
+  font-size:10px;
+  letter-spacing:.12em;
+  color:rgba(243,238,228,.42);
+}
+.matrix-aside h3{
+  margin:10px 0 8px;
+  font-family:var(--display);
+  font-size:26px;
+  line-height:1.25;
+  font-weight:700;
+}
+.matrix-aside > p{
+  margin:0 0 18px;
+  font-size:12.5px;
+  line-height:1.8;
+  color:rgba(243,238,228,.6);
+}
+.selected-mini{
+  border:1px solid rgba(255,255,255,.16);
+  background:rgba(255,255,255,.04);
+  padding:14px;
+  margin-bottom:18px;
+}
+.selected-mini .sm-k{
+  font-family:var(--mono);
+  font-size:9.5px;
+  letter-spacing:.08em;
+  color:rgba(243,238,228,.38);
+}
+.selected-mini .sm-name{
+  font-family:var(--display);
+  font-size:23px;
+  font-weight:700;
+  margin:4px 0 2px;
+}
+.selected-mini .sm-sub{
+  font-size:11px;
+  color:rgba(243,238,228,.5);
+}
+.sm-metrics{
+  display:flex;
+  gap:18px;
+  margin-top:10px;
+  padding-top:10px;
+  border-top:1px solid rgba(255,255,255,.1);
+}
+.sm-metrics b{
+  display:block;
+  font-family:var(--mono);
+  font-size:17px;
+  color:#fff;
+}
+.sm-metrics span{
+  font-size:10px;
+  color:rgba(243,238,228,.42);
+}
+.sm-jump{
+  margin-top:12px;
+  border:0;
+  background:var(--orange);
+  color:#fff;
+  padding:7px 12px;
+  font-size:11.5px;
+  cursor:pointer;
+}
+.sm-jump:hover{background:var(--orange-dark);}
+.aside-list-title{
+  font-family:var(--mono);
+  font-size:10px;
+  letter-spacing:.1em;
+  color:rgba(243,238,228,.4);
+  margin:0 0 8px;
+}
+.aside-list{
+  display:grid;
+  gap:6px;
+  margin-bottom:16px;
+}
+.aside-item{
+  display:grid;
+  grid-template-columns:22px minmax(0,1fr) auto;
+  gap:8px;
+  align-items:baseline;
+  padding-bottom:6px;
+  border-bottom:1px solid rgba(255,255,255,.08);
+  font-size:12px;
+}
+.aside-item span{font-family:var(--mono);font-size:10px;color:rgba(243,238,228,.36);}
+.aside-item b{font-weight:500;color:rgba(243,238,228,.82);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;}
+.aside-item em{font-family:var(--mono);font-style:normal;font-size:11px;color:rgba(243,238,228,.56);}
+.aside-foot{
+  margin-top:auto;
+  padding-top:12px;
+  border-top:1px solid rgba(255,255,255,.1);
+  font-size:10.5px;
+  line-height:1.65;
+  color:rgba(243,238,228,.38);
+}
+
+/* ===== Regions ===== */
+.region-grid{
+  display:grid;
+  grid-template-columns:repeat(3,minmax(0,1fr));
+  gap:16px;
+}
+.region-card{
+  background:var(--paper-2);
+  border:1px solid var(--line);
+  padding:22px 20px 18px;
+  position:relative;
+  display:flex;
+  flex-direction:column;
+  min-height:280px;
+}
+.region-card::before{
+  content:"";
+  position:absolute;
+  left:0;
+  top:0;
+  width:42px;
+  height:3px;
+  background:var(--region-color,var(--orange));
+}
+.region-card-top{
+  display:flex;
+  justify-content:space-between;
+  gap:10px;
+  align-items:flex-start;
+}
+.region-name{
+  font-family:var(--display);
+  font-size:24px;
+  font-weight:700;
+  line-height:1.2;
+}
+.region-count{
+  font-family:var(--mono);
+  font-size:10px;
+  color:var(--muted-2);
+  white-space:nowrap;
+}
+.region-note{
+  margin:10px 0 16px;
+  font-size:12px;
+  line-height:1.75;
+  color:var(--muted);
+  min-height:42px;
+}
+.region-list{display:grid;gap:8px;}
+.region-item{
+  display:grid;
+  grid-template-columns:18px minmax(0,1fr) 40px;
+  gap:8px;
+  align-items:center;
+  font-size:12.5px;
+}
+.region-item i{
+  font-family:var(--mono);
+  font-style:normal;
+  font-size:10px;
+  color:var(--muted-2);
+}
+.region-item b{font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;}
+.region-item span{font-family:var(--mono);font-size:11.5px;text-align:right;color:var(--muted);}
+.region-bar{
+  grid-column:2 / 4;
+  height:2px;
+  background:rgba(13,27,40,.08);
+  margin-top:-3px;
+}
+.region-bar i{
+  display:block;
+  height:100%;
+  background:var(--region-color,var(--orange));
+  opacity:.72;
+}
+.region-filter{
+  margin-top:15px;
+  align-self:flex-start;
+  border:0;
+  border-bottom:1px solid var(--line-strong);
+  background:transparent;
+  padding:3px 0;
+  font-size:11.5px;
+  cursor:pointer;
+  color:var(--muted);
+}
+.region-filter:hover{color:var(--orange);border-color:var(--orange);}
+
+/* ===== Table ===== */
+.table-shell{
+  background:var(--paper-2);
+  border:1px solid var(--line);
+}
+.table-toolbar{
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  gap:16px;
+  padding:14px 16px;
+  border-bottom:1px solid var(--line-strong);
+}
+.table-toolbar p{margin:0;font-size:12px;color:var(--muted);}
+.table-toolbar b{color:var(--ink);}
+.table-scroll{overflow-x:auto;}
+table{
+  width:100%;
+  border-collapse:collapse;
+  min-width:1140px;
+  font-size:12px;
+}
+thead th{
+  position:sticky;
+  top:0;
+  z-index:2;
+  text-align:left;
+  font-family:var(--mono);
+  font-size:10px;
+  font-weight:500;
+  letter-spacing:.05em;
+  color:var(--muted);
+  background:#efe9dd;
+  border-bottom:1px solid var(--line-strong);
+  padding:11px 12px;
+  white-space:nowrap;
+}
+tbody td{
+  border-bottom:1px solid var(--line);
+  padding:11px 12px;
+  vertical-align:middle;
+  color:#35424d;
+}
+tbody tr{cursor:pointer;transition:background .15s;}
+tbody tr:hover{background:rgba(13,27,40,.045);}
+tbody tr.selected{background:#fff;box-shadow:inset 3px 0 0 var(--orange);}
+td.num{font-family:var(--mono);font-variant-numeric:tabular-nums;white-space:nowrap;}
+td.name{font-weight:700;color:var(--ink);white-space:nowrap;}
+td.note{color:var(--muted);font-size:11px;white-space:nowrap;}
+.conf{
+  display:inline-block;
+  font-family:var(--mono);
+  font-size:9.5px;
+  padding:2px 5px;
+  border:1px solid var(--line);
+  color:var(--muted);
+}
+.conf.A{border-color:rgba(22,117,110,.4);color:var(--teal);}
+.conf.B{border-color:rgba(181,133,42,.45);color:#8c6520;}
+.conf.C{border-color:rgba(223,78,44,.4);color:var(--orange-dark);}
+
+/* ===== Method ===== */
+.method{
+  margin-top:88px;
+  background:var(--ink);
+  color:var(--paper);
+  padding:68px 0 54px;
+  position:relative;
+  overflow:hidden;
+}
+.method::before{
+  content:"METHOD";
+  position:absolute;
+  right:-12px;
+  bottom:-42px;
+  font-family:var(--display);
+  font-weight:900;
+  font-size:160px;
+  line-height:1;
+  color:rgba(243,238,228,.035);
+  letter-spacing:-.04em;
+  pointer-events:none;
+}
+.method .section-head{
+  border-top-color:rgba(255,255,255,.22);
+  position:relative;
+  z-index:2;
+}
+.method .section-desc{color:rgba(243,238,228,.5);}
+.method .section-no{color:#ff8a67;}
+.method-grid{
+  position:relative;
+  z-index:2;
+  display:grid;
+  grid-template-columns:minmax(0,1fr) minmax(0,1.05fr);
+  gap:48px;
+}
+.method h3{
+  margin:0 0 12px;
+  font-family:var(--display);
+  font-size:24px;
+  font-weight:700;
+}
+.method p, .method li{
+  font-size:12.5px;
+  line-height:1.85;
+  color:rgba(243,238,228,.64);
+}
+.method p{margin:0 0 14px;}
+.formula{
+  margin:16px 0;
+  padding:16px 18px;
+  border:1px solid rgba(255,255,255,.14);
+  background:rgba(255,255,255,.035);
+  font-family:var(--mono);
+  font-size:12px;
+  line-height:1.8;
+  color:rgba(243,238,228,.82);
+  overflow-x:auto;
+}
+.formula b{color:#ffb49d;font-weight:500;}
+.weight-legend{
+  display:grid;
+  grid-template-columns:repeat(2,minmax(0,1fr));
+  gap:8px 16px;
+  margin:14px 0 18px;
+  padding:0;
+  list-style:none;
+}
+.weight-legend li{
+  display:flex;
+  justify-content:space-between;
+  gap:10px;
+  border-bottom:1px solid rgba(255,255,255,.1);
+  padding:6px 0;
+}
+.weight-legend b{color:#fff;font-family:var(--mono);font-weight:400;}
+.source-list{
+  display:grid;
+  gap:0;
+  margin:0;
+  padding:0;
+  list-style:none;
+  border-top:1px solid rgba(255,255,255,.14);
+}
+.source-list li{
+  display:grid;
+  grid-template-columns:26px 1fr auto;
+  gap:10px;
+  padding:10px 0;
+  border-bottom:1px solid rgba(255,255,255,.1);
+  align-items:baseline;
+}
+.source-list i{
+  font-family:var(--mono);
+  font-style:normal;
+  font-size:10px;
+  color:rgba(243,238,228,.34);
+}
+.source-list a{
+  color:rgba(243,238,228,.82);
+  text-decoration:none;
+  font-size:12px;
+  line-height:1.65;
+}
+.source-list a:hover{color:#fff;text-decoration:underline;text-underline-offset:3px;}
+.source-list span{
+  font-family:var(--mono);
+  font-size:9.5px;
+  color:rgba(243,238,228,.34);
+  white-space:nowrap;
+}
+.boundary{
+  margin-top:20px;
+  padding:15px 16px;
+  border-left:3px solid var(--gold);
+  background:rgba(181,133,42,.1);
+  font-size:11.5px;
+  line-height:1.8;
+  color:rgba(243,238,228,.62);
+}
+.boundary b{color:#f0cf91;}
+
+/* ===== Footer ===== */
+footer{
+  background:var(--ink);
+  border-top:1px solid rgba(255,255,255,.12);
+  color:rgba(243,238,228,.4);
+  padding:20px 0 26px;
+  font-family:var(--mono);
+  font-size:10px;
+  letter-spacing:.04em;
+}
+.footer-inner{
+  display:flex;
+  justify-content:space-between;
+  gap:20px;
+  flex-wrap:wrap;
+}
+
+/* ===== Responsive ===== */
+@media (max-width:1180px){
+  .shell{width:min(100% - 40px, 1100px);}
+  .hero{grid-template-columns:1fr;gap:38px;padding-top:50px;}
+  .hero-board{max-width:640px;}
+  .rank-layout{grid-template-columns:minmax(0,1fr) 360px;}
+  .matrix-grid{grid-template-columns:minmax(0,1fr) 320px;}
+  .insight-grid{grid-template-columns:1fr 1fr;}
+  .region-grid{grid-template-columns:1fr 1fr;}
+  .insight:last-child{grid-column:1 / -1;min-height:240px;}
+}
+@media (max-width:980px){
+  .mast-nav{display:none;}
+  .weight-studio{grid-template-columns:1fr;gap:16px;}
+  .rank-layout{grid-template-columns:1fr;}
+  .detail-panel{
+    position:fixed;
+    top:0;
+    left:0;
+    right:0;
+    bottom:0;
+    z-index:90;
+    max-height:none;
+    transform:translateY(104%);
+    transition:transform .28s cubic-bezier(.22,.8,.25,1);
+    border:0;
+  }
+  .detail-panel.open{transform:translateY(0);}
+  .detail-close{display:inline-flex;align-items:center;}
+  .drawer-backdrop{
+    display:block;
+    position:fixed;
+    inset:0;
+    z-index:80;
+    background:rgba(7,16,24,.55);
+    opacity:0;
+    pointer-events:none;
+    transition:opacity .24s;
+  }
+  .drawer-backdrop.open{opacity:1;pointer-events:auto;}
+  .matrix-grid{grid-template-columns:1fr;}
+  .matrix-aside{min-height:0;}
+  .method-grid{grid-template-columns:1fr;gap:32px;}
+  .rank-list{max-height:680px;}
+}
+@media (max-width:720px){
+  .shell{width:calc(100% - 28px);}
+  .mast-top{padding:16px 0;font-size:10px;}
+  .cutoff{font-size:10px;}
+  .hero{padding:40px 0 36px;gap:28px;}
+  .hero h1{font-size:50px;}
+  .dek{font-size:14.5px;margin-top:20px;}
+  .hero-meta{gap:8px 14px;font-size:10px;margin-top:22px;}
+  .hero-board{max-width:none;}
+  .board-row{padding:13px 15px;grid-template-columns:84px 1fr;}
+  .board-row strong{font-size:22px;}
+  section{padding-top:62px;}
+  .section-head{align-items:flex-start;flex-direction:column;gap:12px;margin-bottom:24px;}
+  .section-desc{text-align:left;max-width:none;}
+  .insight-grid,.region-grid{grid-template-columns:1fr;}
+  .insight:last-child{grid-column:auto;}
+  .insight{min-height:0;}
+  .weight-studio{padding:18px 16px;}
+  .sliders{grid-template-columns:1fr 1fr;}
+  .studio-foot{flex-direction:column;gap:6px;}
+  .control-deck{position:static;padding:12px 0;}
+  .control-group{gap:7px;}
+  .rank-header,.rank-row{grid-template-columns:34px minmax(0,1fr) 92px 78px;gap:8px;padding-left:11px;padding-right:11px;}
+  .rank-no{font-size:19px;}
+  .rank-name{font-size:13.5px;gap:5px;}
+  .rank-en{display:none;}
+  .mini-tag{font-size:9px;padding:3px 5px;}
+  .metric-head{flex-direction:column;gap:1px;margin-bottom:3px;}
+  .metric-head b{font-size:11px;}
+  .metric-head small{font-size:8px;}
+  .rank-list{max-height:none;overflow:visible;}
+  .rank-panel{overflow:visible;}
+  #scatterChart{height:480px;}
+  .chart-top{flex-direction:column;gap:10px;}
+  .legend-inline{justify-content:flex-start;max-width:none;}
+  .detail-inner{padding:20px 18px 28px;}
+  .detail-panel h3{font-size:30px;}
+  .detail-two{grid-template-columns:1fr;gap:12px;}
+  .detail-radar{height:220px;}
+  .region-card{min-height:0;}
+  .table-toolbar{align-items:flex-start;flex-direction:column;gap:6px;}
+  .method{padding:52px 0 42px;margin-top:62px;}
+  .weight-legend{grid-template-columns:1fr;}
+  .source-list li{grid-template-columns:22px 1fr;}
+  .source-list span{display:none;}
+  footer{padding-bottom:22px;}
+}
+@media (max-width:420px){
+  .rank-header,.rank-row{grid-template-columns:30px minmax(0,1fr) 80px 68px;gap:6px;}
+  .rank-header{padding:9px 8px;font-size:9px;}
+  .rank-row{padding:11px 8px;}
+  .rank-name{font-size:13px;}
+  .metric-head b{font-size:10.5px;}
+}
+
+/* ===== Platform links ===== */
+.rank-row{font-family:inherit;color:inherit;}
+.rank-row:focus-visible{outline:2px solid var(--orange);outline-offset:-2px;}
+.platform-link{
+  display:inline-flex;
+  align-items:center;
+  justify-content:center;
+  padding:3px 6px;
+  border:1px solid rgba(22,117,110,.38);
+  background:rgba(22,117,110,.06);
+  color:var(--teal);
+  font-family:var(--mono);
+  font-size:9.5px;
+  line-height:1.2;
+  font-weight:500;
+  letter-spacing:.02em;
+  text-decoration:none;
+  white-space:nowrap;
+  transition:background .16s,color .16s,border-color .16s;
+}
+.platform-link:hover{background:var(--teal);border-color:var(--teal);color:#fff;}
+.platform-link:focus-visible{outline:2px solid var(--orange);outline-offset:2px;}
+.detail-site{
+  display:grid;
+  grid-template-columns:auto minmax(0,1fr) auto;
+  align-items:center;
+  gap:10px;
+  margin:14px 0 2px;
+  padding:10px 12px;
+  border:1px solid rgba(255,255,255,.18);
+  background:rgba(255,255,255,.045);
+  color:#f3eee4;
+  text-decoration:none;
+  transition:border-color .16s,background .16s;
+}
+.detail-site:hover{border-color:#ff8a67;background:rgba(255,255,255,.085);}
+.detail-site:focus-visible{outline:2px solid #ff8a67;outline-offset:2px;}
+.detail-site span{font-size:11px;color:rgba(243,238,228,.55);white-space:nowrap;}
+.detail-site b{font-family:var(--mono);font-size:11px;font-weight:500;color:#fff;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;}
+.detail-site em{font-style:normal;font-size:11px;font-weight:600;color:#ffb49d;white-space:nowrap;}
+td.site{white-space:nowrap;}
+.table-site{font-family:var(--mono);font-size:10.5px;color:var(--teal);text-decoration:none;border-bottom:1px solid rgba(22,117,110,.32);padding-bottom:1px;transition:color .16s,border-color .16s;}
+.table-site:hover{color:var(--orange-dark);border-color:var(--orange);}
+.table-site:focus-visible{outline:2px solid var(--orange);outline-offset:2px;}
+.region-link{color:inherit;text-decoration:none;border-bottom:1px dotted rgba(13,27,40,.28);transition:color .16s,border-color .16s;}
+.region-link:hover{color:var(--orange-dark);border-color:var(--orange);}
+.region-link:focus-visible{outline:2px solid var(--orange);outline-offset:2px;}
+
+/* ===== 赛道图谱补充样式 ===== */
+.search-input{height:34px;min-width:180px;padding:0 11px;border:1px solid var(--line);background:var(--white);color:var(--ink);font-family:var(--sans);font-size:12px;outline:none;border-radius:0}
+.search-input:focus{border-color:var(--orange)}
+.search-input::placeholder{color:var(--muted-2)}
+.search-group{flex:1 1 100%;min-width:200px}
+.control-deck .search-input{flex:1 1 auto;min-width:0;max-width:560px}
+.rank-en{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:200px}
+.rank-facts{display:block;margin-top:5px;font-size:11px;line-height:1.55;color:var(--muted);font-variant-numeric:tabular-nums}
+.rank-facts b{color:var(--ink);font-weight:600}
+.metric-cell.crowd .metric-bar i{background:var(--orange)}
+.metric-cell.crowd.low .metric-bar i{background:var(--teal)}
+.detail-stats .detail-stat b{font-size:15px;line-height:1.25;word-break:break-word}
+.detail-tags{display:flex;flex-wrap:wrap;gap:6px;margin:12px 0 0}
+.detail-tag{font-size:10px;line-height:1;padding:5px 7px;border:1px solid rgba(255,255,255,.2);color:rgba(243,238,228,.7);background:rgba(255,255,255,.04)}
+.detail-tag.hot{border-color:rgba(255,164,137,.5);color:#ffb49d}
+.detail-radar{height:226px}
+.market-pair{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.market-card{border:1px solid rgba(255,255,255,.14);background:rgba(255,255,255,.035);padding:10px 11px}
+.market-card .mk-label{font-family:var(--mono);font-size:9.5px;letter-spacing:.08em;color:rgba(243,238,228,.42);display:flex;justify-content:space-between;gap:6px}
+.market-card .mk-val{display:block;margin-top:5px;font-family:var(--display);font-size:19px;line-height:1.2;font-weight:700;color:#fff}
+.market-card .mk-note{display:block;margin-top:4px;font-size:10.5px;line-height:1.55;color:rgba(243,238,228,.5)}
+.market-card .mk-basis{display:block;margin-top:6px;padding-top:6px;border-top:1px solid rgba(255,255,255,.08);font-size:10px;line-height:1.55;color:rgba(243,238,228,.44)}
+.margin-block{display:grid;gap:10px}
+.margin-row{display:grid;grid-template-columns:52px 1fr 64px;gap:8px;align-items:center;font-size:11px}
+.margin-row .mr-label{color:rgba(243,238,228,.48)}
+.margin-row .mr-track{height:10px;background:rgba(255,255,255,.09);position:relative}
+.margin-row .mr-fill{position:absolute;top:0;bottom:0;background:rgba(143,210,201,.55);border-left:2px solid #8fd2c9;border-right:2px solid #8fd2c9}
+.margin-row .mr-net{position:absolute;top:-3px;width:2px;height:16px;background:#f0c778}
+.margin-row .mr-val{text-align:right;font-family:var(--mono);font-size:11px;color:rgba(243,238,228,.84);font-variant-numeric:tabular-nums}
+.margin-legend{display:flex;flex-wrap:wrap;gap:6px 14px;font-size:10.5px;color:rgba(243,238,228,.48);margin-top:2px}
+.margin-legend i{display:inline-block;width:10px;height:4px;background:rgba(143,210,201,.7);vertical-align:middle;margin-right:5px}
+.margin-legend i.net{width:2px;height:11px;background:#f0c778;margin-left:4px}
+.attr-grid{display:grid;grid-template-columns:1fr 1fr;gap:8px 14px}
+.attr-item .attr-head{display:flex;justify-content:space-between;gap:6px;font-size:10.5px;color:rgba(243,238,228,.5);line-height:1.5}
+.attr-item .attr-head b{font-family:var(--mono);font-weight:500;color:rgba(243,238,228,.86);font-variant-numeric:tabular-nums}
+.attr-track{height:3px;background:rgba(255,255,255,.1);margin-top:4px;overflow:hidden}
+.attr-track i{display:block;height:100%;background:#ff8a67}
+.attr-item.positive .attr-track i{background:#8fd2c9}
+.detail-note{margin:6px 0 0;font-size:11px;line-height:1.7;color:rgba(243,238,228,.48)}
+.split-grid{display:grid;grid-template-columns:1fr 1fr;gap:18px;margin-top:18px}
+.bar-card{background:var(--white);border:1px solid var(--line);padding:24px 26px;min-width:0}
+.bar-card-head h3{margin:0;font-family:var(--display);font-size:20px;color:var(--ink)}
+.bar-card-head p{margin:6px 0 0;font-size:12px;line-height:1.7;color:var(--muted)}
+.bar-list{display:flex;flex-direction:column;gap:12px;margin-top:20px}
+.bar-row{display:grid;grid-template-columns:minmax(86px,132px) 1fr auto;gap:12px;align-items:center}
+.bar-row.comp{cursor:pointer;padding:0;border:0;background:transparent;text-align:left;width:100%;font-family:inherit}
+.bar-row.comp:hover .bar-name{color:var(--orange)}
+.bar-name{font-size:12.5px;font-weight:600;color:var(--ink);line-height:1.35;min-width:0;overflow-wrap:anywhere}
+.bar-track{height:9px;background:rgba(13,27,40,.09);overflow:hidden}
+.bar-track i{display:block;height:100%;background:var(--orange);transition:width .35s ease}
+.bar-row.comp.selected .bar-track i{background:var(--ink)}
+.bar-value{font-size:11.5px;color:var(--muted);white-space:nowrap;text-align:right;font-variant-numeric:tabular-nums}
+.bar-value b{color:var(--ink);font-size:12.5px}
+.matrix-grid > .chart-card{display:flex;flex-direction:column}
+.matrix-grid > .chart-card #scatterChart{flex:1 1 auto;height:auto;min-height:610px}
+.profit-card{padding-bottom:14px}
+#profitChart{width:100%;height:460px;margin-top:8px}
+.region-grid.category-grid{grid-template-columns:repeat(4,minmax(0,1fr))}
+.category-card .region-note{min-height:58px}
+.cat-stats{display:grid;grid-template-columns:repeat(3,1fr);gap:1px;background:var(--line);border:1px solid var(--line);margin-bottom:14px}
+.cat-stat{background:var(--white);padding:8px 7px}
+.cat-stat span{display:block;font-size:9.5px;color:var(--muted-2);line-height:1.4}
+.cat-stat b{display:block;margin-top:2px;font-family:var(--display);font-size:18px;line-height:1.1;color:var(--ink);font-variant-numeric:tabular-nums}
+.cat-stat:nth-child(1) b{color:var(--orange)}
+.category-list{display:grid;gap:7px;margin-bottom:14px}
+.cat-item{display:grid;grid-template-columns:18px minmax(0,1fr) auto;gap:7px;align-items:center;font-size:12px}
+.cat-item i{font-family:var(--mono);font-style:normal;font-size:10px;color:var(--muted-2)}
+.cat-item b{font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.cat-item span{font-family:var(--mono);font-size:11px;color:var(--muted)}
+.category-filter{margin-top:auto;border:1px solid var(--line-strong);background:transparent;color:var(--ink);padding:8px 10px;font-size:11.5px;cursor:pointer;font-family:var(--sans)}
+.category-filter:hover{border-color:var(--orange);color:var(--orange)}
+.table-scroll table{min-width:1700px}
+.table-scroll table th{white-space:nowrap}
+.table-scroll table td{vertical-align:top}
+.table-scroll table td.name{font-weight:600;min-width:108px}
+.table-scroll table td.note{white-space:normal;min-width:170px;max-width:230px;line-height:1.55}
+.table-scroll table td.num{white-space:nowrap;font-variant-numeric:tabular-nums}
+.table-scroll table td .td-muted{display:inline-block;margin-top:2px;color:var(--muted);font-size:10.5px;line-height:1.5}
+.table-scroll table td .td-range{display:inline-block;white-space:nowrap;font-variant-numeric:tabular-nums}
+.table-scroll table tr{cursor:pointer}
+.table-scroll table tr.selected td{background:rgba(223,78,44,.07)}
+.table-scroll table td.growth-up{color:var(--teal);font-weight:600}
+.table-scroll table td.growth-down{color:var(--orange);font-weight:600}
+.legend-dot{width:7px;height:7px;display:inline-block}
+@media(max-width:1180px){
+  .region-grid.category-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .rank-header,.rank-row{grid-template-columns:40px minmax(0,1fr) 118px 108px;gap:10px}
+  .rank-facts{font-size:10.5px}
+}
+@media(max-width:980px){
+  .split-grid{grid-template-columns:1fr}
+  #profitChart{height:430px}
+}
+@media(max-width:720px){
+  .search-group{flex:1 1 100%}
+  .search-input{width:100%;min-width:0;max-width:none}
+  .region-grid.category-grid{grid-template-columns:1fr}
+  .bar-card{padding:20px 18px}
+  .bar-row{grid-template-columns:minmax(78px,104px) 1fr auto;gap:9px}
+  .bar-row.comp{grid-template-columns:minmax(78px,104px) 1fr auto}
+  .attr-grid{grid-template-columns:1fr 1fr;gap:7px 10px}
+  .market-pair{grid-template-columns:1fr 1fr}
+  .market-card .mk-val{font-size:16px}
+  .matrix-grid > .chart-card #scatterChart{min-height:500px}
+  #profitChart{height:420px}
+  .rank-header,.rank-row{grid-template-columns:32px minmax(0,1fr) 88px 76px;gap:8px;padding-left:12px;padding-right:12px}
+  .rank-no{font-size:19px}
+  .rank-facts{display:none}
+  .metric-head b{font-size:11px}
+  .metric-head small{font-size:8px}
+}
+@media(max-width:420px){
+  .rank-header,.rank-row{grid-template-columns:28px minmax(0,1fr) 78px 66px;gap:6px;padding-left:10px;padding-right:10px}
+  .rank-name{font-size:13.5px;gap:5px}
+  .rank-en{max-width:110px}
+  .metric-head small{display:none}
+  .detail-two{grid-template-columns:1fr}
+}
+</style>
+<style id="immersion-style">
+/* ===== 整屏吸附 + 半速视差景深（七页共用） ===== */
+.depth-bg {
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  overflow: hidden;
+  pointer-events: none;
+  background-image: repeating-linear-gradient(118deg, rgba(13, 27, 40, .022) 0 1px, transparent 1px 54px);
+}
+html.immersion-off .depth-bg { display: none; }
+.depth-bg__tile {
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: -1200px;
+  height: calc(100vh + 1200px + 1px);
+  background-color: transparent;
+  background-image:
+    radial-gradient(circle at 86% 12%, rgba(223, 78, 44, .13) 0, rgba(223, 78, 44, .05) 6%, transparent 17%),
+    radial-gradient(circle at 8% 58%, rgba(22, 117, 110, .105) 0, rgba(22, 117, 110, .04) 6%, transparent 16%),
+    radial-gradient(circle at 88% 82%, transparent 0 206px, rgba(13, 27, 40, .075) 207px 209px, transparent 210px),
+    radial-gradient(circle at 12% 24%, transparent 0 116px, rgba(181, 133, 42, .12) 117px 119px, transparent 120px);
+  background-size: 100% 1200px, 100% 1200px, 100% 1200px, 100% 1200px;
+  background-repeat: repeat-y;
+  will-change: transform;
+  transform: translate3d(0, 0, 0);
+  contain: layout paint;
+  pointer-events: none;
+}
+html.immersion-off .depth-bg__tile { will-change: auto; }
+
+/* 通用按钮零件（图谱页悬浮按钮 + 学习台顶栏按钮共用） */
+.immersion-dot {
+  width: 7px;
+  height: 7px;
+  display: inline-block;
+  flex: none;
+  background: var(--orange, #df4e2c);
+  transition: background .18s ease;
+}
+.immersion-state { font-variant-numeric: tabular-nums; }
+
+/* 图谱页：左下角悬浮开关（层级低于详情抽屉 90，不遮挡弹层） */
+.immersion-toggle {
+  position: fixed;
+  left: 18px;
+  bottom: 18px;
+  z-index: 60;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0;
+  padding: 8px 12px;
+  border: 1px solid rgba(13, 27, 40, .34);
+  background: var(--ink, #0d1b28);
+  color: var(--paper, #f3eee4);
+  font-family: ui-monospace, "SFMono-Regular", Menlo, Consolas, var(--mono, monospace);
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: .04em;
+  line-height: 1;
+  cursor: pointer;
+  border-radius: 0;
+  box-shadow: 0 10px 26px rgba(10, 25, 38, .22);
+  transition: background .18s ease, color .18s ease, border-color .18s ease;
+  white-space: nowrap;
+  -webkit-tap-highlight-color: transparent;
+  user-select: none;
+}
+.immersion-toggle .immersion-dot { margin-right: 7px; }
+.immersion-toggle .imm-short { display: none; }
+.immersion-toggle:hover {
+  background: var(--orange, #df4e2c);
+  border-color: var(--orange, #df4e2c);
+  color: #fff;
+}
+.immersion-toggle:hover .immersion-dot { background: #fff; }
+.immersion-toggle.is-off {
+  background: var(--paper-2, #fbf8f1);
+  color: var(--ink, #0d1b28);
+  border-color: rgba(13, 27, 40, .34);
+}
+.immersion-toggle.is-off .immersion-dot { background: rgba(13, 27, 40, .28); }
+.immersion-toggle.is-off:hover {
+  background: var(--ink, #0d1b28);
+  color: var(--paper, #f3eee4);
+  border-color: var(--ink, #0d1b28);
+}
+.immersion-toggle.is-off:hover .immersion-dot { background: var(--orange, #df4e2c); }
+
+/* 学习台：顶栏墨色按钮 */
+.immersion-top-btn {
+  display: inline-flex !important;
+  align-items: center;
+  gap: 6px;
+  white-space: nowrap;
+}
+.immersion-top-btn .immersion-dot { width: 6px; height: 6px; margin-right: 0; background: var(--orange, #df4e2c); }
+.immersion-top-btn .imm-long { display: inline; }
+.immersion-top-btn .imm-short { display: none; }
+.immersion-top-btn.is-off { color: rgba(243, 238, 228, .55); border-color: rgba(243, 238, 228, .18); }
+.immersion-top-btn.is-off .immersion-dot { background: rgba(243, 238, 228, .3); }
+.immersion-top-btn:hover .immersion-dot { background: #fff; }
+.immersion-top-btn.is-off:hover { color: #fff; border-color: rgba(223, 78, 44, .72); }
+
+.immersion-toggle:focus-visible,
+.immersion-top-btn:focus-visible {
+  outline: 2px solid var(--orange, #df4e2c);
+  outline-offset: 2px;
+}
+
+@media (max-width: 760px) {
+  .immersion-toggle { left: 10px; bottom: 12px; padding: 7px 10px; font-size: 10.5px; }
+  .immersion-top-btn .imm-long { display: none; }
+  .immersion-top-btn .imm-short { display: inline; }
+}
+</style>
+</head>
+<body>
+
+<header class="masthead">
+  <div class="shell">
+    <div class="mast-top">
+      <div class="brandmark"><i></i>TRACK / ATLAS 2026</div>
+      <nav class="mast-nav" aria-label="页内导航">
+        <a href="#overview">研究结论</a>
+        <a href="#ranking">赛道榜单</a>
+        <a href="#matrix">竞争与利润</a>
+        <a href="#categories">大类格局</a>
+        <a href="#table">完整数据</a>
+        <a href="#method">方法与来源</a>
+      </nav>
+      <div class="cutoff">调研截止 2026.12.24</div>
+    </div>
+    <div class="hero">
+      <div>
+        <p class="eyebrow">Global e-commerce category research / seller-entry view</p>
+        <h1>全球电商赛道<br><em>图谱</em> 2026</h1>
+        <p class="dek">把国内外 <strong>48 条商品与细分品类赛道</strong> 放进同一张坐标系：一轴看竞争，一轴看利润。竞争人数来自公开数据锚点与模型估算，不伪装成官方精确统计；推荐度随市场视角与权重实时变化。</p>
+        <div class="hero-meta">
+          <span>48 条赛道</span>
+          <span>8 大类</span>
+          <span>96 组竞争人数估算</span>
+          <span>5 维推荐模型</span>
+          <span>6 套画像预设</span>
+        </div>
+      </div>
+      <aside class="hero-board" aria-label="关键数据">
+        <div class="board-head">DATA SNAPSHOT / 2026</div>
+        <div class="board-row"><span>赛道样本</span><strong id="kpiCount">48<small>条</small></strong></div>
+        <div class="board-row"><span>商品大类</span><strong>8<small>类</small></strong></div>
+        <div class="board-row"><span>竞争人数估算</span><strong>96<small>组</small></strong></div>
+        <div class="board-row"><span>当前推荐第一</span><strong id="kpiRec">—</strong></div>
+      </aside>
+    </div>
+  </div>
+</header>
+
+<main>
+  <div class="shell">
+
+    <!-- ===== 01 研究结论 ===== -->
+    <section id="overview">
+      <div class="section-head">
+        <div class="section-title-wrap">
+          <span class="section-no">01 / INSIGHT</span>
+          <h2>三个不能忽略的结论</h2>
+        </div>
+        <p class="section-desc">先看竞争与利润的结构，再决定从哪条赛道试起。高增长、高毛利与低竞争，很少同时出现在同一条赛道。</p>
+      </div>
+      <div class="insight-grid">
+        <article class="insight">
+          <span class="insight-no">01 / 竞争</span>
+          <h3 id="insCrowdedTitle">当前竞争最拥挤的赛道</h3>
+          <p id="insCrowdedText">正在读取数据。</p>
+          <div class="insight-stat"><b id="insCrowdedStat">—</b><span id="insCrowdedNote">竞争强度 / 100</span></div>
+        </article>
+        <article class="insight">
+          <span class="insight-no">02 / 利润</span>
+          <h3>毛利高不等于净利高，营销费用是隐形分水岭</h3>
+          <p>2025 年 SW 化妆品板块毛利率 60.14%，净利率只有 7.99%；服饰上市公司过半数净利率不足 7%，美邦净利率为 -55.40%。数字商品毛利率可达 70%–90%，但获客、版权与平台规则同样会吞噬利润。</p>
+          <div class="insight-stat"><b>60.1%</b><span>化妆品板块毛利率<br>净利率 8.0% / 2025</span></div>
+        </article>
+        <article class="insight">
+          <span class="insight-no">03 / 增长</span>
+          <h3>增量正在从服饰美妆转向情绪价值、户外与便捷生活</h3>
+          <p>2025 年国内潮流与收藏玩具零售额同比增长 45.4%，户外露营用品线上增长 22.2%，预制菜 C 端规模增长 41.2%，保健食品线上增长 19.9%。服饰鞋帽仍是最大盘，但整体增速只有 0.9%。</p>
+          <div class="insight-stat"><b>+45.4%</b><span>潮流与收藏玩具<br>2025 国内零售增速</span></div>
+        </article>
+      </div>
+    </section>
+
+    <!-- ===== 02 赛道榜单 ===== -->
+    <section id="ranking">
+      <div class="section-head">
+        <div class="section-title-wrap">
+          <span class="section-no">02 / RANKING</span>
+          <h2>五维赛道榜单</h2>
+        </div>
+        <p class="section-desc">推荐度面向准备入场或调整品类的卖家，不等于平台官方评级。市场视角切换为国内或海外时，会使用对应市场的竞争、利润与增长修正值；竞争强度和毛利率中值也随视角切换。</p>
+      </div>
+
+      <div class="weight-studio" aria-label="推荐权重调整">
+        <div class="studio-label">
+          <div class="k">WEIGHT MODEL / CATEGORY FIT</div>
+          <h3>推荐度由你定义</h3>
+          <p>选择经营画像会同时切换权重与市场视角；也可以手动拖动滑块。权重合计超过 100 时按占比自动归一化，低于或高于 100 都不会失真。</p>
+        </div>
+        <div>
+          <div class="preset-row" id="presetRow">
+            <button class="preset active" data-preset="comprehensive">综合均衡</button>
+            <button class="preset" data-preset="light">国内轻资产起步</button>
+            <button class="preset" data-preset="crossBorder">跨境白牌出海</button>
+            <button class="preset" data-preset="brand">品牌长期主义</button>
+            <button class="preset" data-preset="content">内容电商 / 直播</button>
+            <button class="preset" data-preset="niche">高毛利小众</button>
+          </div>
+          <div class="sliders">
+            <div class="slider-item">
+              <label for="wCompetition">竞争友好度 <b id="wCompetitionVal">20%</b></label>
+              <input id="wCompetition" data-weight="competition" type="range" min="0" max="50" step="1" value="20">
+            </div>
+            <div class="slider-item">
+              <label for="wProfit">利润空间 <b id="wProfitVal">20%</b></label>
+              <input id="wProfit" data-weight="profit" type="range" min="0" max="50" step="1" value="20">
+            </div>
+            <div class="slider-item">
+              <label for="wGrowth">增长动能 <b id="wGrowthVal">20%</b></label>
+              <input id="wGrowth" data-weight="growth" type="range" min="0" max="50" step="1" value="20">
+            </div>
+            <div class="slider-item">
+              <label for="wBarrier">入场友好度 <b id="wBarrierVal">20%</b></label>
+              <input id="wBarrier" data-weight="barrier" type="range" min="0" max="50" step="1" value="20">
+            </div>
+            <div class="slider-item">
+              <label for="wOps">运营适配度 <b id="wOpsVal">20%</b></label>
+              <input id="wOps" data-weight="ops" type="range" min="0" max="50" step="1" value="20">
+            </div>
+          </div>
+          <div class="studio-foot">
+            <span id="weightSum">当前权重合计 100%，按占比归一化计算</span>
+            <button id="resetWeights" type="button">恢复默认权重</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="rule-note">
+        <span>口径</span>
+        <div><strong>竞争人数是估算，不是官方统计。</strong> 国内与海外均优先使用公开报告中的大盘、卖家与品类占比锚点，再结合平台店铺密度和行业集中度推算；每条赛道标注估算区间与依据，数据等级为 C 级或 B 级，不应被当作精确活跃卖家数。</div>
+      </div>
+
+      <div class="control-deck" aria-label="筛选与排序">
+        <div class="control-group">
+          <span class="control-label">市场视角</span>
+          <div class="segmented" id="marketControl">
+            <button class="active" data-market="all">全部</button>
+            <button data-market="cn">国内</button>
+            <button data-market="intl">海外</button>
+          </div>
+        </div>
+        <div class="control-group">
+          <span class="control-label">大类</span>
+          <div class="select-wrap">
+            <select id="categorySelect" aria-label="按大类筛选">
+              <option value="all">全部大类</option>
+            </select>
+          </div>
+        </div>
+        <div class="control-group">
+          <span class="control-label">经营模式</span>
+          <div class="chips" id="modelControl">
+            <button class="chip active" data-model="all">全部</button>
+          </div>
+        </div>
+        <div class="control-group">
+          <span class="control-label">排序</span>
+          <div class="select-wrap">
+            <select id="sortSelect" aria-label="排序方式">
+              <option value="rec">推荐度</option>
+              <option value="compCn">国内竞争人数</option>
+              <option value="compIntl">海外竞争人数</option>
+              <option value="margin">毛利率中值</option>
+              <option value="growth">增速</option>
+              <option value="size">市场规模</option>
+            </select>
+          </div>
+          <button class="reset-btn" id="resetFilters" type="button">重置筛选</button>
+        </div>
+        <div class="control-group search-group">
+          <span class="control-label">搜索</span>
+          <input id="searchInput" class="search-input" type="search" placeholder="赛道名称或英文名" autocomplete="off" aria-label="搜索赛道">
+        </div>
+      </div>
+
+      <div class="rank-layout">
+        <div class="rank-panel">
+          <div class="rank-header">
+            <span>名次</span>
+            <span>赛道 / 大类 / 模式</span>
+            <span>推荐度</span>
+            <span>竞争强度</span>
+          </div>
+          <div class="rank-list" id="rankList"></div>
+        </div>
+        <aside class="detail-panel" id="detailPanel" aria-live="polite">
+          <div class="detail-inner" id="detailInner"></div>
+        </aside>
+      </div>
+    </section>
+
+    <!-- ===== 03 竞争与利润 ===== -->
+    <section id="matrix">
+      <div class="section-head">
+        <div class="section-title-wrap">
+          <span class="section-no">03 / MARKET</span>
+          <h2>竞争与利润</h2>
+        </div>
+        <p class="section-desc">散点横轴为当前市场视角下的竞争强度，纵轴为毛利率中值，气泡大小代表市场规模。下方同时给出竞争人数前 12 与毛利区间前 16 的赛道；点击图表或条目可联动档案。</p>
+      </div>
+      <div class="matrix-grid" id="matrixGrid">
+        <div class="chart-card">
+          <div class="chart-top">
+            <div>
+              <h3>竞争强度与毛利率，很少同时美好</h3>
+              <p>点击气泡查看档案；当前展示 <b id="scatterCount">48</b> 条赛道。横轴越靠右竞争越拥挤，纵轴越高毛利越厚。</p>
+            </div>
+            <div class="legend-inline" id="categoryLegend"></div>
+          </div>
+          <div id="scatterChart" role="img" aria-label="电商赛道竞争强度与毛利率散点图"></div>
+        </div>
+        <aside class="matrix-aside">
+          <div class="k">READING THE MATRIX</div>
+          <h3>先看竞争强度，再看毛利能不能留下</h3>
+          <p>左上角是竞争相对温和、毛利可观的赛道，通常对应专业门槛或细分需求；右下角是规模大但拥挤的赛道，需要极强供应链或内容能力才能赚到净利。</p>
+          <div class="selected-mini" id="selectedMini"></div>
+          <p class="aside-list-title">CURRENT TOP 5 / RECOMMENDATION</p>
+          <div class="aside-list" id="asideRec"></div>
+          <p class="aside-list-title">CURRENT TOP 5 / MOST CROWDED</p>
+          <div class="aside-list" id="asideCrowded"></div>
+          <div class="aside-foot">象限线与排序会随市场视角、筛选与权重实时变化。气泡大小按国内线上规模与全球市场规模取对数映射，仅用于相对比较。</div>
+        </aside>
+      </div>
+      <div class="split-grid">
+        <div class="bar-card">
+          <div class="bar-card-head">
+            <h3>竞争人数前 12</h3>
+            <p id="competitionBarsNote">按当前市场视角下的竞争人数中值排序；单位为万卖家，显示为估算区间。</p>
+          </div>
+          <div class="bar-list" id="competitionBars"></div>
+        </div>
+        <div class="chart-card profit-card">
+          <div class="chart-top">
+            <div>
+              <h3>毛利区间与净利参考</h3>
+              <p>展示当前筛选下毛利率中值最高的 16 条赛道；横条为毛利率区间，菱形为净利率参考中值。</p>
+            </div>
+          </div>
+          <div id="profitChart" role="img" aria-label="赛道毛利率区间与净利率参考图"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===== 04 大类格局 ===== -->
+    <section id="categories">
+      <div class="section-head">
+        <div class="section-title-wrap">
+          <span class="section-no">04 / CATEGORIES</span>
+          <h2>八大赛道格局</h2>
+        </div>
+        <p class="section-desc">每张大类卡展示当前视角下的推荐度前三名，以及大类平均推荐度、平均竞争强度与毛利率中值。点击卡片可筛选该大类。</p>
+      </div>
+      <div class="region-grid category-grid" id="categoryGrid"></div>
+      <div class="rule-note" style="margin-top:18px">
+        <span>说明</span>
+        <div>大类均值按当前筛选与权重实时计算，未纳入筛选的赛道不计入。细分赛道之间存在天然交叉，例如运动鞋服与户外服饰、宠物食品与宠物用品，分别在所属大类中独立定义，不重复计入同一大类榜单。</div>
+      </div>
+    </section>
+
+    <!-- ===== 05 完整数据表 ===== -->
+    <section id="table">
+      <div class="section-head">
+        <div class="section-title-wrap">
+          <span class="section-no">05 / DATA</span>
+          <h2>完整数据表</h2>
+        </div>
+        <p class="section-desc">表格跟随当前筛选、排序与权重变化。点击任意行可选中赛道；竞争人数与毛利率同时列出国内和海外两套口径，便于横向比较。</p>
+      </div>
+      <div class="table-shell">
+        <div class="table-toolbar">
+          <p>当前显示 <b id="tableCount">48</b> 条赛道；排序：<b id="tableSortLabel">推荐度</b>；权重：<b id="tablePresetLabel">综合均衡</b>；市场视角：<b id="tableMarketLabel">全部</b></p>
+          <p>左右滑动查看全部 15 列；竞争人数为估算区间（万卖家），毛利率为编辑整理区间，非官方审计数据</p>
+        </div>
+        <div class="table-scroll">
+          <table>
+            <thead>
+              <tr>
+                <th>排名</th>
+                <th>赛道</th>
+                <th>大类</th>
+                <th>推荐度</th>
+                <th>数据等级</th>
+                <th>市场侧重</th>
+                <th>国内竞争人数</th>
+                <th>海外竞争人数</th>
+                <th>国内毛利率</th>
+                <th>海外毛利率</th>
+                <th>净利率参考</th>
+                <th>国内线上规模</th>
+                <th>全球市场规模</th>
+                <th>国内增速</th>
+                <th>全球增速</th>
+              </tr>
+            </thead>
+            <tbody id="tableBody"></tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+  </div>
+
+  <!-- ===== 06 方法与来源 ===== -->
+  <section class="method" id="method">
+    <div class="shell">
+      <div class="section-head">
+        <div class="section-title-wrap">
+          <span class="section-no">06 / METHOD</span>
+          <h2>方法与来源</h2>
+        </div>
+        <p class="section-desc">规模与增速尽量来自官方披露、行业协会或可核验的第三方研究；竞争人数、毛利率与推荐分是编辑整理与模型估算，不冒充统计年鉴。</p>
+      </div>
+      <div class="method-grid">
+        <div>
+          <h3>推荐度怎么算</h3>
+          <p>推荐度面向“现在是否值得进入或加码这条品类赛道”，由五个 1 至 5 分的维度加权得到 0 至 100 分。切换市场视角时，会叠加该赛道的国内或海外修正值，再截断到 1 至 5 分。</p>
+          <div class="formula">Recommendation = Σ [ w<sub>i</sub> × ( s<sub>i,market</sub> / 5 ) ] / Σ w<sub>i</sub> × 100<br><b>s<sub>i,market</sub></b> = 竞争友好度、利润空间、增长动能、入场友好度、运营适配度（叠加市场修正后截断至 1–5）<br><b>w<sub>i</sub></b> = 页面滑块权重，默认 20 / 20 / 20 / 20 / 20</div>
+          <ul class="weight-legend">
+            <li><span>竞争友好度</span><b>20</b></li>
+            <li><span>利润空间</span><b>20</b></li>
+            <li><span>增长动能</span><b>20</b></li>
+            <li><span>入场友好度</span><b>20</b></li>
+            <li><span>运营适配度</span><b>20</b></li>
+          </ul>
+          <p>竞争友好度是竞争强度的反向评分：竞争越拥挤，得分越低。利润空间综合毛利率区间与净利率参考；增长动能综合国内与全球增速；入场友好度综合资金、库存、认证与售后门槛；运营适配度综合内容、跨境、供应链与品牌可操作性。</p>
+
+          <h3 style="margin-top:28px">竞争人数怎么估</h3>
+          <p>没有统一机构统计“每条赛道全球活跃卖家数”，因此本页用公开锚点做区间估算，并为每条赛道写明依据。主要锚点包括：2025 年全国网上零售额 15.97 万亿元、实物商品网上零售额 13.09 万亿元；Amazon 2025 年活跃卖家约 165 万、小企业赋能报告；Amazon 美国站类目卖家占比（家居厨房 35%、美妆个护 26%、服饰鞋履珠宝 20%、玩具游戏 18%、电子 12%、运动户外 10%）；以及各行业协会披露的国内大盘与品类占比。</p>
+          <div class="formula">CompetitionEstimate ≈ 平台活跃卖家 × 品类卖家占比 × 多平台扩张系数<br>或：品类线上规模 ÷ 单卖家平均年营收 × 店均活跃调整</div>
+          <p>国内估算通常以商务部品类占比、行业线上大盘和平台店铺密度为锚；海外估算通常以 Amazon 美国站活跃卖家和类目卖家占比为锚，再按多平台与区域市场扩张系数放大。所有竞争人数均为 C 级估算；整体数据等级为 B 的赛道，表示其规模与利润有更充分的公开报告支撑，不代表竞争人数是官方统计。</p>
+
+          <h3 style="margin-top:28px">利润与规模口径</h3>
+          <p>毛利率为编辑整理的常见区间，参考上市公司年报、券商研报、行业协会与第三方研究；净利率为参考区间，不是每条赛道的精确财务指标。国内线上规模以商务部、国家统计局公布的 2025 年实物商品网上零售额及品类占比为总锚，再按细分赛道拆分；全球市场规模优先采用 Mordor、Grand View、Emergen、GMI、FBI 等研究机构 2025 年口径，美元按约 7.1 折算为人民币亿元。不同机构口径差异较大，因此只用于量级比较与排序参考。</p>
+          <div class="boundary"><b>覆盖边界：</b>本页的“赛道”指电商商品与细分品类，不是经营模式（店群、无货源、代运营、一件代发等）或广义互联网创业赛道。主榜覆盖 8 大类、48 条细分品类；部分赛道存在跨大类交叉（运动鞋服与户外服饰、宠物食品与宠物用品、五金工具与汽配等），已在各自大类内独立定义。平台层面只列主售渠道名称，不展开平台招商政策与费率；具体经营决策请结合自身供应链、资金与合规条件。</div>
+        </div>
+        <div>
+          <h3>主要来源</h3>
+          <ul class="source-list" id="sourceList"></ul>
+          <div class="boundary" style="border-left-color:var(--teal);background:rgba(22,117,110,.12)"><b>阅读提醒：</b>本页所有推荐度分数均为可调权重的编辑模型，不是投资建议或平台官方评级；竞争人数与利润区间会随统计口径、平台政策和年度变化而波动，实际入场前请以最新官方数据与一手调研为准。</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <footer>
+    <div class="shell footer-inner">
+      <span>全球电商赛道图谱 2026 / 48 条商品与细分品类赛道</span>
+      <span>调研截止 2026-12-24 / 8 大类 / 96 组市场竞争人数估算</span>
+    </div>
+  </footer>
+</main>
+
+<div class="drawer-backdrop" id="drawerBackdrop"></div>
+
+<script>
+const SOURCES = {
+  mofcom2025:{label:"商务部｜2025年中国电子商务发展核心数据",url:"https://dzswgf.mofcom.gov.cn/news_attachments/a585482e781053784b8d78b2497866dc89669b07.pdf"},
+  stats2025:{label:"国家统计局｜2025年12月社会消费品零售总额",url:"https://www.stats.gov.cn/sj/zxfb/202601/t20260119_1962323.html"},
+  statsPlatform:{label:"国家统计局｜2025年平台经济与即时零售",url:"https://www.stats.gov.cn/sj/zxfbhjd/202606/t20260604_1963887.html"},
+  syntun2025:{label:"星图数据｜2025双十一品类销售表现",url:"http://www.syntun.com.cn/download/pdf/16f684c284564aab9e30bcd39acfd30c.pdf"},
+  deloitte2025:{label:"德勤｜2025年中国网络零售TOP100报告",url:"https://www.deloitte.com/content/dam/assets-zone1/cn/zh/docs/industries/consumer/2025/china-online-retail-top-100-report.pdf"},
+  kpmgRetail:{label:"KPMG｜消费品零售业下半年度报告（2025）",url:"https://assets.kpmg.com/content/dam/kpmgsites/cn/pdf/zh/2026/03/consumer-and-retail-industry-analysis-2025-h2.pdf"},
+  mktBeauty:{label:"新华网 × 魔镜｜2025年度美妆护肤线上市场洞察",url:"https://www.news.cn/fashion/20260303/b19724966ab1454a848a5eb59800e202/c.html"},
+  mktAppliance:{label:"魔镜洞察｜2025消费新潜力白皮书·家用电器",url:"https://cdn.mktindex.com/pdf/%E3%80%90%E9%AD%94%E9%95%9C%E6%B4%9E%E5%AF%9F%E3%80%912025%E5%B9%B4%E6%B6%88%E8%B4%B9%E6%96%B0%E6%BD%9C%E5%8A%9B%E7%99%BD%E7%9A%AE%E4%B9%A6_%E5%AE%B6%E7%94%A8%E7%94%B5%E5%99%A8.pdf"},
+  mktHealth:{label:"东方财富｜2025年度消费新潜力白皮书·大健康",url:"https://pdf.dfcfw.com/pdf/H3_AP202602071819822660_1.pdf?1770566740000.pdf"},
+  fbeauty:{label:"36氪 × FBeauty｜2025年1-9月线上美妆分品类",url:"https://36kr.com/p/3519904890640512"},
+  iResearchPerfume:{label:"艾瑞咨询｜2025中国香水市场规模",url:"https://www.iresearch.com.cn/report/detail?id=727"},
+  oralChina:{label:"MarketsandMarkets｜中国口腔护理市场 2025",url:"https://www.marketsandmarkets.com/Market-Reports/geography/oral-care-market/china"},
+  hairCare:{label:"界面新闻｜2025个人洗护线上市场（魔镜）",url:"https://www.jiemian.com/article/13170702.html"},
+  apparelListed:{label:"新浪财经｜2025服饰服装上市公司毛利率与净利率",url:"https://finance.sina.com.cn/stock/observe/2026-05-22/doc-inhyumqn6078178.shtml"},
+  cosmeticsMargin:{label:"东方财富｜2025化妆品板块毛利率与净利率",url:"https://pdf.dfcfw.com/pdf/H3_AP202605121822216485_1.pdf"},
+  cheaa2025:{label:"中国家用电器协会｜2025家电行业运行概览",url:"https://en.cheaa.org/contents/476/13254.html"},
+  cheariAppliance:{label:"中国家用电器研究院｜2025生活电器市场 1333.1亿元",url:"http://jydq.cheari.ac.cn/index.php/Show/cid/92/aid/4136"},
+  kr36SmallAppliance:{label:"36氪｜小家电价格战与利润",url:"https://36kr.com/p/3439243006580868"},
+  petWhitePaper:{label:"央视网｜2026中国宠物行业白皮书（2025数据）",url:"https://business.cctv.cn/2026/01/05/ARTIdmv2AWmVeRVodaZYLOvQ260105.shtml"},
+  kr36Pet:{label:"36氪｜宠物行业品牌结构与竞争",url:"https://36kr.com/p/3489019208981380"},
+  sportsReport:{label:"新华网｜中国体育用品业2025报告：线上4493.94亿元",url:"https://www.news.cn/sports/20260520/0fe8734dde434f3e9daed312a9fb8d3d/c.html"},
+  csgf2025:{label:"中国体育用品业联合会｜2025年度报告",url:"https://cn.csgf.org.cn/xhzx/ybgd/10104.html"},
+  outdoorReport:{label:"新华网｜中国户外运动产业发展报告（2025-2026）",url:"https://www.xinhuanet.com/fashion/20261023/c14ba6afb0d845e7893d6f52f8a982dd/c.html"},
+  iimediaOutdoor:{label:"艾媒咨询｜2026中国运动户外市场消费趋势报告",url:"https://tech.iimedia.cn/c400/113334.html"},
+  toyWhitePaper:{label:"央广网｜2026中国玩具和婴童用品行业发展白皮书",url:"http://news.cnr.cn/native/gd/kx/20260327/t20260327_527564141.shtml"},
+  toysMordor:{label:"Mordor Intelligence｜全球玩具与游戏市场 2025",url:"https://www.mordorintelligence.com/industry-reports/toys-and-games-market"},
+  toysCircana:{label:"Circana｜2025全球玩具行业增长7%",url:"https://www.circana.com/post/global-toy-industry-rebounds-in-2025-as-sales-rise-7-fueled-by-pop-culture-collectibles-and-kidu"},
+  popToyTopToy:{label:"港交所｜TOP TOY 2025潮玩业务与GMV",url:"https://www.hkexnews.hk/app/sehk/2026/108384/a131511/sehk26033103634.pdf"},
+  petFoodGlobal:{label:"Emergen Research｜全球宠物食品市场 2025",url:"https://www.emergenresearch.com/industry-report/pet-food-market"},
+  petSuppliesGlobal:{label:"Market Research Future｜全球宠物用品市场 2025",url:"https://www.marketresearchfuture.com/reports/pet-supplies-market-8511"},
+  autoAftermarket:{label:"Mordor Intelligence｜全球汽车后市场 2025-2030",url:"https://www.mordorintelligence.com/industry-reports/automotive-aftermarket-market"},
+  autoPartsEcom:{label:"Emergen Research｜全球汽配电商后市场 2025",url:"https://www.emergenresearch.com/industry-report/auto-parts-e-commerce-aftermarket-market"},
+  autoChinaReport:{label:"新华网｜2025中国汽车后市场年度发展报告",url:"http://www.shturl.cc/a7491cd8c9bb4fec4d48b949df24acd9"},
+  outdoorGlobal:{label:"HKEXnews｜全球户外设备产业概览（Frost & Sullivan）",url:"https://www1.hkexnews.hk/listedco/listconews/sehk/2026/0210/12019966/sehk25122902181.pdf"},
+  outdoorGlobal2:{label:"Global Market Insights｜全球休闲户外用品市场 2025",url:"https://www.gminsights.com/industry-analysis/recreational-and-outdoor-products-market"},
+  furnitureGlobal:{label:"Mordor Intelligence｜全球家具市场 2025",url:"https://www.mordorintelligence.com/industry-reports/global-home-furniture-market"},
+  homeDecorGlobal:{label:"Global Market Insights｜全球家居装饰市场 2025",url:"https://www.gminsights.com/ko/industry-analysis/home-decor-market"},
+  luggageGlobal:{label:"Fortune Business Insights｜全球箱包市场 2025",url:"https://www.fortunebusinessinsights.com/luggage-market-117439"},
+  beautyGlobal:{label:"Emergen Research｜全球线上美妆个护市场 2025",url:"https://www.emergenresearch.com/industry-report/online-beauty-personal-care-market"},
+  apparelGlobal:{label:"Mordor Intelligence｜全球服装电商市场 2025",url:"https://www.mordorintelligence.com/industry-reports/e-commerce-apparel-market"},
+    amazonReport:{label:"Amazon｜2025小企业赋能报告",url:"https://www.aboutamazon.com/news/small-business/amazon-2025-small-business-empowerment-report"},
+  marketplacePulse:{label:"Market Intelligence Tools｜Amazon 2025活跃卖家165万",url:"https://marketintelligencetools.com/reports/amazon-statistics/"},
+  jungleScoutDist:{label:"Navos（Jungle Scout数据）｜2025 Amazon卖家类目分布",url:"https://www.navosagent.ai/en/blog/amazon-seller-demographics"},
+  amz123Categories:{label:"AMZ123｜亚马逊7大核心品类2025洞察",url:"https://www.amz123.com/t/3q5GJmxv"},
+  sellerMotor:{label:"卖家精灵｜亚马逊2025年度数据报告",url:"https://www.upkuajing.com/knowledge/zixun/24925"},
+  smartWearKpmg:{label:"KPMG｜中国智能穿戴市场洞察报告",url:"https://assets-launch.kpmg.com/content/dam/kpmgsites/cn/pdf/zh/2026/09/insights-into-china-s-smart-wearable-market-report.pdf.coredownload.inline.pdf"},
+  idcWearable:{label:"IDC｜2025中国智能眼镜与可穿戴市场",url:"https://www.idc.com/resource-center/blog/2025%E5%B9%B4%E4%B8%AD%E5%9B%BD%E6%99%BA%E8%83%BD%E7%9C%BC%E9%95%9C%E5%B8%82%E5%9C%BA%E5%90%8C%E6%AF%94%E5%A2%9E%E9%95%BF87-1%EF%BC%8C%E8%A1%8C%E4%B8%9A%E4%BB%8E%E7%A1%AC%E4%BB%B6%E9%93%BA%E9%99%88/"},
+  smartHomeGlobal:{label:"Global Market Insights｜全球智能家居产品市场 2025",url:"https://www.gminsights.com/industry-analysis/smart-home-products-market"},
+  coffeeReport:{label:"东方财富｜咖饮品类发展报告2026",url:"https://pdf.dfcfw.com/pdf/H3_AP202608211828234393_1.pdf"},
+  preparedFood:{label:"36氪｜2025预制菜行业洞察报告：C端1973亿元",url:"https://36kr.com/p/4020781359747204"},
+  healthSupplement:{label:"Research and Markets｜全球健康补充剂市场 2025",url:"https://www.researchandmarkets.com/reports/6105034/health-supplement-market-report"},
+  liquorMarket:{label:"证券时报｜2025酒类即时零售规模突破500亿元",url:"https://www.stcn.com/article/detail/3726246.html"},
+  personalCareNielsen:{label:"尼尔森IQ｜中国个人护理行业洞察2025",url:"https://nielseniq.cn/wp-content/uploads/sites/9/2026/01/PC-Master-Deck-2025-%E4%BD%93%E9%AA%8C%E4%B9%8B%E8%B7%AF%EF%BC%8C%E5%90%91%E5%BF%83%E8%80%8C%E8%A1%8C-%E5%88%86%E4%BA%AB%E7%89%88.pdf"},
+  handmadeGlobal:{label:"Grand View Research｜全球手工艺品市场 2024-2030",url:"https://www.grandviewresearch.com/industry-analysis/handicrafts-market-report"},
+  personalizedGifts:{label:"Fortune Business Insights｜全球定制礼品市场 2025",url:"https://www.fortunebusinessinsights.com/de/markt-f-r-personalisierte-geschenke-107954"},
+  digitalGoods:{label:"Alibaba.com｜2025数字产品市场概览",url:"https://www.alibaba.com/best-selling/best-digital-products-to-sell-2025"},
+  digitalStats:{label:"LaunchMyStore｜数字商品市场与利润率（Statista引用）",url:"https://launchmystore.io/es/blog/how-to-sell-digital-products-online"}
+};
+
+const CATEGORY_META = {
+  apparel:{label:"服饰鞋包", en:"APPAREL & BAGS", color:"#c9552f"},
+  beauty:{label:"美妆个护", en:"BEAUTY & CARE", color:"#b24679"},
+  electronics:{label:"3C 家电", en:"3C & APPLIANCES", color:"#2f6f9e"},
+  home:{label:"家居日用", en:"HOME & LIVING", color:"#788a3d"},
+  maternal:{label:"母婴宠物", en:"BABY & PET", color:"#c18726"},
+  food:{label:"食品健康", en:"FOOD & WELLNESS", color:"#8d5a36"},
+  sports:{label:"运动户外", en:"SPORTS & OUTDOOR", color:"#157f76"},
+  auto:{label:"汽配文创", en:"AUTO & CREATIVE", color:"#5b5d8f"}
+};
+
+const PRESETS = {
+  comprehensive:{label:"综合均衡", weights:{competition:20,profit:20,growth:20,barrier:20,ops:20}, market:"all"},
+  light:{label:"国内轻资产起步", weights:{competition:25,profit:20,growth:15,barrier:25,ops:15}, market:"cn"},
+  crossBorder:{label:"跨境白牌出海", weights:{competition:20,profit:25,growth:20,barrier:15,ops:20}, market:"intl"},
+  brand:{label:"品牌长期主义", weights:{competition:15,profit:25,growth:20,barrier:10,ops:30}, market:"all"},
+  content:{label:"内容电商 / 直播", weights:{competition:15,profit:15,growth:25,barrier:15,ops:30}, market:"all"},
+  niche:{label:"高毛利小众", weights:{competition:25,profit:35,growth:15,barrier:10,ops:15}, market:"all"}
+};
+
+const MODELS = ["轻库存","内容电商","跨境卖家","品牌化","高客单","白牌铺货","定制化"];
+
+function c(lo, hi, mid, basis, level="C"){
+  return {lo, hi, mid, basis, level};
+}
+function t(o){
+  return {
+    id:o.id, name:o.name, en:o.en, category:o.category, focus:o.focus, summary:o.summary,
+    compCn:o.compCn, compIntl:o.compIntl,
+    intensityCn:o.intCn, intensityIntl:o.intIntl,
+    marginCn:o.mCn, marginIntl:o.mIntl, marginNet:o.net,
+    sizeCn:o.sizeCn, sizeGlobal:o.sizeGlobal, growthCn:o.growthCn, growthGlobal:o.growthGlobal,
+    priceBand:o.priceBand,
+    attributes:{returnRate:o.ret, repurchase:o.rep, adCost:o.ad, supply:o.sup, content:o.content, cross:o.cross, brand:o.brand, barrier:o.barrier},
+    scores:{competition:o.scores[0], profit:o.scores[1], growth:o.scores[2], barrier:o.scores[3], ops:o.scores[4]},
+    cnAdj:o.cnAdj||{}, intlAdj:o.intlAdj||{},
+    platforms:o.platforms, models:o.models, opportunities:o.opp, risks:o.risks, advice:o.advice,
+    sourceKeys:o.src, conf:o.conf||"C"
+  };
+}
+
+const BCN = "按 2025 年国内线上卖家规模、平台店铺结构与品类集中度估算；平台未披露统一活跃卖家数";
+const BINTL = "按 Amazon 美国站活跃卖家类目分布、全球主要平台卖家密度与品类结构估算；非全市场官方统计";
+
+const RAW1 = [
+  /* ===== 服饰鞋包 ===== */
+  t({
+    id:"women-apparel", name:"女装", en:"Women's Apparel", category:"apparel", focus:"国内强", conf:"B",
+    summary:"规模最大、上新最快、内容转化最强，也是退货率与流量成本最高的红海之一。",
+    compCn:c(90,180,130,BCN), compIntl:c(220,420,300,BINTL), intCn:92, intIntl:88,
+    mCn:[35,60], mIntl:[45,70], net:[3,10], sizeCn:8200, sizeGlobal:16700, growthCn:1.2, growthGlobal:3.1,
+    priceBand:"80–400 元", ret:45, rep:35, ad:90, sup:92, content:95, cross:90, brand:65, barrier:35,
+    scores:[1.6,3.1,2.6,3.4,4.2], cnAdj:{competition:-0.3,profit:-0.3,growth:-0.4}, intlAdj:{competition:0.2,profit:0.3,growth:0.1},
+    platforms:["淘宝天猫","抖音电商","SHEIN","Amazon","TikTok Shop"], models:["轻库存","内容电商","跨境卖家","品牌化"],
+    opp:["快反小单与柔性供应链能持续吃新款红利","短视频与直播适合展示版型、面料和穿搭","尺码带与风格细分仍可切出差异化人群"],
+    risks:["退货率长期偏高，投流与逆向物流吃掉净利","同款比价严重，纯白牌容易陷入价格战","面料、色差与尺码投诉会放大售后成本"],
+    advice:"先用小单快反测款，把退货率和复购拉进模型；不要只盯毛利，重点算清投流、退货与库存折损后的净利。",
+    src:["mofcom2025","apparelGlobal","apparelListed","amazonReport"]
+  }),
+  t({
+    id:"menswear", name:"男装", en:"Men's Apparel", category:"apparel", focus:"全球", conf:"B",
+    summary:"需求稳定、款式迭代慢，适合做基础款、功能面料与中高客单品牌。",
+    compCn:c(60,120,85,BCN), compIntl:c(150,280,200,BINTL), intCn:84, intIntl:80,
+    mCn:[40,65], mIntl:[50,72], net:[4,11], sizeCn:5300, sizeGlobal:9300, growthCn:0.5, growthGlobal:3.0,
+    priceBand:"120–600 元", ret:40, rep:30, ad:82, sup:90, content:80, cross:85, brand:70, barrier:40,
+    scores:[2.1,3.4,2.3,3.5,3.8], cnAdj:{competition:-0.2,profit:-0.1,growth:-0.3}, intlAdj:{competition:0.1,profit:0.2,growth:0.1},
+    platforms:["淘宝天猫","京东","抖音电商","Amazon","Temu"], models:["轻库存","跨境卖家","品牌化","白牌铺货"],
+    opp:["基础款与功能面料适合做复购和套装","男装决策链短，品牌故事与参数沟通效率高","海外大码、通勤与户外延伸仍有细分空间"],
+    risks:["款式差异小，容易陷入同质化与低价竞争","库存深度一旦押错，清货周期比女装更长","面料质感与版型问题会拉低复购"],
+    advice:"从基础款或功能单品切入，先把尺码和面料标准做稳，再扩品类；用男装较低的退货率换取更稳的净利。",
+    src:["mofcom2025","apparelGlobal","apparelListed","amazonReport"]
+  }),
+  t({
+    id:"kidswear", name:"童装", en:"Kids' Apparel", category:"apparel", focus:"国内强", conf:"B",
+    summary:"刚需复购强、国风与运动童装增长快，但安全合规与尺码管理是硬门槛。",
+    compCn:c(45,90,65,BCN), compIntl:c(80,160,115,BINTL), intCn:80, intIntl:74,
+    mCn:[38,62], mIntl:[48,68], net:[4,10], sizeCn:2900, sizeGlobal:2500, growthCn:2.5, growthGlobal:3.6,
+    priceBand:"60–300 元", ret:35, rep:40, ad:75, sup:95, content:88, cross:82, brand:58, barrier:42,
+    scores:[2.4,3.4,3.0,3.4,3.8], cnAdj:{competition:-0.1,profit:0.1,growth:0.2}, intlAdj:{competition:0.1,profit:0.2,growth:0.1},
+    platforms:["淘宝天猫","抖音电商","拼多多","Amazon","SHEIN"], models:["轻库存","内容电商","品牌化","跨境卖家"],
+    opp:["国风童装、运动童装与功能面料增速快","家长对安全标准与面料成分敏感，品牌化空间大","童装尺码迭代快，快反供应链能形成壁垒"],
+    risks:["儿童服装安全标准与标签合规要求严","出生率下行，获客成本持续上升","尺码与面料投诉带来的退货不可忽视"],
+    advice:"先做单一场景或单一风格，不要一上来铺全年龄；把安全检测、吊牌与面料成分当作入场费，而不是卖点。",
+    src:["mofcom2025","toyWhitePaper","apparelGlobal","sellerMotor"]
+  }),
+  t({
+    id:"underwear", name:"内衣家居服", en:"Underwear & Loungewear", category:"apparel", focus:"全球", conf:"B",
+    summary:"复购高、退货率相对低、私域友好，关键是尺码舒适度与面料研发。",
+    compCn:c(40,80,60,BCN), compIntl:c(80,150,110,BINTL), intCn:78, intIntl:72,
+    mCn:[45,68], mIntl:[55,75], net:[5,12], sizeCn:2400, sizeGlobal:1600, growthCn:3.0, growthGlobal:4.0,
+    priceBand:"50–250 元", ret:30, rep:55, ad:70, sup:88, content:75, cross:80, brand:62, barrier:40,
+    scores:[2.6,3.6,2.8,3.6,3.6], cnAdj:{competition:0.1,profit:0.1,growth:0.1}, intlAdj:{competition:0.1,profit:0.2,growth:0.2},
+    platforms:["淘宝天猫","抖音电商","京东","Amazon","SHEIN"], models:["轻库存","内容电商","品牌化","跨境卖家"],
+    opp:["高复购适合做会员与私域","无钢圈、无痕、运动内衣等细分仍有空间","家居服从内衣延伸，客单与场景可以叠加"],
+    risks:["尺码与舒适度高度依赖试穿，差评恢复难","面料研发与版型积累需要时间","品牌集中度提升，新品牌起量更慢"],
+    advice:"先做一款舒适度可验证的拳头单品，用复购与评价资产滚雪球；别在款式数量上盲目铺货。",
+    src:["mofcom2025","apparelGlobal","apparelListed","amazonReport"]
+  }),
+  t({
+    id:"sportswear", name:"运动鞋服", en:"Sportswear & Footwear", category:"apparel", focus:"全球", conf:"B",
+    summary:"规模大、品牌化程度高、全球需求稳定，但专业性能与品牌营销投入高。",
+    compCn:c(35,75,52,BCN), compIntl:c(90,170,125,BINTL), intCn:82, intIntl:78,
+    mCn:[38,60], mIntl:[48,68], net:[4,10], sizeCn:3400, sizeGlobal:3700, growthCn:7.4, growthGlobal:4.1,
+    priceBand:"200–900 元", ret:30, rep:45, ad:85, sup:88, content:88, cross:88, brand:80, barrier:55,
+    scores:[2.2,3.3,3.6,2.8,3.9], cnAdj:{competition:-0.1,profit:0.1,growth:0.4}, intlAdj:{competition:0.1,profit:0.2,growth:0.2},
+    platforms:["淘宝天猫","抖音电商","京东","Amazon","TikTok Shop"], models:["品牌化","内容电商","跨境卖家","高客单"],
+    opp:["跑步、徒步、骑行等细分场景持续增长","专业性能与国潮设计可以支撑品牌溢价","全球运动鞋服需求稳定，适合长期投入"],
+    risks:["头部品牌营销与研发壁垒高","鞋服开发周期长、尺码库存压力大","专业性能宣称需要真实测试与背书"],
+    advice:"优先切一个具体运动场景，不要正面硬刚综合巨头；先用单品建立性能口碑，再扩鞋服矩阵。",
+    src:["sportsReport","csgf2025","apparelGlobal","apparelListed"]
+  }),
+  t({
+    id:"bags", name:"箱包", en:"Bags & Luggage", category:"apparel", focus:"海外强", conf:"B",
+    summary:"旅行复苏与轻量化需求带动增长，跨境电商适配度高，但物流体积与品牌溢价是关键。",
+    compCn:c(35,70,50,BCN), compIntl:c(80,160,115,BINTL), intCn:76, intIntl:74,
+    mCn:[35,58], mIntl:[45,65], net:[4,10], sizeCn:1930, sizeGlobal:3200, growthCn:1.5, growthGlobal:7.2,
+    priceBand:"100–600 元", ret:25, rep:30, ad:75, sup:85, content:80, cross:88, brand:72, barrier:48,
+    scores:[2.5,3.3,3.4,3.2,3.7], cnAdj:{competition:0.0,profit:0.0,growth:-0.2}, intlAdj:{competition:0.1,profit:0.2,growth:0.4},
+    platforms:["淘宝天猫","抖音电商","Amazon","Temu","SHEIN"], models:["轻库存","跨境卖家","品牌化","内容电商"],
+    opp:["全球旅行复苏与轻量化硬箱需求增长","通勤包、收纳包、斜挎包适合内容种草","跨境直发与海外仓都能找到适配模式"],
+    risks:["体积大导致物流与仓储成本高","款式易被抄，价格战明显","拉杆、轮组等五金质量投诉影响评分"],
+    advice:"先从轻小包或细分场景包切入，控制体积重量；把五金、拉链和轮组的耐用性做成评价护城河。",
+    src:["luggageGlobal","mofcom2025","apparelGlobal","amazonReport"]
+  }),
+
+  /* ===== 美妆个护 ===== */
+  t({
+    id:"skincare", name:"护肤", en:"Skincare", category:"beauty", focus:"全球", conf:"B",
+    summary:"线上美妆最大子类，高毛利但营销费用极高，功效与合规决定能不能长期做。",
+    compCn:c(80,150,110,BCN), compIntl:c(180,340,250,BINTL), intCn:90, intIntl:86,
+    mCn:[55,75], mIntl:[60,80], net:[6,14], sizeCn:3600, sizeGlobal:2650, growthCn:4.5, growthGlobal:8.0,
+    priceBand:"80–500 元", ret:20, rep:60, ad:92, sup:82, content:95, cross:82, brand:88, barrier:65,
+    scores:[1.8,4.2,3.6,2.9,3.9], cnAdj:{competition:-0.2,profit:0.0,growth:0.2}, intlAdj:{competition:0.1,profit:0.2,growth:0.1},
+    platforms:["淘宝天猫","抖音电商","小红书","Amazon","TikTok Shop"], models:["内容电商","品牌化","高客单","跨境卖家"],
+    opp:["2015 后功效护肤与抗老需求持续扩张","抖音、小红书等内容渠道适合新品牌冷启动","国货替代与成分党内容仍有流量红利"],
+    risks:["营销费用率极高，净利率常被压到个位数","功效宣称与化妆品备案合规风险高","国际大牌与头部国货的双重挤压"],
+    advice:"不要碰没有功效依据的概念成分；先做一个可验证的细分功效单品，用复购与口碑摊薄获客成本。",
+    src:["mktBeauty","fbeauty","cosmeticsMargin","beautyGlobal"]
+  }),
+  t({
+    id:"makeup", name:"彩妆", en:"Color Cosmetics", category:"beauty", focus:"全球", conf:"B",
+    summary:"内容种草效率高、上新快、毛利高，但色号库存与审美周期波动大。",
+    compCn:c(70,130,95,BCN), compIntl:c(150,280,200,BINTL), intCn:88, intIntl:84,
+    mCn:[55,78], mIntl:[60,82], net:[5,12], sizeCn:1900, sizeGlobal:1770, growthCn:8.0, growthGlobal:7.5,
+    priceBand:"50–300 元", ret:18, rep:50, ad:90, sup:80, content:96, cross:80, brand:85, barrier:62,
+    scores:[1.9,4.2,3.7,3.0,4.0], cnAdj:{competition:-0.2,profit:0.1,growth:0.3}, intlAdj:{competition:0.1,profit:0.2,growth:0.1},
+    platforms:["淘宝天猫","抖音电商","小红书","Amazon","TikTok Shop"], models:["内容电商","品牌化","跨境卖家","高客单"],
+    opp:["唇釉、腮红、修容等单品容易做出爆款","短视频试色与直播讲解显著提升转化","出海彩妆在东南亚与中东仍有空间"],
+    risks:["色号极多，库存与断货管理复杂","审美趋势变化快，爆款生命周期短","试色差异与过敏投诉带来退货"],
+    advice:"SKU 不要一次铺太满，聚焦少量高频色号；用内容测色、用小单返单降低库存风险。",
+    src:["fbeauty","mktBeauty","cosmeticsMargin","beautyGlobal"]
+  }),
+  t({
+    id:"fragrance", name:"香水香氛", en:"Fragrance", category:"beauty", focus:"海外强", conf:"B",
+    summary:"情绪价值与礼赠属性强，毛利高、退货低，但品牌叙事与香气教育门槛高。",
+    compCn:c(25,55,38,BCN), compIntl:c(60,120,85,BINTL), intCn:72, intIntl:68,
+    mCn:[60,82], mIntl:[65,85], net:[8,18], sizeCn:556, sizeGlobal:708, growthCn:17.9, growthGlobal:8.0,
+    priceBand:"150–800 元", ret:10, rep:55, ad:78, sup:72, content:90, cross:82, brand:92, barrier:60,
+    scores:[2.8,4.4,4.0,2.7,3.6], cnAdj:{competition:0.2,profit:0.2,growth:0.5}, intlAdj:{competition:0.1,profit:0.2,growth:0.1},
+    platforms:["淘宝天猫","抖音电商","小红书","Amazon","Sephora"], models:["内容电商","品牌化","高客单","跨境卖家"],
+    opp:["2025 年国内香水线上增速领跑美妆","礼赠、悦己和空间香氛可以延展产品线","高毛利支撑内容与包装投入"],
+    risks:["香气偏好高度主观，试香成本高","国际香氛品牌占据高端心智","运输与挥发、破损会推高售后"],
+    advice:"用香调故事和小规格试香装降低首次决策成本；把包装与开箱体验当作产品的一部分。",
+    src:["fbeauty","iResearchPerfume","beautyGlobal","mktBeauty"]
+  }),
+  t({
+    id:"haircare", name:"洗护发", en:"Hair Care", category:"beauty", focus:"全球", conf:"B",
+    summary:"高频刚需、复购高，国货与功效洗护增长快，但原料与配方差异需要真实体验支撑。",
+    compCn:c(60,120,85,BCN), compIntl:c(120,220,165,BINTL), intCn:84, intIntl:80,
+    mCn:[50,70], mIntl:[55,75], net:[5,12], sizeCn:520, sizeGlobal:590, growthCn:14.1, growthGlobal:5.0,
+    priceBand:"40–200 元", ret:12, rep:65, ad:80, sup:85, content:88, cross:78, brand:72, barrier:50,
+    scores:[2.0,3.9,3.8,3.5,3.5], cnAdj:{competition:-0.1,profit:0.1,growth:0.5}, intlAdj:{competition:0.1,profit:0.2,growth:0.1},
+    platforms:["淘宝天猫","抖音电商","京东","Amazon","TikTok Shop"], models:["内容电商","品牌化","跨境卖家"],
+    opp:["防脱、控油、修护等细分功效需求增长快","洗护高频复购，适合做会员与组合装","国货洗护在抖音渠道仍有增长红利"],
+    risks:["功效宣称需要测评与备案支撑","国际集团与平价白牌两头挤压","香气、肤感和头皮耐受差评影响复购"],
+    advice:"选一个明确头皮或发质问题做深，不要做全能型大而全；用真实测评与复购数据建立信任。",
+    src:["hairCare","fbeauty","personalCareNielsen","beautyGlobal"]
+  }),
+  t({
+    id:"oralcare", name:"口腔护理", en:"Oral Care", category:"beauty", focus:"海外强", conf:"B",
+    summary:"高频刚需、退货低，电动牙刷与美白类拉动升级，但线上大盘短期承压。",
+    compCn:c(35,75,52,BCN), compIntl:c(80,150,110,BINTL), intCn:76, intIntl:72,
+    mCn:[35,55], mIntl:[40,60], net:[4,10], sizeCn:245, sizeGlobal:472, growthCn:-0.9, growthGlobal:6.4,
+    priceBand:"30–300 元", ret:8, rep:70, ad:68, sup:82, content:66, cross:80, brand:60, barrier:45,
+    scores:[2.4,3.3,2.6,3.7,3.4], cnAdj:{competition:0.0,profit:0.0,growth:-0.4}, intlAdj:{competition:0.1,profit:0.2,growth:0.2},
+    platforms:["淘宝天猫","京东","抖音电商","Amazon","Shopee"], models:["品牌化","跨境卖家","高客单"],
+    opp:["电动牙刷、冲牙器、美白牙贴客单更高","高频耗材（刷头、牙膏）带来持续复购","海外口腔护理市场保持中速增长"],
+    risks:["国内线上口腔护理 2025 年出现负增长","刷头兼容与电机质量投诉较多","牙膏类目备案与功效宣称需合规"],
+    advice:"用「主机 + 耗材」组合做长期复购；先把刷头适配与售后做好，再考虑扩电动产品线。",
+    src:["oralChina","fbeauty","mofcom2025","beautyGlobal"]
+  }),
+  t({
+    id:"beauty-device", name:"美容仪", en:"Beauty Devices", category:"beauty", focus:"全球", conf:"B",
+    summary:"高客单、强内容属性，增长快但合规与售后门槛高，适合有品牌能力的团队。",
+    compCn:c(20,45,30,BCN), compIntl:c(50,110,75,BINTL), intCn:70, intIntl:69,
+    mCn:[50,70], mIntl:[55,75], net:[8,16], sizeCn:636, sizeGlobal:400, growthCn:10.0, growthGlobal:10.0,
+    priceBand:"300–2000 元", ret:15, rep:25, ad:82, sup:70, content:88, cross:80, brand:78, barrier:72,
+    scores:[2.8,4.1,3.8,2.2,3.3], cnAdj:{competition:0.1,profit:0.1,growth:0.2}, intlAdj:{competition:0.1,profit:0.2,growth:0.1},
+    platforms:["淘宝天猫","抖音电商","小红书","Amazon","TikTok Shop"], models:["内容电商","品牌化","高客单","跨境卖家"],
+    opp:["抗衰、清洁、射频等细分需求持续增长","高客单能支撑内容与达人投放","国货美容仪在东南亚与中东有出海机会"],
+    risks:["医疗器械或化妆品类合规边界复杂","产品质量与功效争议会引发集中退货","售后维修与耗材体系要求高"],
+    advice:"先确认产品资质与功效边界，再谈投放；把使用教程、售后与耗材做成体系，别只卖一次性硬件。",
+    src:["mktBeauty","beautyGlobal","fbeauty","syntun2025"]
+  }),
+
+  /* ===== 3C 家电 ===== */
+  t({
+    id:"phone-accessories", name:"手机配件", en:"Phone Accessories", category:"electronics", focus:"海外强", conf:"B",
+    summary:"轻小件、跨境友好、供应链成熟，但同质化最严重，价格战与广告费吞噬利润。",
+    compCn:c(100,200,145,BCN), compIntl:c(250,450,330,BINTL), intCn:94, intIntl:90,
+    mCn:[15,30], mIntl:[25,45], net:[3,8], sizeCn:2740, sizeGlobal:8000, growthCn:8.0, growthGlobal:6.0,
+    priceBand:"20–150 元", ret:12, rep:40, ad:92, sup:96, content:80, cross:95, brand:35, barrier:30,
+    scores:[1.5,2.4,3.0,3.8,3.5], cnAdj:{competition:-0.3,profit:-0.2,growth:0.1}, intlAdj:{competition:0.2,profit:0.3,growth:0.1},
+    platforms:["淘宝天猫","拼多多","Amazon","Temu","TikTok Shop"], models:["轻库存","白牌铺货","跨境卖家","内容电商"],
+    opp:["全球手机存量巨大，壳膜、充电、支架需求稳定","轻小件物流成本低，适合跨境铺货","新机发布带来周期性换新需求"],
+    risks:["门槛低、卖家多，价格战极其激烈","平台合规与安全认证（充电类）要求提高","广告 CPC 上升，低客单难覆盖获客成本"],
+    advice:"不要做通用大路货，切一个具体机型或场景（磁吸、车载、户外）；用组合装提高客单，避开纯低价内卷。",
+    src:["amazonReport","marketplacePulse","jungleScoutDist","mofcom2025"]
+  }),
+  t({
+    id:"wearables", name:"智能穿戴", en:"Smart Wearables", category:"electronics", focus:"全球", conf:"B",
+    summary:"增长快、客单高、技术迭代快，全球市场规模近 8000 亿元，但研发与品牌门槛高。",
+    compCn:c(30,70,48,BCN), compIntl:c(70,140,100,BINTL), intCn:78, intIntl:74,
+    mCn:[20,40], mIntl:[30,50], net:[4,10], sizeCn:1370, sizeGlobal:7977, growthCn:15.0, growthGlobal:12.2,
+    priceBand:"200–2000 元", ret:15, rep:25, ad:85, sup:72, content:90, cross:88, brand:72, barrier:70,
+    scores:[2.4,3.0,4.2,2.1,3.4], cnAdj:{competition:0.0,profit:0.0,growth:0.3}, intlAdj:{competition:0.1,profit:0.2,growth:0.1},
+    platforms:["京东","淘宝天猫","抖音电商","Amazon","TikTok Shop"], models:["品牌化","内容电商","跨境卖家","高客单"],
+    opp:["智能手表、戒指、眼镜等新形态快速增长","健康监测与 AI 功能提升换机理由","中国供应链成熟，适合品牌化出海"],
+    risks:["芯片、传感器与研发投入高","巨头生态壁垒强，兼容性与系统体验要求高","质量与续航差评会快速放大"],
+    advice:"避开手机巨头的主战场，切运动、睡眠、儿童或银发等细分场景；把续航和佩戴舒适度做到及格线以上。",
+    src:["smartWearKpmg","idcWearable","amazonReport","marketplacePulse"]
+  }),
+  t({
+    id:"computer-peripherals", name:"电脑外设", en:"Computer Peripherals", category:"electronics", focus:"海外强", conf:"B",
+    summary:"键鼠、支架、扩展坞等需求稳定，跨境与内容都适配，但产品同质化与认证门槛并存。",
+    compCn:c(45,90,65,BCN), compIntl:c(90,170,125,BINTL), intCn:80, intIntl:76,
+    mCn:[20,38], mIntl:[28,48], net:[4,9], sizeCn:1024, sizeGlobal:4500, growthCn:6.0, growthGlobal:5.0,
+    priceBand:"50–500 元", ret:10, rep:30, ad:78, sup:88, content:72, cross:90, brand:55, barrier:42,
+    scores:[2.3,2.9,2.9,3.4,3.3], cnAdj:{competition:-0.1,profit:0.0,growth:0.0}, intlAdj:{competition:0.1,profit:0.2,growth:0.1},
+    platforms:["京东","淘宝天猫","Amazon","Temu","AliExpress"], models:["轻库存","跨境卖家","品牌化","白牌铺货"],
+    opp:["远程办公与电竞需求支撑键鼠、显示器支架","桌面搭配内容适合短视频与测评","高性价比国产品牌在海外有份额提升空间"],
+    risks:["外设同质化严重，容易被低价链接挤压","无线、充电与接口兼容问题带来退货","平台合规与电子认证需提前准备"],
+    advice:"选一个桌面场景做组合方案（如无线办公、游戏、收纳），别只卖单个低价鼠标；把兼容性说明和售后做清楚。",
+    src:["mofcom2025","amazonReport","marketplacePulse","jungleScoutDist"]
+  }),
+  t({
+    id:"small-appliances", name:"小家电", en:"Small Appliances", category:"electronics", focus:"国内强", conf:"B",
+    summary:"线上渗透高、上新快，但 2025 年价格战激烈、利润率薄，靠爆款与成本控制生存。",
+    compCn:c(60,120,85,BCN), compIntl:c(150,280,200,BINTL), intCn:84, intIntl:80,
+    mCn:[18,35], mIntl:[25,45], net:[3,8], sizeCn:2644, sizeGlobal:6000, growthCn:8.0, growthGlobal:5.0,
+    priceBand:"100–600 元", ret:12, rep:35, ad:80, sup:86, content:85, cross:88, brand:55, barrier:50,
+    scores:[2.0,2.7,3.1,3.1,3.2], cnAdj:{competition:-0.1,profit:-0.2,growth:0.2}, intlAdj:{competition:0.1,profit:0.3,growth:0.1},
+    platforms:["淘宝天猫","京东","拼多多","Amazon","TikTok Shop"], models:["轻库存","内容电商","跨境卖家","品牌化"],
+    opp:["空气炸锅、咖啡机、制冰机等趋势品类仍有增量","内容电商适合演示型小家电种草","中国供应链成熟，跨境性价比优势明显"],
+    risks:["同质化与价格战导致利润率偏低","售后维修与退换货成本较高","爆款生命周期短，库存容易积压"],
+    advice:"优先选有内容演示属性、售后简单的小单品；把毛利、物流和售后成本一起算，不要只追爆款销量。",
+    src:["cheaa2025","cheariAppliance","mktAppliance","kr36SmallAppliance"]
+  }),
+  t({
+    id:"av-accessories", name:"影音配件", en:"Audio & Video Accessories", category:"electronics", focus:"海外强", conf:"C",
+    summary:"耳机、麦克风、支架、线材等细分稳定增长，内容属性强，但品牌与兼容性是门槛。",
+    compCn:c(35,75,52,BCN), compIntl:c(90,170,125,BINTL), intCn:78, intIntl:76,
+    mCn:[20,40], mIntl:[30,50], net:[4,9], sizeCn:1322, sizeGlobal:3200, growthCn:5.0, growthGlobal:6.0,
+    priceBand:"50–500 元", ret:10, rep:30, ad:76, sup:85, content:88, cross:90, brand:48, barrier:42,
+    scores:[2.4,3.0,3.0,3.5,3.2], cnAdj:{competition:0.0,profit:0.0,growth:0.0}, intlAdj:{competition:0.1,profit:0.2,growth:0.1},
+    platforms:["京东","淘宝天猫","抖音电商","Amazon","AliExpress"], models:["轻库存","内容电商","跨境卖家","白牌铺货"],
+    opp:["直播、播客与短视频创作带动麦克风、支架需求","开放式耳机与桌面音频仍是增长点","内容测评与场景演示转化效率高"],
+    risks:["音频体验主观，退货与差评不可控","低价白牌多，品牌溢价难建立","接口与设备兼容问题需要清楚标注"],
+    advice:"切一个具体创作场景（直播、桌面、户外），用场景套装提高客单；把兼容列表和试听政策写清楚。",
+    src:["mofcom2025","amazonReport","marketplacePulse","idcWearable"]
+  }),
+  t({
+    id:"smart-home", name:"智能家居", en:"Smart Home", category:"electronics", focus:"海外强", conf:"B",
+    summary:"连接设备与安防摄像头增长快，客单高、生态属性强，但安装兼容与隐私合规要求高。",
+    compCn:c(40,90,60,BCN), compIntl:c(100,200,145,BINTL), intCn:80, intIntl:77,
+    mCn:[25,45], mIntl:[32,52], net:[5,12], sizeCn:980, sizeGlobal:12000, growthCn:11.0, growthGlobal:8.5,
+    priceBand:"150–1200 元", ret:15, rep:45, ad:82, sup:76, content:82, cross:88, brand:68, barrier:62,
+    scores:[2.4,3.3,4.0,2.4,3.4], cnAdj:{competition:0.0,profit:0.1,growth:0.3}, intlAdj:{competition:0.1,profit:0.2,growth:0.1},
+    platforms:["京东","淘宝天猫","抖音电商","Amazon","TikTok Shop"], models:["品牌化","内容电商","跨境卖家","高客单"],
+    opp:["安防摄像头、门锁、传感器等需求增长快","Matter 等互联标准降低生态割裂","海外家庭安防与节能需求强"],
+    risks:["Wi-Fi、蓝牙、Zigbee 兼容问题导致退货","隐私与数据合规要求日趋严格","大厂生态与价格战挤压中小品牌"],
+    advice:"从单点刚需（摄像头、门铃、传感器）切入，把 App 体验与兼容性做好；不要一开始铺全屋生态。",
+    src:["smartHomeGlobal","idcWearable","mofcom2025","amazonReport"]
+  }),
+
+  /* ===== 家居日用 ===== */
+  t({
+    id:"home-textiles", name:"家纺", en:"Home Textiles", category:"home", focus:"国内强", conf:"B",
+    summary:"四件套、毛巾、被枕等刚需稳定，复购与礼赠兼具，但同质化与季节库存是主要压力。",
+    compCn:c(60,120,85,BCN), compIntl:c(120,220,165,BINTL), intCn:82, intIntl:78,
+    mCn:[35,55], mIntl:[40,60], net:[5,10], sizeCn:3417, sizeGlobal:7000, growthCn:4.5, growthGlobal:4.0,
+    priceBand:"100–600 元", ret:15, rep:35, ad:70, sup:88, content:72, cross:84, brand:60, barrier:42,
+    scores:[2.1,3.4,2.8,3.5,3.3], cnAdj:{competition:-0.1,profit:0.0,growth:0.1}, intlAdj:{competition:0.1,profit:0.2,growth:0.1},
+    platforms:["淘宝天猫","京东","拼多多","Amazon","Temu"], models:["轻库存","跨境卖家","品牌化","白牌铺货"],
+    opp:["四件套、夏凉被、毛巾等高频刚需稳定","国潮设计与面料升级可提升客单","跨境电商适合轻小件家纺"],
+    risks:["款式同质化，价格战明显","季节性库存与退换货压力大","面料支数、缩水与色差投诉影响复购"],
+    advice:"先把面料与工艺参数讲清楚，用场景搭配提高客单；季节性品类提前测款，避免压库存。",
+    src:["mofcom2025","homeDecorGlobal","kpmgRetail","amazonReport"]
+  }),
+  t({
+    id:"storage", name:"收纳整理", en:"Storage & Organization", category:"home", focus:"海外强", conf:"B",
+    summary:"轻小件、低退货、内容演示友好，是跨境与短视频的常青赛道，但门槛低、同质化重。",
+    compCn:c(80,160,115,BCN), compIntl:c(150,280,200,BINTL), intCn:88, intIntl:83,
+    mCn:[30,50], mIntl:[38,58], net:[4,9], sizeCn:2278, sizeGlobal:3500, growthCn:8.0, growthGlobal:6.0,
+    priceBand:"20–200 元", ret:10, rep:30, ad:82, sup:92, content:86, cross:85, brand:42, barrier:30,
+    scores:[1.9,3.1,3.2,3.9,3.4], cnAdj:{competition:-0.2,profit:-0.1,growth:0.1}, intlAdj:{competition:0.1,profit:0.2,growth:0.1},
+    platforms:["淘宝天猫","拼多多","Amazon","Temu","TikTok Shop"], models:["轻库存","白牌铺货","内容电商","跨境卖家"],
+    opp:["整理前后对比视频天然适合内容电商","小件轻物流，跨境试错成本低","细分场景（衣柜、冰箱、桌面、车载）仍多"],
+    risks:["门槛低，卖家数量多且价格内卷","材质与尺寸描述不符造成退货","外观专利与抄袭风险需要提前排查"],
+    advice:"别卖通用收纳盒，切一个具体空间痛点并做尺寸组合；用对比视频提升转化，用套装拉高客单。",
+    src:["mofcom2025","jungleScoutDist","amazonReport","homeDecorGlobal"]
+  }),
+  t({
+    id:"kitchenware", name:"厨房用品", en:"Kitchenware", category:"home", focus:"海外强", conf:"B",
+    summary:"需求稳定、跨境适配高，但材质安全与物流破损是核心门槛，适合做差异化场景套装。",
+    compCn:c(70,140,100,BCN), compIntl:c(180,320,240,BINTL), intCn:86, intIntl:82,
+    mCn:[28,48], mIntl:[35,55], net:[4,9], sizeCn:3037, sizeGlobal:6500, growthCn:3.5, growthGlobal:4.5,
+    priceBand:"30–300 元", ret:12, rep:40, ad:78, sup:90, content:82, cross:86, brand:48, barrier:36,
+    scores:[2.0,3.1,2.8,3.7,3.2], cnAdj:{competition:-0.1,profit:0.0,growth:0.0}, intlAdj:{competition:0.1,profit:0.2,growth:0.1},
+    platforms:["淘宝天猫","拼多多","抖音电商","Amazon","Temu"], models:["轻库存","跨境卖家","白牌铺货","品牌化"],
+    opp:["咖啡、烘焙、轻食等新场景带动器具需求","硅胶、不锈钢、竹木等材质可以做升级","套装组合与内容演示提高客单"],
+    risks:["食品接触材料安全标准严格","重货与易碎品物流成本高、破损率高","同质化严重，低价链接多"],
+    advice:"优先选轻小、不易碎、可演示的厨房单品；食品接触材质检测与包装防护必须提前做。",
+    src:["mofcom2025","homeDecorGlobal","amazonReport","kpmgRetail"]
+  }),
+  t({
+    id:"furniture", name:"家具", en:"Furniture", category:"home", focus:"海外强", conf:"B",
+    summary:"客单高、全球盘子大，但国内线上 2025 年明显下滑，重物流与重售后不适合轻资产新手。",
+    compCn:c(25,60,40,BCN), compIntl:c(80,160,115,BINTL), intCn:72, intIntl:70,
+    mCn:[30,50], mIntl:[35,55], net:[4,9], sizeCn:5472, sizeGlobal:36100, growthCn:-11.6, growthGlobal:4.1,
+    priceBand:"500–5000 元", ret:20, rep:15, ad:74, sup:70, content:65, cross:60, brand:65, barrier:78,
+    scores:[2.6,3.2,2.1,1.9,2.7], cnAdj:{competition:0.1,profit:0.0,growth:-0.6}, intlAdj:{competition:0.1,profit:0.2,growth:0.2},
+    platforms:["淘宝天猫","京东","抖音电商","Amazon","Wayfair"], models:["品牌化","高客单","跨境卖家"],
+    opp:["全球家具市场仍在温和增长","模块化、小户型、户外家具等细分有空间","海外仓大件模式可建立履约壁垒"],
+    risks:["国内线上家具 2025 年同比下滑 11.6%","大件物流、安装与退换成本极高","房地产周期与关税政策影响需求"],
+    advice:"新手不要从大件家具起步；如要做，优先小件家具、户外家具或模块化单品，并先跑通海外仓履约。",
+    src:["mofcom2025","furnitureGlobal","homeDecorGlobal","kpmgRetail"]
+  }),
+  t({
+    id:"home-improvement", name:"家装建材", en:"Home Improvement & Building", category:"home", focus:"国内强", conf:"C",
+    summary:"客单高、决策链长、强线下服务，线上更适合标准化五金、灯具与局部焕新单品。",
+    compCn:c(30,70,48,BCN), compIntl:c(70,150,105,BINTL), intCn:74, intIntl:72,
+    mCn:[22,40], mIntl:[30,48], net:[4,9], sizeCn:1500, sizeGlobal:20000, growthCn:-2.5, growthGlobal:3.5,
+    priceBand:"200–2000 元", ret:18, rep:15, ad:72, sup:74, content:55, cross:55, brand:52, barrier:74,
+    scores:[2.5,2.9,2.3,2.0,2.6], cnAdj:{competition:0.1,profit:0.0,growth:-0.4}, intlAdj:{competition:0.1,profit:0.2,growth:0.1},
+    platforms:["淘宝天猫","京东","抖音电商","Amazon","Wayfair"], models:["品牌化","高客单","跨境卖家"],
+    opp:["旧房改造与局部焕新带来标准化单品机会","智能灯具、收纳五金等轻安装产品增长","跨境工具与DIY建材在海外有需求"],
+    risks:["强安装服务与非标属性，线上转化有限","建材类退货与运输破损成本高","房地产周期与线下渠道竞争压力大"],
+    advice:"避开重安装的主材，选可自行安装的标准化五金、灯具或局部焕新套装；把安装说明与售后做扎实。",
+    src:["mofcom2025","homeDecorGlobal","kpmgRetail","amazonReport"]
+  }),
+  t({
+    id:"cleaning", name:"清洁用品", en:"Cleaning Supplies", category:"home", focus:"海外强", conf:"B",
+    summary:"高频刚需、复购高、内容演示强，清洁电器与耗材都在增长，但品牌与渠道竞争激烈。",
+    compCn:c(70,140,100,BCN), compIntl:c(150,280,200,BINTL), intCn:86, intIntl:82,
+    mCn:[30,50], mIntl:[38,58], net:[4,10], sizeCn:3417, sizeGlobal:5500, growthCn:6.0, growthGlobal:5.0,
+    priceBand:"20–150 元", ret:8, rep:65, ad:78, sup:88, content:85, cross:84, brand:50, barrier:34,
+    scores:[1.9,3.2,3.1,3.7,3.4], cnAdj:{competition:-0.1,profit:0.0,growth:0.1}, intlAdj:{competition:0.1,profit:0.2,growth:0.1},
+    platforms:["淘宝天猫","拼多多","抖音电商","Amazon","TikTok Shop"], models:["轻库存","白牌铺货","内容电商","跨境卖家"],
+    opp:["清洁前后对比内容天然适合短视频","清洁剂、抹布、刷具等耗材复购高","扫地机、洗地机带动配套清洁液"],
+    risks:["液体类跨境物流与合规限制较多","大牌与白牌两端挤压，价格战明显","成分安全与环保宣称需要依据"],
+    advice:"优先从轻小、可复购的清洁工具或浓缩片切入；液体产品先解决运输与合规，再用内容做演示。",
+    src:["mofcom2025","cheaa2025","amazonReport","homeDecorGlobal"]
+  })
+];
+const RAW2 = [
+  /* ===== 母婴宠物 ===== */
+  t({
+    id:"baby-care", name:"婴童用品", en:"Baby Care", category:"maternal", focus:"国内强", conf:"B",
+    summary:"纸尿裤、洗护、喂养等刚需高频，信任门槛高、复购强，但出生率下行与安全合规是长期约束。",
+    compCn:c(45,90,65,BCN), compIntl:c(100,200,145,BINTL), intCn:80, intIntl:76,
+    mCn:[25,45], mIntl:[30,50], net:[4,10], sizeCn:2000, sizeGlobal:10000, growthCn:5.0, growthGlobal:5.0,
+    priceBand:"50–500 元", ret:12, rep:55, ad:82, sup:84, content:78, cross:82, brand:70, barrier:64,
+    scores:[2.3,3.0,3.1,2.8,3.6], cnAdj:{competition:0.0,profit:0.0,growth:-0.2}, intlAdj:{competition:0.1,profit:0.2,growth:0.1},
+    platforms:["淘宝天猫","京东","抖音电商","Amazon","Shopee"], models:["品牌化","高客单","跨境卖家","内容电商"],
+    opp:["纸尿裤、洗护、喂养等刚需复购稳定","精细育儿与敏感肌细分带来溢价空间","育儿补贴与母婴消费升级支撑需求"],
+    risks:["出生率下行，增量市场承压","婴幼儿用品安全标准与资质门槛高","信任成本高，新品牌起量慢"],
+    advice:"先做一款安全资质齐全、复购明确的刚需单品；用成分透明和真实口碑建立信任，不要靠低价冲量。",
+    src:["toyWhitePaper","amazonReport","marketplacePulse","mofcom2025"]
+  }),
+  t({
+    id:"toys", name:"玩具", en:"Toys & Games", category:"maternal", focus:"海外强", conf:"B",
+    summary:"国内线上稳定增长、出海供应链成熟，但全球玩具增速放缓，IP、安全认证与季节性备货是核心。",
+    compCn:c(40,90,62,BCN), compIntl:c(120,230,170,BINTL), intCn:80, intIntl:78,
+    mCn:[35,55], mIntl:[42,62], net:[5,11], sizeCn:1035, sizeGlobal:12000, growthCn:5.8, growthGlobal:2.2,
+    priceBand:"50–400 元", ret:12, rep:30, ad:80, sup:90, content:90, cross:88, brand:65, barrier:52,
+    scores:[2.3,3.5,2.8,3.3,3.6], cnAdj:{competition:0.0,profit:0.1,growth:0.2}, intlAdj:{competition:0.1,profit:0.2,growth:0.0},
+    platforms:["淘宝天猫","京东","抖音电商","Amazon","Temu"], models:["轻库存","内容电商","跨境卖家","品牌化"],
+    opp:["益智、拼搭、户外玩具在内容平台增长快","中国玩具供应链成熟，跨境性价比高","IP 联名与收藏属性提升客单"],
+    risks:["全球玩具市场增速仅约 2%，总量增长有限","儿童安全认证与版权授权门槛高","圣诞等旺季备货一旦错判，库存压力大"],
+    advice:"优先做无 IP 依赖的益智或户外玩具，先小单验证；出海必须提前准备 CPC、CE 等安全认证。",
+    src:["toyWhitePaper","toysMordor","toysCircana","amz123Categories"]
+  }),
+  t({
+    id:"designer-toys", name:"潮玩", en:"Designer & Collectible Toys", category:"maternal", focus:"全球", conf:"B",
+    summary:"2025 年增速最快的消费赛道之一，情绪价值与 IP 驱动，高毛利但 IP 生命周期与审美风险大。",
+    compCn:c(15,40,26,BCN), compIntl:c(40,90,62,BINTL), intCn:74, intIntl:72,
+    mCn:[45,68], mIntl:[50,72], net:[8,18], sizeCn:677, sizeGlobal:1847, growthCn:45.4, growthGlobal:6.2,
+    priceBand:"59–600 元", ret:10, rep:50, ad:86, sup:78, content:95, cross:85, brand:88, barrier:62,
+    scores:[2.7,3.9,4.6,2.4,3.9], cnAdj:{competition:0.1,profit:0.1,growth:0.5}, intlAdj:{competition:0.1,profit:0.2,growth:0.1},
+    platforms:["淘宝天猫","抖音电商","得物","Amazon","TikTok Shop"], models:["内容电商","品牌化","高客单","跨境卖家"],
+    opp:["2025 年国内潮流与收藏玩具零售额同比增长 45.4%","盲盒、毛绒、谷子等形态持续制造话题","国潮 IP 与海外收藏市场都有空间"],
+    risks:["IP 生命周期短，审美切换快","盗版与仿品冲击正版市场","囤货与炒作退潮会带来库存风险"],
+    advice:"不要把全部筹码押在单一 IP；优先做原创或授权清晰的系列，用限量与故事维持稀缺感。",
+    src:["toyWhitePaper","toysCircana","popToyTopToy","toysMordor"]
+  }),
+  t({
+    id:"pet-food", name:"宠物食品", en:"Pet Food", category:"maternal", focus:"海外强", conf:"B",
+    summary:"高复购、强信任、客单稳步提升，2025 年国内犬猫食品占宠物消费 53.7%，但食品安全与品牌信任是核心。",
+    compCn:c(35,80,55,BCN), compIntl:c(90,180,130,BINTL), intCn:78, intIntl:75,
+    mCn:[28,48], mIntl:[35,55], net:[5,12], sizeCn:950, sizeGlobal:11857, growthCn:6.0, growthGlobal:4.5,
+    priceBand:"80–400 元", ret:8, rep:80, ad:82, sup:82, content:85, cross:80, brand:75, barrier:60,
+    scores:[2.4,3.4,3.3,3.1,3.8], cnAdj:{competition:0.0,profit:0.1,growth:0.2}, intlAdj:{competition:0.1,profit:0.2,growth:0.1},
+    platforms:["淘宝天猫","京东","抖音电商","Amazon","Chewy"], models:["品牌化","内容电商","跨境卖家","高客单"],
+    opp:["宠物食品是宠物消费第一大支出，复购强","国产替代与鲜粮、冻干、处方粮细分增长","直播与内容适合做成分科普和适口性展示"],
+    risks:["食品安全与原料溯源要求高","进口粮与头部国货占据心智，新品牌信任成本高","配方与适口性差评会直接摧毁复购"],
+    advice:"先把配方、检测报告与溯源做透明，再谈流量；从单一犬猫阶段或功能需求切入，别一上来做全价全品类。",
+    src:["petWhitePaper","petFoodGlobal","kr36Pet","amazonReport"]
+  }),
+  t({
+    id:"pet-supplies", name:"宠物用品", en:"Pet Supplies", category:"maternal", focus:"海外强", conf:"B",
+    summary:"智能用品、出行、清洁与玩具持续细分，增长快、内容友好，但同质化与安全细节决定复购。",
+    compCn:c(30,70,48,BCN), compIntl:c(80,160,115,BINTL), intCn:76, intIntl:74,
+    mCn:[35,55], mIntl:[42,62], net:[5,12], sizeCn:260, sizeGlobal:9000, growthCn:8.0, growthGlobal:8.8,
+    priceBand:"30–300 元", ret:10, rep:60, ad:78, sup:85, content:88, cross:84, brand:65, barrier:52,
+    scores:[2.5,3.5,3.6,3.3,3.6], cnAdj:{competition:0.0,profit:0.1,growth:0.2}, intlAdj:{competition:0.1,profit:0.2,growth:0.2},
+    platforms:["淘宝天猫","拼多多","抖音电商","Amazon","TikTok Shop"], models:["轻库存","内容电商","跨境卖家","品牌化"],
+    opp:["宠物出行、清洁、智能喂食等细分增长快","宠物拟人化带动服饰、玩具与礼赠","内容平台适合萌宠场景种草"],
+    risks:["材质安全与宠物误食风险需重视","产品同质化，低价竞争激烈","智能用品售后与 App 体验要求高"],
+    advice:"从萌宠内容强相关、售后简单的单品切入（出行、玩具、清洁）；智能用品先验证稳定性再放量。",
+    src:["petWhitePaper","petSuppliesGlobal","kr36Pet","amazonReport"]
+  }),
+  t({
+    id:"stationery", name:"文具", en:"Stationery & Office", category:"maternal", focus:"海外强", conf:"B",
+    summary:"低客单、高频、开学季集中，内容与 IP 联名能拉高溢价，但客单低、物流与库存管理要精打细算。",
+    compCn:c(50,100,72,BCN), compIntl:c(100,200,145,BINTL), intCn:82, intIntl:78,
+    mCn:[30,50], mIntl:[35,55], net:[4,10], sizeCn:1536, sizeGlobal:8000, growthCn:10.2, growthGlobal:5.0,
+    priceBand:"10–100 元", ret:6, rep:45, ad:72, sup:90, content:82, cross:88, brand:48, barrier:36,
+    scores:[2.2,3.2,3.3,3.7,3.4], cnAdj:{competition:-0.1,profit:0.0,growth:0.3}, intlAdj:{competition:0.1,profit:0.2,growth:0.1},
+    platforms:["淘宝天猫","拼多多","抖音电商","Amazon","Temu"], models:["轻库存","白牌铺货","内容电商","跨境卖家"],
+    opp:["手账、文具礼盒与 IP 联名有溢价空间","开学季与礼赠场景带来集中需求","轻小件适合跨境铺货与组合销售"],
+    risks:["客单价低，单件利润薄","款式多、SKU 杂，库存管理复杂","IP 联名授权与盗版风险并存"],
+    advice:"用主题套装或礼盒拉高客单，不要只卖单支笔；优先做原创设计或授权清晰的 IP，避开纯低价文具。",
+    src:["mofcom2025","deloitte2025","amazonReport","marketplacePulse"]
+  }),
+
+  /* ===== 食品健康 ===== */
+  t({
+    id:"snacks", name:"休闲零食", en:"Snacks", category:"food", focus:"国内强", conf:"B",
+    summary:"高频、低客单、内容转化强，线上保持双位数增长，但同质化、价格战与保质期管理是主要压力。",
+    compCn:c(80,160,115,BCN), compIntl:c(200,380,280,BINTL), intCn:88, intIntl:84,
+    mCn:[25,45], mIntl:[30,50], net:[3,8], sizeCn:3319, sizeGlobal:14000, growthCn:10.0, growthGlobal:6.0,
+    priceBand:"20–120 元", ret:5, rep:65, ad:80, sup:86, content:92, cross:86, brand:55, barrier:36,
+    scores:[1.9,2.9,3.1,3.8,3.4], cnAdj:{competition:-0.2,profit:-0.1,growth:0.2}, intlAdj:{competition:0.1,profit:0.2,growth:0.1},
+    platforms:["淘宝天猫","拼多多","抖音电商","Amazon","TikTok Shop"], models:["轻库存","白牌铺货","内容电商","跨境卖家"],
+    opp:["健康化、低糖、高蛋白零食持续增长","直播与短视频适合展示口味和场景","地方特色零食可通过内容打差异"],
+    risks:["客单价低，履约与投流成本占比高","食品保质期与批次管理压力大","同质化与低价竞争严重"],
+    advice:"先做一款有记忆点的口味或健康卖点，用组合装拉高客单；别一次性铺太多 SKU，先控制动销与保质期。",
+    src:["mofcom2025","syntun2025","amazonReport","deloitte2025"]
+  }),
+  t({
+    id:"coffee-tea", name:"咖啡茶饮", en:"Coffee & Tea", category:"food", focus:"国内强", conf:"B",
+    summary:"高频成瘾性消费、复购高、内容友好，2025 年现制饮品规模突破 3400 亿元，但品牌与渠道竞争激烈。",
+    compCn:c(35,80,55,BCN), compIntl:c(80,160,115,BINTL), intCn:78, intIntl:75,
+    mCn:[40,65], mIntl:[45,70], net:[6,14], sizeCn:1328, sizeGlobal:30000, growthCn:14.6, growthGlobal:6.0,
+    priceBand:"30–200 元", ret:5, rep:75, ad:82, sup:80, content:92, cross:82, brand:80, barrier:55,
+    scores:[2.4,3.8,4.2,3.1,3.7], cnAdj:{competition:-0.1,profit:0.1,growth:0.4}, intlAdj:{competition:0.1,profit:0.2,growth:0.1},
+    platforms:["淘宝天猫","抖音电商","京东","Amazon","TikTok Shop"], models:["品牌化","内容电商","高客单","跨境卖家"],
+    opp:["咖啡饮用者超 5.5 亿，人均杯数仍低于成熟市场","挂耳、冷萃、精品速溶与茶包适合线上","品牌联名与情绪营销能拉高溢价"],
+    risks:["头部品牌价格战与渠道挤压明显","咖啡豆与茶叶原料价格波动","食品安全与保质期管理不可忽视"],
+    advice:"从细分口味或场景（办公、减脂、送礼）切入，用稳定供应链保证复购；别与巨头拼低价。",
+    src:["coffeeReport","statsPlatform","amazonReport","mofcom2025"]
+  }),
+  t({
+    id:"supplements", name:"保健营养", en:"Supplements & Nutrition", category:"food", focus:"海外强", conf:"B",
+    summary:"高毛利、高复购、老龄化与健康意识驱动，但功效宣称与食品安全合规是最高门槛。",
+    compCn:c(30,70,48,BCN), compIntl:c(90,180,130,BINTL), intCn:78, intIntl:76,
+    mCn:[45,68], mIntl:[50,72], net:[8,18], sizeCn:1245, sizeGlobal:14413, growthCn:19.9, growthGlobal:7.0,
+    priceBand:"80–500 元", ret:8, rep:70, ad:88, sup:76, content:90, cross:78, brand:82, barrier:68,
+    scores:[2.4,4.0,4.1,2.3,3.5], cnAdj:{competition:0.0,profit:0.1,growth:0.4}, intlAdj:{competition:0.1,profit:0.2,growth:0.1},
+    platforms:["淘宝天猫","京东","抖音电商","Amazon","iHerb"], models:["品牌化","内容电商","高客单","跨境卖家"],
+    opp:["2025 年线上保健食品同比增长 19.9%","骨骼健康、口服美容、婴童营养等细分增长快","高复购与高毛利适合做品牌长期投入"],
+    risks:["保健食品注册与功效宣称监管严格","消费者信任脆弱，一次质量事件足以毁掉品牌","跨境保健品受各国准入与标签规则限制"],
+    advice:"先拿齐合规资质，再做内容；从单一明确人群与需求切入（如骨骼、睡眠、孕产），不要做包治百病的功效承诺。",
+    src:["mktHealth","healthSupplement","mofcom2025","statsPlatform"]
+  }),
+  t({
+    id:"liquor", name:"酒类", en:"Alcoholic Beverages", category:"food", focus:"国内强", conf:"B",
+    summary:"高客单、强渠道、即时零售增长快，但线上渗透率低、资质门槛高，库存与价格体系管理难。",
+    compCn:c(20,50,33,BCN), compIntl:c(50,110,75,BINTL), intCn:70, intIntl:68,
+    mCn:[25,45], mIntl:[30,50], net:[5,15], sizeCn:1767, sizeGlobal:40000, growthCn:9.2, growthGlobal:3.5,
+    priceBand:"80–800 元", ret:3, rep:50, ad:75, sup:78, content:70, cross:55, brand:85, barrier:78,
+    scores:[2.7,3.2,2.9,2.0,2.9], cnAdj:{competition:0.1,profit:0.1,growth:0.2}, intlAdj:{competition:0.1,profit:0.2,growth:0.0},
+    platforms:["京东","淘宝天猫","抖音电商","美团闪购","Amazon"], models:["品牌化","高客单","内容电商"],
+    opp:["2025 年酒类即时零售规模突破 500 亿元","低度酒、精酿、果酒吸引年轻消费者","名酒价格透明，适合做信任与履约"],
+    risks:["酒类线上销售需要许可与资质","渠道库存与价格倒挂压力大","即时零售履约成本与破损率较高"],
+    advice:"新手优先做低度酒、精酿或区域性特色酒，避开名酒价格战；有资质再碰主流白酒，先用即时零售试水。",
+    src:["liquorMarket","mofcom2025","statsPlatform","syntun2025"]
+  }),
+  t({
+    id:"fresh-food", name:"生鲜", en:"Fresh Groceries", category:"food", focus:"国内强", conf:"B",
+    summary:"高频刚需、即时零售增速快，但毛利低、损耗高、冷链重，纯线上独立卖家很难跑通。",
+    compCn:c(40,90,62,BCN), compIntl:c(100,200,145,BINTL), intCn:82, intIntl:78,
+    mCn:[12,25], mIntl:[18,32], net:[2,6], sizeCn:3098, sizeGlobal:35000, growthCn:18.0, growthGlobal:8.0,
+    priceBand:"30–200 元", ret:4, rep:80, ad:74, sup:72, content:78, cross:45, brand:40, barrier:82,
+    scores:[2.2,2.1,4.2,2.0,2.5], cnAdj:{competition:0.0,profit:-0.2,growth:0.4}, intlAdj:{competition:0.1,profit:0.2,growth:0.1},
+    platforms:["美团","京东到家","淘宝买菜","拼多多","Instacart"], models:["内容电商","品牌化","高客单"],
+    opp:["2025 年生鲜即时配送交易额同比增长 30.3%","地标农产品与预制净菜有溢价空间","即时零售将线下门店变成前置仓"],
+    risks:["毛利薄、损耗高，冷链与履约成本重","平台补贴退潮后，订单密度难维持","食品安全与售后纠纷成本高"],
+    advice:"没有供应链和本地履约资源不要做全品类生鲜；可从高毛利地标单品、礼盒或净菜切入，并借力即时零售平台。",
+    src:["statsPlatform","mofcom2025","syntun2025","stats2025"]
+  }),
+  t({
+    id:"prepared-foods", name:"预制菜", en:"Prepared & Ready Meals", category:"food", focus:"国内强", conf:"B",
+    summary:"2025 年 C 端同比增长 41.2%，方便快捷、内容演示强，但口味还原、冷链与食品安全争议并存。",
+    compCn:c(35,80,55,BCN), compIntl:c(80,160,115,BINTL), intCn:79, intIntl:75,
+    mCn:[20,38], mIntl:[25,42], net:[3,8], sizeCn:890, sizeGlobal:10000, growthCn:30.0, growthGlobal:7.0,
+    priceBand:"20–100 元", ret:6, rep:50, ad:76, sup:84, content:90, cross:60, brand:45, barrier:62,
+    scores:[2.4,2.8,4.3,2.8,3.2], cnAdj:{competition:0.0,profit:0.0,growth:0.5}, intlAdj:{competition:0.1,profit:0.2,growth:0.1},
+    platforms:["淘宝天猫","京东","抖音电商","美团","Amazon"], models:["内容电商","白牌铺货","品牌化","轻库存"],
+    opp:["2025 年预制菜 C 端规模 1973 亿元，同比增长 41.2%","一人食、露营、加班场景持续扩容","短视频与直播适合展示烹饪便利性"],
+    risks:["口味还原与「科技与狠活」信任危机","冷链物流成本高、保质期管理严","行业标准与标签合规仍在完善"],
+    advice:"先把配料表与口味做到干净、稳定，再谈投放；从单一地域菜或场景套餐切入，不要一上来铺满 SKU。",
+    src:["preparedFood","statsPlatform","mofcom2025","syntun2025"]
+  }),
+
+  /* ===== 运动户外 ===== */
+  t({
+    id:"fitness", name:"运动健身", en:"Fitness Equipment", category:"sports", focus:"海外强", conf:"B",
+    summary:"居家健身、瑜伽普拉提与小型器械稳定增长，内容演示强，但大件器械物流与售后较重。",
+    compCn:c(35,80,55,BCN), compIntl:c(90,180,130,BINTL), intCn:78, intIntl:76,
+    mCn:[28,48], mIntl:[35,55], net:[4,10], sizeCn:809, sizeGlobal:9000, growthCn:8.0, growthGlobal:5.0,
+    priceBand:"80–600 元", ret:10, rep:45, ad:80, sup:84, content:86, cross:86, brand:60, barrier:50,
+    scores:[2.4,3.2,3.2,3.4,3.5], cnAdj:{competition:0.0,profit:0.1,growth:0.1}, intlAdj:{competition:0.1,profit:0.2,growth:0.1},
+    platforms:["淘宝天猫","京东","抖音电商","Amazon","TikTok Shop"], models:["轻库存","内容电商","跨境卖家","品牌化"],
+    opp:["瑜伽、普拉提、居家力量训练持续升温","小型器械与护具轻小件适合跨境","跟练视频与直播能直接带动转化"],
+    risks:["大件器械物流与安装售后成本高","同质化与低价竞争明显","安全使用与承重宣称需要测试依据"],
+    advice:"优先做轻小件（瑜伽垫、弹力带、护具、壶铃）并搭配跟练内容；大件器械先跑通海外仓与售后再考虑。",
+    src:["sportsReport","csgf2025","iimediaOutdoor","outdoorGlobal2"]
+  }),
+  t({
+    id:"camping", name:"露营", en:"Camping & Hiking", category:"sports", focus:"国内强", conf:"B",
+    summary:"2025 年国内线上户外露营用品 1423.72 亿元、同比增长 22.2%，高增长但竞争快速加剧、季节性明显。",
+    compCn:c(20,50,33,BCN), compIntl:c(50,110,75,BINTL), intCn:73, intIntl:70,
+    mCn:[30,50], mIntl:[38,58], net:[5,11], sizeCn:641, sizeGlobal:2191, growthCn:22.0, growthGlobal:5.3,
+    priceBand:"80–800 元", ret:10, rep:35, ad:82, sup:85, content:92, cross:88, brand:62, barrier:54,
+    scores:[2.7,3.4,4.4,2.8,3.6], cnAdj:{competition:0.0,profit:0.1,growth:0.5}, intlAdj:{competition:0.1,profit:0.2,growth:0.1},
+    platforms:["淘宝天猫","京东","抖音电商","Amazon","TikTok Shop"], models:["轻库存","内容电商","跨境卖家","品牌化"],
+    opp:["2025 年国内户外露营用品线上销售额同比增长 22.2%","精致露营、轻量化徒步与天幕桌椅持续细分","内容平台适合展示搭建与场景氛围"],
+    risks:["季节性明显，淡旺季库存管理难","门槛不高，卖家快速涌入","产品安全（防风、防火、承重）与售后争议"],
+    advice:"不要做全品类露营店，先切一个轻量化或精致露营单品；用搭建教程与场景内容建立品牌感，控制季节性库存。",
+    src:["outdoorReport","sportsReport","outdoorGlobal","outdoorGlobal2"]
+  }),
+  t({
+    id:"cycling", name:"骑行", en:"Cycling Gear", category:"sports", focus:"海外强", conf:"B",
+    summary:"专业骑行装备与整车配件全球需求稳定，但 2025 年国内线上骑行装备同比下滑 5.6%，需切细分。",
+    compCn:c(15,40,26,BCN), compIntl:c(40,90,62,BINTL), intCn:70, intIntl:68,
+    mCn:[25,45], mIntl:[32,52], net:[4,10], sizeCn:184, sizeGlobal:4000, growthCn:-5.6, growthGlobal:5.0,
+    priceBand:"100–2000 元", ret:12, rep:35, ad:78, sup:80, content:88, cross:82, brand:68, barrier:64,
+    scores:[2.8,3.2,2.4,2.5,3.1], cnAdj:{competition:0.1,profit:0.0,growth:-0.5}, intlAdj:{competition:0.1,profit:0.2,growth:0.2},
+    platforms:["淘宝天猫","京东","抖音电商","Amazon","Decathlon"], models:["品牌化","高客单","跨境卖家","内容电商"],
+    opp:["公路车、砾石车、城市通勤与骑行配件细分多","海外骑行文化与环保通勤支撑长期需求","骑行装备客单高，适合专业内容种草"],
+    risks:["国内线上骑行装备 2025 年同比下滑 5.6%","专业参数与兼容性要求高，退货麻烦","品牌集中度高，新品牌需长期投入"],
+    advice:"避开整车红海，从骑行灯、码表、包具、头盔等配件切入；把兼容性和安全认证写清楚，用骑行内容建立专业感。",
+    src:["sportsReport","csgf2025","outdoorGlobal","outdoorGlobal2"]
+  }),
+  t({
+    id:"fishing", name:"垂钓", en:"Fishing Gear", category:"sports", focus:"海外强", conf:"B",
+    summary:"高粘性、高复购、圈层属性强，全球垂钓装备约 1409 亿元，但专业度与 SKU 管理是门槛。",
+    compCn:c(15,40,26,BCN), compIntl:c(40,90,62,BINTL), intCn:68, intIntl:66,
+    mCn:[30,50], mIntl:[38,58], net:[5,12], sizeCn:85, sizeGlobal:1409, growthCn:10.0, growthGlobal:5.5,
+    priceBand:"50–800 元", ret:8, rep:50, ad:74, sup:82, content:88, cross:82, brand:58, barrier:52,
+    scores:[2.8,3.4,3.2,3.0,3.4], cnAdj:{competition:0.1,profit:0.1,growth:0.2}, intlAdj:{competition:0.1,profit:0.2,growth:0.1},
+    platforms:["淘宝天猫","抖音电商","京东","Amazon","Temu"], models:["内容电商","跨境卖家","品牌化","高客单"],
+    opp:["全球垂钓装备市场约 1409 亿元，圈层粘性高","路亚、飞蝇、台钓等细分器材客单高","短视频与直播适合展示技巧与装备"],
+    risks:["专业参数复杂，新手卖家学习成本高","SKU 极多，库存与断货管理难","头牌与专业渠道占据核心玩家心智"],
+    advice:"先做一两个细分钓法（如路亚、台钓）的耗材或入门套装，配技巧内容建立专业信任；不要一次铺全品类。",
+    src:["outdoorGlobal","outdoorGlobal2","sportsReport","amazonReport"]
+  }),
+  t({
+    id:"outdoor-apparel", name:"户外服饰", en:"Outdoor Apparel", category:"sports", focus:"国内强", conf:"B",
+    summary:"冲锋衣、防晒衣、越野跑服饰高速增长，功能与内容兼具，但品牌营销与面料门槛高。",
+    compCn:c(30,70,48,BCN), compIntl:c(80,160,115,BINTL), intCn:78, intIntl:74,
+    mCn:[35,58], mIntl:[45,68], net:[5,12], sizeCn:356, sizeGlobal:6000, growthCn:25.0, growthGlobal:6.0,
+    priceBand:"150–1200 元", ret:20, rep:40, ad:86, sup:85, content:92, cross:88, brand:78, barrier:58,
+    scores:[2.5,3.6,4.2,3.0,3.8], cnAdj:{competition:0.0,profit:0.1,growth:0.5}, intlAdj:{competition:0.1,profit:0.2,growth:0.1},
+    platforms:["淘宝天猫","抖音电商","京东","Amazon","TikTok Shop"], models:["品牌化","内容电商","高客单","跨境卖家"],
+    opp:["户外服饰线上增速高于整体运动服饰","冲锋衣、防晒衣、越野跑装备持续破圈","功能面料与城市户外风格兼具溢价"],
+    risks:["防水、透气等性能宣称需要测试支撑","品牌营销投入大，同质化快速上升","尺码与功能预期不符导致退货"],
+    advice:"先把一款核心单品的性能参数与实测做扎实，再谈品牌；切城市户外或轻徒步场景，不要一上来做全品类专业户外。",
+    src:["outdoorReport","sportsReport","iimediaOutdoor","outdoorGlobal2"]
+  }),
+  t({
+    id:"ball-sports", name:"球类", en:"Ball Sports", category:"sports", focus:"海外强", conf:"B",
+    summary:"篮球、足球、羽毛球、网球等大众运动刚需稳定，但品牌集中度高、价格透明、利润偏薄。",
+    compCn:c(25,60,40,BCN), compIntl:c(60,130,90,BINTL), intCn:74, intIntl:72,
+    mCn:[25,45], mIntl:[32,52], net:[4,10], sizeCn:674, sizeGlobal:3500, growthCn:10.0, growthGlobal:4.5,
+    priceBand:"50–500 元", ret:8, rep:40, ad:76, sup:85, content:82, cross:82, brand:65, barrier:46,
+    scores:[2.6,3.1,3.1,3.4,3.2], cnAdj:{competition:0.0,profit:0.0,growth:0.2}, intlAdj:{competition:0.1,profit:0.2,growth:0.1},
+    platforms:["淘宝天猫","京东","抖音电商","Amazon","Decathlon"], models:["品牌化","跨境卖家","内容电商","高客单"],
+    opp:["校园与大众运动带动球类消耗品复购","羽毛球、网球等中产运动持续升温","训练器材与球类组合可提升客单"],
+    risks:["球类品牌集中，价格透明","技术与材质差异小，同质化严重","体育用品安全标准与质量投诉"],
+    advice:"避开大球红海，切羽毛球、网球、匹克球等增长细分，或用「球 + 训练配件」组合做差异化。",
+    src:["sportsReport","csgf2025","iimediaOutdoor","amazonReport"]
+  }),
+
+  /* ===== 汽配文创 ===== */
+  t({
+    id:"car-accessories", name:"汽车用品", en:"Car Accessories", category:"auto", focus:"海外强", conf:"B",
+    summary:"脚垫、座套、车载清洁、收纳等品类长尾丰富，跨境适配高，但车型适配与安全合规需仔细管理。",
+    compCn:c(50,110,75,BCN), compIntl:c(120,240,175,BINTL), intCn:82, intIntl:78,
+    mCn:[25,45], mIntl:[32,52], net:[4,10], sizeCn:2000, sizeGlobal:6000, growthCn:8.0, growthGlobal:6.0,
+    priceBand:"30–300 元", ret:12, rep:45, ad:79, sup:88, content:85, cross:88, brand:55, barrier:50,
+    scores:[2.2,3.2,3.2,3.2,3.4], cnAdj:{competition:0.0,profit:0.0,growth:0.2}, intlAdj:{competition:0.1,profit:0.2,growth:0.1},
+    platforms:["淘宝天猫","京东","抖音电商","Amazon","eBay"], models:["轻库存","跨境卖家","内容电商","白牌铺货"],
+    opp:["全球汽车保有量大，汽车用品长尾需求稳定","车载收纳、清洁、应急工具适合跨境","短视频能直观展示使用场景"],
+    risks:["车型适配复杂，错买导致退货","安全与电子类产品需满足当地认证","同质化与低价竞争明显"],
+    advice:"优先做适配简单、通用性强的用品；涉及车型适配的，把年款与型号查询工具做好，降低退货。",
+    src:["autoAftermarket","autoChinaReport","amazonReport","marketplacePulse"]
+  }),
+  t({
+    id:"auto-parts", name:"汽配", en:"Auto Parts", category:"auto", focus:"海外强", conf:"B",
+    summary:"全球汽配电商后市场约 1221 亿元、增速 10.2%，客单高、专业壁垒高，认证与车型数据是核心资产。",
+    compCn:c(30,70,48,BCN), compIntl:c(80,160,115,BINTL), intCn:74, intIntl:72,
+    mCn:[20,38], mIntl:[28,45], net:[4,9], sizeCn:1800, sizeGlobal:1221, growthCn:12.0, growthGlobal:10.2,
+    priceBand:"80–800 元", ret:15, rep:35, ad:78, sup:76, content:60, cross:80, brand:55, barrier:74,
+    scores:[2.5,2.9,3.8,2.0,3.0], cnAdj:{competition:0.1,profit:0.0,growth:0.2}, intlAdj:{competition:0.1,profit:0.2,growth:0.2},
+    platforms:["淘宝天猫","京东","Amazon","eBay","RockAuto"], models:["高客单","跨境卖家","品牌化"],
+    opp:["全球汽配电商后市场保持 10% 以上增速","新能源车维保与改装件带来新需求","OEM 替代件与专业工具客单高"],
+    risks:["车型与零件编号极其复杂，错配退货成本高","认证与知识产权（OEM 品牌）风险大","售后安装问题需要专业支持"],
+    advice:"没有车型数据与供应链资源不要碰汽配；先从单一车型或易损件切入，把零件编号与适配校验做准。",
+    src:["autoPartsEcom","autoAftermarket","autoChinaReport","amazonReport"]
+  }),
+  t({
+    id:"hardware-tools", name:"五金工具", en:"Hardware & Tools", category:"auto", focus:"海外强", conf:"B",
+    summary:"全球 DIY 与专业维修需求稳定，客单适中、复购一般，但重量、认证与品牌信任是主要门槛。",
+    compCn:c(50,110,75,BCN), compIntl:c(130,260,185,BINTL), intCn:82, intIntl:80,
+    mCn:[18,35], mIntl:[25,42], net:[4,9], sizeCn:1697, sizeGlobal:4500, growthCn:1.0, growthGlobal:4.5,
+    priceBand:"50–500 元", ret:6, rep:35, ad:70, sup:92, content:58, cross:88, brand:45, barrier:52,
+    scores:[2.2,2.8,2.4,3.1,3.0], cnAdj:{competition:0.0,profit:0.0,growth:-0.2}, intlAdj:{competition:0.1,profit:0.2,growth:0.1},
+    platforms:["淘宝天猫","京东","Amazon","eBay","AliExpress"], models:["跨境卖家","白牌铺货","品牌化","高客单"],
+    opp:["海外 DIY、维修与户外作业需求稳定","中国工具产业带成熟，跨境性价比高","专业工具套装客单高、复购稳定"],
+    risks:["重量大，物流成本高","手工具与电动工具安全认证要求不同","品牌信任与售后质保要求高"],
+    advice:"先从轻小、标准化的手工具或套装切入；电动工具要有认证与质保，不要用低价白牌硬冲专业市场。",
+    src:["mofcom2025","amazonReport","marketplacePulse","autoAftermarket"]
+  }),
+  t({
+    id:"handicrafts", name:"手工艺", en:"Handicrafts", category:"auto", focus:"海外强", conf:"C",
+    summary:"非标、高情感价值、文化叙事强，全球手工艺品市场约 7400 亿美元，但产能、品控与规模化困难。",
+    compCn:c(40,90,62,BCN), compIntl:c(120,240,170,BINTL), intCn:80, intIntl:77,
+    mCn:[40,65], mIntl:[48,72], net:[6,15], sizeCn:800, sizeGlobal:2627, growthCn:12.0, growthGlobal:4.9,
+    priceBand:"50–600 元", ret:8, rep:30, ad:78, sup:60, content:96, cross:82, brand:85, barrier:62,
+    scores:[2.2,3.8,3.2,3.2,3.4], cnAdj:{competition:0.0,profit:0.1,growth:0.2}, intlAdj:{competition:0.1,profit:0.2,growth:0.1},
+    platforms:["淘宝天猫","小红书","抖音电商","Etsy","Amazon Handmade"], models:["内容电商","品牌化","高客单","定制化"],
+    opp:["非遗、国潮与手工叙事在内容平台有溢价","全球手工艺品线上渠道增速高于整体","Etsy 等平台适合非标手作直接触达海外"],
+    risks:["非标品产能有限，规模化困难","品控与交期不稳定，容易损害口碑","跨境物流时效与破损率高"],
+    advice:"不要追求走量，先把故事、工艺与品质标准讲清楚；用限量、定制与内容建立品牌，而不是拼低价。",
+    src:["handmadeGlobal","mofcom2025","amazonReport","syntun2025"]
+  }),
+  t({
+    id:"custom-gifts", name:"定制礼品", en:"Personalized Gifts", category:"auto", focus:"海外强", conf:"C",
+    summary:"情绪价值与礼赠驱动，全球约 334 亿美元、增速 7.6%，高毛利但定制不可退货、交付时效要求高。",
+    compCn:c(40,90,62,BCN), compIntl:c(130,260,185,BINTL), intCn:82, intIntl:80,
+    mCn:[35,60], mIntl:[45,68], net:[6,14], sizeCn:600, sizeGlobal:2373, growthCn:10.0, growthGlobal:7.6,
+    priceBand:"40–400 元", ret:8, rep:30, ad:80, sup:78, content:95, cross:85, brand:78, barrier:56,
+    scores:[2.2,3.7,3.5,3.4,3.7], cnAdj:{competition:0.0,profit:0.1,growth:0.2}, intlAdj:{competition:0.1,profit:0.2,growth:0.2},
+    platforms:["淘宝天猫","小红书","抖音电商","Etsy","Amazon"], models:["定制化","内容电商","高客单","跨境卖家"],
+    opp:["生日、婚礼、节日与企业礼赠需求稳定","POD 按需打印降低库存风险","个性化定制工具与内容演示提升转化"],
+    risks:["定制商品不可二次销售，退换争议大","交付时效与印刷、 engraving 品控压力大","同质化定制模板容易被复制"],
+    advice:"先把定制流程、交付时效与售后规则写清楚；从单一礼赠场景（宠物、情侣、企业）切入，用设计感形成差异。",
+    src:["personalizedGifts","handmadeGlobal","amazonReport","marketplacePulse"]
+  }),
+  t({
+    id:"digital-goods", name:"数字商品", en:"Digital Goods", category:"auto", focus:"海外强", conf:"C",
+    summary:"边际成本近零、毛利最高、无物流库存，全球数字商品市场约 3310 亿美元，但版权、同质化与平台规则风险高。",
+    compCn:c(60,130,90,BCN), compIntl:c(180,360,250,BINTL), intCn:86, intIntl:83,
+    mCn:[70,90], mIntl:[75,92], net:[20,45], sizeCn:3000, sizeGlobal:23500, growthCn:20.0, growthGlobal:18.0,
+    priceBand:"19–299 元", ret:3, rep:55, ad:82, sup:98, content:96, cross:96, brand:70, barrier:28,
+    scores:[1.9,4.8,4.4,3.8,3.6], cnAdj:{competition:-0.1,profit:0.2,growth:0.2}, intlAdj:{competition:0.1,profit:0.2,growth:0.2},
+    platforms:["小红书","淘宝天猫","Gumroad","Etsy","Amazon Kindle"], models:["轻库存","内容电商","跨境卖家","定制化"],
+    opp:["模板、电子书、课程、素材等边际成本极低","AI 工具与设计模板需求高速增长","适合个人与小团队低成本起步"],
+    risks:["盗版、搬运与版权投诉风险高","平台规则变化与账号封禁风险","低门槛导致同质化与低价竞争"],
+    advice:"从自己熟悉的具体问题做小产品（模板、清单、教程），先验证付费意愿；保留原创证据，并把交付与退款规则写清楚。",
+    src:["digitalGoods","digitalStats","amazonReport","syntun2025"]
+  })
+];
+const RAW = RAW1.concat(RAW2);
+const DATA = RAW;
+const DATA_BY_ID = Object.fromEntries(DATA.map(d => [d.id, d]));
+
+/* ===== 赛道图谱交互与渲染 ===== */
+const DIM_KEYS = ["competition","profit","growth","barrier","ops"];
+const DIM_LABELS = {
+  competition:"竞争友好度",
+  profit:"利润空间",
+  growth:"增长动能",
+  barrier:"入场友好度",
+  ops:"运营适配度"
+};
+const DIM_SHORT = {
+  competition:"竞争友好",
+  profit:"利润空间",
+  growth:"增长动能",
+  barrier:"入场友好",
+  ops:"运营适配"
+};
+const MARKET_LABELS = {all:"全部", cn:"国内", intl:"海外"};
+const SORT_LABELS = {
+  rec:"推荐度",
+  compCn:"国内竞争人数",
+  compIntl:"海外竞争人数",
+  margin:"毛利率中值",
+  growth:"增速",
+  size:"市场规模"
+};
+const CATEGORY_NOTES = {
+  apparel:"最大线上盘，女装与运动鞋服分化；退货率与流量成本是共同约束。",
+  beauty:"高毛利、高营销费用；护肤彩妆最大，香水香氛增速最快。",
+  electronics:"手机配件最卷，智能穿戴与智能家居增长快，合规与售后是门槛。",
+  home:"家纺清洁刚需稳定，收纳内容友好，家具线上承压、大件门槛高。",
+  maternal:"婴童与宠物高信任复购，潮玩增速最快，玩具出海供应链成熟。",
+  food:"零食高频低客单，咖啡茶饮与保健营养增长快，生鲜与酒类门槛高。",
+  sports:"露营、户外服饰高增长，骑行短期承压，垂钓与球类偏专业。",
+  auto:"汽配专业壁垒最高，汽车用品跨境友好，手工艺与定制礼品重内容，数字商品毛利最高。"
+};
+
+const state = {
+  market:"all",
+  category:"all",
+  model:"all",
+  sort:"rec",
+  search:"",
+  preset:"comprehensive",
+  weights:{...PRESETS.comprehensive.weights},
+  selectedId:null
+};
+
+/* ===== 工具函数 ===== */
+const $ = (sel, root=document) => root.querySelector(sel);
+const $$ = (sel, root=document) => [...root.querySelectorAll(sel)];
+const fmt = (n, d=1) => Number(n).toFixed(d);
+const pad = n => String(n).padStart(2,"0");
+const numText = n => Number.isInteger(n) ? String(n) : Number(n).toFixed(1);
+const pctText = n => `${n>0?"+":""}${Number(n).toFixed(1)}%`;
+const marginText = arr => `${numText(arr[0])}–${numText(arr[1])}%`;
+
+function fmtSize(n){
+  if (n >= 10000) return `${(n/10000).toFixed(2)} 万亿元`;
+  return `${Math.round(n).toLocaleString("zh-CN")} 亿元`;
+}
+function fmtSizeShort(n){
+  if (n >= 10000) return `${(n/10000).toFixed(2)} 万亿`;
+  return `${Math.round(n).toLocaleString("zh-CN")} 亿`;
+}
+function fmtCompShort(c){
+  const lo = Math.round(c.lo), hi = Math.round(c.hi);
+  if (hi >= 10000) return `${(lo/10000).toFixed(1)}–${(hi/10000).toFixed(1)} 亿`;
+  return `${lo}–${hi} 万`;
+}
+function compMidText(v){
+  return v >= 10000 ? `${(v/10000).toFixed(1)} 亿` : `${Math.round(v)} 万`;
+}
+function sourceHost(url){
+  try { return new URL(url).hostname.replace(/^www\./,""); } catch(e) { return ""; }
+}
+function shortSourceLabel(s){
+  const parts = s.label.split("｜");
+  return parts.length > 1 ? parts[1].trim() : s.label;
+}
+
+/* ===== 市场与评分 ===== */
+function dimValue(d, key, market=state.market){
+  let s = d.scores[key];
+  if (market === "cn") s += (d.cnAdj[key] || 0);
+  else if (market === "intl") s += (d.intlAdj[key] || 0);
+  return Math.max(1, Math.min(5, s));
+}
+function recScore(d, weights=state.weights, market=state.market){
+  const total = DIM_KEYS.reduce((sum,k)=>sum + (weights[k] || 0), 0);
+  if (!total) return 0;
+  let sum = 0;
+  DIM_KEYS.forEach(k=>{
+    sum += (weights[k] || 0) * (dimValue(d, k, market) / 5);
+  });
+  return sum / total * 100;
+}
+function intensityOf(d, market=state.market){
+  if (market === "cn") return d.intensityCn;
+  if (market === "intl") return d.intensityIntl;
+  return (d.intensityCn + d.intensityIntl) / 2;
+}
+function marginOf(d, market=state.market){
+  if (market === "cn") return d.marginCn;
+  if (market === "intl") return d.marginIntl;
+  return [(d.marginCn[0]+d.marginIntl[0])/2, (d.marginCn[1]+d.marginIntl[1])/2];
+}
+function marginMid(d, market=state.market){
+  const m = marginOf(d, market);
+  return (m[0] + m[1]) / 2;
+}
+function representativeComp(d, market=state.market){
+  if (market === "cn") return d.compCn;
+  if (market === "intl") return d.compIntl;
+  return {
+    lo:(d.compCn.lo + d.compIntl.lo)/2,
+    hi:(d.compCn.hi + d.compIntl.hi)/2,
+    mid:(d.compCn.mid + d.compIntl.mid)/2,
+    basis:"国内与海外竞争人数中值的算术平均，仅用于全部视角的排序与图形",
+    level:"C"
+  };
+}
+function compValue(d, market=state.market){
+  return representativeComp(d, market).mid;
+}
+function sizeValue(d, market=state.market){
+  if (market === "cn") return d.sizeCn;
+  if (market === "intl") return d.sizeGlobal;
+  return (d.sizeCn + d.sizeGlobal) / 2;
+}
+function growthValue(d, market=state.market){
+  if (market === "cn") return d.growthCn;
+  if (market === "intl") return d.growthGlobal;
+  return (d.growthCn + d.growthGlobal) / 2;
+}
+function presetLabel(){
+  return state.preset === "custom" ? "自定义" : PRESETS[state.preset].label;
+}
+function presetMatchingWeights(){
+  for (const [name,p] of Object.entries(PRESETS)){
+    if (DIM_KEYS.every(k=>p.weights[k] === state.weights[k]) && p.market === state.market) return name;
+  }
+  return "custom";
+}
+function weightTotal(){
+  return DIM_KEYS.reduce((sum,k)=>sum + (state.weights[k] || 0), 0);
+}
+
+/* ===== 筛选与排序 ===== */
+function matchesQuery(d, q=state.search){
+  if (!q) return true;
+  const hay = `${d.name} ${d.en} ${CATEGORY_META[d.category].label} ${d.models.join(" ")} ${d.focus}`.toLowerCase();
+  return hay.includes(q);
+}
+function categoryPool(){
+  return DATA.filter(d=>{
+    if (state.model !== "all" && !d.models.includes(state.model)) return false;
+    return matchesQuery(d);
+  });
+}
+function filteredSorted(){
+  const q = state.search;
+  const arr = DATA.filter(d=>{
+    if (state.category !== "all" && d.category !== state.category) return false;
+    if (state.model !== "all" && !d.models.includes(state.model)) return false;
+    return matchesQuery(d, q);
+  });
+  const sortVal = d => {
+    if (state.sort === "compCn") return d.compCn.mid;
+    if (state.sort === "compIntl") return d.compIntl.mid;
+    if (state.sort === "margin") return marginMid(d);
+    if (state.sort === "growth") return growthValue(d);
+    if (state.sort === "size") return sizeValue(d);
+    return recScore(d);
+  };
+  arr.sort((a,b)=>{
+    const diff = sortVal(b) - sortVal(a);
+    if (Math.abs(diff) > 1e-9) return diff;
+    return (recScore(b) - recScore(a))
+      || (marginMid(b) - marginMid(a))
+      || a.name.localeCompare(b.name, "zh-Hans-CN");
+  });
+  return arr;
+}
+
+/* ===== 控件初始化 ===== */
+function populateControls(){
+  const catSel = $("#categorySelect");
+  if (catSel){
+    Object.entries(CATEGORY_META).forEach(([key,meta])=>{
+      const opt = document.createElement("option");
+      opt.value = key;
+      opt.textContent = meta.label;
+      catSel.appendChild(opt);
+    });
+  }
+  const modelControl = $("#modelControl");
+  if (modelControl){
+    modelControl.innerHTML = `<button class="chip active" data-model="all">全部</button>` +
+      MODELS.map(m=>`<button class="chip" data-model="${m}">${m}</button>`).join("");
+  }
+}
+function renderLegend(){
+  $("#categoryLegend").innerHTML = Object.entries(CATEGORY_META).map(([key,meta])=>
+    `<span class="legend-item"><i class="legend-dot" style="background:${meta.color}"></i>${meta.label}</span>`
+  ).join("");
+}
+function renderSources(){
+  const items = Object.values(SOURCES);
+  $("#sourceList").innerHTML = items.map((s,i)=>
+    `<li><i>${pad(i+1)}</i><a href="${s.url}" target="_blank" rel="noopener">${s.label}</a><span>${sourceHost(s.url)}</span></li>`
+  ).join("");
+}
+
+/* ===== 权重与筛选 UI ===== */
+function syncWeightUI(){
+  const ids = {competition:"wCompetition",profit:"wProfit",growth:"wGrowth",barrier:"wBarrier",ops:"wOps"};
+  Object.entries(ids).forEach(([k,id])=>{
+    const input = document.getElementById(id);
+    if (input) input.value = state.weights[k];
+    const out = document.getElementById(id + "Val");
+    if (out) out.textContent = state.weights[k] + "%";
+  });
+  const sum = weightTotal();
+  $("#weightSum").textContent = sum === 100
+    ? "当前权重合计 100%，按占比归一化计算"
+    : `当前权重合计 ${sum}%，按占比自动归一化`;
+  $$("#presetRow .preset").forEach(btn=>btn.classList.toggle("active", btn.dataset.preset === state.preset));
+  $("#tablePresetLabel").textContent = presetLabel();
+}
+function syncFilterUI(){
+  $$("#marketControl button").forEach(b=>b.classList.toggle("active", b.dataset.market === state.market));
+  $$("#modelControl .chip").forEach(b=>b.classList.toggle("active", b.dataset.model === state.model));
+  const catSel = $("#categorySelect");
+  if (catSel) catSel.value = state.category;
+  const sortSel = $("#sortSelect");
+  if (sortSel) sortSel.value = state.sort;
+  const tsl = $("#tableSortLabel");
+  if (tsl) tsl.textContent = SORT_LABELS[state.sort] || "推荐度";
+  const tml = $("#tableMarketLabel");
+  if (tml) tml.textContent = MARKET_LABELS[state.market];
+  const tpl = $("#tablePresetLabel");
+  if (tpl) tpl.textContent = presetLabel();
+}
+function applyPreset(name){
+  const p = PRESETS[name];
+  if (!p) return;
+  state.preset = name;
+  state.weights = {...p.weights};
+  state.market = p.market;
+  state.category = "all";
+  state.model = "all";
+  state.sort = "rec";
+  state.search = "";
+  const search = $("#searchInput");
+  if (search) search.value = "";
+  syncWeightUI();
+  syncFilterUI();
+  renderAll(false);
+}
+let rafToken = null;
+function scheduleRender(keepScroll=true){
+  if (rafToken) return;
+  rafToken = requestAnimationFrame(()=>{
+    rafToken = null;
+    renderAll(keepScroll);
+  });
+}
+
+/* ===== 榜单 ===== */
+function renderRanking(keepScroll=false){
+  const listEl = $("#rankList");
+  const scrollTop = keepScroll ? listEl.scrollTop : 0;
+  const rows = filteredSorted();
+  if (!rows.length){
+    listEl.innerHTML = `<div class="empty-state"><b>没有匹配的赛道</b>当前筛选组合没有结果，试试重置筛选或放宽大类与经营模式。</div>`;
+    $("#kpiRec").textContent = "—";
+    return rows;
+  }
+  if (!rows.some(d=>d.id === state.selectedId)) state.selectedId = rows[0].id;
+  listEl.innerHTML = rows.map((d, idx)=>{
+    const rec = recScore(d), inten = intensityOf(d), m = marginOf(d);
+    const cl = CATEGORY_META[d.category];
+    const selected = d.id === state.selectedId;
+    return `<div class="rank-row${selected ? " selected" : ""}" data-id="${d.id}" role="button" tabindex="0" aria-pressed="${selected}">
+      <span class="rank-no">${pad(idx+1)}</span>
+      <span class="rank-main">
+        <span class="rank-name"><span>${d.name}</span><span class="rank-en">${d.en}</span></span>
+        <span class="rank-tags">
+          <span class="mini-tag region" style="border-left:3px solid ${cl.color}">${cl.label}</span>
+          <span class="mini-tag">${d.focus}</span>
+          ${d.models.slice(0,2).map(x=>`<span class="mini-tag">${x}</span>`).join("")}
+        </span>
+        <span class="rank-facts">毛利率 <b>${marginText(m)}</b> · 净利 <b>${d.marginNet[0]}–${d.marginNet[1]}%</b> · 国内竞争 ${fmtCompShort(d.compCn)} / 海外 ${fmtCompShort(d.compIntl)}</span>
+      </span>
+      <span class="metric-cell">
+        <span class="metric-head"><b>${fmt(rec)}</b><small>${presetLabel()}</small></span>
+        <span class="metric-bar"><i style="width:${rec}%"></i></span>
+      </span>
+      <span class="metric-cell crowd${inten < 55 ? " low" : ""}">
+        <span class="metric-head"><b>${fmt(inten,0)}</b><small>强度 / 100</small></span>
+        <span class="metric-bar"><i style="width:${inten}%"></i></span>
+      </span>
+    </div>`;
+  }).join("");
+  listEl.scrollTop = scrollTop;
+  $("#kpiRec").textContent = rows[0].name;
+  return rows;
+}
+
+/* ===== 详情 ===== */
+function marginRow(label, arr, netMid){
+  const left = Math.max(0, Math.min(100, arr[0]));
+  const width = Math.max(0, Math.min(100 - left, arr[1] - arr[0]));
+  const net = Math.max(0, Math.min(100, netMid));
+  return `<div class="margin-row">
+    <span class="mr-label">${label}</span>
+    <span class="mr-track"><i class="mr-fill" style="left:${left}%;width:${width}%"></i><i class="mr-net" style="left:${net}%"></i></span>
+    <span class="mr-val">${marginText(arr)}</span>
+  </div>`;
+}
+function attrItem(label, value, width, positive, hint){
+  const w = Math.max(0, Math.min(100, width));
+  return `<div class="attr-item${positive ? " positive" : ""}">
+    <div class="attr-head"><span>${label}${hint ? "（" + hint + "）" : ""}</span><b>${value}</b></div>
+    <div class="attr-track"><i style="width:${w}%"></i></div>
+  </div>`;
+}
+function renderDetail(rows){
+  const inner = $("#detailInner");
+  const p = DATA_BY_ID[state.selectedId];
+  if (!p){
+    inner.innerHTML = `<div class="detail-empty">当前筛选下没有可显示的赛道。</div>`;
+    return;
+  }
+  const rankIdx = rows.findIndex(d=>d.id === p.id);
+  const rankText = rankIdx >= 0 ? "#" + pad(rankIdx + 1) : "—";
+  const cl = CATEGORY_META[p.category];
+  const rec = recScore(p), inten = intensityOf(p), m = marginOf(p), mm = (m[0]+m[1])/2;
+  const netMid = (p.marginNet[0] + p.marginNet[1]) / 2;
+  const attr = p.attributes;
+  const attrItems = [
+    ["入场门槛", `${attr.barrier} / 100`, attr.barrier, false, "越高越难"],
+    ["退货率", `${attr.returnRate}%`, Math.min(100, attr.returnRate * 1.8), false, ""],
+    ["复购率", `${attr.repurchase}%`, attr.repurchase, true, ""],
+    ["流量成本", `${attr.adCost} / 100`, attr.adCost, false, "越高越贵"],
+    ["供应链成熟度", `${attr.supply} / 100`, attr.supply, true, ""],
+    ["内容适配度", `${attr.content} / 100`, attr.content, true, ""],
+    ["跨境适配度", `${attr.cross} / 100`, attr.cross, true, ""],
+    ["品牌溢价空间", `${attr.brand} / 100`, attr.brand, true, ""]
+  ];
+  const seen = new Set();
+  const sources = p.sourceKeys.map(k=>({key:k, ...SOURCES[k]})).filter(s=>s.label && s.url).filter(s=>{
+    if (seen.has(s.url)) return false;
+    seen.add(s.url);
+    return true;
+  });
+  const mkCard = (label, c, intenValue) => `<div class="market-card">
+    <div class="mk-label"><span>${label}</span><span>${c.level} 级估算</span></div>
+    <span class="mk-val">${fmtCompShort(c)}</span>
+    <span class="mk-note">竞争强度 ${fmt(intenValue,0)} / 100</span>
+    <span class="mk-basis">${c.basis}</span>
+  </div>`;
+  inner.innerHTML = `
+    <div class="detail-top">
+      <div class="detail-index"><b>${rankText}</b><span>${cl.label} / ${p.focus}</span></div>
+      <button class="detail-close" id="detailClose" type="button">关闭</button>
+    </div>
+    <h3>${p.name}</h3>
+    <p class="detail-en">${p.en} / ${cl.en}</p>
+    <div class="detail-tags">
+      ${p.models.map(x=>`<span class="detail-tag">${x}</span>`).join("")}
+      <span class="detail-tag hot">${p.conf} 级数据</span>
+      <span class="detail-tag">${MARKET_LABELS[state.market]}视角</span>
+    </div>
+    <p class="detail-position">${p.summary}</p>
+    <div class="detail-stats">
+      <div class="detail-stat"><span>推荐度</span><b>${fmt(rec)}</b></div>
+      <div class="detail-stat"><span>竞争强度</span><b>${fmt(inten,0)}</b></div>
+      <div class="detail-stat"><span>毛利率中值</span><b>${fmt(mm)}%</b></div>
+    </div>
+    <div class="detail-radar" id="radarChart" role="img" aria-label="${p.name} 五维评分雷达图"></div>
+    <div class="detail-block">
+      <h4>竞争人数（估算）</h4>
+      <div class="market-pair">
+        ${mkCard("国内", p.compCn, p.intensityCn)}
+        ${mkCard("海外", p.compIntl, p.intensityIntl)}
+      </div>
+      <p class="detail-note">区间中值与竞争强度用于排序和图形；竞争人数为模型估算，不代表官方活跃卖家数。全部视角取国内与海外均值。</p>
+    </div>
+    <div class="detail-block">
+      <h4>利润结构</h4>
+      <div class="margin-block">
+        ${marginRow("国内", p.marginCn, netMid)}
+        ${marginRow("海外", p.marginIntl, netMid)}
+      </div>
+      <div class="margin-legend"><span><i></i>毛利率区间</span><span><i class="net"></i>净利率参考中值</span></div>
+      <dl class="detail-kv" style="margin-top:10px">
+        <dt>净利率参考</dt><dd>${p.marginNet[0]}–${p.marginNet[1]}%</dd>
+        <dt>客单价带</dt><dd>${p.priceBand}</dd>
+      </dl>
+    </div>
+    <div class="detail-block">
+      <h4>规模与增长</h4>
+      <dl class="detail-kv">
+        <dt>国内线上</dt><dd>${fmtSize(p.sizeCn)}（${pctText(p.growthCn)}）</dd>
+        <dt>全球市场</dt><dd>${fmtSize(p.sizeGlobal)}（${pctText(p.growthGlobal)}）</dd>
+        <dt>口径说明</dt><dd>国内为线上零售规模估算；全球为研究机构市场口径，美元按约 7.1 折算为人民币。</dd>
+      </dl>
+    </div>
+    <div class="detail-block">
+      <h4>经营属性</h4>
+      <div class="attr-grid">
+        ${attrItems.map(x=>attrItem(x[0], x[1], x[2], x[3], x[4])).join("")}
+      </div>
+    </div>
+    <div class="detail-block">
+      <h4>主售平台 / 适合模式</h4>
+      <div class="detail-tags">
+        ${p.platforms.map(x=>`<span class="detail-tag">${x}</span>`).join("")}
+      </div>
+      <p class="detail-note">适合模式：${p.models.join(" / ")}</p>
+    </div>
+    <div class="detail-two">
+      <div><h4>机会</h4><ul>${p.opportunities.map(s=>`<li>${s}</li>`).join("")}</ul></div>
+      <div class="risks"><h4>风险</h4><ul>${p.risks.map(s=>`<li>${s}</li>`).join("")}</ul></div>
+    </div>
+    <div class="detail-tip"><span>起盘建议</span><p>${p.advice}</p></div>
+    <div class="detail-sources">
+      <span>来源</span>
+      ${sources.map(s=>`<a href="${s.url}" target="_blank" rel="noopener">${shortSourceLabel(s)}</a>`).join("")}
+    </div>`;
+  renderRadar(p);
+  const close = $("#detailClose");
+  if (close) close.addEventListener("click", closeDrawer);
+}
+
+let radarChart = null;
+function renderRadar(p){
+  const el = $("#radarChart");
+  if (!el) return;
+  if (!window.echarts){
+    el.innerHTML = `<div style="padding:40px 0;text-align:center;color:rgba(243,238,228,.45);font-size:12px">雷达图组件未加载</div>`;
+    return;
+  }
+  if (!radarChart || radarChart.getDom() !== el){
+    if (radarChart) radarChart.dispose();
+    radarChart = echarts.init(el);
+  }
+  const values = DIM_KEYS.map(k=>Number(dimValue(p, k).toFixed(2)));
+  radarChart.setOption({
+    animationDuration:420,
+    radar:{
+      center:["50%","52%"],
+      radius:"64%",
+      splitNumber:5,
+      indicator:DIM_KEYS.map(k=>({name:DIM_SHORT[k], max:5})),
+      axisName:{color:"rgba(243,238,228,.62)",fontSize:10},
+      splitLine:{lineStyle:{color:"rgba(255,255,255,.14)"}},
+      splitArea:{areaStyle:{color:["rgba(255,255,255,.02)","rgba(255,255,255,.045)"]}},
+      axisLine:{lineStyle:{color:"rgba(255,255,255,.14)"}}
+    },
+    series:[{
+      type:"radar",
+      symbol:"circle",
+      symbolSize:4,
+      data:[{
+        value:values,
+        name:p.name,
+        lineStyle:{color:"#ff7a55",width:2},
+        itemStyle:{color:"#ffb49d"},
+        areaStyle:{color:"rgba(223,78,44,.28)"}
+      }]
+    }]
+  }, true);
+  requestAnimationFrame(()=>radarChart && radarChart.resize());
+}
+
+/* ===== 散点图 ===== */
+let scatterChart = null;
+function renderScatter(rows){
+  const el = $("#scatterChart");
+  if (!el) return;
+  if (!window.echarts){
+    el.innerHTML = `<div style="padding:80px 20px;text-align:center;color:var(--muted)">散点图组件未加载，请检查网络后刷新。</div>`;
+    return;
+  }
+  $("#scatterCount").textContent = rows.length;
+  if (!rows.length){
+    if (scatterChart){ scatterChart.dispose(); scatterChart = null; }
+    el.innerHTML = `<div style="padding:80px 20px;text-align:center;color:var(--muted);font-size:13px">当前筛选下没有可展示的赛道。</div>`;
+    return;
+  }
+  if (!scatterChart || scatterChart.getDom() !== el){
+    if (scatterChart) scatterChart.dispose();
+    el.innerHTML = "";
+    scatterChart = echarts.init(el);
+    scatterChart.on("click", params=>{
+      if (params && params.data && params.data.id) pickFromChart(params.data.id);
+    });
+  }
+  const recVals = rows.map(d=>recScore(d));
+  const intenVals = rows.map(d=>intensityOf(d));
+  const marginVals = rows.map(d=>marginMid(d));
+  const avgRec = recVals.reduce((a,b)=>a+b,0) / rows.length;
+  const avgInten = intenVals.reduce((a,b)=>a+b,0) / rows.length;
+  const avgMargin = marginVals.reduce((a,b)=>a+b,0) / rows.length;
+  const narrow = window.innerWidth <= 720;
+  const sizeVals = rows.map(d=>Math.max(1, sizeValue(d)));
+  const logMin = Math.log10(Math.min(...sizeVals));
+  const logMax = Math.log10(Math.max(...sizeVals));
+  const bubble = s => {
+    const t = logMax > logMin ? (Math.log10(Math.max(1, s)) - logMin) / (logMax - logMin) : 0.5;
+    return (narrow ? 6 : 8) + t * (narrow ? 13 : 19);
+  };
+  // 固定标注会分散在四个象限的锚点赛道，避免核心区文字互相压叠；筛选后不足时回退到推荐度前二
+  const preferredLabels = {"digital-goods":"top","fragrance":"top","designer-toys":"left","makeup":"right","phone-accessories":"right"};
+  const fallbackTopIds = new Set([...rows].sort((a,b)=>recScore(b)-recScore(a)).slice(0,2).map(d=>d.id));
+  const points = rows.map((d, idx)=>{
+    const cl = CATEGORY_META[d.category];
+    const rec = recScore(d), inten = intensityOf(d), m = marginOf(d), mm = (m[0]+m[1])/2;
+    const isSelected = d.id === state.selectedId;
+    const baseSize = bubble(sizeVals[idx]);
+    const preferredPos = preferredLabels[d.id];
+    const showLabel = isSelected || (!narrow && (!!preferredPos || fallbackTopIds.has(d.id)));
+    return {
+      id:d.id, name:d.name, value:[inten, mm],
+      symbolSize: isSelected ? baseSize + 5 : baseSize,
+      z: isSelected ? 6 : 2,
+      rec, inten, marginText:marginText(m), sizeText:fmtSizeShort(sizeValue(d)),
+      compCnText:fmtCompShort(d.compCn), compIntlText:fmtCompShort(d.compIntl),
+      categoryLabel:cl.label, focus:d.focus,
+      itemStyle:{
+        color:cl.color,
+        opacity:isSelected ? 1 : 0.82,
+        borderColor:isSelected ? "#0d1b28" : "rgba(255,253,248,.92)",
+        borderWidth:isSelected ? 2.5 : 1.2,
+        shadowBlur:isSelected ? 12 : 0,
+        shadowColor:"rgba(13,27,40,.35)"
+      },
+      label:{
+        show:showLabel,
+        formatter:d.name,
+        position:isSelected ? "top" : (preferredPos || "right"),
+        distance:isSelected ? 7 : 5,
+        fontSize:narrow ? 10 : 10.5,
+        fontWeight:isSelected ? 700 : 600,
+        color:"#1d2c39",
+        backgroundColor:isSelected ? "rgba(255,253,248,.94)" : "rgba(255,253,248,.78)",
+        padding:isSelected ? [2,4] : [1,3]
+      }
+    };
+  });
+  const axisText = {color:"#65717c",fontSize:11};
+  const quadStyle = {fill:"rgba(13,27,40,.36)",font:"10px 'Noto Sans SC', sans-serif"};
+  const grid = narrow ? {left:42,right:16,top:46,bottom:52} : {left:58,right:26,top:50,bottom:56};
+  const option = {
+    animationDuration:500,
+    grid,
+    graphic:[
+      {type:"text", silent:true, left:narrow?44:62, top:narrow?16:22, style:{...quadStyle, text:"低竞争 / 高毛利"}},
+      {type:"text", silent:true, right:narrow?16:26, top:narrow?16:22, style:{...quadStyle, text:"高竞争 / 高毛利"}},
+      {type:"text", silent:true, left:narrow?44:62, bottom:narrow?64:72, style:{...quadStyle, text:"低竞争 / 低毛利"}},
+      {type:"text", silent:true, right:narrow?16:26, bottom:narrow?64:72, style:{...quadStyle, text:"高竞争 / 低毛利"}}
+    ],
+    tooltip:{
+      trigger:"item",
+      backgroundColor:"#0d1b28",
+      borderWidth:0,
+      padding:[10,12],
+      textStyle:{color:"#f3eee4",fontSize:12},
+      extraCssText:"box-shadow:0 16px 40px rgba(0,0,0,.28);border-radius:0;",
+      formatter: params=>{
+        const d = params.data;
+        if (!d) return "";
+        return `<div style="font-family:var(--sans);min-width:206px">
+          <div style="font-weight:700;font-size:14px;margin-bottom:6px">${d.name}</div>
+          <div style="color:rgba(243,238,228,.68);font-size:11px;line-height:1.75">
+            ${d.categoryLabel} / ${d.focus}<br>
+            推荐度 ${d.rec.toFixed(1)} · 竞争强度 ${d.inten.toFixed(0)}<br>
+            毛利率 ${d.marginText} · 市场量级 ${d.sizeText}<br>
+            竞争人数 国内 ${d.compCnText} / 海外 ${d.compIntlText}
+          </div>
+        </div>`;
+      }
+    },
+    xAxis:{
+      type:"value", min:0, max:100, name:"竞争强度（越高越拥挤）",
+      nameLocation:"middle", nameGap:narrow ? 30 : 34, nameTextStyle:axisText,
+      axisLine:{lineStyle:{color:"rgba(13,27,40,.35)"}},
+      axisTick:{show:false},
+      splitLine:{lineStyle:{color:"rgba(13,27,40,.08)"}},
+      axisLabel:{color:"#8b949c",fontSize:10}
+    },
+    yAxis:{
+      type:"value", min:0, max:100, name:"毛利率中值（%）",
+      nameLocation:"middle", nameGap:narrow ? 34 : 40, nameTextStyle:axisText,
+      axisLine:{show:false},
+      axisTick:{show:false},
+      splitLine:{lineStyle:{color:"rgba(13,27,40,.08)"}},
+      axisLabel:{color:"#8b949c",fontSize:10}
+    },
+    series:[{
+      type:"scatter",
+      data:points,
+      labelLayout:{hideOverlap:true},
+      emphasis:{scale:1.15,focus:"self"},
+      markLine:{
+        silent:true,
+        symbol:"none",
+        lineStyle:{color:"rgba(13,27,40,.26)",type:"dashed",width:1},
+        label:{show:false},
+        data:[{xAxis:avgInten},{yAxis:avgMargin}]
+      },
+      markArea:{silent:true,data:[
+        [{xAxis:0,yAxis:avgMargin,itemStyle:{color:"rgba(22,117,110,.055)"}},{xAxis:avgInten,yAxis:100}],
+        [{xAxis:avgInten,yAxis:0,itemStyle:{color:"rgba(223,78,44,.045)"}},{xAxis:100,yAxis:avgMargin}]
+      ]}
+    }]
+  };
+  scatterChart.setOption(option, true);
+  requestAnimationFrame(()=>scatterChart && scatterChart.resize());
+}
+
+/* ===== 竞争人数条形 ===== */
+function renderCompetitionBars(rows){
+  const wrap = $("#competitionBars");
+  const note = $("#competitionBarsNote");
+  if (!wrap) return;
+  const label = state.market === "cn" ? "国内竞争人数" : state.market === "intl" ? "海外竞争人数" : "国内与海外竞争人数均值";
+  if (note) note.textContent = `按${label}中值排序；显示估算区间，单位：万卖家；点击条目联动档案。`;
+  const sorted = [...rows].sort((a,b)=>compValue(b) - compValue(a) || recScore(b) - recScore(a)).slice(0,12);
+  if (!sorted.length){
+    wrap.innerHTML = `<div class="empty-state">当前筛选下没有可展示的赛道。</div>`;
+    return;
+  }
+  const max = Math.max(...sorted.map(d=>compValue(d)), 1);
+  wrap.innerHTML = sorted.map(d=>{
+    const c = representativeComp(d);
+    const v = compValue(d);
+    return `<button class="bar-row comp${d.id === state.selectedId ? " selected" : ""}" type="button" data-id="${d.id}" title="${c.basis}">
+      <span class="bar-name">${d.name}</span>
+      <span class="bar-track"><i style="width:${v / max * 100}%"></i></span>
+      <span class="bar-value"><b>${fmtCompShort(c)}</b></span>
+    </button>`;
+  }).join("");
+}
+
+/* ===== 毛利区间图 ===== */
+let profitChart = null;
+let currentProfitRows = [];
+function renderProfitChart(rows){
+  const el = $("#profitChart");
+  if (!el) return;
+  if (!window.echarts){
+    el.innerHTML = `<div style="padding:80px 20px;text-align:center;color:var(--muted)">毛利图组件未加载，请检查网络后刷新。</div>`;
+    return;
+  }
+  if (!rows.length){
+    if (profitChart){ profitChart.dispose(); profitChart = null; }
+    currentProfitRows = [];
+    el.innerHTML = `<div style="padding:80px 20px;text-align:center;color:var(--muted);font-size:13px">当前筛选下没有可展示的赛道。</div>`;
+    return;
+  }
+  if (!profitChart || profitChart.getDom() !== el){
+    if (profitChart) profitChart.dispose();
+    el.innerHTML = "";
+    profitChart = echarts.init(el);
+    profitChart.on("click", params=>{
+      const d = currentProfitRows[params.dataIndex];
+      if (d) pickFromChart(d.id);
+    });
+  }
+  const chartRows = [...rows].sort((a,b)=>{
+    const diff = marginMid(a) - marginMid(b);
+    if (Math.abs(diff) > 1e-9) return diff;
+    return recScore(a) - recScore(b);
+  }).slice(0,16);
+  currentProfitRows = chartRows;
+  const names = chartRows.map(d=>d.name);
+  const lows = chartRows.map(d=>marginOf(d)[0]);
+  const ranges = chartRows.map(d=>Math.max(1, marginOf(d)[1] - marginOf(d)[0]));
+  const nets = chartRows.map((d,i)=>[(d.marginNet[0] + d.marginNet[1]) / 2, i]);
+  const axisText = {color:"#65717c",fontSize:10.5};
+  profitChart.setOption({
+    animationDuration:500,
+    grid:{left:92,right:70,top:12,bottom:42},
+    tooltip:{
+      trigger:"item",
+      backgroundColor:"#0d1b28",
+      borderWidth:0,
+      padding:[10,12],
+      textStyle:{color:"#f3eee4",fontSize:12},
+      extraCssText:"box-shadow:0 16px 40px rgba(0,0,0,.28);border-radius:0;",
+      formatter: params=>{
+        const d = chartRows[params.dataIndex];
+        if (!d) return "";
+        const m = marginOf(d);
+        return `<div style="font-family:var(--sans);min-width:190px">
+          <div style="font-weight:700;font-size:14px;margin-bottom:6px">${d.name}</div>
+          <div style="color:rgba(243,238,228,.68);font-size:11px;line-height:1.75">
+            ${CATEGORY_META[d.category].label} / ${MARKET_LABELS[state.market]}视角<br>
+            毛利率 ${marginText(m)}<br>
+            净利率参考 ${d.marginNet[0]}–${d.marginNet[1]}%<br>
+            推荐度 ${recScore(d).toFixed(1)}
+          </div>
+        </div>`;
+      }
+    },
+    xAxis:{
+      type:"value", min:0, max:100,
+      name:"毛利率 / %", nameLocation:"middle", nameGap:27, nameTextStyle:axisText,
+      axisLine:{lineStyle:{color:"rgba(13,27,40,.28)"}},
+      axisTick:{show:false},
+      splitLine:{lineStyle:{color:"rgba(13,27,40,.07)"}},
+      axisLabel:{color:"#8b949c",fontSize:10,formatter:"{value}%"}
+    },
+    yAxis:{
+      type:"category", data:names,
+      axisLine:{show:false}, axisTick:{show:false},
+      axisLabel:{color:"#33414d",fontSize:10.5,width:82,overflow:"truncate"}
+    },
+    series:[
+      {
+        name:"low", type:"bar", stack:"margin", silent:true,
+        itemStyle:{color:"transparent"}, emphasis:{disabled:true}, data:lows, tooltip:{show:false}
+      },
+      {
+        name:"range", type:"bar", stack:"margin", barWidth:10,
+        itemStyle:{color:"#2f7f77"},
+        emphasis:{itemStyle:{color:"#157f76"}},
+        data:ranges,
+        label:{
+          show:true, position:"right", distance:6,
+          color:"#33414d", fontSize:10,
+          formatter: params=>{
+            const d = chartRows[params.dataIndex];
+            if (!d) return "";
+            return marginText(marginOf(d));
+          }
+        }
+      },
+      {
+        name:"net", type:"scatter", symbol:"diamond", symbolSize:7, z:5,
+        itemStyle:{color:"#d65a31",borderColor:"#fff",borderWidth:1},
+        data:nets
+      }
+    ]
+  }, true);
+  requestAnimationFrame(()=>profitChart && profitChart.resize());
+}
+
+/* ===== 矩阵侧栏 ===== */
+function renderMatrixAside(rows){
+  const p = DATA_BY_ID[state.selectedId];
+  const selected = $("#selectedMini");
+  if (!selected) return;
+  if (p && rows.some(d=>d.id === p.id)){
+    const cl = CATEGORY_META[p.category];
+    selected.innerHTML = `
+      <div class="sm-k">SELECTED / 当前选中</div>
+      <div class="sm-name">${p.name}</div>
+      <div class="sm-sub">${cl.label} / ${p.focus}</div>
+      <div class="sm-metrics">
+        <div><b>${fmt(recScore(p))}</b><span>推荐度</span></div>
+        <div><b>${fmt(intensityOf(p),0)}</b><span>竞争强度</span></div>
+        <div><b>${fmt(marginMid(p))}%</b><span>毛利中值</span></div>
+      </div>
+      <button class="sm-jump" id="matrixJump" type="button">查看完整档案</button>`;
+    const jump = $("#matrixJump");
+    if (jump) jump.addEventListener("click", ()=>document.getElementById("ranking").scrollIntoView({behavior:"smooth",block:"start"}));
+  } else {
+    selected.innerHTML = `<div class="sm-k">SELECTED</div><div class="sm-sub" style="margin-top:8px">当前筛选无选中赛道</div>`;
+  }
+  const topRec = [...rows].sort((a,b)=>recScore(b)-recScore(a) || a.name.localeCompare(b.name,"zh-Hans-CN")).slice(0,5);
+  const topCrowded = [...rows].sort((a,b)=>intensityOf(b)-intensityOf(a) || compValue(b)-compValue(a)).slice(0,5);
+  const asideRec = $("#asideRec");
+  const asideCrowded = $("#asideCrowded");
+  if (asideRec){
+    asideRec.innerHTML = topRec.map((d,i)=>
+      `<div class="aside-item"><span>${pad(i+1)}</span><b>${d.name}</b><em>${fmt(recScore(d))}</em></div>`
+    ).join("") || `<div class="aside-item"><span>—</span><b>暂无数据</b><em>—</em></div>`;
+  }
+  if (asideCrowded){
+    asideCrowded.innerHTML = topCrowded.map((d,i)=>
+      `<div class="aside-item"><span>${pad(i+1)}</span><b>${d.name}</b><em>${fmt(intensityOf(d),0)}</em></div>`
+    ).join("") || `<div class="aside-item"><span>—</span><b>暂无数据</b><em>—</em></div>`;
+  }
+}
+
+/* ===== 大类卡片 ===== */
+function renderCategories(){
+  const grid = $("#categoryGrid");
+  if (!grid) return;
+  const pool = categoryPool();
+  grid.innerHTML = Object.entries(CATEGORY_META).map(([key,meta])=>{
+    const all = pool.filter(d=>d.category === key);
+    const items = [...all].sort((a,b)=>recScore(b)-recScore(a) || marginMid(b)-marginMid(a)).slice(0,3);
+    const avgRec = all.length ? all.reduce((s,d)=>s + recScore(d), 0) / all.length : 0;
+    const avgInt = all.length ? all.reduce((s,d)=>s + intensityOf(d), 0) / all.length : 0;
+    const avgMargin = all.length ? all.reduce((s,d)=>s + marginMid(d), 0) / all.length : 0;
+    const active = state.category === key;
+    return `<article class="region-card category-card" style="--region-color:${meta.color}">
+      <div class="region-card-top">
+        <div class="region-name">${meta.label}</div>
+        <span class="region-count">${pad(all.length)} 条</span>
+      </div>
+      <p class="region-note">${CATEGORY_NOTES[key]}</p>
+      <div class="cat-stats">
+        <div class="cat-stat"><span>平均推荐</span><b>${all.length ? fmt(avgRec) : "—"}</b></div>
+        <div class="cat-stat"><span>竞争强度</span><b>${all.length ? fmt(avgInt,0) : "—"}</b></div>
+        <div class="cat-stat"><span>毛利中值</span><b>${all.length ? fmt(avgMargin) + "%" : "—"}</b></div>
+      </div>
+      <div class="category-list">
+        ${items.map((d,i)=>`<div class="cat-item"><i>${pad(i+1)}</i><b>${d.name}</b><span>${fmt(recScore(d))}</span></div>`).join("") || `<div class="cat-item"><i>—</i><b>当前筛选下无赛道</b><span>—</span></div>`}
+      </div>
+      <button class="category-filter" data-category="${key}" type="button">${active ? "已筛选 · 点击取消" : "筛选该大类"}</button>
+    </article>`;
+  }).join("");
+}
+
+/* ===== 完整数据表 ===== */
+function renderTable(rows){
+  $("#tableCount").textContent = rows.length;
+  const body = $("#tableBody");
+  if (!body) return;
+  if (!rows.length){
+    body.innerHTML = `<tr><td colspan="15" style="padding:36px;text-align:center;color:var(--muted)">当前筛选下没有赛道</td></tr>`;
+    return;
+  }
+  body.innerHTML = rows.map((d, idx)=>{
+    const rec = recScore(d);
+    const cl = CATEGORY_META[d.category];
+    return `<tr data-id="${d.id}" class="${d.id === state.selectedId ? "selected" : ""}">
+      <td class="num">${pad(idx+1)}</td>
+      <td class="name">${d.name}<br><span class="td-muted">${d.en}</span></td>
+      <td class="note">${cl.label}<br><span class="td-muted">${d.focus}</span></td>
+      <td class="num"><b>${fmt(rec)}</b></td>
+      <td><span class="conf ${d.conf}">${d.conf}</span></td>
+      <td>${d.focus}</td>
+      <td class="num" title="${d.compCn.basis}">约 ${fmtCompShort(d.compCn)}<br><span class="td-muted">${d.compCn.level} 级估算</span></td>
+      <td class="num" title="${d.compIntl.basis}">约 ${fmtCompShort(d.compIntl)}<br><span class="td-muted">${d.compIntl.level} 级估算</span></td>
+      <td class="num">${marginText(d.marginCn)}</td>
+      <td class="num">${marginText(d.marginIntl)}</td>
+      <td class="num">${d.marginNet[0]}–${d.marginNet[1]}%</td>
+      <td class="num">${fmtSizeShort(d.sizeCn)}</td>
+      <td class="num">${fmtSizeShort(d.sizeGlobal)}</td>
+      <td class="num ${d.growthCn >= 0 ? "growth-up" : "growth-down"}">${pctText(d.growthCn)}</td>
+      <td class="num ${d.growthGlobal >= 0 ? "growth-up" : "growth-down"}">${pctText(d.growthGlobal)}</td>
+    </tr>`;
+  }).join("");
+}
+
+/* ===== 研究结论动态部分 ===== */
+function renderOverview(){
+  const most = [...DATA].sort((a,b)=>intensityOf(b)-intensityOf(a) || compValue(b)-compValue(a))[0];
+  if (!most) return;
+  const titleEl = $("#insCrowdedTitle");
+  const textEl = $("#insCrowdedText");
+  const statEl = $("#insCrowdedStat");
+  const noteEl = $("#insCrowdedNote");
+  if (titleEl) titleEl.textContent = `当前最拥挤：${most.name}`;
+  if (textEl) textEl.innerHTML = `${CATEGORY_META[most.category].label}赛道竞争强度 ${fmt(intensityOf(most),0)}/100；国内估计 ${fmtCompShort(most.compCn)}，海外估计 ${fmtCompShort(most.compIntl)}。毛利率区间 ${marginText(marginOf(most))}，净利率参考 ${most.marginNet[0]}–${most.marginNet[1]}%，属于典型的大盘拥挤赛道。`;
+  if (statEl) statEl.textContent = fmt(intensityOf(most),0);
+  if (noteEl) noteEl.innerHTML = `竞争强度 / 100<br>${most.name} · ${MARKET_LABELS[state.market]}视角`;
+}
+
+/* ===== 全局渲染 ===== */
+function renderAll(keepScroll=true){
+  const rows = renderRanking(keepScroll);
+  renderDetail(rows);
+  renderScatter(rows);
+  renderMatrixAside(rows);
+  renderCompetitionBars(rows);
+  renderProfitChart(rows);
+  renderTable(rows);
+  renderCategories();
+  renderOverview();
+  syncFilterUI();
+}
+
+/* ===== 选择与抽屉 ===== */
+function selectTrack(id, openDrawer){
+  if (!DATA_BY_ID[id]) return;
+  state.selectedId = id;
+  try { history.replaceState(null, "", "#track=" + id); } catch(e) {}
+  const rows = filteredSorted();
+  const listEl = $("#rankList");
+  const scrollTop = listEl.scrollTop;
+  $$("#rankList .rank-row").forEach(el=>{
+    const on = el.dataset.id === id;
+    el.classList.toggle("selected", on);
+    el.setAttribute("aria-pressed", on ? "true" : "false");
+  });
+  $$("#tableBody tr").forEach(el=>el.classList.toggle("selected", el.dataset.id === id));
+  $$("#competitionBars .bar-row").forEach(el=>el.classList.toggle("selected", el.dataset.id === id));
+  listEl.scrollTop = scrollTop;
+  renderDetail(rows);
+  renderScatter(rows);
+  renderMatrixAside(rows);
+  if (openDrawer && window.innerWidth <= 980) openDrawerUI();
+}
+function pickFromChart(id){
+  const mobile = window.innerWidth <= 980;
+  selectTrack(id, mobile);
+  if (!mobile){
+    const target = document.getElementById("ranking");
+    if (target) target.scrollIntoView({behavior:"smooth",block:"start"});
+  }
+}
+function openDrawerUI(){
+  $("#detailPanel").classList.add("open");
+  $("#drawerBackdrop").classList.add("open");
+  document.body.classList.add("drawer-open");
+  requestAnimationFrame(()=>radarChart && radarChart.resize());
+}
+function closeDrawer(){
+  $("#detailPanel").classList.remove("open");
+  $("#drawerBackdrop").classList.remove("open");
+  document.body.classList.remove("drawer-open");
+}
+
+/* ===== 事件绑定 ===== */
+function bindEvents(){
+  $("#presetRow").addEventListener("click", e=>{
+    const btn = e.target.closest("[data-preset]");
+    if (!btn) return;
+    applyPreset(btn.dataset.preset);
+  });
+  $("#resetWeights").addEventListener("click", ()=>{
+    state.preset = "comprehensive";
+    state.weights = {...PRESETS.comprehensive.weights};
+    state.market = "all";
+    syncWeightUI();
+    syncFilterUI();
+    renderAll(true);
+  });
+  $$(".sliders input[type=range]").forEach(input=>{
+    input.addEventListener("input", ()=>{
+      state.weights[input.dataset.weight] = Number(input.value);
+      state.preset = "custom";
+      syncWeightUI();
+      scheduleRender(true);
+    });
+  });
+  $("#marketControl").addEventListener("click", e=>{
+    const btn = e.target.closest("[data-market]");
+    if (!btn) return;
+    state.market = btn.dataset.market;
+    state.preset = presetMatchingWeights();
+    syncWeightUI();
+    syncFilterUI();
+    renderAll(false);
+  });
+  $("#categorySelect").addEventListener("change", e=>{
+    state.category = e.target.value;
+    renderAll(false);
+  });
+  $("#modelControl").addEventListener("click", e=>{
+    const btn = e.target.closest("[data-model]");
+    if (!btn) return;
+    state.model = btn.dataset.model;
+    $$("#modelControl .chip").forEach(b=>b.classList.toggle("active", b === btn));
+    renderAll(false);
+  });
+  $("#sortSelect").addEventListener("change", e=>{
+    state.sort = e.target.value;
+    renderAll(false);
+  });
+  let searchTimer = null;
+  $("#searchInput").addEventListener("input", e=>{
+    state.search = e.target.value.trim().toLowerCase();
+    clearTimeout(searchTimer);
+    searchTimer = setTimeout(()=>renderAll(false), 120);
+  });
+  $("#resetFilters").addEventListener("click", ()=>{
+    state.category = "all";
+    state.model = "all";
+    state.sort = "rec";
+    state.search = "";
+    const search = $("#searchInput");
+    if (search) search.value = "";
+    syncFilterUI();
+    renderAll(false);
+  });
+  $("#rankList").addEventListener("click", e=>{
+    if (e.target.closest("a")) return;
+    const row = e.target.closest(".rank-row");
+    if (row) selectTrack(row.dataset.id, true);
+  });
+  $("#rankList").addEventListener("keydown", e=>{
+    if (e.key !== "Enter" && e.key !== " ") return;
+    if (e.target.closest("a")) return;
+    const row = e.target.closest(".rank-row");
+    if (!row) return;
+    e.preventDefault();
+    selectTrack(row.dataset.id, true);
+  });
+  $("#tableBody").addEventListener("click", e=>{
+    if (e.target.closest("a")) return;
+    const row = e.target.closest("tr[data-id]");
+    if (row) selectTrack(row.dataset.id, false);
+  });
+  $("#competitionBars").addEventListener("click", e=>{
+    const row = e.target.closest("[data-id]");
+    if (!row) return;
+    pickFromChart(row.dataset.id);
+  });
+  $("#categoryGrid").addEventListener("click", e=>{
+    const btn = e.target.closest("[data-category]");
+    if (!btn) return;
+    const key = btn.dataset.category;
+    state.category = state.category === key ? "all" : key;
+    syncFilterUI();
+    renderAll(false);
+    const target = document.getElementById("ranking");
+    if (target) target.scrollIntoView({behavior:"smooth",block:"start"});
+  });
+  $("#drawerBackdrop").addEventListener("click", closeDrawer);
+  document.addEventListener("keydown", e=>{
+    if (e.key === "Escape") closeDrawer();
+  });
+  let resizeTimer = null;
+  window.addEventListener("resize", ()=>{
+    clearTimeout(resizeTimer);
+    resizeTimer = setTimeout(()=>{
+      // 窄屏只标选中项，跨过断点后需要按当前宽度重算标注显隐
+      renderScatter(filteredSorted());
+      if (scatterChart) scatterChart.resize();
+      if (radarChart) radarChart.resize();
+      if (profitChart) profitChart.resize();
+    }, 120);
+  });
+}
+
+/* ===== 初始化 ===== */
+function init(){
+  populateControls();
+  renderLegend();
+  renderSources();
+  const hashId = (location.hash.match(/^#track=([a-z0-9-]+)$/) || [])[1];
+  state.selectedId = (hashId && DATA_BY_ID[hashId])
+    ? hashId
+    : [...DATA].sort((a,b)=>recScore(b)-recScore(a) || marginMid(b)-marginMid(a))[0].id;
+  syncWeightUI();
+  syncFilterUI();
+  bindEvents();
+  renderAll(false);
+  setTimeout(()=>{
+    if (scatterChart) scatterChart.resize();
+    if (radarChart) radarChart.resize();
+    if (profitChart) profitChart.resize();
+  }, 140);
+}
+document.addEventListener("DOMContentLoaded", init);
+</script>
+<script id="immersion-script">
+/* ===== 整屏吸附 + 半速视差景深（七页共用） =====
+   - 整屏：按视口高度切屏（学习台扣掉吸顶栏高度），不改页面内容分区，不插入占位；
+     每屏间隔一个视口，最后一屏落在页面底部。
+   - 松手吸附：滚轮一格一屏（方向感知、带缓动）；触屏 / 键盘翻页 / 锚点跳转松手后吸附最近一屏；
+     程序化滚动（筛选重绘、3D 沙盘、表格内部滚动）不拦截、不吸附。
+   - 半速视差：固定背景层（.depth-bg__tile）以滚动距离的 0.5 倍做 GPU 位移（1200px 无缝循环），
+     前景文字按正常速度滚动，形成景深；关闭开关后背景停止位移并隐藏。
+   - 手机可关闭：所有页面都有“整屏吸附：开 / 关”开关，状态存 localStorage；手机卡顿一键关闭。 */
+(function () {
+  "use strict";
+  if (window.__ecomImmersionLoaded) return;
+  window.__ecomImmersionLoaded = true;
+
+  var docEl = document.documentElement;
+  var body = document.body;
+  var isPlatform = !!document.getElementById("view-home");
+  var STORE_KEY = "ecom-immersion-v1";
+  var TILE = 1200;
+  var HALF = 0.5;
+
+  /* ---------- 背景景深层 ---------- */
+  var depth = document.querySelector(".depth-bg");
+  if (!depth) {
+    depth = document.createElement("div");
+    depth.className = "depth-bg";
+    depth.setAttribute("aria-hidden", "true");
+    depth.innerHTML = '<div class="depth-bg__tile"></div>';
+    body.insertBefore(depth, body.firstChild);
+  }
+  var tile = depth.querySelector(".depth-bg__tile");
+
+  /* ---------- 开关（学习台在顶栏模板里；六个图谱页自动在左下角生成） ---------- */
+  var btn = document.getElementById("immersionToggle");
+  if (!btn) {
+    btn = document.createElement("button");
+    btn.type = "button";
+    btn.id = "immersionToggle";
+    btn.className = "immersion-toggle";
+    btn.title = "整屏吸附与半速视差滚动开关：滚动松手后自动对齐最近一屏；手机卡顿时可关闭";
+    btn.innerHTML = '<span class="immersion-dot" aria-hidden="true"></span><span class="imm-long">整屏吸附</span><span class="imm-short">吸附</span>：<span class="immersion-state">开</span>';
+    body.appendChild(btn);
+  }
+  var stateEl = btn.querySelector(".immersion-state");
+
+  var enabled = true;
+  try {
+    if (localStorage.getItem(STORE_KEY) === "off") enabled = false;
+  } catch (err) {}
+
+  /* ---------- 状态 ---------- */
+  var anim = null;
+  var animSeq = 0;
+  var pxShift = 0;
+  var idleTimer = 0;
+  var idleSnapAllowedAt = 0;
+  var lastScrollAt = 0;
+  var gestureUntil = 0;
+  var touching = false;
+  var touchMoved = false;
+  var touchStartX = 0;
+  var touchStartY = 0;
+  var wheelActive = false;
+  var wheelTimer = 0;
+  var pxRaf = 0;
+  var exclCache = new WeakMap();
+
+  /* ---------- 工具 ---------- */
+  function clamp(v, a, b) { return v < a ? a : (v > b ? b : v); }
+  function now() { return Date.now(); }
+  function scrollY() { return window.scrollY || window.pageYOffset || docEl.scrollTop || 0; }
+  function maxScroll() {
+    return Math.max(0, Math.max(docEl.scrollHeight, body.scrollHeight) - window.innerHeight);
+  }
+  function topOffset() {
+    if (!isPlatform) return 0;
+    var tb = document.querySelector(".topbar");
+    if (!tb) return 0;
+    var r = tb.getBoundingClientRect();
+    return r.height > 0 ? Math.round(r.height) : 0;
+  }
+  function isEditable(t) {
+    if (!t || t.nodeType !== 1) return false;
+    var tag = t.tagName;
+    if (tag === "INPUT" || tag === "TEXTAREA" || tag === "SELECT" || tag === "OPTION") return true;
+    return !!t.isContentEditable;
+  }
+  function overlayOpen() {
+    if (body.classList.contains("drawer-open") || body.classList.contains("rx-lock")) return true;
+    return !!document.querySelector(".drawer.open, .drawer-mask.open, .detail-panel.open, .drawer-backdrop.open, .rx-backdrop.open, .rx-list-panel.open, .rx-panel.open");
+  }
+  function inExcludedArea(e) {
+    var t = e && e.target;
+    if (t && t.nodeType !== 1) t = t.parentElement;
+    if (!t || !t.closest) return false;
+    if (isEditable(t)) return true;
+    if (t.closest(".viewport-box, #sbViewportBox, .flow2d, .atlas-menu[open], [data-immersion-skip]")) return true;
+    var cached = exclCache.get(t);
+    if (cached !== undefined) return cached;
+    var res = false;
+    var el = t;
+    while (el && el !== body && el !== docEl) {
+      // 先读数值，绝大多数元素 scrollHeight == clientHeight，不必调用 getComputedStyle
+      if (el.scrollHeight > el.clientHeight + 4 && el.clientHeight > 40) {
+        var oy = window.getComputedStyle(el).overflowY;
+        if (oy === "auto" || oy === "scroll") { res = true; break; }
+      }
+      el = el.parentElement;
+    }
+    exclCache.set(t, res);
+    return res;
+  }
+  function resetExclCache() { exclCache = new WeakMap(); }
+
+  /* ---------- 整屏吸附点：纯按视口高度切屏，不改动页面内容分区 ----------
+     每屏 = 一个视口（学习台扣掉吸顶栏高度，对齐到顶栏下方）；
+     最后一屏落到页面底部；页尾残尾过短（< 35% 屏高）时并进上一屏，避免碎屏。
+     纯数学计算，不查询 DOM，每次手势只读一次 scrollHeight，性能零负担。 */
+  function getPoints() {
+    var vh = window.innerHeight || docEl.clientHeight || 900;
+    var off = topOffset();
+    var step = Math.max(320, vh - off);
+    var maxY = Math.round(maxScroll());
+    if (maxY <= 8) return [0, Math.max(0, maxY)];
+    var pts = [0];
+    var y = step;
+    while (y < maxY - step * 0.25) {
+      pts.push(Math.round(y));
+      y += step;
+    }
+    var last = pts[pts.length - 1];
+    var tail = maxY - last;
+    if (tail < step * 0.35 && pts.length > 1) {
+      // 残尾太短：丢弃最后一个整屏点，把上一屏直接延到页面底部（最多约 1.35 屏，平滑不突兀）
+      pts[pts.length - 1] = maxY;
+    } else {
+      pts.push(maxY);
+    }
+    // 去重，保证严格递增
+    var out = [pts[0]];
+    for (var i = 1; i < pts.length; i++) {
+      if (pts[i] - out[out.length - 1] >= 8) out.push(pts[i]);
+    }
+    return out;
+  }
+
+  /* ---------- 半速视差：rAF 合帧，一帧最多写一次 transform，空闲时零开销 ---------- */
+  function updateParallax() {
+    if (!enabled) return;
+    var shift = ((scrollY() * HALF) % TILE + TILE) % TILE;
+    pxShift = shift;
+    if (tile) tile.style.transform = "translate3d(0," + shift.toFixed(2) + "px,0)";
+  }
+  function scheduleParallax() {
+    if (!enabled || pxRaf) return;
+    pxRaf = requestAnimationFrame(function () {
+      pxRaf = 0;
+      updateParallax();
+    });
+  }
+  function cancelParallaxFrame() {
+    if (pxRaf) { cancelAnimationFrame(pxRaf); pxRaf = 0; }
+  }
+
+  /* ---------- 缓动滚动 ---------- */
+  function cancelAnim() {
+    animSeq += 1;
+    if (anim) {
+      anim = null;
+      docEl.classList.remove("immersion-animating");
+      docEl.style.removeProperty("scroll-behavior");
+    }
+  }
+  function stepAnim(ts, id) {
+    if (!anim || anim.id !== id) return;
+    var t = clamp((ts - anim.start) / anim.dur, 0, 1);
+    var e = t < 0.5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2;
+    var y = anim.from + (anim.to - anim.from) * e;
+    window.scrollTo({ top: y, left: 0, behavior: "instant" });
+    if (t < 1) {
+      requestAnimationFrame(function (ts2) { stepAnim(ts2, id); });
+      return;
+    }
+    var to = anim.to;
+    anim = null;
+    window.scrollTo({ top: to, left: 0, behavior: "instant" });
+    docEl.classList.remove("immersion-animating");
+    docEl.style.removeProperty("scroll-behavior");
+    idleSnapAllowedAt = now() + 90;
+  }
+  function animateTo(target, dur) {
+    target = clamp(Math.round(target), 0, maxScroll());
+    var from = scrollY();
+    if (Math.abs(target - from) < 1) return;
+    cancelAnim();
+    var id = ++animSeq;
+    anim = { id: id, from: from, to: target, dur: Math.max(180, dur || 520), start: 0 };
+    docEl.style.setProperty("scroll-behavior", "auto", "important");
+    docEl.classList.add("immersion-animating");
+    requestAnimationFrame(function (ts) {
+      if (!anim || anim.id !== id) return;
+      if (!anim.start) anim.start = ts;
+      stepAnim(ts, id);
+    });
+  }
+  function durationFor(dist, base, factor, min, max) {
+    return clamp(base + dist * factor, min, max);
+  }
+  function goStep(dir) {
+    if (anim) return;
+    var pts = getPoints();
+    if (!pts.length) return;
+    var y = scrollY();
+    var target;
+    var i;
+    if (dir > 0) {
+      target = pts[pts.length - 1];
+      for (i = 0; i < pts.length; i++) {
+        if (pts[i] > y + 2) { target = pts[i]; break; }
+      }
+    } else {
+      target = pts[0];
+      for (i = pts.length - 1; i >= 0; i--) {
+        if (pts[i] < y - 2) { target = pts[i]; break; }
+      }
+    }
+    if (Math.abs(target - y) < 1) return;
+    animateTo(target, durationFor(Math.abs(target - y), 360, 0.22, 420, 760));
+  }
+  function nearestPoint(pts, y) {
+    var best = pts[0];
+    var bd = Math.abs(best - y);
+    for (var i = 1; i < pts.length; i++) {
+      var d = Math.abs(pts[i] - y);
+      if (d < bd) { bd = d; best = pts[i]; }
+    }
+    return best;
+  }
+
+  /* ---------- 松手吸附 ---------- */
+  function onIdle() {
+    idleTimer = 0;
+    if (!enabled || anim || touching) return;
+    if (overlayOpen()) return;
+    if (now() < idleSnapAllowedAt) return;
+    if (now() - lastScrollAt < 100) {
+      idleTimer = setTimeout(onIdle, 110);
+      return;
+    }
+    var pts = getPoints();
+    if (!pts.length) return;
+    var y = scrollY();
+    var best = nearestPoint(pts, y);
+    var d = Math.abs(best - y);
+    if (d > 5) animateTo(best, durationFor(d, 220, 0.28, 260, 520));
+  }
+  function scheduleIdle(delay) {
+    clearTimeout(idleTimer);
+    idleTimer = setTimeout(onIdle, delay || 140);
+  }
+  function onScroll() {
+    lastScrollAt = now();
+    scheduleParallax();
+    if (!enabled || anim) return;
+    if (!(touching || now() < gestureUntil)) return;
+    scheduleIdle(140);
+  }
+
+  /* ---------- 滚轮：一格一屏 ---------- */
+  function resetWheelTimer() {
+    clearTimeout(wheelTimer);
+    wheelTimer = setTimeout(function () { wheelActive = false; resetExclCache(); }, 160);
+  }
+  function onWheel(e) {
+    if (!enabled) return;
+    if (e.ctrlKey || e.metaKey) return;
+    var dx = e.deltaX || 0;
+    var dy = e.deltaY || 0;
+    if (Math.abs(dy) < 1) return;
+    if (Math.abs(dx) > Math.abs(dy) * 1.2) return;
+    if (overlayOpen()) return;
+    // 3D 沙盘 / 流程画布：滚轮归画布自己（缩放、拖拽），不允许带动整页滚动
+    var et = e.target && e.target.nodeType === 1 ? e.target : (e.target && e.target.parentElement);
+    if (et && et.closest && et.closest(".viewport-box, #sbViewportBox, .flow2d")) {
+      if (e.cancelable) e.preventDefault();
+      return;
+    }
+    if (inExcludedArea(e)) return;
+    if (e.cancelable) e.preventDefault();
+    resetWheelTimer();
+    if (anim) { wheelActive = true; return; }
+    if (wheelActive) return;
+    wheelActive = true;
+    goStep(dy > 0 ? 1 : -1);
+  }
+
+  /* ---------- 触屏：手指离开、惯性停止后吸附 ---------- */
+  function onTouchStart(e) {
+    if (!enabled || !e.touches || e.touches.length !== 1) return;
+    if (overlayOpen()) return;
+    var tt = e.target && e.target.nodeType === 1 ? e.target : (e.target && e.target.parentElement);
+    if (tt && tt.closest && tt.closest(".viewport-box, #sbViewportBox, .flow2d")) return; // 画布手势留给 3D 沙盘
+    if (inExcludedArea(e)) return;
+    touchMoved = false;
+    touchStartX = e.touches[0].clientX;
+    touchStartY = e.touches[0].clientY;
+    cancelAnim();
+    touching = true;
+  }
+  function onTouchMove(e) {
+    if (!enabled || !touching || !e.touches || e.touches.length !== 1) return;
+    if (!touchMoved) {
+      var mx = Math.abs(e.touches[0].clientX - touchStartX);
+      var my = Math.abs(e.touches[0].clientY - touchStartY);
+      if (mx + my > 6) touchMoved = true;
+    }
+    if (touchMoved) gestureUntil = now() + 6000;
+  }
+  function onTouchEnd() {
+    if (!touching) return;
+    touching = false;
+    if (touchMoved) {
+      gestureUntil = now() + 4000;
+      if (enabled && !overlayOpen()) scheduleIdle(180);
+    }
+    touchMoved = false;
+  }
+
+  /* ---------- 键盘翻页：自己接管，避免页面全局 smooth 让翻页拖泥带水 ---------- */
+  function onKeyDown(e) {
+    if (!enabled || overlayOpen()) return;
+    var k = e.key;
+    var isSpace = k === " " || k === "Spacebar";
+    var isDown = k === "PageDown" || (isSpace && !e.shiftKey);
+    var isUp = k === "PageUp" || (isSpace && e.shiftKey);
+    if (!(isDown || isUp || k === "Home" || k === "End")) return;
+    if (e.ctrlKey || e.metaKey || e.altKey) return;
+    if (isEditable(e.target)) return;
+    var t = e.target;
+    if (isSpace && t && t.closest && t.closest("button, a, summary, input, label, [role='button']")) return;
+    if (e.cancelable) e.preventDefault();
+    if (e.repeat) return;
+    gestureUntil = now() + 2500;
+    clearTimeout(idleTimer);
+    idleTimer = 0;
+    cancelAnim();
+    if (k === "Home") { animateTo(0, 520); return; }
+    if (k === "End") { animateTo(maxScroll(), 620); return; }
+    goStep(isDown ? 1 : -1);
+  }
+
+  /* ---------- 页内锚点：原生平滑滚完后对齐到准确章节屏 ---------- */
+  function onDocClick(e) {
+    if (!enabled) return;
+    var t = e.target;
+    if (!t || !t.closest) return;
+    var a = t.closest('a[href^="#"]');
+    if (!a) return;
+    var href = a.getAttribute("href") || "";
+    if (href.length < 2) return;
+    if (a.hasAttribute("data-view") || a.hasAttribute("data-scroll") || a.hasAttribute("data-jump-anchor")) return;
+    // 学习台的页内快捷锚点（[data-scroll]）由站点自己的平滑滚动定位到卡片，不参与整屏吸附
+    cancelAnim();
+    gestureUntil = now() + 3200;
+    scheduleIdle(200);
+  }
+
+  /* ---------- 指针按下：兼容滚动条拖动（只认根元素空白处的按下） ---------- */
+  function onPointerDown(e) {
+    if (!enabled) return;
+    if (e.target === docEl || e.target === body) gestureUntil = now() + 2500;
+  }
+
+  /* ---------- 开关状态 ---------- */
+  function applyState(persist) {
+    docEl.classList.toggle("immersion-on", enabled);
+    docEl.classList.toggle("immersion-off", !enabled);
+    btn.classList.toggle("is-off", !enabled);
+    btn.setAttribute("aria-pressed", enabled ? "true" : "false");
+    if (stateEl) stateEl.textContent = enabled ? "开" : "关";
+    if (enabled) {
+      updateParallax();
+    } else {
+      cancelAnim();
+      cancelParallaxFrame();
+      clearTimeout(idleTimer);
+      idleTimer = 0;
+      wheelActive = false;
+      clearTimeout(wheelTimer);
+      touching = false;
+      resetExclCache();
+    }
+    if (persist !== false) {
+      try { localStorage.setItem(STORE_KEY, enabled ? "on" : "off"); } catch (err) {}
+    }
+  }
+  btn.addEventListener("click", function () {
+    enabled = !enabled;
+    applyState(true);
+  });
+
+  /* ---------- 路由切换（学习台 SPA）：停止旧动画，避免带到新视图 ---------- */
+  function onRouteChange() {
+    cancelAnim();
+    cancelParallaxFrame();
+    clearTimeout(idleTimer);
+    idleTimer = 0;
+    wheelActive = false;
+    clearTimeout(wheelTimer);
+    touching = false;
+    gestureUntil = 0;
+    resetExclCache();
+    updateParallax();
+  }
+
+  window.addEventListener("scroll", onScroll, { passive: true });
+  window.addEventListener("wheel", onWheel, { passive: false });
+  window.addEventListener("touchstart", onTouchStart, { passive: true });
+  window.addEventListener("touchmove", onTouchMove, { passive: true });
+  window.addEventListener("touchend", onTouchEnd, { passive: true });
+  window.addEventListener("touchcancel", onTouchEnd, { passive: true });
+  window.addEventListener("keydown", onKeyDown);
+  window.addEventListener("hashchange", onRouteChange);
+  window.addEventListener("resize", function () { resetExclCache(); updateParallax(); });
+  document.addEventListener("click", onDocClick, true);
+  window.addEventListener("pointerdown", onPointerDown, true);
+
+  applyState(false);
+
+  /* ---------- 调试 / 自动化测试接口 ---------- */
+  window.__immersion = {
+    isEnabled: function () { return enabled; },
+    setEnabled: function (v) { enabled = !!v; applyState(true); },
+    getPoints: getPoints,
+    goStep: goStep,
+    nearestPoint: nearestPoint,
+    getShift: function () { return pxShift; },
+    isAnimating: function () { return !!anim; },
+    topOffset: topOffset,
+    tile: function () { return tile; }
+  };
+})();
+</script>
+
+<!-- ===== 专题互跳导航（全站统一注入，可单独删除本段） ===== -->
+<div id="atlasNavRoot" data-current="tracks">
+<style>
+#atlasNavRoot{position:fixed;right:16px;bottom:18px;z-index:2147483000;font-family:"Noto Sans SC","PingFang SC","Microsoft YaHei",system-ui,sans-serif;line-height:1.5;text-align:left;color:#2a241c}
+#atlasNavRoot *{box-sizing:border-box}
+#atlasNavFab{display:inline-flex;align-items:center;gap:8px;height:42px;padding:0 16px;border-radius:999px;border:1px solid rgba(255,255,255,.18);background:#2f2a22;color:#fbf7ef;font:600 13px/1 inherit;cursor:pointer;box-shadow:0 8px 24px rgba(32,24,12,.28);letter-spacing:.02em}
+#atlasNavFab:hover{background:#3b3428}
+#atlasNavFab .an-dot{width:8px;height:8px;border-radius:50%;background:#e26a3d;box-shadow:0 0 0 3px rgba(226,106,61,.25)}
+#atlasNavFab .an-caret{font-size:11px;opacity:.75;transition:transform .16s ease}
+#atlasNavRoot.an-open #atlasNavFab .an-caret{transform:rotate(180deg)}
+#atlasNavPanel{display:none;position:absolute;right:0;bottom:54px;width:min(378px,calc(100vw - 24px));max-height:min(72vh,640px);overflow:auto;background:#fbf7ef;border:1px solid #e4d8c2;border-radius:16px;box-shadow:0 18px 48px rgba(32,24,12,.26);padding:12px}
+#atlasNavRoot.an-open #atlasNavPanel{display:block}
+#atlasNavPanel .an-head{display:flex;align-items:flex-start;justify-content:space-between;gap:10px;padding:2px 2px 10px;border-bottom:1px dashed #e2d5be;margin-bottom:10px}
+#atlasNavPanel .an-head b{display:block;font-size:15px;color:#2a241c}
+#atlasNavPanel .an-head small{display:block;font-size:11.5px;color:#7a6f60;margin-top:2px;line-height:1.55}
+#atlasNavClose{flex:none;width:28px;height:28px;border-radius:50%;border:1px solid #dfd2bb;background:#fffdf8;color:#5b5042;font:700 15px/1 inherit;cursor:pointer}
+#atlasNavPanel .an-quick{display:flex;gap:6px;margin-bottom:10px}
+.an-quick-btn{flex:1;display:flex;align-items:center;justify-content:center;min-height:36px;padding:6px 8px;border-radius:9px;border:1px solid #d9cbb2;background:#fffdf8;color:#3a3228;font:600 12.5px/1.3 inherit;text-decoration:none;text-align:center}
+.an-quick-btn.sim{background:#df4e2c;border-color:#df4e2c;color:#fff}
+.an-quick-btn:hover{border-color:#df4e2c;color:#b53a18}
+.an-quick-btn.sim:hover{background:#c64222;color:#fff}
+.an-quick-btn.is-cur{background:#f1e8d8;color:#7a6f60;border-style:dashed}
+.an-item{display:flex;align-items:center;gap:10px;padding:8px 9px;border-radius:10px;text-decoration:none;color:#2a241c;transition:background .12s ease}
+a.an-item:hover{background:#f3eadb}
+.an-item.is-cur{background:#f6eee0;border:1px dashed #ddcdb1}
+.an-no{flex:none;width:24px;font:700 11px/1 ui-monospace,SFMono-Regular,Menlo,monospace;color:#b84925;letter-spacing:.02em}
+.an-tx{flex:1;min-width:0}
+.an-tx b{display:block;font-size:13px;font-weight:600;color:#2a241c;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.an-tx small{display:block;font-size:11px;color:#7a6f60;margin-top:1px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.an-go{flex:none;color:#a79a86;font-size:13px}
+.an-now{flex:none;font-size:10.5px;font-weight:700;color:#b84925;background:#fbe9df;border-radius:6px;padding:2px 6px}
+#atlasNavPanel .an-foot{margin-top:9px;padding-top:9px;border-top:1px dashed #e2d5be;font-size:11px;color:#8a7e6d;line-height:1.6}
+@media(max-width:520px){#atlasNavRoot{right:12px;bottom:14px}#atlasNavFab{height:40px;padding:0 14px;font-size:12.5px}#atlasNavPanel{bottom:50px;padding:10px;max-height:70vh}}
+</style>
+<button type="button" id="atlasNavFab" aria-expanded="false" aria-controls="atlasNavPanel" aria-label="打开专题互跳导航"><span class="an-dot"></span><span>专题导航</span><span class="an-caret">▲</span></button>
+<div id="atlasNavPanel" role="dialog" aria-label="专题互跳导航" aria-hidden="true">
+  <div class="an-head"><div><b>电商学习台 · 专题导航</b><small>11 张专题图谱 + 经营模拟器，随时互相跳转；点空白处或按 Esc 收起。</small></div><button type="button" id="atlasNavClose" aria-label="收起专题导航">×</button></div>
+  <div class="an-quick"><a class="an-quick-btn" href="../../" target="_blank" rel="noopener">返回学习台</a><a class="an-quick-btn sim" href="../../simulator/" target="_blank" rel="noopener">打开经营模拟器</a></div>
+  <a class="an-item" href="../issues/" target="_blank" rel="noopener"><span class="an-no">01</span><span class="an-tx"><b>电商全流程问题图谱</b><small>12 站全流程 · 72 个真实问题 · 售后急救</small></span><span class="an-go">→</span></a><a class="an-item" href="../platforms/" target="_blank" rel="noopener"><span class="an-no">02</span><span class="an-tx"><b>全球电商平台图谱</b><small>38 个国内/跨境零售平台</small></span><span class="an-go">→</span></a><a class="an-item" href="../sourcing/" target="_blank" rel="noopener"><span class="an-no">03</span><span class="an-tx"><b>全球货源平台图谱</b><small>36 个供应链与货源平台</small></span><span class="an-go">→</span></a><div class="an-item is-cur" aria-current="page"><span class="an-no">04</span><span class="an-tx"><b>全球电商赛道图谱</b><small>53 个赛道与需求判断</small></span><span class="an-now">当前</span></div><a class="an-item" href="../logistics/" target="_blank" rel="noopener"><span class="an-no">05</span><span class="an-tx"><b>全球电商物流图谱</b><small>64 个物流平台与计费规则</small></span><span class="an-go">→</span></a><a class="an-item" href="../traffic/" target="_blank" rel="noopener"><span class="an-no">06</span><span class="an-tx"><b>全球流量转化图谱</b><small>54 种转化方式与难度</small></span><span class="an-go">→</span></a><a class="an-item" href="../loop/" target="_blank" rel="noopener"><span class="an-no">07</span><span class="an-tx"><b>全链路经营闭环图谱</b><small>从选品到复购的闭环</small></span><span class="an-go">→</span></a><a class="an-item" href="../middle/" target="_blank" rel="noopener"><span class="an-no">08</span><span class="an-tx"><b>电商中台与增长图谱</b><small>中台能力与增长实操</small></span><span class="an-go">→</span></a><a class="an-item" href="../ledger/" target="_blank" rel="noopener"><span class="an-no">09</span><span class="an-tx"><b>经营账本与现金流图谱</b><small>利润、账本与现金流</small></span><span class="an-go">→</span></a><a class="an-item" href="../compliance/" target="_blank" rel="noopener"><span class="an-no">10</span><span class="an-tx"><b>合规与风险防控图谱</b><small>平台规则与合规红线</small></span><span class="an-go">→</span></a><a class="an-item" href="../selection/" target="_blank" rel="noopener"><span class="an-no">11</span><span class="an-tx"><b>选品测款与商品页图谱</b><small>选品测款与详情页转化</small></span><span class="an-go">→</span></a>
+  <div class="an-foot">专题按「问题 → 平台/货源/赛道/物流/流量 → 经营闭环/中台/账本/合规/选品」排列。模拟器里有真实市场季节、竞争与存储卡行情，以及一键批量代发和 AI 买家试买。</div>
+</div>
+</div>
+<script>
+(function(){
+  var root=document.getElementById('atlasNavRoot'); if(!root||root.dataset.ready==='1') return; root.dataset.ready='1';
+  var btn=document.getElementById('atlasNavFab'), panel=document.getElementById('atlasNavPanel'), close=document.getElementById('atlasNavClose');
+  function setOpen(open){ root.classList.toggle('an-open',!!open); btn.setAttribute('aria-expanded',String(!!open)); panel.setAttribute('aria-hidden',String(!open)); }
+  btn.addEventListener('click',function(e){ e.stopPropagation(); setOpen(!root.classList.contains('an-open')); });
+  if(close) close.addEventListener('click',function(e){ e.stopPropagation(); setOpen(false); });
+  panel.addEventListener('click',function(e){ e.stopPropagation(); });
+  document.addEventListener('click',function(){ if(root.classList.contains('an-open')) setOpen(false); });
+  document.addEventListener('keydown',function(e){ if(e.key==='Escape'&&root.classList.contains('an-open')) setOpen(false); });
+})();
+</script>
+<!-- ===== /专题互跳导航 ===== -->
+
+</body>
+</html>

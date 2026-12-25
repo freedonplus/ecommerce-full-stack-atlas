@@ -1,0 +1,2315 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>电商合规与风险防控图谱 2026</title>
+<meta name="description" content="面向零基础卖家的电商合规自查图谱：类目资质、广告极限词、价格促销、知识产权、消费者权益、发票税务、跨境 GPSR/VAT/EPR 与平台申诉证据链，配极限词扫描器和 12 项自查清单。">
+<link rel="preconnect" href="https://miaoda.feishu.cn">
+<link rel="stylesheet" href="https://miaoda.feishu.cn/fonts/css2?family=Noto+Sans+SC:wght@300;400;500;600;700&family=Noto+Serif+SC:wght@500;600;700;900&display=swap">
+<style>
+/* ===== 电商全链路新增两页共用样式：纸墨编辑风，对齐既有六张图谱 ===== */
+:root{
+  --ink:#0d1b28;
+  --ink-2:#142738;
+  --ink-3:#1c3448;
+  --paper:#f3eee4;
+  --paper-2:#fbf8f1;
+  --paper-3:#e9e2d4;
+  --line:rgba(13,27,40,.16);
+  --line-strong:rgba(13,27,40,.34);
+  --muted:#65717c;
+  --muted-2:#8b949c;
+  --orange:#df4e2c;
+  --orange-dark:#b83a1e;
+  --teal:#16756e;
+  --gold:#b5852a;
+  --blue:#255f89;
+  --plum:#744b95;
+  --rose:#a54868;
+  --white:#fffdf8;
+  --display:"Noto Serif SC","Songti SC","SimSun",serif;
+  --sans:"Noto Sans SC","PingFang SC","Microsoft YaHei",sans-serif;
+  --mono:ui-monospace,"SFMono-Regular",Menlo,Consolas,monospace;
+  --shadow:0 24px 70px rgba(10,25,38,.12);
+  --shadow-sm:0 8px 24px rgba(10,25,38,.08);
+  --radius:14px;
+}
+*{box-sizing:border-box;}
+html{scroll-behavior:smooth;}
+body{
+  margin:0;
+  background:var(--paper);
+  color:var(--ink);
+  font-family:var(--sans);
+  font-size:15px;
+  line-height:1.7;
+  -webkit-font-smoothing:antialiased;
+  position:relative;
+  overflow-x:hidden;
+}
+body::before{
+  content:"";
+  position:fixed;
+  inset:0;
+  pointer-events:none;
+  z-index:-1;
+  background-image:
+    linear-gradient(rgba(13,27,40,.032) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(13,27,40,.032) 1px, transparent 1px);
+  background-size:52px 52px;
+}
+a{color:inherit;}
+button,select,input{font:inherit;}
+button{color:inherit;}
+::selection{background:var(--orange);color:#fff;}
+.shell{width:min(1320px, calc(100% - 56px));margin:0 auto;}
+h1,h2,h3,h4{font-family:var(--display);line-height:1.28;margin:0;font-weight:700;}
+
+/* ===== 顶部墨色刊头 ===== */
+.masthead{
+  background:var(--ink);
+  color:var(--paper);
+  position:relative;
+  overflow:hidden;
+  border-bottom:1px solid rgba(255,255,255,.12);
+}
+.masthead::before{
+  content:"";
+  position:absolute;
+  right:-8vw;
+  top:-26vh;
+  width:64vw;
+  height:64vw;
+  border-radius:50%;
+  background:radial-gradient(circle, rgba(223,78,44,.20) 0%, rgba(223,78,44,.05) 42%, transparent 70%);
+  pointer-events:none;
+}
+.masthead::after{
+  content:"";
+  position:absolute;
+  inset:0;
+  pointer-events:none;
+  background-image:linear-gradient(90deg, transparent 49.8%, rgba(255,255,255,.06) 50%, transparent 50.2%);
+  background-size:25% 100%;
+}
+.mast-top{
+  position:relative;
+  z-index:2;
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:20px;
+  padding:18px 0;
+  border-bottom:1px solid rgba(255,255,255,.14);
+  font-size:12px;
+  letter-spacing:.1em;
+}
+.brandmark{
+  display:flex;
+  align-items:center;
+  gap:8px;
+  font-family:var(--mono);
+  font-size:12px;
+  letter-spacing:.08em;
+  color:var(--paper);
+  white-space:nowrap;
+}
+.brandmark i{
+  display:inline-block;
+  width:9px;
+  height:9px;
+  background:var(--orange);
+  box-shadow:9px 9px 0 rgba(223,78,44,.35);
+  margin-right:6px;
+  flex:none;
+}
+.mast-nav{display:flex;gap:20px;flex-wrap:wrap;align-items:center;}
+.mast-nav a{
+  text-decoration:none;
+  color:rgba(243,238,228,.68);
+  transition:color .2s;
+  font-size:12px;
+  white-space:nowrap;
+}
+.mast-nav a:hover{color:#fff;}
+.mast-nav a.is-out{
+  color:rgba(243,238,228,.88);
+  border-bottom:1px solid rgba(223,78,44,.6);
+  padding-bottom:2px;
+}
+.cutoff{font-family:var(--mono);color:rgba(243,238,228,.62);white-space:nowrap;font-size:11px;letter-spacing:.06em;}
+
+.hero{
+  position:relative;
+  z-index:2;
+  display:grid;
+  grid-template-columns:minmax(0,1.25fr) minmax(300px,.75fr);
+  gap:44px;
+  padding:52px 0 46px;
+  align-items:center;
+}
+.eyebrow{
+  margin:0 0 16px;
+  font-family:var(--mono);
+  font-size:11px;
+  letter-spacing:.16em;
+  color:rgba(243,238,228,.62);
+  text-transform:uppercase;
+}
+.hero h1{
+  font-size:clamp(32px, 4.3vw, 52px);
+  letter-spacing:-.01em;
+  color:var(--white);
+  margin-bottom:18px;
+}
+.hero h1 em{font-style:normal;color:var(--orange);}
+.hero-lead{
+  margin:0;
+  max-width:70ch;
+  color:rgba(243,238,228,.8);
+  font-size:15.5px;
+  line-height:1.85;
+}
+.hero-actions{display:flex;gap:10px;flex-wrap:wrap;margin-top:22px;}
+.btn{
+  display:inline-flex;
+  align-items:center;
+  justify-content:center;
+  gap:6px;
+  padding:10px 16px;
+  border:1px solid var(--line-strong);
+  background:transparent;
+  color:inherit;
+  text-decoration:none;
+  cursor:pointer;
+  font-size:13px;
+  line-height:1.2;
+  border-radius:2px;
+  transition:background .18s, color .18s, border-color .18s, transform .18s;
+  white-space:nowrap;
+}
+.btn:hover{border-color:var(--orange);color:var(--orange);}
+.btn-primary{background:var(--orange);border-color:var(--orange);color:#fff;}
+.btn-primary:hover{background:var(--orange-dark);border-color:var(--orange-dark);color:#fff;}
+.btn-paper{background:var(--paper);border-color:var(--paper);color:var(--ink);}
+.btn-paper:hover{background:#fff;border-color:#fff;color:var(--ink);}
+.btn-ghost-dark{border-color:rgba(243,238,228,.32);color:var(--paper);}
+.btn-ghost-dark:hover{border-color:var(--orange);color:#fff;}
+.btn-sm{padding:7px 11px;font-size:12px;}
+.hero-note{
+  position:relative;
+  background:rgba(251,248,241,.96);
+  color:var(--ink);
+  padding:24px 24px 22px;
+  border-left:4px solid var(--orange);
+  box-shadow:var(--shadow);
+}
+.hero-note .note-label{
+  font-family:var(--mono);
+  font-size:10.5px;
+  letter-spacing:.14em;
+  color:var(--orange-dark);
+  margin-bottom:10px;
+  display:block;
+}
+.hero-note p{margin:0;font-size:15px;line-height:1.8;}
+.hero-note p + p{margin-top:10px;}
+.hero-note .small{font-size:12.5px;color:var(--muted);}
+.hero-kpis{
+  position:relative;
+  z-index:2;
+  display:grid;
+  grid-template-columns:repeat(4,1fr);
+  border-top:1px solid rgba(255,255,255,.14);
+}
+.hero-kpi{padding:16px 18px 18px 0;}
+.hero-kpi + .hero-kpi{padding-left:18px;border-left:1px solid rgba(255,255,255,.12);}
+.hero-kpi b{display:block;font-family:var(--mono);font-size:24px;color:#fff;line-height:1.1;font-weight:600;}
+.hero-kpi span{display:block;margin-top:4px;font-size:12px;color:rgba(243,238,228,.62);}
+
+/* ===== 通用区块 ===== */
+main{padding-bottom:40px;}
+.section{padding:56px 0 22px;scroll-margin-top:18px;}
+.section + .section{border-top:1px solid var(--line);}
+.sec-head{max-width:980px;margin-bottom:26px;}
+.kicker{
+  display:inline-flex;
+  align-items:center;
+  gap:8px;
+  font-family:var(--mono);
+  font-size:11px;
+  letter-spacing:.14em;
+  color:var(--orange-dark);
+  margin-bottom:10px;
+  text-transform:uppercase;
+}
+.kicker::before{content:"";width:18px;height:2px;background:var(--orange);display:inline-block;}
+.sec-head h2{font-size:clamp(24px, 2.6vw, 34px);letter-spacing:-.01em;}
+.sec-head p{margin:10px 0 0;color:var(--muted);max-width:78ch;font-size:14.5px;}
+.sec-head p b{color:var(--ink);font-weight:600;}
+.sub-head{display:flex;align-items:baseline;justify-content:space-between;gap:14px;flex-wrap:wrap;margin:28px 0 14px;}
+.sub-head h3{font-size:19px;}
+.sub-head span{font-size:12px;color:var(--muted);}
+.grid{display:grid;gap:16px;}
+.grid-2{grid-template-columns:repeat(2,minmax(0,1fr));}
+.grid-3{grid-template-columns:repeat(3,minmax(0,1fr));}
+.grid-4{grid-template-columns:repeat(4,minmax(0,1fr));}
+.card{
+  background:var(--paper-2);
+  border:1px solid var(--line);
+  padding:20px;
+  border-radius:var(--radius);
+  box-shadow:0 2px 0 rgba(13,27,40,.03);
+}
+.card h3{font-size:17px;margin-bottom:8px;}
+.card p{margin:0;font-size:14px;}
+.card .small,.small{font-size:12.5px;color:var(--muted);line-height:1.7;}
+.card.tint-orange{border-top:3px solid var(--orange);}
+.card.tint-teal{border-top:3px solid var(--teal);}
+.card.tint-gold{border-top:3px solid var(--gold);}
+.card.tint-blue{border-top:3px solid var(--blue);}
+.card.tint-plum{border-top:3px solid var(--plum);}
+.card.tint-rose{border-top:3px solid var(--rose);}
+.tag{
+  display:inline-flex;
+  align-items:center;
+  padding:3px 8px;
+  font-size:11px;
+  line-height:1.5;
+  border:1px solid var(--line-strong);
+  border-radius:999px;
+  background:rgba(255,253,248,.7);
+  color:var(--ink-2);
+  white-space:nowrap;
+}
+.tag.orange{background:rgba(223,78,44,.1);border-color:rgba(223,78,44,.35);color:var(--orange-dark);}
+.tag.teal{background:rgba(22,117,110,.1);border-color:rgba(22,117,110,.35);color:var(--teal);}
+.tag.gold{background:rgba(181,133,42,.12);border-color:rgba(181,133,42,.4);color:#806019;}
+.tag.blue{background:rgba(37,95,137,.1);border-color:rgba(37,95,137,.35);color:var(--blue);}
+.tag.plum{background:rgba(116,75,149,.1);border-color:rgba(116,75,149,.35);color:var(--plum);}
+.tag.rose{background:rgba(165,72,104,.1);border-color:rgba(165,72,104,.35);color:var(--rose);}
+.tag.muted{color:var(--muted);}
+.tag-row{display:flex;gap:6px;flex-wrap:wrap;margin-top:10px;}
+.note{
+  background:rgba(251,248,241,.86);
+  border-left:3px solid var(--gold);
+  padding:14px 16px;
+  font-size:13.5px;
+  color:var(--ink-2);
+  border-radius:0 8px 8px 0;
+}
+.note b{font-weight:600;}
+.note.teal{border-left-color:var(--teal);}
+.note.orange{border-left-color:var(--orange);}
+.note.rose{border-left-color:var(--rose);}
+.note + .note{margin-top:10px;}
+ul.plain{margin:0;padding-left:18px;font-size:13.5px;}
+ul.plain li{margin:5px 0;}
+ul.plain li b{font-weight:600;}
+.stack > * + *{margin-top:12px;}
+.jumpbar{
+  display:flex;
+  flex-wrap:wrap;
+  align-items:center;
+  gap:8px;
+  padding:16px 0 0;
+  font-size:12.5px;
+  color:var(--muted);
+}
+.jumpbar a{
+  text-decoration:none;
+  padding:5px 11px;
+  border:1px solid var(--line);
+  border-radius:999px;
+  background:rgba(251,248,241,.72);
+  color:var(--ink-2);
+  transition:all .18s;
+}
+.jumpbar a:hover{border-color:var(--orange);color:var(--orange-dark);background:#fff;}
+.src{
+  font-family:var(--mono);
+  font-size:10px;
+  color:var(--orange-dark);
+  text-decoration:none;
+  vertical-align:super;
+  margin-left:2px;
+}
+.src:hover{text-decoration:underline;}
+
+/* ===== 五环节闭环 ===== */
+.loop-wrap{display:grid;grid-template-columns:minmax(320px,430px) minmax(0,1fr);gap:26px;align-items:start;}
+.loop-stage{
+  position:relative;
+  width:100%;
+  aspect-ratio:1/1;
+  max-width:430px;
+  margin:0 auto;
+  background:radial-gradient(circle at 50% 50%, rgba(251,248,241,.9) 0 38%, rgba(251,248,241,.35) 39% 100%);
+  border:1px solid var(--line);
+  border-radius:50%;
+  box-shadow:var(--shadow-sm);
+}
+.ring-svg{position:absolute;inset:6%;width:88%;height:88%;overflow:visible;pointer-events:none;}
+.ring-arc{fill:none;stroke:rgba(13,27,40,.16);stroke-width:6;transition:stroke .2s, stroke-width .2s;}
+.ring-arc.is-active{stroke:var(--orange);stroke-width:9;}
+.ring-arrow{fill:rgba(13,27,40,.38);transition:fill .2s;}
+.loop-center{
+  position:absolute;
+  left:50%;top:50%;
+  transform:translate(-50%,-50%);
+  width:46%;
+  text-align:center;
+}
+.loop-center .lc-k{font-family:var(--mono);font-size:10px;letter-spacing:.14em;color:var(--orange-dark);display:block;}
+.loop-center .lc-title{font-family:var(--display);font-size:26px;font-weight:700;line-height:1.2;margin:4px 0 4px;color:var(--ink);}
+.loop-center .lc-plain{font-size:12px;line-height:1.55;color:var(--muted);}
+.loop-node{
+  position:absolute;
+  transform:translate(-50%,-50%);
+  width:88px;
+  min-height:68px;
+  padding:8px 6px;
+  border:1px solid var(--line-strong);
+  background:var(--paper-2);
+  border-radius:10px;
+  cursor:pointer;
+  display:flex;
+  flex-direction:column;
+  align-items:center;
+  justify-content:center;
+  gap:2px;
+  box-shadow:0 6px 16px rgba(10,25,38,.10);
+  transition:transform .18s, border-color .18s, background .18s, color .18s, box-shadow .18s;
+  z-index:3;
+  -webkit-tap-highlight-color:transparent;
+}
+.loop-node .ln-no{font-family:var(--mono);font-size:10px;color:var(--muted);line-height:1;}
+.loop-node .ln-name{font-family:var(--display);font-size:16px;font-weight:700;line-height:1.2;}
+.loop-node .ln-sub{font-size:10px;color:var(--muted);line-height:1.2;white-space:nowrap;}
+.loop-node:hover{border-color:var(--orange);transform:translate(-50%,-50%) translateY(-2px);}
+.loop-node.is-active{background:var(--ink);border-color:var(--ink);color:var(--paper);box-shadow:0 10px 22px rgba(13,27,40,.24);}
+.loop-node.is-active .ln-no{color:var(--orange);}
+.loop-node.is-active .ln-sub{color:rgba(243,238,228,.7);}
+.loop-node:focus-visible{outline:2px solid var(--orange);outline-offset:3px;}
+.node-1{left:50%;top:8%;}
+.node-2{left:88%;top:38%;}
+.node-3{left:71%;top:84%;}
+.node-4{left:29%;top:84%;}
+.node-5{left:12%;top:38%;}
+.loop-legend{display:flex;justify-content:center;gap:14px;flex-wrap:wrap;margin-top:10px;font-size:11.5px;color:var(--muted);}
+.loop-legend span{display:inline-flex;align-items:center;gap:6px;}
+.loop-legend i{width:8px;height:8px;background:var(--orange);display:inline-block;}
+.stage-detail{position:relative;background:var(--paper-2);border:1px solid var(--line);border-radius:var(--radius);padding:24px 26px;box-shadow:var(--shadow-sm);min-height:360px;}
+.stage-panel{display:none;}
+.stage-panel.is-active{display:block;}
+.stage-panel .sp-top{display:flex;align-items:center;gap:10px;margin-bottom:8px;flex-wrap:wrap;}
+.stage-panel .sp-no{font-family:var(--mono);font-size:11px;letter-spacing:.12em;color:var(--orange-dark);}
+.stage-panel h3{font-size:25px;margin:2px 0 6px;}
+.stage-panel .sp-plain{font-size:16px;line-height:1.8;margin:0 0 14px;}
+.stage-panel .sp-block{border-top:1px dashed var(--line);padding-top:12px;margin-top:12px;}
+.stage-panel .sp-block .lbl{font-family:var(--mono);font-size:10.5px;letter-spacing:.1em;color:var(--muted);display:block;margin-bottom:4px;}
+.stage-panel .sp-example{font-size:14px;color:var(--ink-2);margin:0;}
+.metric-chips{display:flex;flex-wrap:wrap;gap:6px;margin-top:6px;}
+.metric-chips span{font-size:12px;padding:3px 9px;background:var(--paper);border:1px solid var(--line);border-radius:5px;}
+.sp-actions{display:flex;flex-wrap:wrap;gap:8px;margin-top:16px;}
+.sp-actions button,.sp-actions a{cursor:pointer;}
+.stage-nav{display:flex;justify-content:space-between;align-items:center;margin-top:16px;padding-top:12px;border-top:1px solid var(--line);gap:8px;}
+.stage-dots{display:flex;gap:6px;}
+.stage-dots button{width:22px;height:4px;border:0;background:var(--line-strong);padding:0;cursor:pointer;border-radius:2px;}
+.stage-dots button.is-active{background:var(--orange);}
+
+/* ===== 八大模块 ===== */
+.module-toolbar{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;margin-bottom:16px;}
+.filter-group{display:flex;gap:6px;flex-wrap:wrap;}
+.filter-btn{
+  padding:7px 13px;
+  border:1px solid var(--line-strong);
+  background:transparent;
+  cursor:pointer;
+  font-size:12.5px;
+  border-radius:999px;
+  transition:all .18s;
+}
+.filter-btn:hover{border-color:var(--orange);color:var(--orange-dark);}
+.filter-btn.is-active{background:var(--ink);border-color:var(--ink);color:var(--paper);}
+.filter-count{font-size:12px;color:var(--muted);}
+.module-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;align-items:start;}
+.module-card{
+  background:var(--paper-2);
+  border:1px solid var(--line);
+  border-radius:12px;
+  overflow:hidden;
+  transition:border-color .18s, box-shadow .18s, transform .18s;
+  scroll-margin-top:20px;
+}
+.module-card.is-hidden{display:none;}
+.module-card.is-flash{border-color:var(--orange);box-shadow:0 0 0 3px rgba(223,78,44,.16);}
+.module-card summary{
+  list-style:none;
+  cursor:pointer;
+  padding:18px 20px;
+  display:flex;
+  gap:14px;
+  align-items:flex-start;
+  position:relative;
+}
+.module-card summary::-webkit-details-marker{display:none;}
+.module-card summary:hover{background:rgba(233,226,212,.38);}
+.module-card .m-no{font-family:var(--mono);font-size:12px;color:var(--orange-dark);letter-spacing:.08em;line-height:1.5;flex:none;padding-top:3px;}
+.module-card .m-main{min-width:0;flex:1;}
+.module-card .m-title{display:flex;align-items:center;gap:8px;flex-wrap:wrap;}
+.module-card .m-title h3{font-size:18px;}
+.module-card .m-plain{font-size:13.5px;color:var(--ink-2);margin:6px 0 0;line-height:1.7;}
+.module-card .m-toggle{font-family:var(--mono);font-size:10.5px;color:var(--muted);flex:none;padding-top:6px;white-space:nowrap;}
+.module-card[open] .m-toggle .open-txt{display:none;}
+.module-card .m-toggle .close-txt{display:none;}
+.module-card[open] .m-toggle .close-txt{display:inline;}
+.module-body{padding:0 20px 20px 52px;border-top:1px dashed var(--line);}
+.module-body .m-sec{padding-top:12px;}
+.module-body .m-label{font-family:var(--mono);font-size:10.5px;letter-spacing:.1em;color:var(--muted);display:block;margin-bottom:5px;}
+.module-body ul.plain{font-size:13px;}
+.module-body .m-links{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px;}
+.matrix-wrap{overflow-x:auto;border:1px solid var(--line);border-radius:12px;background:var(--paper-2);margin-top:20px;}
+table.matrix{width:100%;border-collapse:collapse;min-width:760px;font-size:12.5px;}
+table.matrix th,table.matrix td{padding:10px 8px;text-align:center;border-bottom:1px solid var(--line);}
+table.matrix th{font-weight:600;color:var(--ink-2);background:rgba(233,226,212,.5);position:sticky;top:0;z-index:1;}
+table.matrix th:first-child,table.matrix td:first-child{text-align:left;padding-left:14px;min-width:150px;}
+table.matrix td:first-child{font-weight:600;}
+table.matrix td:first-child button{border:0;background:none;padding:0;font:inherit;font-weight:600;cursor:pointer;text-align:left;color:var(--ink);}
+table.matrix td:first-child button:hover{color:var(--orange-dark);}
+.role-main{display:inline-block;padding:2px 8px;border-radius:4px;background:rgba(223,78,44,.12);color:var(--orange-dark);font-weight:600;}
+.role-help{display:inline-block;padding:2px 8px;border-radius:4px;background:rgba(22,117,110,.10);color:var(--teal);}
+.role-none{color:var(--muted-2);}
+.matrix-legend{display:flex;gap:16px;flex-wrap:wrap;font-size:12px;color:var(--muted);margin-top:10px;}
+
+/* ===== 两条路线对照 ===== */
+.route-table-wrap{overflow-x:auto;border:1px solid var(--line);border-radius:12px;background:var(--paper-2);}
+table.route-table{width:100%;border-collapse:collapse;min-width:720px;font-size:13.5px;}
+table.route-table th,table.route-table td{padding:13px 15px;text-align:left;border-bottom:1px solid var(--line);vertical-align:top;}
+table.route-table thead th{font-family:var(--display);font-size:17px;background:rgba(233,226,212,.55);}
+table.route-table thead th:nth-child(2){border-left:3px solid var(--orange);}
+table.route-table thead th:nth-child(3){border-left:3px solid var(--teal);}
+table.route-table tbody th{width:140px;font-weight:600;background:rgba(251,248,241,.6);white-space:nowrap;}
+table.route-table tbody td:nth-child(2){background:rgba(223,78,44,.035);}
+table.route-table tbody td:nth-child(3){background:rgba(22,117,110,.035);}
+table.route-table tbody tr:last-child th,table.route-table tbody tr:last-child td{border-bottom:0;}
+.route-foot{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;margin-top:14px;}
+
+/* ===== 经营体检 ===== */
+.health-wrap{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(300px,.85fr);gap:18px;align-items:start;}
+.health-list{background:var(--paper-2);border:1px solid var(--line);border-radius:12px;padding:8px 18px;}
+.check-item{display:flex;gap:12px;align-items:flex-start;padding:12px 0;border-bottom:1px solid var(--line);cursor:pointer;font-size:14px;}
+.check-item:last-child{border-bottom:0;}
+.check-item input{width:17px;height:17px;accent-color:var(--orange);margin-top:4px;flex:none;cursor:pointer;}
+.check-item .ci-text{flex:1;line-height:1.65;}
+.check-item .ci-mod{font-size:11px;color:var(--muted);display:block;margin-top:2px;}
+.check-item.is-done .ci-text{color:var(--muted);}
+.health-result{background:var(--ink);color:var(--paper);border-radius:12px;padding:22px 22px 20px;position:relative;overflow:hidden;}
+.health-result::after{content:"";position:absolute;right:-60px;top:-60px;width:190px;height:190px;border-radius:50%;background:radial-gradient(circle, rgba(223,78,44,.28), transparent 68%);pointer-events:none;}
+.health-result .hr-label{font-family:var(--mono);font-size:10.5px;letter-spacing:.14em;color:rgba(243,238,228,.6);display:block;}
+.health-result .hr-score{font-family:var(--mono);font-size:44px;line-height:1.05;margin:8px 0 2px;color:#fff;}
+.health-result .hr-score span{font-size:16px;color:rgba(243,238,228,.6);}
+.score-bar{height:6px;background:rgba(255,255,255,.14);border-radius:3px;overflow:hidden;margin:12px 0 10px;position:relative;z-index:1;}
+.score-bar i{display:block;height:100%;width:0%;background:linear-gradient(90deg,var(--orange),var(--gold));transition:width .25s ease;}
+.health-result .hr-tier{font-family:var(--display);font-size:19px;margin:4px 0 6px;position:relative;z-index:1;}
+.health-result .hr-desc{font-size:13px;line-height:1.75;color:rgba(243,238,228,.78);margin:0;position:relative;z-index:1;}
+.health-result .hr-missing{margin-top:14px;border-top:1px solid rgba(255,255,255,.14);padding-top:12px;position:relative;z-index:1;}
+.health-result .hr-missing .lbl{font-family:var(--mono);font-size:10px;letter-spacing:.12em;color:rgba(243,238,228,.56);display:block;margin-bottom:6px;}
+.health-result .hr-missing button{
+  display:flex;align-items:center;justify-content:space-between;gap:8px;width:100%;text-align:left;
+  background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.14);color:var(--paper);
+  padding:8px 10px;font-size:12.5px;cursor:pointer;border-radius:6px;margin-bottom:6px;
+  transition:background .18s,border-color .18s;
+}
+.health-result .hr-missing button:hover{background:rgba(223,78,44,.25);border-color:rgba(223,78,44,.6);}
+.health-result .hr-actions{display:flex;gap:8px;margin-top:14px;flex-wrap:wrap;position:relative;z-index:1;}
+.health-result .hr-actions .btn{font-size:12px;padding:7px 12px;}
+
+/* ===== 八张图谱导览 ===== */
+.atlas-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;}
+.atlas-item{background:var(--paper-2);border:1px solid var(--line);border-radius:10px;padding:15px 15px 14px;display:flex;flex-direction:column;gap:5px;}
+.atlas-item .ai-top{display:flex;justify-content:space-between;align-items:center;gap:6px;}
+.atlas-item .ai-no{font-family:var(--mono);font-size:10.5px;color:var(--orange-dark);letter-spacing:.08em;}
+.atlas-item h4{font-family:var(--display);font-size:15.5px;line-height:1.35;}
+.atlas-item p{margin:0;font-size:12px;color:var(--muted);line-height:1.65;flex:1;}
+.atlas-item .ai-links{display:flex;gap:8px;flex-wrap:wrap;margin-top:6px;font-size:12px;}
+.atlas-item .ai-links a{color:var(--orange-dark);text-decoration:none;border-bottom:1px solid rgba(223,78,44,.35);}
+.atlas-item .ai-links a:hover{border-bottom-color:var(--orange-dark);}
+.atlas-item.is-self{border-color:rgba(223,78,44,.5);background:rgba(251,248,241,.92);}
+.atlas-item.is-new{border-top:3px solid var(--teal);}
+
+/* ===== 页面 B：章节与通用表格 ===== */
+.chapter{padding:54px 0 26px;scroll-margin-top:18px;}
+.chapter + .chapter{border-top:1px solid var(--line);}
+.chap-head{display:grid;grid-template-columns:auto minmax(0,1fr);gap:16px;align-items:start;margin-bottom:22px;}
+.chap-no{font-family:var(--mono);font-size:12px;letter-spacing:.08em;color:var(--orange-dark);padding-top:7px;white-space:nowrap;}
+.chap-head h2{font-size:clamp(24px,2.5vw,33px);}
+.chap-head .one-line{margin:8px 0 0;font-size:15.5px;color:var(--ink-2);max-width:80ch;}
+.chap-head .one-line b{font-weight:600;color:var(--ink);}
+.tbl-wrap{overflow-x:auto;border:1px solid var(--line);border-radius:12px;background:var(--paper-2);}
+table.tbl{width:100%;border-collapse:collapse;min-width:620px;font-size:13px;}
+table.tbl th,table.tbl td{padding:10px 12px;text-align:left;border-bottom:1px solid var(--line);vertical-align:top;}
+table.tbl thead th{background:rgba(233,226,212,.55);font-weight:600;color:var(--ink-2);}
+table.tbl tbody tr:last-child td{border-bottom:0;}
+table.tbl td b{font-weight:600;}
+table.tbl tr.is-highlight td{background:rgba(223,78,44,.06);}
+.steps{display:flex;gap:8px;flex-wrap:wrap;align-items:stretch;margin:0 0 16px;padding:0;list-style:none;counter-reset:st;}
+.steps li{
+  flex:1 1 150px;
+  background:var(--paper-2);
+  border:1px solid var(--line);
+  border-radius:10px;
+  padding:12px 13px 12px 13px;
+  font-size:12.5px;
+  line-height:1.6;
+  position:relative;
+  counter-increment:st;
+}
+.steps li::before{
+  content:counter(st);
+  display:inline-flex;
+  align-items:center;
+  justify-content:center;
+  width:20px;height:20px;
+  background:var(--ink);
+  color:var(--paper);
+  font-family:var(--mono);
+  font-size:10.5px;
+  margin-right:6px;
+  border-radius:3px;
+  vertical-align:1px;
+}
+.steps li b{display:inline;font-weight:600;}
+.flowline{display:flex;flex-wrap:wrap;align-items:center;gap:6px;margin:8px 0 14px;}
+.flowline .fl-node{
+  padding:7px 11px;
+  background:var(--paper-2);
+  border:1px solid var(--line-strong);
+  border-radius:6px;
+  font-size:12.5px;
+  white-space:nowrap;
+}
+.flowline .fl-node.dark{background:var(--ink);color:var(--paper);border-color:var(--ink);}
+.flowline .fl-node.orange{border-color:var(--orange);color:var(--orange-dark);background:rgba(223,78,44,.07);}
+.flowline .fl-node.teal{border-color:var(--teal);color:var(--teal);background:rgba(22,117,110,.07);}
+.flowline .fl-arrow{font-family:var(--mono);color:var(--muted-2);font-size:12px;}
+.calc-card{
+  background:var(--paper-2);
+  border:1px solid var(--line-strong);
+  border-radius:14px;
+  padding:22px 22px 20px;
+  box-shadow:var(--shadow-sm);
+  margin-top:16px;
+}
+.calc-card.calc-orange{border-top:4px solid var(--orange);}
+.calc-card.calc-teal{border-top:4px solid var(--teal);}
+.calc-card.calc-gold{border-top:4px solid var(--gold);}
+.calc-card.calc-blue{border-top:4px solid var(--blue);}
+.calc-head{display:flex;justify-content:space-between;align-items:baseline;gap:12px;flex-wrap:wrap;margin-bottom:6px;}
+.calc-head h3{font-size:19px;}
+.calc-head .calc-badge{font-family:var(--mono);font-size:10.5px;letter-spacing:.08em;color:var(--muted);}
+.calc-desc{font-size:13px;color:var(--muted);margin:0 0 14px;}
+.calc-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px 12px;}
+.calc-grid.cols-3{grid-template-columns:repeat(3,minmax(0,1fr));}
+.calc-grid.cols-2{grid-template-columns:repeat(2,minmax(0,1fr));}
+.field{display:flex;flex-direction:column;gap:4px;}
+.field label{font-size:11.5px;color:var(--muted);line-height:1.4;}
+.field label b{color:var(--ink-2);font-weight:600;}
+.field input,.field select{
+  width:100%;
+  padding:8px 10px;
+  border:1px solid var(--line-strong);
+  background:#fffdf8;
+  color:var(--ink);
+  font-size:14px;
+  border-radius:6px;
+  line-height:1.4;
+  font-variant-numeric:tabular-nums;
+}
+.field input:focus,.field select:focus{outline:2px solid rgba(223,78,44,.35);outline-offset:1px;border-color:var(--orange);}
+.calc-out{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;margin-top:16px;}
+.calc-out.cols-3{grid-template-columns:repeat(3,minmax(0,1fr));}
+.calc-out.cols-5{grid-template-columns:repeat(5,minmax(0,1fr));}
+.kpi-box{background:var(--paper);border:1px solid var(--line);border-radius:8px;padding:11px 12px;min-width:0;}
+.kpi-box .kb-lbl{font-size:11px;color:var(--muted);display:block;line-height:1.4;}
+.kpi-box .kb-val{font-family:var(--mono);font-size:21px;font-weight:600;line-height:1.25;display:block;margin-top:2px;word-break:break-word;}
+.kpi-box .kb-val small{font-size:11px;font-weight:400;color:var(--muted);font-family:var(--sans);}
+.kpi-box .kb-sub{display:block;font-size:11px;color:var(--muted);margin-top:2px;line-height:1.45;}
+.kpi-box.is-main{background:var(--ink);color:var(--paper);border-color:var(--ink);}
+.kpi-box.is-main .kb-lbl,.kpi-box.is-main .kb-sub{color:rgba(243,238,228,.65);}
+.kpi-box.is-main .kb-val{color:#fff;}
+.kpi-box.is-ok{background:rgba(22,117,110,.08);border-color:rgba(22,117,110,.35);}
+.kpi-box.is-ok .kb-val{color:var(--teal);}
+.kpi-box.is-bad{background:rgba(223,78,44,.08);border-color:rgba(223,78,44,.4);}
+.kpi-box.is-bad .kb-val{color:var(--orange-dark);}
+.calc-formula{font-family:var(--mono);font-size:11.5px;color:var(--muted);margin-top:12px;line-height:1.7;background:rgba(233,226,212,.38);padding:9px 11px;border-radius:6px;word-break:break-word;}
+.calc-msg{margin-top:10px;font-size:13px;line-height:1.7;padding:9px 12px;border-radius:6px;background:rgba(181,133,42,.1);border-left:3px solid var(--gold);}
+.calc-msg.ok{background:rgba(22,117,110,.08);border-left-color:var(--teal);}
+.calc-msg.bad{background:rgba(223,78,44,.08);border-left-color:var(--orange);}
+.rfm-out{margin-top:14px;background:var(--paper);border:1px dashed var(--line-strong);border-radius:8px;padding:14px 16px;}
+.rfm-out .rfm-name{font-family:var(--display);font-size:20px;font-weight:700;margin:2px 0 4px;}
+.rfm-out p{margin:0;font-size:13px;line-height:1.7;}
+.rfm-out ul{margin:8px 0 0;padding-left:18px;font-size:12.5px;}
+.mini-grid-3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;}
+.ai-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;}
+.ai-card{background:var(--paper-2);border:1px solid var(--line);border-radius:10px;padding:16px 16px 14px;}
+.ai-card h4{font-family:var(--display);font-size:16.5px;margin-bottom:4px;}
+.ai-card .ai-tag{font-family:var(--mono);font-size:10px;letter-spacing:.08em;color:var(--teal);display:block;margin-bottom:4px;}
+.ai-card p{margin:0;font-size:12.5px;line-height:1.7;}
+.ai-card p + p{margin-top:6px;}
+.ai-card p b{font-weight:600;color:var(--ink);}
+.compare-2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;}
+.good-bad{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;}
+.good-bad .gb{padding:11px 12px;border-radius:8px;font-size:12.5px;line-height:1.65;border:1px solid var(--line);background:var(--paper-2);}
+.good-bad .gb.ok{border-left:3px solid var(--teal);}
+.good-bad .gb.bad{border-left:3px solid var(--orange);}
+.good-bad .gb b{display:block;font-size:11px;font-family:var(--mono);letter-spacing:.06em;margin-bottom:3px;color:var(--muted);}
+.good-bad .gb.ok b{color:var(--teal);}
+.good-bad .gb.bad b{color:var(--orange-dark);}
+
+/* ===== 来源与页脚 ===== */
+.sources{padding:44px 0 26px;border-top:1px solid var(--line);margin-top:14px;scroll-margin-top:18px;}
+.sources h2{font-size:22px;margin-bottom:6px;}
+.sources .src-lead{font-size:13px;color:var(--muted);margin:0 0 14px;}
+ol.src-list{columns:2;column-gap:28px;margin:0;padding-left:20px;font-size:12px;line-height:1.65;color:var(--ink-2);}
+ol.src-list li{break-inside:avoid;margin-bottom:7px;}
+ol.src-list a{color:var(--blue);word-break:break-all;text-decoration:none;border-bottom:1px solid rgba(37,95,137,.25);}
+ol.src-list a:hover{border-bottom-color:var(--blue);}
+.foot{
+  background:var(--ink);
+  color:rgba(243,238,228,.72);
+  padding:28px 0 34px;
+  margin-top:20px;
+  font-size:12px;
+  line-height:1.8;
+}
+.foot .foot-grid{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap;align-items:flex-start;}
+.foot b{color:var(--paper);font-weight:600;}
+.foot a{color:rgba(243,238,228,.88);text-decoration:none;border-bottom:1px solid rgba(243,238,228,.3);}
+.foot a:hover{color:#fff;border-bottom-color:var(--orange);}
+.foot .foot-links{display:flex;gap:14px;flex-wrap:wrap;}
+.toast{
+  position:fixed;
+  left:50%;
+  bottom:26px;
+  transform:translate(-50%, 16px);
+  background:var(--ink);
+  color:var(--paper);
+  padding:9px 16px;
+  border-radius:999px;
+  font-size:12.5px;
+  opacity:0;
+  pointer-events:none;
+  transition:opacity .2s, transform .2s;
+  z-index:90;
+  box-shadow:0 10px 28px rgba(10,25,38,.24);
+}
+.toast.is-show{opacity:1;transform:translate(-50%,0);}
+
+/* ===== 响应式 ===== */
+@media (max-width:1080px){
+  .hero{grid-template-columns:1fr;gap:26px;padding:40px 0 34px;}
+  .hero-note{max-width:660px;}
+  .loop-wrap{grid-template-columns:1fr;}
+  .loop-stage{max-width:400px;}
+  .atlas-grid{grid-template-columns:repeat(3,minmax(0,1fr));}
+  .ai-grid{grid-template-columns:repeat(2,minmax(0,1fr));}
+  .calc-grid{grid-template-columns:repeat(2,minmax(0,1fr));}
+  .calc-out{grid-template-columns:repeat(2,minmax(0,1fr));}
+  .calc-out.cols-5{grid-template-columns:repeat(3,minmax(0,1fr));}
+  .health-wrap{grid-template-columns:1fr;}
+  .grid-4{grid-template-columns:repeat(2,minmax(0,1fr));}
+}
+@media (max-width:760px){
+  .shell{width:calc(100% - 28px);}
+  .mast-top{padding:14px 0;gap:10px;flex-wrap:wrap;}
+  .mast-nav{gap:12px;order:3;width:100%;}
+  .mast-nav a{font-size:11.5px;}
+  .cutoff{font-size:10px;}
+  .hero h1{font-size:31px;}
+  .hero-lead{font-size:14px;}
+  .hero-kpis{grid-template-columns:repeat(2,1fr);}
+  .hero-kpi{padding:12px 12px 14px 0;}
+  .hero-kpi + .hero-kpi{padding-left:0;border-left:0;}
+  .hero-kpi:nth-child(even){padding-left:14px;border-left:1px solid rgba(255,255,255,.12);}
+  .hero-kpi b{font-size:21px;}
+  .section,.chapter{padding:38px 0 16px;}
+  .sec-head h2,.chap-head h2{font-size:24px;}
+  .grid-2,.grid-3,.grid-4,.module-grid,.route-foot,.atlas-grid,.ai-grid,.compare-2,.good-bad,.mini-grid-3{grid-template-columns:1fr;}
+  .calc-grid,.calc-grid.cols-3,.calc-grid.cols-2,.calc-out,.calc-out.cols-3,.calc-out.cols-5{grid-template-columns:repeat(2,minmax(0,1fr));}
+  .loop-stage{max-width:330px;}
+  .loop-center .lc-title{font-size:21px;}
+  .loop-center .lc-plain{font-size:10.5px;}
+  .loop-node{width:70px;min-height:58px;padding:6px 4px;}
+  .loop-node .ln-name{font-size:14px;}
+  .loop-node .ln-sub{display:none;}
+  .stage-detail{padding:18px;}
+  .stage-panel h3{font-size:22px;}
+  .module-card summary{padding:14px 14px;}
+  .module-body{padding:0 14px 16px 14px;}
+  .module-card .m-toggle{display:none;}
+  .health-list{padding:6px 12px;}
+  .sources{padding:32px 0 18px;}
+  ol.src-list{columns:1;}
+  .chap-head{grid-template-columns:1fr;gap:4px;}
+  .chap-no{padding-top:0;}
+  .calc-card{padding:16px 14px;}
+  .kpi-box .kb-val{font-size:18px;}
+  .foot{padding-bottom:64px;}
+}
+@media (max-width:420px){
+  .calc-grid,.calc-out,.calc-out.cols-3{grid-template-columns:1fr;}
+  .loop-stage{max-width:300px;}
+  .loop-node{width:64px;min-height:54px;}
+}
+@media (prefers-reduced-motion:reduce){
+  html{scroll-behavior:auto;}
+  *{transition-duration:.01ms !important;animation-duration:.01ms !important;}
+}
+/* ===== immersion.css ===== */
+/* ===== 整屏吸附 + 半速视差景深（七页共用） ===== */
+.depth-bg {
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  overflow: hidden;
+  pointer-events: none;
+  background-image: repeating-linear-gradient(118deg, rgba(13, 27, 40, .022) 0 1px, transparent 1px 54px);
+}
+html.immersion-off .depth-bg { display: none; }
+.depth-bg__tile {
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: -1200px;
+  height: calc(100vh + 1200px + 1px);
+  background-color: transparent;
+  background-image:
+    radial-gradient(circle at 86% 12%, rgba(223, 78, 44, .13) 0, rgba(223, 78, 44, .05) 6%, transparent 17%),
+    radial-gradient(circle at 8% 58%, rgba(22, 117, 110, .105) 0, rgba(22, 117, 110, .04) 6%, transparent 16%),
+    radial-gradient(circle at 88% 82%, transparent 0 206px, rgba(13, 27, 40, .075) 207px 209px, transparent 210px),
+    radial-gradient(circle at 12% 24%, transparent 0 116px, rgba(181, 133, 42, .12) 117px 119px, transparent 120px);
+  background-size: 100% 1200px, 100% 1200px, 100% 1200px, 100% 1200px;
+  background-repeat: repeat-y;
+  will-change: transform;
+  transform: translate3d(0, 0, 0);
+  contain: layout paint;
+  pointer-events: none;
+}
+html.immersion-off .depth-bg__tile { will-change: auto; }
+
+/* 通用按钮零件（图谱页悬浮按钮 + 学习台顶栏按钮共用） */
+.immersion-dot {
+  width: 7px;
+  height: 7px;
+  display: inline-block;
+  flex: none;
+  background: var(--orange, #df4e2c);
+  transition: background .18s ease;
+}
+.immersion-state { font-variant-numeric: tabular-nums; }
+
+/* 图谱页：左下角悬浮开关（层级低于详情抽屉 90，不遮挡弹层） */
+.immersion-toggle {
+  position: fixed;
+  left: 18px;
+  bottom: 18px;
+  z-index: 60;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0;
+  padding: 8px 12px;
+  border: 1px solid rgba(13, 27, 40, .34);
+  background: var(--ink, #0d1b28);
+  color: var(--paper, #f3eee4);
+  font-family: ui-monospace, "SFMono-Regular", Menlo, Consolas, var(--mono, monospace);
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: .04em;
+  line-height: 1;
+  cursor: pointer;
+  border-radius: 0;
+  box-shadow: 0 10px 26px rgba(10, 25, 38, .22);
+  transition: background .18s ease, color .18s ease, border-color .18s ease;
+  white-space: nowrap;
+  -webkit-tap-highlight-color: transparent;
+  user-select: none;
+}
+.immersion-toggle .immersion-dot { margin-right: 7px; }
+.immersion-toggle .imm-short { display: none; }
+.immersion-toggle:hover {
+  background: var(--orange, #df4e2c);
+  border-color: var(--orange, #df4e2c);
+  color: #fff;
+}
+.immersion-toggle:hover .immersion-dot { background: #fff; }
+.immersion-toggle.is-off {
+  background: var(--paper-2, #fbf8f1);
+  color: var(--ink, #0d1b28);
+  border-color: rgba(13, 27, 40, .34);
+}
+.immersion-toggle.is-off .immersion-dot { background: rgba(13, 27, 40, .28); }
+.immersion-toggle.is-off:hover {
+  background: var(--ink, #0d1b28);
+  color: var(--paper, #f3eee4);
+  border-color: var(--ink, #0d1b28);
+}
+.immersion-toggle.is-off:hover .immersion-dot { background: var(--orange, #df4e2c); }
+
+/* 学习台：顶栏墨色按钮 */
+.immersion-top-btn {
+  display: inline-flex !important;
+  align-items: center;
+  gap: 6px;
+  white-space: nowrap;
+}
+.immersion-top-btn .immersion-dot { width: 6px; height: 6px; margin-right: 0; background: var(--orange, #df4e2c); }
+.immersion-top-btn .imm-long { display: inline; }
+.immersion-top-btn .imm-short { display: none; }
+.immersion-top-btn.is-off { color: rgba(243, 238, 228, .55); border-color: rgba(243, 238, 228, .18); }
+.immersion-top-btn.is-off .immersion-dot { background: rgba(243, 238, 228, .3); }
+.immersion-top-btn:hover .immersion-dot { background: #fff; }
+.immersion-top-btn.is-off:hover { color: #fff; border-color: rgba(223, 78, 44, .72); }
+
+.immersion-toggle:focus-visible,
+.immersion-top-btn:focus-visible {
+  outline: 2px solid var(--orange, #df4e2c);
+  outline-offset: 2px;
+}
+
+@media (max-width: 760px) {
+  .immersion-toggle { left: 10px; bottom: 12px; padding: 7px 10px; font-size: 10.5px; }
+  .immersion-top-btn .imm-long { display: none; }
+  .immersion-top-btn .imm-short { display: inline; }
+}
+/* ===== 二期三页共用扩展样式：扫描器、图表、清单、测评工具 ===== */
+.scan-wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,.95fr);gap:16px;align-items:start;}
+.scan-box textarea{
+  width:100%;min-height:132px;resize:vertical;border:1px solid var(--line);border-radius:9px;
+  background:#fff;padding:12px 13px;font-size:14px;line-height:1.75;color:var(--ink);font-family:var(--sans);
+}
+.scan-box textarea:focus{outline:2px solid rgba(223,78,44,.35);outline-offset:1px;border-color:var(--orange);}
+.scan-actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px;align-items:center;}
+.scan-panel{background:var(--paper-2);border:1px solid var(--line);border-radius:12px;padding:16px 17px;min-height:180px;}
+.scan-panel .sp-head{display:flex;justify-content:space-between;align-items:baseline;gap:8px;flex-wrap:wrap;margin-bottom:10px;}
+.scan-panel .sp-head b{font-family:var(--display);font-size:16px;}
+.scan-highlight{font-size:14px;line-height:1.85;word-break:break-word;background:#fff;border:1px solid var(--line);border-radius:8px;padding:11px 12px;}
+.scan-highlight mark.hit{background:rgba(223,78,44,.18);color:var(--orange-dark);border-bottom:2px solid var(--orange);padding:0 2px;border-radius:2px;font-weight:600;}
+.scan-hits{list-style:none;margin:12px 0 0;padding:0;display:flex;flex-direction:column;gap:8px;}
+.scan-hits li{background:#fff;border:1px solid var(--line);border-left:3px solid var(--orange);border-radius:7px;padding:8px 11px;font-size:12.5px;line-height:1.65;}
+.scan-hits li b{color:var(--orange-dark);}
+.scan-hits li .safe{display:block;color:var(--teal);margin-top:3px;}
+.hit-count{font-family:var(--mono);font-size:22px;color:var(--orange-dark);line-height:1.2;}
+.scan-ok{padding:12px 0 2px;font-size:13.5px;line-height:1.75;}
+.scan-ok b{color:var(--teal);}
+.chart-card{background:var(--paper-2);border:1px solid var(--line);border-radius:12px;padding:16px 17px;margin-top:14px;}
+.chart-card .ch-head{display:flex;justify-content:space-between;align-items:baseline;gap:10px;flex-wrap:wrap;margin-bottom:10px;}
+.chart-card .ch-head b{font-family:var(--display);font-size:16px;}
+.chart-card .ch-head span{font-size:12px;color:var(--muted);}
+.bar-chart{display:flex;flex-direction:column;gap:8px;}
+.bar-row{display:grid;grid-template-columns:118px minmax(0,1fr) 88px;align-items:center;gap:10px;font-size:12.5px;}
+.bar-row .bar-lbl{color:var(--ink-2);font-weight:500;line-height:1.4;}
+.bar-row .bar-track{height:16px;background:rgba(13,27,40,.06);border-radius:4px;overflow:hidden;position:relative;}
+.bar-row .bar-fill{display:block;height:100%;border-radius:4px;background:var(--ink-3);transition:width .2s ease;min-width:2px;}
+.bar-row .bar-fill.neg{background:var(--orange);}
+.bar-row .bar-fill.pos{background:var(--teal);}
+.bar-row .bar-fill.warn{background:var(--gold);}
+.bar-row .bar-val{font-family:var(--mono);font-size:11.5px;text-align:right;color:var(--muted);white-space:nowrap;}
+.cash-svg{width:100%;height:auto;display:block;margin-top:4px;background:#fff;border:1px solid var(--line);border-radius:9px;}
+.cash-legend{display:flex;gap:14px;flex-wrap:wrap;font-size:11.5px;color:var(--muted);margin-top:7px;}
+.cash-legend i{display:inline-block;width:10px;height:10px;border-radius:2px;vertical-align:-1px;margin-right:4px;}
+.cash-table-wrap{margin-top:10px;overflow-x:auto;}
+.cash-table{width:100%;border-collapse:collapse;font-size:12.5px;min-width:480px;}
+.cash-table th,.cash-table td{padding:7px 8px;border-bottom:1px solid var(--line);text-align:right;white-space:nowrap;}
+.cash-table th:first-child,.cash-table td:first-child{text-align:left;}
+.cash-table th{font-size:11px;color:var(--muted);font-weight:500;}
+.cash-table tr.is-gap td{color:var(--orange-dark);font-weight:600;}
+.score-ring{display:flex;align-items:center;gap:18px;flex-wrap:wrap;}
+.score-big{font-family:var(--mono);font-size:46px;line-height:1;color:#fff;font-weight:600;}
+.score-big span{font-size:15px;color:rgba(243,238,228,.6);}
+.score-verdict{font-family:var(--display);font-size:20px;color:#fff;margin:2px 0 4px;}
+.score-desc{font-size:13px;color:rgba(243,238,228,.78);line-height:1.7;margin:0;}
+.dim-list{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px 12px;margin-top:12px;}
+.dim-list .field label b{font-weight:600;}
+.dim-weight{font-family:var(--mono);font-size:10px;color:var(--muted-2);margin-left:4px;}
+.risk-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;}
+.risk-card{background:var(--paper-2);border:1px solid var(--line);border-radius:12px;padding:16px 17px;}
+.risk-card h3{font-size:16.5px;margin-bottom:6px;display:flex;align-items:center;gap:8px;flex-wrap:wrap;}
+.risk-card p{margin:0 0 8px;font-size:13.5px;line-height:1.75;}
+.risk-card ul{margin:0;padding-left:18px;font-size:13px;line-height:1.75;color:var(--ink-2);}
+.risk-card .ex{background:rgba(223,78,44,.06);border-left:2px solid var(--orange);padding:7px 10px;border-radius:4px;font-size:12.5px;color:var(--ink-2);margin-top:8px;}
+.tmpl-box{background:var(--ink);color:var(--paper);border-radius:12px;padding:17px 18px;font-size:13px;line-height:1.85;white-space:pre-wrap;word-break:break-word;font-family:var(--sans);margin:0;}
+.pre-line{white-space:pre-line;}
+.where-link{font-size:12px;color:var(--muted);}
+.mini-list{list-style:none;margin:10px 0 0;padding:0;display:flex;flex-direction:column;gap:7px;}
+.mini-list li{display:flex;gap:8px;align-items:flex-start;font-size:13px;line-height:1.7;}
+.mini-list li::before{content:"";width:6px;height:6px;border-radius:50%;background:var(--orange);flex:none;margin-top:7px;}
+.mini-list.teal li::before{background:var(--teal);}
+.mini-list.gold li::before{background:var(--gold);}
+.legend-row{display:flex;gap:14px;flex-wrap:wrap;font-size:12px;color:var(--muted);margin-top:10px;}
+.legend-row i{display:inline-block;width:10px;height:10px;border-radius:2px;vertical-align:-1px;margin-right:4px;}
+.pill-row{display:flex;gap:6px;flex-wrap:wrap;margin-top:8px;}
+.pill{font-size:11.5px;padding:2px 8px;border-radius:99px;border:1px solid var(--line);background:var(--paper-2);color:var(--ink-2);}
+.score-bars{display:flex;flex-direction:column;gap:7px;margin-top:12px;}
+.score-bar-row{display:grid;grid-template-columns:76px minmax(0,1fr) 32px;gap:8px;align-items:center;font-size:12px;}
+.score-bar-row .sb-track{height:8px;border-radius:4px;background:rgba(255,255,255,.12);overflow:hidden;}
+.score-bar-row .sb-fill{display:block;height:100%;border-radius:4px;background:var(--orange);}
+.score-bar-row .sb-val{font-family:var(--mono);font-size:11px;text-align:right;color:rgba(243,238,228,.75);}
+.num-flow{display:flex;gap:8px;flex-wrap:wrap;align-items:stretch;margin:14px 0;}
+.num-flow .nf{flex:1 1 160px;background:var(--paper-2);border:1px solid var(--line);border-radius:10px;padding:12px 13px;}
+.num-flow .nf b{display:block;font-family:var(--mono);font-size:19px;line-height:1.2;}
+.num-flow .nf span{display:block;font-size:11.5px;color:var(--muted);margin-top:3px;}
+.num-flow .nf.orange b{color:var(--orange-dark);}
+.num-flow .nf.teal b{color:var(--teal);}
+.num-flow .nf.gold b{color:#806019;}
+.strong-lead{font-size:16px;line-height:1.8;margin:0 0 12px;}
+.strong-lead b{font-weight:700;}
+.qa{border-left:3px solid var(--line-strong);padding:2px 0 2px 14px;margin:12px 0;}
+.qa p{margin:0 0 4px;font-size:14px;}
+.qa .q{font-weight:600;color:var(--ink);}
+.qa .a{color:var(--muted);font-size:13px;}
+.three-col-cards{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:13px;}
+.wide-table{min-width:760px;}
+@media (max-width: 960px){
+  .scan-wrap{grid-template-columns:1fr;}
+  .risk-grid,.three-col-cards{grid-template-columns:1fr;}
+}
+@media (max-width: 720px){
+  .dim-list{grid-template-columns:1fr;}
+  .bar-row{grid-template-columns:92px minmax(0,1fr) 76px;gap:7px;font-size:11.5px;}
+  .bar-row .bar-val{font-size:10.5px;}
+  .score-big{font-size:38px;}
+  .cash-table{font-size:11.5px;}
+}
+</style>
+</head>
+<body id="top">
+<header class="masthead">
+  <div class="shell">
+    <div class="mast-top">
+      <div class="brandmark"><i></i>ECOM COMPLIANCE / 2026</div>
+      <nav class="mast-nav" aria-label="页面导航">
+        <a href="#license" data-jump-anchor>类目资质</a>
+        <a href="#ads" data-jump-anchor>广告红线</a>
+        <a href="#ip" data-jump-anchor>知识产权</a>
+        <a href="#consumer" data-jump-anchor>消费者权益</a>
+        <a href="#tax" data-jump-anchor>发票与跨境</a>
+        <a href="#appeal" data-jump-anchor>处罚申诉</a>
+        <a href="#checklist" data-jump-anchor>合规自查</a>
+        <a href="#sources" data-jump-anchor>来源</a>
+        <a class="is-out" href="../../" target="_blank" rel="noopener noreferrer">回学习台</a>
+      </nav>
+      <div class="cutoff">整理与核验：2026-12-25</div>
+    </div>
+    <div class="hero">
+      <div>
+        <p class="eyebrow">电商合规与风险防控图谱 · 新手保命版</p>
+        <h1>店没开起来先别慌，<br>先搞清楚<em>哪些事不能碰</em>。</h1>
+        <p class="hero-lead">新手最怕的不是不赚钱，是店被封、被罚款、被品牌方索赔。这张页面把散落在各处的合规要求收成一张自查地图：卖之前查资质，写文案扫极限词，上架前查图片版权，出问题按证据链申诉。每一块都用人话讲清楚。</p>
+        <div class="hero-actions">
+          <a class="btn btn-primary" href="#license" data-jump-anchor>先查我卖的类目</a>
+          <a class="btn btn-paper" href="#ads" data-jump-anchor>扫一扫文案极限词</a>
+          <a class="btn btn-ghost-dark" href="../ledger/" target="_blank" rel="noopener noreferrer">去经营账本图谱算账</a>
+        </div>
+      </div>
+      <aside class="hero-note" aria-label="一句话记住合规">
+        <span class="note-label">先记住这一句</span>
+        <p>合规不是背法条，而是做到三件事：<strong>该有的证有、说出去的话有依据、出了问题拿得出证据</strong>。</p>
+        <p class="small">这张页面是合规科普，不构成法律意见或税务意见；具体办证、纳税、平台处罚以监管部门、税务机关和平台最新规则为准。</p>
+      </aside>
+    </div>
+    <div class="hero-kpis" aria-label="核心数字">
+      <div class="hero-kpi"><b>10 类</b><span>常见类目资质速查</span></div>
+      <div class="hero-kpi"><b>30+</b><span>高风险宣传词扫描</span></div>
+      <div class="hero-kpi"><b>6 大</b><span>风控板块</span></div>
+      <div class="hero-kpi"><b>12 项</b><span>上架前合规自查</span></div>
+    </div>
+  </div>
+</header>
+
+<main class="shell">
+  <div class="jumpbar">
+    <span>本页跳转：</span>
+    <a href="#license" data-jump-anchor>类目资质地图</a>
+    <a href="#ads" data-jump-anchor>广告与价格红线</a>
+    <a href="#ip" data-jump-anchor>知识产权与版权</a>
+    <a href="#consumer" data-jump-anchor>消费者权益</a>
+    <a href="#tax" data-jump-anchor>发票税务与跨境</a>
+    <a href="#appeal" data-jump-anchor>处罚与申诉</a>
+    <a href="#checklist" data-jump-anchor>12 项合规自查</a>
+    <a href="#sources" data-jump-anchor>来源与口径</a>
+  </div>
+
+  <!-- ===== 01 类目资质 ===== -->
+  <section class="section" id="license">
+    <div class="sec-head">
+      <span class="kicker">01 · 开店前先查</span>
+      <h2>类目资质地图：你先卖什么，决定你要先办什么</h2>
+      <p>不是所有东西都能随便挂上去卖。普通日用品一般只要营业执照和平台入驻资料；食品、化妆品、医疗器械、3C 目录产品、图书等属于<strong>前置资质或强监管类目</strong>。先在下面选一个类目看看大概要什么，再去平台规则中心核对。</p>
+    </div>
+
+    <div class="calc-card calc-orange" id="licenseTool">
+      <div class="calc-head"><h3>小工具：类目资质速查</h3><span class="calc-badge">选类目 → 看要办的证</span></div>
+      <p class="calc-desc">只列常见要求，帮你建立概念；各地、各平台执行细节不同，最终以当地监管部门与平台招商/规则页面为准。</p>
+      <div class="calc-grid cols-2">
+        <div class="field"><label for="licCategory"><b>你准备卖什么？</b></label>
+        <select id="licCategory">
+          <option value="general" selected>普通服装 / 家居日用 / 鞋包（非特殊功能）</option>
+          <option value="prepackaged">预包装食品（零食、饮料、粮油、代餐）</option>
+          <option value="healthfood">保健食品 / 膳食营养补充剂</option>
+          <option value="cosmetics">化妆品 / 护肤品 / 彩妆</option>
+          <option value="medical2">第二类医疗器械（敷料、测温、部分康复器具）</option>
+          <option value="medical3">第三类医疗器械（注射、植入、高风险器械）</option>
+          <option value="ccc">3C 目录内产品（部分家电、玩具、充电器、移动电源等）</option>
+          <option value="publication">图书 / 教材 / 期刊 / 音像制品</option>
+          <option value="alcohol">酒类</option>
+          <option value="petfood">宠物食品 / 宠物零食</option>
+        </select></div>
+        <div class="field"><label><b>怎么看结果</b></label><span class="small">红标＝强监管或许可；黄标＝备案/认证；绿标＝一般经营，但仍有通用合规要求。</span></div>
+      </div>
+      <div class="calc-out cols-3">
+        <div class="kpi-box"><span class="kb-lbl">监管等级</span><span class="kb-val" id="licBadge">—</span><span class="kb-sub" id="licBadgeSub">按所选类目</span></div>
+        <div class="kpi-box" style="grid-column:span 2;"><span class="kb-lbl">大致要求</span><span class="kb-val" id="licTitle" style="font-size:15px;line-height:1.5;">—</span><span class="kb-sub" id="licOneLine">—</span></div>
+      </div>
+      <div class="note teal" id="licNote" style="margin-top:12px;"></div>
+      <div class="calc-msg" id="licMsg"></div>
+    </div>
+
+    <div class="tbl-wrap" style="margin-top:16px;">
+      <table class="tbl">
+        <thead><tr><th>类目</th><th>通常要办 / 要查</th><th>最容易踩的坑</th></tr></thead>
+        <tbody>
+          <tr><td><b>普通日用品</b></td><td>营业执照；平台入驻资料；产品质检报告看平台要求</td><td>标题写“治疗”“医用”“增强免疫”等超范围宣传</td></tr>
+          <tr><td><b>预包装食品</b></td><td>仅销售预包装食品：向所在地县级以上市场监管部门<strong>备案</strong>；散装、熟食、餐饮等另按许可要求办<a class="src" data-jump-anchor href="#s6">[6]</a></td><td>把“预包装备案”当成“食品经营许可证”；卖更改标签、无中文标签的进口食品</td></tr>
+          <tr><td><b>保健食品</b></td><td>产品要有注册或备案资格（俗称“蓝帽子”）；经营者查验资质，专区专柜，不宣传疾病治疗功能<a class="src" data-jump-anchor href="#s6">[6]</a></td><td>把普通食品当保健品卖；宣称降血压、治失眠、抗癌</td></tr>
+          <tr><td><b>化妆品</b></td><td>普通化妆品备案，特殊化妆品（染发、烫发、祛斑美白、防晒、防脱发等）注册；查验备案/注册信息<a class="src" data-jump-anchor href="#s7">[7]</a></td><td>宣称“药妆”“医学护肤”“快速祛斑 7 天见效”</td></tr>
+          <tr><td><b>医疗器械</b></td><td>产品按一类备案、二类/三类注册；经营二类备案、三类许可（一类经营一般无需许可/备案）<a class="src" data-jump-anchor href="#s8">[8]</a></td><td>个人无资质卖隐形眼镜、医用敷料；把二类当普通饰品卖</td></tr>
+          <tr><td><b>3C 目录产品</b></td><td>目录内产品需取得 CCC 认证并标注标志；共 16 大类 96 种，具体查目录描述与界定表<a class="src" data-jump-anchor href="#s21">[21]</a></td><td>以为“小家电都不用认证”；卖无认证充电器、移动电源、儿童玩具<a class="src" data-jump-anchor href="#s22">[22]</a></td></tr>
+          <tr><td><b>图书出版物</b></td><td>从事出版物零售需要《出版物经营许可证》，网络销售同样要许可<a class="src" data-jump-anchor href="#s9">[9]</a></td><td>卖盗版书、无版权教辅；用“内部资料”名义公开售卖</td></tr>
+          <tr><td><b>酒类</b></td><td>核验供货商资质与产品来源；部分地方有备案或流通管理要求，按所在地规定执行</td><td>卖假酒、走私酒；向未成年人售卖或发布诱导饮酒内容</td></tr>
+          <tr><td><b>宠物食品</b></td><td>查验生产企业饲料生产许可、标签规范；进口产品需符合海关与检疫要求</td><td>散装分装无标签；宣传“治病”当宠物药卖</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <div class="note orange" style="margin-top:12px;"><b>一句话避坑：</b>不确定能不能卖时，先在平台规则中心搜类目名，再打平台商家客服问清楚。别用“先上架试试，被下架再说”的思路做强监管类目，扣分、罚款、冻结货款往往比一单利润贵得多。</div>
+  </section>
+
+  <!-- ===== 02 广告与价格红线 ===== -->
+  <section class="section" id="ads">
+    <div class="sec-head">
+      <span class="kicker">02 · 最容易被盯上的地方</span>
+      <h2>广告与价格红线：文案里这些词，能不写就别写</h2>
+      <p>《广告法》明确禁止使用“国家级”“最高级”“最佳”等绝对化用语<a class="src" data-jump-anchor href="#s1">[1]</a>；普通商品或服务不能宣称疾病治疗功能；价格促销不能用虚构原价、虚假折扣骗人<a class="src" data-jump-anchor href="#s2">[2]</a>。下面这个扫描器把常见高风险词做成离线词库，帮你把标题、详情页、短视频脚本先过一遍。</p>
+    </div>
+
+    <div class="scan-wrap">
+      <div class="card scan-box">
+        <h3>文案极限词扫描器</h3>
+        <p class="small" style="margin-bottom:10px;">把你要写的商品标题、卖点、详情页文案或口播稿贴进来。只在本机浏览器里扫，不上传任何地方。</p>
+        <label for="scanInput" class="small" style="display:block;margin-bottom:4px;">待检查文案</label>
+        <textarea id="scanInput" spellcheck="false">全网最低价！国家级品质，100%有效，根治敏感肌，好评返现5元。</textarea>
+        <div class="scan-actions">
+          <button class="btn btn-primary" type="button" id="scanBtn">开始扫描</button>
+          <button class="btn btn-paper" type="button" id="scanClear">清空文案</button>
+          <span class="small">只作风险提醒，不替代平台审核与专业意见</span>
+        </div>
+        <div class="note orange" style="margin-top:12px;"><b>怎么用结果：</b>先看命中词属于哪一类，再把整句改写成“有依据、可验证、不绝对”的说法。不是把“最”删掉就万事大吉，数据、资质、价格记录同样要留底。</div>
+      </div>
+      <div class="scan-panel" id="scanResult" aria-live="polite">
+        <div class="sp-head"><b>扫描结果</b><span class="small">词库离线匹配 · 命中 <span class="hit-count" id="scanCount">0</span> 处</span></div>
+        <div class="scan-highlight" id="scanPreview"></div>
+        <ul class="scan-hits" id="scanHits"></ul>
+        <div class="scan-ok" id="scanMsg"></div>
+      </div>
+    </div>
+
+    <div class="sub-head"><h3>高风险词分类：不是只有“最”字</h3><span>按《广告法》与常见平台规则整理</span></div>
+    <div class="risk-grid">
+      <div class="risk-card">
+        <h3>绝对化用语 <span class="tag orange">高风险</span></h3>
+        <p>没有真实数据支撑，却把话说满：最好、第一、顶级、国家级、世界级、独一无二、全网最低、史上最便宜。</p>
+        <ul><li>依据：《广告法》第九条禁止使用“国家级”“最高级”“最佳”等用语<a class="src" data-jump-anchor href="#s1">[1]</a></li><li>改写方向：删掉绝对词，换成可验证事实（容量、材质、检测报告编号、活动时间、适用条件）</li></ul>
+        <div class="ex">错误：“全网最低价，顶级面料。”<br>改写：“活动价 39 元，2026 年 12 月 1 日至 12 月 7 日；面料 100% 棉，检测报告编号见详情页。”</div>
+      </div>
+      <div class="risk-card">
+        <h3>功效与医疗承诺 <span class="tag orange">高风险</span></h3>
+        <p>普通化妆品、食品、日用品宣称治疗疾病，或者用“药妆”“医学级”“根治”“无副作用”“包治”等说法。</p>
+        <ul><li>保健食品不能替代药物，也不能涉及疾病预防、治疗功能<a class="src" data-jump-anchor href="#s6">[6]</a></li><li>化妆品不能宣称医疗作用，特殊化妆品需注册<a class="src" data-jump-anchor href="#s7">[7]</a></li></ul>
+        <div class="ex">错误：“7 天根治痘痘，无副作用。”<br>改写：“含舒缓保湿成分，适合日常护肤；个体使用感受不同，不替代药品。”</div>
+      </div>
+      <div class="risk-card">
+        <h3>价格促销套路 <span class="tag gold">中高风险</span></h3>
+        <p>虚构原价、先涨价再打折、划线价从未成交过、限量限时造假、虚假补贴。</p>
+        <ul><li>《明码标价和禁止价格欺诈规定》要求折扣、划线价有真实依据<a class="src" data-jump-anchor href="#s2">[2]</a></li><li>促销期、原价、折扣基准要留截图和成交记录</li></ul>
+        <div class="ex">错误：“原价 999，今天 99！”却从未按 999 卖过。<br>改写：“日常售价 199 元，本次活动价 99 元，活动 12 月 1 日—7 日。”</div>
+      </div>
+      <div class="risk-card">
+        <h3>虚假评价与诱导交易 <span class="tag orange">高风险</span></h3>
+        <p>刷单炒信、好评返现、组织虚假交易、诱导买家站外交易、空包快递。</p>
+        <ul><li>平台规则与《反不正当竞争法》都打击虚假或引人误解的商业宣传</li><li>“晒图返 5 元”属于典型诱导好评，别做</li></ul>
+        <div class="ex">错误：“五星好评返 5 元红包。”<br>改写：“使用有问题先联系客服，欢迎客观评价。”</div>
+      </div>
+      <div class="risk-card">
+        <h3>食品与化妆品标签宣称 <span class="tag gold">中风险</span></h3>
+        <p>“纯天然”“零添加”“无添加”“特供”“手工自制无证食品”等没有标准依据或本身就违规的说法。</p>
+        <ul><li>是否“无添加”要看国家标准与配料表，不能自己造概念</li><li>预包装食品要有合规标签，进口食品要有中文标签</li></ul>
+        <div class="ex">错误：“纯天然零添加，宝宝一定能吃。”<br>改写：“配料表见图；适用年龄 3 岁以上，首次食用请少量尝试。”</div>
+      </div>
+      <div class="risk-card">
+        <h3>收益与效果承诺 <span class="tag gold">中风险</span></h3>
+        <p>教育培训写“包过、包就业、7 天速成月入过万”，加盟副业写“稳赚不赔、躺赚”。</p>
+        <ul><li>效果承诺难兑现，容易构成虚假宣传与消费纠纷</li><li>平台对教育培训、职业技能、金融类目审核更严</li></ul>
+        <div class="ex">错误：“跟着做，躺赚月入 3 万。”<br>改写：“展示课程目录与真实学员练习作品，学习效果因人而异。”</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== 03 知识产权 ===== -->
+  <section class="section" id="ip">
+    <div class="sec-head">
+      <span class="kicker">03 · 盗图盗款最容易被索赔</span>
+      <h2>知识产权与内容版权：图片、字体、品牌词都要看授权</h2>
+      <p>品牌方和图片公司维权通常先公证截图，再发起平台投诉或起诉。新手最容易在四处踩雷：<strong>卖同款大牌、用网上找的图、商用字体、背景音乐和买家秀</strong>。别等收到律师函才补授权。</p>
+    </div>
+
+    <div class="grid grid-2">
+      <div class="card tint-orange">
+        <h3>商标与品牌：最容易被告到关店</h3>
+        <ul class="plain">
+          <li><b>别卖假货和“高仿”：</b>标题、图案、吊牌、包装上出现他人注册商标，即使写“同款”“原单”“尾货”也高风险。</li>
+          <li><b>品牌词别乱蹭：</b>标题写“大牌同款”“XX 平替”前先查商标状态与平台规则。</li>
+          <li><b>保留授权链：</b>进货发票、授权书、品牌方/代理商营业执照、订单与物流单据，至少按平台要求保存。</li>
+          <li><b>注册商标先查重：</b>想自己做品牌，先到国家知识产权局商标局网站查近似商标。</li>
+        </ul>
+      </div>
+      <div class="card tint-gold">
+        <h3>专利：外观和结构也可能侵权</h3>
+        <ul class="plain">
+          <li><b>外观设计专利：</b>杯子造型、手机壳图案、玩具外形、包装盒形状都可能是别人的专利。</li>
+          <li><b>实用新型/发明：</b>带特殊结构的收纳盒、支架、清洁工具，要看是否有专利保护。</li>
+          <li><b>供货商说“没问题”不算数：</b>让对方出具书面授权或承担侵权责任的承诺，但仍要留证据。</li>
+          <li>《专利法》对假冒专利和侵权行为有明确处罚与赔偿规定<a class="src" data-jump-anchor href="#s11">[11]</a>。</li>
+        </ul>
+      </div>
+      <div class="card tint-blue">
+        <h3>图片、字体、音乐和视频</h3>
+        <ul class="plain">
+          <li><b>图片：</b>供应商图、平台图库、自己拍摄的图最稳；别直接下载搜索引擎图片或搬运同行详情页。</li>
+          <li><b>字体：</b>电脑自带字体不一定能商用；能用免费可商用字体，或用平台自带模板字体。</li>
+          <li><b>音乐/影视素材：</b>短视频 BGM、影视片段、综艺表情包都可能有著作权，优先用平台曲库<a class="src" data-jump-anchor href="#s12">[12]</a>。</li>
+          <li><b>买家秀/肖像：</b>用买家晒图或模特照片做宣传，先取得同意并保留聊天记录。</li>
+        </ul>
+      </div>
+      <div class="card tint-teal">
+        <h3>上架前 6 步版权自查</h3>
+        <ol class="plain">
+          <li>标题里的品牌词、明星名、地名，有没有授权或事实依据？</li>
+          <li>主图和详情图，是不是供应商授权、自己拍、平台图库？</li>
+          <li>设计稿用的字体，能不能免费商用？</li>
+          <li>视频 BGM、贴纸、片段，来源是否可商用？</li>
+          <li>商品外形、包装、图案，是否检索过近似外观专利？</li>
+          <li>买家秀、模特图，是否拿到本人同意？</li>
+        </ol>
+      </div>
+    </div>
+    <div class="note orange" style="margin-top:14px;"><b>被投诉了先别删了就跑：</b>立刻截图保存投诉内容与时间；核对对方权利证明是否有效；能下架的先下架止损；准备进货凭证、授权书、发票、质检报告，通过平台申诉通道提交。不要伪造授权或修改图片继续上。</div>
+  </section>
+
+  <!-- ===== 04 消费者权益 ===== -->
+  <section class="section" id="consumer">
+    <div class="sec-head">
+      <span class="kicker">04 · 售后不是客服一个人的事</span>
+      <h2>消费者权益与售后合规：哪些钱能退、哪些话不能说</h2>
+      <p>《消费者权益保护法实施条例》对七天无理由退货、自动续费、预付式消费、直播带货等做了更细规定<a class="src" data-jump-anchor href="#s2">[2]</a>；平台规则还要求商家保护消费者个人信息<a class="src" data-jump-anchor href="#s4">[4]</a>。下面这些是日常最常遇到的红线。</p>
+    </div>
+
+    <div class="tbl-wrap">
+      <table class="tbl">
+        <thead><tr><th>场景</th><th>合规做法</th><th>不能做</th></tr></thead>
+        <tbody>
+          <tr><td><b>七天无理由退货</b></td><td>按规定明示退货规则与例外商品（定作、鲜活易腐、拆封音像软件、在线下载数字商品、报纸期刊等）；收到退货及时验收退款<a class="src" data-jump-anchor href="#s2">[2]</a></td><td>擅自把“已拆封”全部设为不退；拖延退款；诱导买家改成“不想要”规避质量问题</td></tr>
+          <tr><td><b>质量问题与三包</b></td><td>属于质量问题的，按法定/平台规则承担退换修与运费；保留检测报告与沟通记录</td><td>用“特价商品不退不换”对抗法定责任</td></tr>
+          <tr><td><b>明码标价与优惠</b></td><td>标清到手价、优惠条件、叠加规则、活动期限；不搞先涨后降</td><td>虚假划线价、隐藏运费、低价引流高价结算</td></tr>
+          <tr><td><b>评价与互动</b></td><td>欢迎真实评价；恶意差评按平台申诉规则处理</td><td>好评返现、删差评、骚扰买家、泄露买家信息</td></tr>
+          <tr><td><b>个人信息</b></td><td>只收集发货必要信息；快递面单做脱敏；不把买家手机号、地址发到群或转卖<a class="src" data-jump-anchor href="#s4">[4]</a></td><td>把客户名单打包卖人；在直播间读买家完整手机号</td></tr>
+          <tr><td><b>直播带货</b></td><td>主播口播与商品页一致；不夸大功效；保留直播回放与样品</td><td>直播间说“全网最低”“包治”，或引导加微信站外付款</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <div class="note teal" style="margin-top:12px;"><b>遇到纠纷先做三件事：</b>第一，保存订单、商品页、聊天记录、物流记录和开箱视频；第二，按平台售后时效内响应，别拖到超时自动退款；第三，能协商就协商，协商不成再走平台客服/12315 投诉<a class="src" data-jump-anchor href="#s28">[28]</a>。更多具体场景解法，去<a class="src" href="../issues/" target="_blank" rel="noopener noreferrer">售后问题图谱</a>按问题查。</div>
+  </section>
+
+  <!-- ===== 05 税务与跨境 ===== -->
+  <section class="section" id="tax">
+    <div class="sec-head">
+      <span class="kicker">05 · 只讲常识，不做“筹划”</span>
+      <h2>发票、税务与跨境合规基础：先别漏，再谈省</h2>
+      <p>这一节只讲新手必须知道的基本概念：什么时候要开票、成本为什么要留票、平台涉税信息会报什么、做跨境要提前了解哪些合规标签。具体纳税申报请咨询主管税务机关或正规代账机构。</p>
+    </div>
+
+    <div class="grid grid-3">
+      <div class="card tint-gold">
+        <h3>发票与建账</h3>
+        <p>个体工商户、公司、个人卖家在纳税义务上不同；对外销售通常会涉及发票。买家索要发票时，符合条件的应依法开具；没有进项成本票，账面利润会被高估，税负也可能更高。</p>
+        <ul class="plain" style="margin-top:8px;">
+          <li>采购尽量走对公或可开票渠道，保留合同、付款记录、物流单。</li>
+          <li>发票管理办法对虚开发票、假发票有明确处罚<a class="src" data-jump-anchor href="#s13">[13]</a>。</li>
+          <li>不确定自己属于小规模纳税人还是一般纳税人，先问当地税务机关。</li>
+        </ul>
+      </div>
+      <div class="card tint-blue">
+        <h3>平台涉税信息报送</h3>
+        <p>《互联网平台企业涉税信息报送规定》自 2025 年起施行，平台需按规定向税务机关报送平台内经营者与从业人员的身份信息、收入信息等<a class="src" data-jump-anchor href="#s14">[14]</a>。</p>
+        <ul class="plain" style="margin-top:8px;">
+          <li>别再用“个人收款码收经营款、平台流水不入账”的老办法。</li>
+          <li>店铺实际控制人、收款主体、开票主体保持一致或能解释清楚。</li>
+          <li>平台报送不等于直接处罚，但账实不符更容易被核查。</li>
+        </ul>
+      </div>
+      <div class="card tint-teal">
+        <h3>跨境卖家要提前认的标</h3>
+        <p>做欧盟等海外市场，先把合规标签搞清：<strong>GPSR</strong> 要求在线销售商品在页面展示安全信息、欧盟负责人等信息<a class="src" data-jump-anchor href="#s23">[23]</a>；<strong>VAT/OSS</strong> 是增值税申报规则<a class="src" data-jump-anchor href="#s25">[25]</a>；<strong>EPR</strong> 是包装/电子设备等生产者责任延伸登记<a class="src" data-jump-anchor href="#s26">[26]</a>。</p>
+        <ul class="plain" style="margin-top:8px;">
+          <li>不同国家、不同品类规则不同，别照搬一个链接卖全球。</li>
+          <li>先确认产品是否需要 CE、UKCA、检测报告与责任人，再备货。</li>
+          <li>跨境回款周期长，先去<a class="src" href="../ledger/" target="_blank" rel="noopener noreferrer">经营账本图谱</a>算现金流。</li>
+        </ul>
+      </div>
+    </div>
+    <div class="note orange" style="margin-top:14px;"><b>重要边界：</b>本页不提供偷税漏税、刷单虚开、规避平台监管的方法；任何“零申报”“不用交税”的说法，都要以主管税务机关针对你经营主体的正式口径为准。</div>
+  </section>
+
+  <!-- ===== 06 处罚与申诉 ===== -->
+  <section class="section" id="appeal">
+    <div class="sec-head">
+      <span class="kicker">06 · 真出事了怎么办</span>
+      <h2>平台处罚等级与申诉证据链：先止损，再讲理</h2>
+      <p>不同平台扣分名称不一样，但处理逻辑差不多：<strong>轻微提醒 → 扣分/限流 → 下架删除 → 冻结货款/保证金 → 关店清退</strong>。收到处罚通知后的黄金动作是固定证据、核对规则、限时申诉，而不是和客服吵架。</p>
+    </div>
+
+    <div class="tbl-wrap">
+      <table class="tbl">
+        <thead><tr><th>处罚类型</th><th>常见触发</th><th>先做什么</th></tr></thead>
+        <tbody>
+          <tr><td><b>警告 / 整改</b></td><td>标题含违禁词、主图违规、详情描述不清、发货时效轻微延迟</td><td>按通知立刻修改；截屏留存修改前后；不要只改一个链接，把同批商品全排查</td></tr>
+          <tr><td><b>扣分 / 限流降权</b></td><td>重复违规、虚假宣传、指标异常、类目错放</td><td>查看违规记录与申诉期限；确认是否误判；准备证据；同时降低广告投入避免继续烧钱</td></tr>
+          <tr><td><b>下架 / 删除商品</b></td><td>侵权投诉、质量不合格、资质缺失、价格欺诈</td><td>先下架止损；核对权利证明/检测报告/授权；有授权走申诉，无授权别硬扛</td></tr>
+          <tr><td><b>冻结货款 / 保证金</b></td><td>售后纠纷集中、虚假发货、售假、刷单、涉嫌欺诈</td><td>整理全部订单、物流签收、聊天记录、退款凭证；联系平台商家客服走正式工单</td></tr>
+          <tr><td><b>关店清退</b></td><td>售假、严重侵权、多次违规、伪造资质</td><td>评估是否可申诉；同时备份客户与订单数据；涉及保证金/货款按平台协议处理</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <div class="sub-head"><h3>申诉证据链：把“我没问题”变成可核对的材料</h3><span>按时间线整理成一个文件夹</span></div>
+    <div class="grid grid-2">
+      <div class="card tint-teal">
+        <h3>证据清单</h3>
+        <ul class="plain">
+          <li><b>权利与资质：</b>商标授权书、品牌方营业执照、专利许可、检测报告、3C 证书、食品/化妆品备案信息。</li>
+          <li><b>进货链路：</b>采购合同、发票、付款凭证、供货商出库单、物流签收记录。</li>
+          <li><b>交易链路：</b>订单编号、商品页快照、直播间回放、客服聊天记录、发货与签收物流。</li>
+          <li><b>售后处置：</b>退款/补发/退货记录，买家确认沟通截图。</li>
+          <li><b>时间线：</b>一页纸按日期列出发生了什么、你做了什么、对应证据文件名。</li>
+        </ul>
+      </div>
+      <div class="card tint-orange">
+        <h3>申诉说明模板（可直接改）</h3>
+        <p class="small">不要写情绪化的话，只写事实、证据和诉求。点下方按钮复制。</p>
+        <pre class="tmpl-box" id="appealTpl">平台审核老师您好：
+我是店铺【店铺名称/ID】，订单号【订单号】，于【日期】收到【处罚/投诉类型】通知。经核查，现说明如下：
+1. 事实经过：【按时间顺序写清楚采购、上架、销售、售后过程】。
+2. 我的整改：【已下架/已修改标题/已联系买家退款】。
+3. 证明材料：【授权书/进货发票/质检报告/物流签收/聊天记录】共【几】份，见附件。
+4. 诉求：请复核并【撤销违规/恢复商品/解除货款冻结】。如需补充材料，我会在【时间】内提供。
+店铺负责人：【姓名】 联系电话：【电话】 日期：【日期】</pre>
+        <div class="scan-actions"><button class="btn btn-primary" type="button" id="copyAppeal">复制申诉模板</button></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== 07 合规自查 ===== -->
+  <section class="section" id="checklist">
+    <div class="sec-head">
+      <span class="kicker">07 · 上架前 3 分钟</span>
+      <h2>12 项合规自查：做到几项，心里有数</h2>
+      <p>每次上新品或开新店前勾一遍。勾选结果只保存在当前浏览器，不会上传。没勾的项就是你现在的风险口子。</p>
+    </div>
+    <div class="health-wrap">
+      <div class="health-list" id="compCheckList">
+        <label class="check-item"><input type="checkbox" class="comp-ck" data-ck="c1"><span class="ci-text">我查过这个类目在平台要不要前置资质/许可证<span class="ci-mod">类目资质</span></span></label>
+        <label class="check-item"><input type="checkbox" class="comp-ck" data-ck="c2"><span class="ci-text">食品/化妆品/医疗器械/3C 等产品，资质或备案信息能对上商品<span class="ci-mod">类目资质</span></span></label>
+        <label class="check-item"><input type="checkbox" class="comp-ck" data-ck="c3"><span class="ci-text">标题、详情页、直播口播没有“最、第一、国家级、100%、根治”等词<span class="ci-mod">广告宣传</span></span></label>
+        <label class="check-item"><input type="checkbox" class="comp-ck" data-ck="c4"><span class="ci-text">没有把普通商品说成能治病、能替代药品或绝对有效<span class="ci-mod">广告宣传</span></span></label>
+        <label class="check-item"><input type="checkbox" class="comp-ck" data-ck="c5"><span class="ci-text">划线价、原价、折扣、活动时间都有真实记录且算得清<span class="ci-mod">价格促销</span></span></label>
+        <label class="check-item"><input type="checkbox" class="comp-ck" data-ck="c6"><span class="ci-text">没有刷单、好评返现、诱导站外交易或虚假发货<span class="ci-mod">交易合规</span></span></label>
+        <label class="check-item"><input type="checkbox" class="comp-ck" data-ck="c7"><span class="ci-text">商品图片、字体、BGM、买家秀都有授权或来源可说明<span class="ci-mod">知识产权</span></span></label>
+        <label class="check-item"><input type="checkbox" class="comp-ck" data-ck="c8"><span class="ci-text">标题与外观没有蹭品牌词、明星名或明显模仿他人专利<span class="ci-mod">知识产权</span></span></label>
+        <label class="check-item"><input type="checkbox" class="comp-ck" data-ck="c9"><span class="ci-text">进货发票、授权书、质检报告、供货商信息已存档<span class="ci-mod">证据链</span></span></label>
+        <label class="check-item"><input type="checkbox" class="comp-ck" data-ck="c10"><span class="ci-text">七天无理由、退换货、运费承担规则在商品页写清楚<span class="ci-mod">消费者权益</span></span></label>
+        <label class="check-item"><input type="checkbox" class="comp-ck" data-ck="c11"><span class="ci-text">买家手机号、地址只用于发货，不转发、不泄露、不站外骚扰<span class="ci-mod">个人信息</span></span></label>
+        <label class="check-item"><input type="checkbox" class="comp-ck" data-ck="c12"><span class="ci-text">我知道自己怎么开票、怎么记账，平台涉税信息与收款主体对得上<span class="ci-mod">税务基础</span></span></label>
+      </div>
+      <aside class="health-result">
+        <span class="hr-label">COMPLIANCE SELF-CHECK</span>
+        <div class="hr-score"><span id="compScore">0</span><span>/12</span></div>
+        <div class="hr-tier" id="compTier">先勾一遍</div>
+        <p class="hr-desc" id="compDesc">把左边已经做到的项勾上，这里会告诉你目前的风险等级和最该先补的几项。</p>
+        <div class="hr-missing">
+          <span class="lbl">最该先补</span>
+          <div id="compMissing" style="font-size:13px;line-height:1.75;color:rgba(243,238,228,.88);">还没开始自查。</div>
+        </div>
+        <div class="hr-actions">
+          <button class="btn btn-paper" type="button" id="compReset">清空重来</button>
+        </div>
+      </aside>
+    </div>
+  </section>
+
+  <!-- ===== 08 来源 ===== -->
+  <section class="section" id="sources">
+    <div class="sec-head">
+      <span class="kicker">08 · 来源与口径</span>
+      <h2>这份图谱依据什么整理</h2>
+      <p>优先采用中国政府网、全国人大网、市场监管总局、国家药监局、国家知识产权局、国家税务总局、欧盟官方与平台规则中心等公开资料。法规会修订，具体执行请以最新官方文本和平台通知为准。</p>
+    </div>
+    <ol class="src-list">
+      <li id="s1"><a href="https://www.gov.cn/guoqing/2021-10/29/content_5647620.htm" target="_blank" rel="noopener noreferrer">中国政府网：《中华人民共和国广告法》</a>（绝对化用语、虚假广告等规定）</li>
+      <li id="s2"><a href="https://www.gov.cn/gongbao/2024/issue_11266/202404/content_6944108.html" target="_blank" rel="noopener noreferrer">中国政府网：《中华人民共和国消费者权益保护法实施条例》</a>（七天无理由、明码标价、预付式消费等）</li>
+      <li id="s3"><a href="http://www.npc.gov.cn/zgrdw/npc/lfzt/rlyw/2018-08/31/content_2060834.htm" target="_blank" rel="noopener noreferrer">中国人大网：《中华人民共和国电子商务法》</a></li>
+      <li id="s4"><a href="http://www.npc.gov.cn/npc/c2/c30834/202108/t20210820_313088.html" target="_blank" rel="noopener noreferrer">中国人大网：《中华人民共和国个人信息保护法》</a></li>
+      <li id="s5"><a href="https://www.gov.cn/gongbao/content/2021/content_5602020.htm" target="_blank" rel="noopener noreferrer">中国政府网：《网络交易监督管理办法》</a></li>
+      <li id="s6"><a href="https://www.gov.cn/gongbao/2023/issue_10606/202307/content_6894763.html" target="_blank" rel="noopener noreferrer">中国政府网：《食品经营许可和备案管理办法》</a>（仅销售预包装食品备案等）</li>
+      <li id="s7"><a href="https://www.gov.cn/gongbao/content/2020/content_5525087.htm" target="_blank" rel="noopener noreferrer">中国政府网：《化妆品监督管理条例》</a>（普通化妆品备案、特殊化妆品注册）</li>
+      <li id="s8"><a href="https://www.gov.cn/gongbao/content/2021/content_5595920.htm" target="_blank" rel="noopener noreferrer">中国政府网：《医疗器械监督管理条例》</a>（产品注册/备案、经营备案/许可）</li>
+      <li id="s9"><a href="https://www.nppa.gov.cn/xxgk/fdzdgknr/zcfg_210/fg_212/201712/t20171226_4560.html" target="_blank" rel="noopener noreferrer">国家新闻出版署：《出版物市场管理规定》</a>（出版物经营许可）</li>
+      <li id="s10"><a href="http://www.npc.gov.cn/npc/c2/c30834/202606/t20260626_455832.html" target="_blank" rel="noopener noreferrer">中国人大网：《中华人民共和国商标法》</a></li>
+      <li id="s11"><a href="https://www.cnipa.gov.cn/art/2020/11/23/art_97_155167.html" target="_blank" rel="noopener noreferrer">国家知识产权局：《中华人民共和国专利法（2020 年修正）》</a></li>
+      <li id="s12"><a href="http://www.npc.gov.cn/npc/c2/c30834/202011/t20201119_308796.html" target="_blank" rel="noopener noreferrer">中国人大网：《中华人民共和国著作权法》</a></li>
+      <li id="s13"><a href="https://xzfg.moj.gov.cn/front/law/detail?LawID=1682" target="_blank" rel="noopener noreferrer">司法部行政法规库：《中华人民共和国发票管理办法》</a></li>
+      <li id="s14"><a href="https://www.gov.cn/gongbao/2025/issue_12146/202507/content_7030983.html" target="_blank" rel="noopener noreferrer">中国政府网：《互联网平台企业涉税信息报送规定》</a></li>
+      <li id="s15"><a href="https://www.shangluo.gov.cn/scjg/info/1017/12470.htm" target="_blank" rel="noopener noreferrer">商洛市市场监督管理局：电商经营者合规提示</a></li>
+      <li id="s16"><a href="https://amr.hainan.gov.cn/yw/gzdt/202606/t20260612_4092424.html" target="_blank" rel="noopener noreferrer">海南省市场监督管理局：6·18 网络促销合规与消费风险提示</a></li>
+      <li id="s17"><a href="https://school.jinritemai.com/doudian/web/articlev0/102117" target="_blank" rel="noopener noreferrer">抖音电商学习中心：抖音电商创作者管理总则</a></li>
+      <li id="s18"><a href="https://rulechannel.taobao.com/" target="_blank" rel="noopener noreferrer">淘宝规则中心</a>（商品发布、违规与营销规则入口）</li>
+      <li id="s19"><a href="https://school.jinritemai.com/doudian/wap/articlev0/aJmEsVDp3qam" target="_blank" rel="noopener noreferrer">抖音电商学习中心：商品发布与违规处理规则</a></li>
+      <li id="s20"><a href="https://daxue.taobao.com/information/detail.jhtml?id=487" target="_blank" rel="noopener noreferrer">淘宝教育：商品发布规范与操作说明</a></li>
+      <li id="s21"><a href="https://www.cnca.gov.cn/zwxx/gg/zjgg/art/2023/art_31ce43f5837d408cb2023ec693615ada.html" target="_blank" rel="noopener noreferrer">国家认监委：强制性产品认证目录描述与界定表（2023 年修订）</a></li>
+      <li id="s22"><a href="https://www.samr.gov.cn/zw/zfxxgk/fdzdgknr/rzjgs/art/2023/art_ad15150414fe40d3807857910bff7118.html" target="_blank" rel="noopener noreferrer">市场监管总局：2023 年第 10 号公告（锂离子电池、移动电源等纳入 CCC 管理）</a></li>
+      <li id="s23"><a href="https://eur-lex.europa.eu/legal-content/EN/ALL/?uri=legissum%3A4670517" target="_blank" rel="noopener noreferrer">EUR-Lex：General Product Safety Regulation (EU) 2023/988 概要</a></li>
+      <li id="s24"><a href="https://commission.europa.eu/business-economy-euro/doing-business-eu/eu-product-safety-and-labelling/product-safety/general-product-safety-regulation_en" target="_blank" rel="noopener noreferrer">European Commission：General Product Safety Regulation</a></li>
+      <li id="s25"><a href="https://vat-one-stop-shop.ec.europa.eu/index_en" target="_blank" rel="noopener noreferrer">European Commission：VAT One Stop Shop (OSS)</a></li>
+      <li id="s26"><a href="https://environment.ec.europa.eu/topics/circular-economy/extended-producer-responsibility_en" target="_blank" rel="noopener noreferrer">European Commission：Extended Producer Responsibility (EPR)</a></li>
+      <li id="s27"><a href="https://www.gsxt.gov.cn/index.html" target="_blank" rel="noopener noreferrer">国家企业信用信息公示系统</a>（查供货商主体与经营异常）</li>
+      <li id="s28"><a href="https://www.12315.cn/" target="_blank" rel="noopener noreferrer">全国 12315 平台</a>（消费者投诉与举报入口）</li>
+    </ol>
+    <div class="note" style="margin-top:14px;"><b>免责声明：</b>本页为面向零基础卖家的合规科普与自查工具，不构成法律、税务或投资意见。法规、平台规则会调整，具体经营前请核对官方最新文本、咨询平台客服或专业人士。</div>
+
+    <div class="sub-head"><h3>接着看哪张图谱</h3><span>合规只是底线，还要会算账、会选品</span></div>
+    <div class="atlas-grid">
+      <a class="atlas-item" href="../ledger/" target="_blank" rel="noopener noreferrer"><div class="ai-top"><span class="ai-no">01</span><span class="tag gold">算账</span></div><h4>经营账本与现金流图谱</h4><p>算清一单利润、月度损益、保本销量和现金缺口。</p><div class="ai-links">打开图谱 ↗</div></a>
+      <a class="atlas-item" href="../selection/" target="_blank" rel="noopener noreferrer"><div class="ai-top"><span class="ai-no">02</span><span class="tag teal">选品</span></div><h4>选品测款与商品页转化图谱</h4><p>用评分卡筛方向，用 7–14 天小单测款验证，再优化商品页。</p><div class="ai-links">打开图谱 ↗</div></a>
+      <a class="atlas-item" href="../loop/" target="_blank" rel="noopener noreferrer"><div class="ai-top"><span class="ai-no">03</span><span class="tag blue">全局</span></div><h4>全链路经营闭环图谱</h4><p>把合规放回全景：每个环节有什么风险、归谁管。</p><div class="ai-links">打开图谱 ↗</div></a>
+      <a class="atlas-item" href="../issues/" target="_blank" rel="noopener noreferrer"><div class="ai-top"><span class="ai-no">04</span><span class="tag orange">售后</span></div><h4>电商问题与售后图谱</h4><p>60 个真实售后问题与可复制话术。</p><div class="ai-links">打开图谱 ↗</div></a>
+    </div>
+  </section>
+</main>
+
+<footer class="foot">
+  <div class="shell">
+    <div class="foot-grid">
+      <div>
+        <b>电商合规与风险防控图谱 2026</b><br>
+        类目资质 × 广告红线 × 知识产权 × 税务跨境 · 新手保命版 · 整理日期 2026-12-25<br>
+        合规科普与自查工具，不构成法律或税务意见；具体以监管部门、税务机关与平台最新规则为准。
+      </div>
+      <div class="foot-links">
+        <a href="../../" target="_blank" rel="noopener noreferrer">回学习台</a>
+        <a href="../ledger/" target="_blank" rel="noopener noreferrer">经营账本图谱</a>
+        <a href="../selection/" target="_blank" rel="noopener noreferrer">选品测款图谱</a>
+        <a href="#top" data-jump-anchor>回到顶部</a>
+      </div>
+    </div>
+  </div>
+</footer>
+
+<script>
+/* ===== 电商合规与风险防控图谱：类目速查 + 极限词扫描 + 12 项自查 + 申诉模板复制 ===== */
+(function () {
+  "use strict";
+
+  function $(id) { return document.getElementById(id); }
+  function esc(s) { return String(s).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;"); }
+
+  /* ---------- 1. 类目资质速查 ---------- */
+  var LICENSE_MAP = {
+    general: {
+      badge: "绿标 · 一般经营",
+      tone: "teal",
+      oneLine: "多数普通日用品不需要前置许可证",
+      title: "营业执照 + 平台入驻资料 + 通用合规",
+      items: [
+        "开店主体：个人 / 个体工商户 / 公司，按平台招商要求提交资料。",
+        "普通服装、家居日用、鞋包一般不需要前置许可证，但仍要符合产品质量、标签与广告法要求。",
+        "儿童用品、食品接触材料、带电器件等可能另有国标或强制认证要求，上架前查平台类目规则。",
+        "保留进货发票、供货商信息和质检报告，遇到投诉时才拿得出证据。"
+      ],
+      note: "<b>注意：</b>「普通日用品」不等于什么都能写。标题里出现治疗、医用、增强免疫、绝对化用语，同样会违规。"
+    },
+    prepackaged: {
+      badge: "黄标 · 备案类",
+      tone: "gold",
+      oneLine: "仅销售预包装食品应备案，散装熟食等另按许可办",
+      title: "仅销售预包装食品：向所在地县级以上市场监管部门备案",
+      items: [
+        "《食品经营许可和备案管理办法》规定：仅销售预包装食品的，应当报所在地县级以上地方市场监督管理部门备案。",
+        "卖散装食品、散装熟食、现制现售、餐饮服务等，通常需要按食品经营许可要求办理。",
+        "进货时查验供货商许可证、食品合格证明与标签；进口预包装食品要有中文标签。",
+        "保健食品、婴幼儿配方乳粉、特殊医学用途配方食品等特殊食品另有更严格销售要求。"
+      ],
+      note: "<b>一句话：</b>预包装食品是「备案」不是「许可证」；但只限预包装，别把散装、自制食品混进去卖。"
+    },
+    healthfood: {
+      badge: "红标 · 强监管",
+      tone: "orange",
+      oneLine: "产品要注册或备案（蓝帽子），宣传不能碰疗效",
+      title: "产品注册/备案（蓝帽子）+ 经营者查验资质 + 专区专柜",
+      items: [
+        "保健食品需取得注册或备案资格，包装上有「蓝帽子」标志和批准文号/备案号。",
+        "普通食品不能当保健食品卖，更不能宣传疾病预防、治疗功能。",
+        "经营者要查验供货商与产品资质，按平台要求上传证书，专区专柜销售。",
+        "广告内容受严格审查限制，不要自行写「降血压」「治失眠」「抗癌」等功效。"
+      ],
+      note: "<b>免责提醒：</b>保健食品不是药物，不能替代药物治疗疾病；不确定功效能不能写，就别写。"
+    },
+    cosmetics: {
+      badge: "黄/红标 · 备案+注册",
+      tone: "gold",
+      oneLine: "普通化妆品备案，特殊化妆品注册",
+      title: "普通化妆品备案；染发、烫发、祛斑美白、防晒、防脱发等特殊化妆品注册",
+      items: [
+        "上架前查验产品备案号/注册证号，页面信息要与备案一致。",
+        "特殊化妆品包括染发、烫发、祛斑美白、防晒、防脱发以及宣称新功效的化妆品，需注册。",
+        "化妆品不能宣称医疗作用，别写「药妆」「医学护肤」「抗炎」「治疗痤疮」。",
+        "进口化妆品要有中文标签与合规来源，别卖无中文标签的水货。"
+      ],
+      note: "<b>常见坑：</b>「7 天祛斑」「快速美白」既可能被认定为虚假宣传，也可能触发特殊化妆品注册问题。"
+    },
+    medical2: {
+      badge: "红标 · 强监管",
+      tone: "orange",
+      oneLine: "产品注册 + 经营备案（第二类）",
+      title: "第二类医疗器械：产品注册 + 经营备案",
+      items: [
+        "第二类医疗器械实行产品注册管理，产品要有医疗器械注册证。",
+        "从事第二类医疗器械经营，需向所在地设区的市级药监部门备案。",
+        "常见第二类：部分医用敷料、医用口罩、体温计、血压计、康复辅助器具等，具体以目录为准。",
+        "页面宣传不能超出注册证适用范围，不能宣称治愈疾病。"
+      ],
+      note: "<b>新手建议：</b>医疗器械是强监管类目，没搞清产品分类和经营备案前别上架；个人无资质卖隐形眼镜、医用敷料风险很高。"
+    },
+    medical3: {
+      badge: "红标 · 严监管",
+      tone: "orange",
+      oneLine: "产品注册 + 经营许可（第三类）",
+      title: "第三类医疗器械：产品注册 + 经营许可证",
+      items: [
+        "第三类医疗器械风险最高，实行产品注册管理。",
+        "经营第三类医疗器械需取得《医疗器械经营许可证》，不是备案。",
+        "部分高风险品种还涉及专门经营资质与追溯要求，以药监部门规定为准。",
+        "个人新手不建议从第三类医疗器械起步。"
+      ],
+      note: "<b>提醒：</b>不要借用他人许可证或挂靠资质经营，平台与药监核查时主体不一致会被清退。"
+    },
+    ccc: {
+      badge: "黄标 · 强制认证",
+      tone: "gold",
+      oneLine: "目录内产品必须取得 CCC 认证并标注标志",
+      title: "属于强制性产品认证目录的，必须取得 CCC 认证",
+      items: [
+        "强制性产品认证目录共 16 大类 96 种产品（2023 年修订），先查目录描述与界定表确认是否在目录内。",
+        "常见目录内产品：部分家用电器、电子设备、电线电缆、儿童玩具、照明设备、燃气器具等。",
+        "2024 年 8 月 1 日起，未取得 CCC 认证的锂离子电池/电池组、移动电源、部分电源适配器不得出厂、销售、进口。",
+        "上架前向供货商索要 CCC 证书并核对型号；平台抽查时证书型号要对得上。"
+      ],
+      note: "<b>别想当然：</b>「小家电都不用认证」「玩具随便卖」都是错的；是否在目录内查官方界定表。"
+    },
+    publication: {
+      badge: "红标 · 许可类",
+      tone: "orange",
+      oneLine: "网络卖出版物同样需要经营许可",
+      title: "《出版物经营许可证》+ 正规进货渠道",
+      items: [
+        "从事出版物零售业务需要取得《出版物经营许可证》，通过网络销售同样适用。",
+        "教材、教辅、进口图书、音像制品还有额外管理规定，按新闻出版部门与平台要求执行。",
+        "保留进货合同、发票与供货商资质，避免卖盗版书、影印版。",
+        "不要用「内部资料」「学习资料」名义公开售卖未获许可的出版物。"
+      ],
+      note: "<b>一句话：</b>图书不是普通百货，没有《出版物经营许可证》别碰出版物零售。"
+    },
+    alcohol: {
+      badge: "黄标 · 看地方",
+      tone: "gold",
+      oneLine: "核验供货商资质，遵守地方规定与未成年人保护",
+      title: "供货商资质 + 地方酒类管理要求 + 不向未成年人售酒",
+      items: [
+        "查验供货商营业执照、酒类生产/经营资质与产品来源，保留采购发票和批次信息。",
+        "酒类流通管理各地要求不同，部分地方仍需备案或追溯，按所在地监管部门与平台规则执行。",
+        "页面与直播不得诱导未成年人饮酒，不得宣传「喝不醉」「解酒护肝」等功效。",
+        "进口酒需有中文标签与合法入境证明，别卖走私水货。"
+      ],
+      note: "<b>注意：</b>卖酒最容易出的问题是假货、渠道不明与未成年人保护；先搞定稳定可追溯的供货商再上架。"
+    },
+    petfood: {
+      badge: "黄标 · 查验资质",
+      tone: "gold",
+      oneLine: "查验饲料生产许可与标签，进口要看检疫",
+      title: "宠物食品：生产企业许可 + 合规标签 + 进口检疫",
+      items: [
+        "宠物食品属于饲料管理范畴，要查验生产企业的饲料生产许可证与产品标签。",
+        "标签应标明原料组成、成分分析保证值、生产日期、保质期、生产企业等信息。",
+        "进口宠物食品需符合海关与检验检疫要求，别卖无中文标签的分装货。",
+        "宠物零食、保健品不能当兽药卖，不能宣传治病功效。"
+      ],
+      note: "<b>注意：</b>散装分装、无标签、无来源的宠物食品风险很高；别为了低价进来源不明的货。"
+    }
+  };
+
+  function licenseInfo(key) {
+    var d = LICENSE_MAP[key] || LICENSE_MAP.general;
+    return d;
+  }
+
+  function renderLicense() {
+    var sel = $("licCategory");
+    if (!sel) return;
+    var info = licenseInfo(sel.value);
+    var badge = $("licBadge");
+    badge.textContent = info.badge;
+    badge.style.color = info.tone === "orange" ? "var(--orange-dark)" : (info.tone === "gold" ? "#806019" : "var(--teal)");
+    $("licBadgeSub").textContent = "监管等级";
+    $("licTitle").textContent = info.title;
+    $("licOneLine").textContent = info.oneLine;
+    $("licNote").innerHTML = "<b>要准备的材料：</b><ul class=\"mini-list" + (info.tone === "teal" ? " teal" : info.tone === "gold" ? " gold" : "") + "\">" + info.items.map(function (x) { return "<li>" + x + "</li>"; }).join("") + "</ul><p style=\"margin-top:10px;font-size:13px;line-height:1.7;color:var(--ink-2);\">" + info.note + "</p>";
+    var msg = $("licMsg");
+    if (sel.value === "general") {
+      msg.className = "calc-msg ok";
+      msg.textContent = "这类通常不用前置许可证，但广告词、质量和进货留证一样不能省。";
+    } else {
+      msg.className = "calc-msg";
+      msg.textContent = "办证前先问平台招商客服：需要什么证、主体能不能是个人、当地有没有额外要求。";
+    }
+  }
+
+  /* ---------- 2. 极限词扫描器 ---------- */
+  var RISK_WORDS = [
+    { w: "全网最低", type: "绝对化用语", why: "《广告法》禁止使用绝对化用语，“全网最低”需要实时覆盖全网比价，几乎无法举证。", safe: "活动价 XX 元，活动时间 X 月 X 日—X 日，日常售价 XX 元。" },
+    { w: "史上最低", type: "绝对化用语", why: "无法证明“史上”全部价格，容易被认定为虚假宣传或价格欺诈。", safe: "本次促销价 XX 元，活动期限 X 月 X 日—X 日。" },
+    { w: "最便宜", type: "绝对化用语", why: "“最”字类绝对化表述，除非有可验证的权威比价依据。", safe: "同款日常价 XX 元，本次活动价 XX 元。" },
+    { w: "最好", type: "绝对化用语", why: "“最好”属于绝对化用语，没有客观标准。", safe: "用材质、容量、检测数据等可验证事实描述。" },
+    { w: "最佳", type: "绝对化用语", why: "《广告法》明确禁止“最佳”等用语。", safe: "说明适用场景和真实参数，不用排名词。" },
+    { w: "最高级", type: "绝对化用语", why: "《广告法》明确禁止“最高级”等用语。", safe: "删除最高级，改写成具体参数或检测结论。" },
+    { w: "最低价", type: "绝对化用语", why: "价格类绝对化用语，需有真实依据且容易失效。", safe: "写明活动价、日常价与活动时间。" },
+    { w: "第一品牌", type: "绝对化用语", why: "“第一”属于绝对化用语，也容易被认定为虚假宣传。", safe: "删掉排名，展示真实销量区间与依据。" },
+    { w: "销量第一", type: "绝对化用语", why: "需要权威统计数据、明确时间范围和口径，自说自话风险高。", safe: "“2025 年 X 平台 X 类目销量数据见报告编号 XXX”（必须真有依据）。" },
+    { w: "排名第一", type: "绝对化用语", why: "同一口径、同一时间段、可验证来源缺一不可。", safe: "不写排名，用真实数据或第三方报告。" },
+    { w: "行业第一", type: "绝对化用语", why: "《广告法》与平台规则都限制无法证明的排名表述。", safe: "删除排名，展示可核验的资质或数据。" },
+    { w: "国家级", type: "绝对化/资质暗示", why: "《广告法》第九条明确不得使用“国家级”等用语。", safe: "“按国家标准 GB/T XXXXX 检测，报告编号见详情页”（必须真实）。" },
+    { w: "世界级", type: "绝对化用语", why: "没有统一认定标准，属于绝对化表述。", safe: "描述具体工艺、材质或认证。" },
+    { w: "顶级", type: "绝对化用语", why: "《广告法》禁止“顶级”等用语。", safe: "写明材质等级、检测数据或工艺细节。" },
+    { w: "极品", type: "绝对化用语", why: "绝对化、无法量化的评价词。", safe: "用可验证的等级、参数描述。" },
+    { w: "独一无二", type: "绝对化用语", why: "无法证明的唯一性承诺。", safe: "描述原创设计点或专利号（如有）。" },
+    { w: "绝无仅有", type: "绝对化用语", why: "绝对化用语，举证困难。", safe: "删除，换成具体产品特点。" },
+    { w: "绝对", type: "绝对化承诺", why: "“绝对”“绝对有效”等表述属于绝对化承诺。", safe: "改为有条件的客观描述。" },
+    { w: "100%", type: "绝对化承诺", why: "“100% 有效”“100% 天然”等承诺难以证明，平台判虚假宣传概率高。", safe: "写明检测条件与真实数据，例如“在 XX 条件下测试，XX 项符合标准”。" },
+    { w: "纯天然", type: "成分/标签宣称", why: "食品、化妆品对“纯天然”“天然”等宣称有严格条件，普通商品也容易被判虚假。", safe: "看配料表/成分表，如实写主要成分。" },
+    { w: "零添加", type: "成分/标签宣称", why: "“零添加”容易误导消费者，需符合国家标准与标签规定。", safe: "如实列出配料表；不要自创“零添加”概念。" },
+    { w: "无添加", type: "成分/标签宣称", why: "没有明确标准支撑，容易被认定为虚假宣传。", safe: "写清具体未添加什么，并注明依据或直接删掉。" },
+    { w: "根治", type: "医疗/功效承诺", why: "普通商品、食品、化妆品不得宣称疾病治疗功能或保证根治。", safe: "“日常护理/舒适体验，不替代药品”（并确认类目允许）。" },
+    { w: "治愈", type: "医疗/功效承诺", why: "涉及疾病治疗功效，普通商品不得使用。", safe: "删除功效承诺，只描述合规的产品属性。" },
+    { w: "药到病除", type: "医疗/功效承诺", why: "医疗功效承诺，高风险违规。", safe: "删除；如为药品须按药品广告审查规定发布。" },
+    { w: "包治", type: "医疗/功效承诺", why: "绝对化医疗功效承诺。", safe: "删除。" },
+    { w: "特效", type: "医疗/功效承诺", why: "暗示特殊疗效，普通商品和化妆品高风险。", safe: "用成分、使用方式等事实描述。" },
+    { w: "无副作用", type: "医疗/功效承诺", why: "无法保证个体无副作用，属于绝对化承诺。", safe: "如实提示适用人群与注意事项。" },
+    { w: "永久", type: "绝对化/效果承诺", why: "“永久有效”“永久使用”无法保证。", safe: "写明测试周期或使用条件。" },
+    { w: "保证见效", type: "效果承诺", why: "个体效果无法保证，容易被认定虚假宣传。", safe: "展示真实测试方法，说明效果因人而异。" },
+    { w: "药妆", type: "化妆品违规宣称", why: "我国不存在“药妆”概念，化妆品不得宣称医疗作用。", safe: "改为“温和护肤”“日常保湿”等合规表述。" },
+    { w: "医学护肤", type: "化妆品违规宣称", why: "暗示医疗作用或医学背书，普通化妆品高风险。", safe: "描述成分与保湿、舒缓等合规功效。" },
+    { w: "好评返现", type: "诱导评价/平台违规", why: "诱导好评、虚构评价，违反平台规则并可能构成不正当竞争。", safe: "欢迎客观评价，售后问题联系客服处理。" },
+    { w: "五星返现", type: "诱导评价/平台违规", why: "以利益诱导五星评价，属于虚假评价治理重点。", safe: "删除，改为正常售后与真实评价邀请。" },
+    { w: "晒图返现", type: "诱导评价/平台违规", why: "诱导买家晒图好评，平台会判违规。", safe: "删除；把预算用到产品质量和售后上。" },
+    { w: "躺赚", type: "收益承诺", why: "承诺不劳而获的收益，副业、加盟、课程类高风险。", safe: "客观展示服务内容与条件，不承诺收益。" },
+    { w: "稳赚", type: "收益承诺", why: "投资/加盟/副业不得承诺保本或稳定收益。", safe: "提示风险，说明收益不确定。" },
+    { w: "包过", type: "效果承诺", why: "教育培训类不得对通过考试作保证性承诺。", safe: "展示课程内容、师资与学习安排。" },
+    { w: "包就业", type: "效果承诺", why: "就业结果无法保证，容易构成虚假宣传。", safe: "展示合作企业与就业服务流程，不承诺结果。" },
+    { w: "特供", type: "标签/虚假宣传", why: "“特供”“专供”类字样涉及虚假宣传或违规标识，普通商品别用。", safe: "删除，如实标注生产企业与规格。" }
+  ];
+  var RISK_LOOKUP = {};
+  RISK_WORDS.forEach(function (x) { RISK_LOOKUP[x.w] = x; });
+  var SORTED_WORDS = RISK_WORDS.map(function (x) { return x.w; }).sort(function (a, b) { return b.length - a.length; });
+  function escapeReg(s) { return s.replace(/[.*+?^${}()|[\]\\]/g, "\\$&"); }
+  var RISK_RE = new RegExp(SORTED_WORDS.map(escapeReg).join("|"), "g");
+
+  function scan() {
+    var input = $("scanInput");
+    var text = input ? input.value : "";
+    var wrapped = RISK_WORDS.map(function (x) { return x.w; }).sort(function (a, b) { return b.length - a.length; });
+    var re = new RegExp(wrapped.map(escapeReg).join("|"), "g");
+    var rawHits = text.match(re) || [];
+    var counts = {};
+    rawHits.forEach(function (w) { counts[w] = (counts[w] || 0) + 1; });
+    var unique = Object.keys(counts).sort(function (a, b) { return counts[b] - counts[a]; });
+    var total = rawHits.length;
+
+    var preview = $("scanPreview"); var hitsEl = $("scanHits"); var msgEl = $("scanMsg"); var countEl = $("scanCount");
+    if (!text.trim()) {
+      if (countEl) countEl.textContent = "0";
+      if (preview) preview.innerHTML = '<span class="small">还没有文案，贴一段商品标题或详情页文案再扫描。</span>';
+      if (hitsEl) hitsEl.innerHTML = "";
+      if (msgEl) msgEl.innerHTML = "";
+      return { total: 0, hits: [] };
+    }
+    var safeText = esc(text);
+    if (preview) preview.innerHTML = safeText.replace(RISK_RE, function (m) { return '<mark class="hit">' + m + '</mark>'; });
+    if (countEl) countEl.textContent = String(total);
+    if (hitsEl) {
+      hitsEl.innerHTML = unique.map(function (w) {
+        var d = RISK_LOOKUP[w];
+        return '<li><b>「' + esc(w) + '」</b> × ' + counts[w] + ' · ' + esc(d.type) + '：' + esc(d.why) + '<span class="safe">改写参考：' + esc(d.safe) + '</span></li>';
+      }).join("");
+    }
+    if (msgEl) {
+      if (total === 0) {
+        msgEl.innerHTML = '<b>没扫到词库里的明显风险词。</b> 别急着放心：还要人工确认数据有没有依据、资质是否齐全、价格记录是否真实、有没有打擦边球的暗示。';
+      } else {
+        msgEl.innerHTML = '<span style="color:var(--orange-dark);font-weight:600;">命中 ' + total + ' 处风险词，涉及 ' + unique.length + ' 类说法。</span> 逐条改写成“有依据、不绝对、不承诺疗效或收益”的表达；带数据的要能拿出检测报告、成交记录或授权材料。';
+      }
+    }
+    return {
+      total: total,
+      hits: unique.map(function (w) { return { word: w, count: counts[w], type: RISK_LOOKUP[w].type, why: RISK_LOOKUP[w].why, safe: RISK_LOOKUP[w].safe }; })
+    };
+  }
+
+  /* ---------- 3. 12 项合规自查 ---------- */
+  var CK_KEY = "ecom-compliance-check-v1";
+  function loadChecklist() {
+    try {
+      var raw = localStorage.getItem(CK_KEY);
+      var arr = raw ? JSON.parse(raw) : [];
+      return Array.isArray(arr) ? arr : [];
+    } catch (e) { return []; }
+  }
+  function saveChecklist(arr) {
+    try { localStorage.setItem(CK_KEY, JSON.stringify(arr)); } catch (e) {}
+  }
+  function updateChecklist() {
+    var boxes = Array.prototype.slice.call(document.querySelectorAll(".comp-ck"));
+    var checked = boxes.filter(function (b) { return b.checked; });
+    boxes.forEach(function (b) {
+      var item = b.closest(".check-item");
+      if (item) item.classList.toggle("is-done", b.checked);
+    });
+    var n = checked.length;
+    var scoreEl = $("compScore"); if (scoreEl) scoreEl.textContent = String(n);
+    var tier = $("compTier"); var desc = $("compDesc"); var missing = $("compMissing");
+    var t, d;
+    if (n === 12) { t = "风险低，保持留证"; d = "12 项都做到了。接下来重点是把发票、授权书、质检报告、价格记录按商品归档，别等平台抽查才找。"; }
+    else if (n >= 9) { t = "基本可控，补上缺口"; d = "大部分环节已经有意识了，把剩下没勾的 1–3 项补上，再上新品或放量投广告。"; }
+    else if (n >= 6) { t = "有明显隐患"; d = "已经做了基础动作，但还有几处容易被投诉、下架或罚款的口子。先补高危项，再考虑扩品。"; }
+    else if (n >= 1) { t = "高风险，先别急着上架"; d = "目前做到的项太少。先处理类目资质、广告词、进货留证和价格记录，再开始卖。"; }
+    else { t = "先勾一遍"; d = "把左边已经做到的项勾上，这里会告诉你目前的风险等级和最该先补的几项。"; }
+    if (tier) tier.textContent = t;
+    if (desc) desc.textContent = d;
+    if (missing) {
+      if (n === 0) missing.textContent = "还没开始自查。";
+      else if (n === 12) missing.textContent = "全部做到，继续保持。";
+      else {
+        var todo = boxes.filter(function (b) { return !b.checked; }).slice(0, 3).map(function (b) {
+          var txt = b.closest(".check-item").querySelector(".ci-text").childNodes[0].textContent.trim();
+          return "· " + txt;
+        });
+        missing.innerHTML = todo.map(function (x) { return esc(x); }).join("<br>") + (12 - n > 3 ? "<br><span style=\"color:rgba(243,238,228,.55);\">还有 " + (12 - n - 3) + " 项未完成</span>" : "");
+      }
+    }
+  }
+  function checklistState() {
+    var boxes = Array.prototype.slice.call(document.querySelectorAll(".comp-ck"));
+    return { done: boxes.filter(function (b) { return b.checked; }).map(function (b) { return b.getAttribute("data-ck"); }), total: boxes.length };
+  }
+  function resetChecklist() {
+    try { localStorage.removeItem(CK_KEY); } catch (e) {}
+    Array.prototype.slice.call(document.querySelectorAll(".comp-ck")).forEach(function (b) { b.checked = false; });
+    updateChecklist();
+  }
+  function initChecklist() {
+    var boxes = Array.prototype.slice.call(document.querySelectorAll(".comp-ck"));
+    if (!boxes.length) return;
+    var saved = loadChecklist();
+    boxes.forEach(function (b) {
+      b.checked = saved.indexOf(b.getAttribute("data-ck")) >= 0;
+      b.addEventListener("change", function () {
+        var arr = boxes.filter(function (x) { return x.checked; }).map(function (x) { return x.getAttribute("data-ck"); });
+        saveChecklist(arr); updateChecklist();
+      });
+    });
+    updateChecklist();
+  }
+
+  /* ---------- 4. Toast + 复制申诉模板 ---------- */
+  var toastTimer = null;
+  function showToast(text) {
+    var t = $("toast");
+    if (!t) { t = document.createElement("div"); t.id = "toast"; t.className = "toast"; document.body.appendChild(t); }
+    t.textContent = text;
+    t.classList.add("is-show");
+    clearTimeout(toastTimer);
+    toastTimer = setTimeout(function () { t.classList.remove("is-show"); }, 2600);
+  }
+  function fallbackCopy(text) {
+    try {
+      var ta = document.createElement("textarea");
+      ta.value = text; ta.style.position = "fixed"; ta.style.left = "-9999px";
+      document.body.appendChild(ta); ta.select();
+      var ok = document.execCommand("copy");
+      document.body.removeChild(ta);
+      showToast(ok ? "已复制申诉模板，去改括号里的内容" : "复制失败：请手动选中模板文字复制");
+    } catch (e) { showToast("复制失败：请手动选中模板文字复制"); }
+  }
+  function initCopy() {
+    var btn = $("copyAppeal"); if (!btn) return;
+    btn.addEventListener("click", function () {
+      var tpl = $("appealTpl"); var text = tpl ? tpl.textContent : "";
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(text).then(function () { showToast("已复制申诉模板，去改括号里的内容"); }).catch(function () { fallbackCopy(text); });
+      } else { fallbackCopy(text); }
+    });
+  }
+
+  /* ---------- Init ---------- */
+  var licSel = $("licCategory");
+  if (licSel) { licSel.addEventListener("change", renderLicense); renderLicense(); }
+  var scanBtn = $("scanBtn"); if (scanBtn) scanBtn.addEventListener("click", scan);
+  var scanInput = $("scanInput");
+  if (scanInput) scanInput.addEventListener("input", function () { clearTimeout(scanInput._t); scanInput._t = setTimeout(scan, 180); });
+  var scanClear = $("scanClear");
+  if (scanClear) scanClear.addEventListener("click", function () { if (scanInput) { scanInput.value = ""; scanInput.focus(); } scan(); });
+  var compReset = $("compReset"); if (compReset) compReset.addEventListener("click", resetChecklist);
+  initChecklist();
+  initCopy();
+  scan();
+
+  window.__compliancePage = {
+    scan: scan,
+    licenseInfo: licenseInfo,
+    LICENSE_MAP: LICENSE_MAP,
+    RISK_WORDS: RISK_WORDS,
+    checklistState: checklistState,
+    resetChecklist: resetChecklist,
+    showToast: showToast
+  };
+})();
+</script>
+<script>
+/* ===== 整屏吸附 + 半速视差景深（七页共用） =====
+   - 整屏：按视口高度切屏（学习台扣掉吸顶栏高度），不改页面内容分区，不插入占位；
+     每屏间隔一个视口，最后一屏落在页面底部。
+   - 松手吸附：滚轮一格一屏（方向感知、带缓动）；触屏 / 键盘翻页 / 锚点跳转松手后吸附最近一屏；
+     程序化滚动（筛选重绘、3D 沙盘、表格内部滚动）不拦截、不吸附。
+   - 半速视差：固定背景层（.depth-bg__tile）以滚动距离的 0.5 倍做 GPU 位移（1200px 无缝循环），
+     前景文字按正常速度滚动，形成景深；关闭开关后背景停止位移并隐藏。
+   - 手机可关闭：所有页面都有“整屏吸附：开 / 关”开关，状态存 localStorage；手机卡顿一键关闭。 */
+(function () {
+  "use strict";
+  if (window.__ecomImmersionLoaded) return;
+  window.__ecomImmersionLoaded = true;
+
+  var docEl = document.documentElement;
+  var body = document.body;
+  var isPlatform = !!document.getElementById("view-home");
+  var STORE_KEY = "ecom-immersion-v1";
+  var TILE = 1200;
+  var HALF = 0.5;
+
+  /* ---------- 背景景深层 ---------- */
+  var depth = document.querySelector(".depth-bg");
+  if (!depth) {
+    depth = document.createElement("div");
+    depth.className = "depth-bg";
+    depth.setAttribute("aria-hidden", "true");
+    depth.innerHTML = '<div class="depth-bg__tile"></div>';
+    body.insertBefore(depth, body.firstChild);
+  }
+  var tile = depth.querySelector(".depth-bg__tile");
+
+  /* ---------- 开关（学习台在顶栏模板里；六个图谱页自动在左下角生成） ---------- */
+  var btn = document.getElementById("immersionToggle");
+  if (!btn) {
+    btn = document.createElement("button");
+    btn.type = "button";
+    btn.id = "immersionToggle";
+    btn.className = "immersion-toggle";
+    btn.title = "整屏吸附与半速视差滚动开关：滚动松手后自动对齐最近一屏；手机卡顿时可关闭";
+    btn.innerHTML = '<span class="immersion-dot" aria-hidden="true"></span><span class="imm-long">整屏吸附</span><span class="imm-short">吸附</span>：<span class="immersion-state">开</span>';
+    body.appendChild(btn);
+  }
+  var stateEl = btn.querySelector(".immersion-state");
+
+  var enabled = true;
+  try {
+    if (localStorage.getItem(STORE_KEY) === "off") enabled = false;
+  } catch (err) {}
+
+  /* ---------- 状态 ---------- */
+  var anim = null;
+  var animSeq = 0;
+  var pxShift = 0;
+  var idleTimer = 0;
+  var idleSnapAllowedAt = 0;
+  var lastScrollAt = 0;
+  var gestureUntil = 0;
+  var touching = false;
+  var touchMoved = false;
+  var touchStartX = 0;
+  var touchStartY = 0;
+  var wheelActive = false;
+  var wheelTimer = 0;
+  var pxRaf = 0;
+  var exclCache = new WeakMap();
+
+  /* ---------- 工具 ---------- */
+  function clamp(v, a, b) { return v < a ? a : (v > b ? b : v); }
+  function now() { return Date.now(); }
+  function scrollY() { return window.scrollY || window.pageYOffset || docEl.scrollTop || 0; }
+  function maxScroll() {
+    return Math.max(0, Math.max(docEl.scrollHeight, body.scrollHeight) - window.innerHeight);
+  }
+  function topOffset() {
+    if (!isPlatform) return 0;
+    var tb = document.querySelector(".topbar");
+    if (!tb) return 0;
+    var r = tb.getBoundingClientRect();
+    return r.height > 0 ? Math.round(r.height) : 0;
+  }
+  function isEditable(t) {
+    if (!t || t.nodeType !== 1) return false;
+    var tag = t.tagName;
+    if (tag === "INPUT" || tag === "TEXTAREA" || tag === "SELECT" || tag === "OPTION") return true;
+    return !!t.isContentEditable;
+  }
+  function overlayOpen() {
+    if (body.classList.contains("drawer-open") || body.classList.contains("rx-lock")) return true;
+    return !!document.querySelector(".drawer.open, .drawer-mask.open, .detail-panel.open, .drawer-backdrop.open, .rx-backdrop.open, .rx-list-panel.open, .rx-panel.open");
+  }
+  function inExcludedArea(e) {
+    var t = e && e.target;
+    if (t && t.nodeType !== 1) t = t.parentElement;
+    if (!t || !t.closest) return false;
+    if (isEditable(t)) return true;
+    if (t.closest(".viewport-box, #sbViewportBox, .flow2d, .atlas-menu[open], [data-immersion-skip]")) return true;
+    var cached = exclCache.get(t);
+    if (cached !== undefined) return cached;
+    var res = false;
+    var el = t;
+    while (el && el !== body && el !== docEl) {
+      // 先读数值，绝大多数元素 scrollHeight == clientHeight，不必调用 getComputedStyle
+      if (el.scrollHeight > el.clientHeight + 4 && el.clientHeight > 40) {
+        var oy = window.getComputedStyle(el).overflowY;
+        if (oy === "auto" || oy === "scroll") { res = true; break; }
+      }
+      el = el.parentElement;
+    }
+    exclCache.set(t, res);
+    return res;
+  }
+  function resetExclCache() { exclCache = new WeakMap(); }
+
+  /* ---------- 整屏吸附点：纯按视口高度切屏，不改动页面内容分区 ----------
+     每屏 = 一个视口（学习台扣掉吸顶栏高度，对齐到顶栏下方）；
+     最后一屏落到页面底部；页尾残尾过短（< 35% 屏高）时并进上一屏，避免碎屏。
+     纯数学计算，不查询 DOM，每次手势只读一次 scrollHeight，性能零负担。 */
+  function getPoints() {
+    var vh = window.innerHeight || docEl.clientHeight || 900;
+    var off = topOffset();
+    var step = Math.max(320, vh - off);
+    var maxY = Math.round(maxScroll());
+    if (maxY <= 8) return [0, Math.max(0, maxY)];
+    var pts = [0];
+    var y = step;
+    while (y < maxY - step * 0.25) {
+      pts.push(Math.round(y));
+      y += step;
+    }
+    var last = pts[pts.length - 1];
+    var tail = maxY - last;
+    if (tail < step * 0.35 && pts.length > 1) {
+      // 残尾太短：丢弃最后一个整屏点，把上一屏直接延到页面底部（最多约 1.35 屏，平滑不突兀）
+      pts[pts.length - 1] = maxY;
+    } else {
+      pts.push(maxY);
+    }
+    // 去重，保证严格递增
+    var out = [pts[0]];
+    for (var i = 1; i < pts.length; i++) {
+      if (pts[i] - out[out.length - 1] >= 8) out.push(pts[i]);
+    }
+    return out;
+  }
+
+  /* ---------- 半速视差：rAF 合帧，一帧最多写一次 transform，空闲时零开销 ---------- */
+  function updateParallax() {
+    if (!enabled) return;
+    var shift = ((scrollY() * HALF) % TILE + TILE) % TILE;
+    pxShift = shift;
+    if (tile) tile.style.transform = "translate3d(0," + shift.toFixed(2) + "px,0)";
+  }
+  function scheduleParallax() {
+    if (!enabled || pxRaf) return;
+    pxRaf = requestAnimationFrame(function () {
+      pxRaf = 0;
+      updateParallax();
+    });
+  }
+  function cancelParallaxFrame() {
+    if (pxRaf) { cancelAnimationFrame(pxRaf); pxRaf = 0; }
+  }
+
+  /* ---------- 缓动滚动 ---------- */
+  function cancelAnim() {
+    animSeq += 1;
+    if (anim) {
+      anim = null;
+      docEl.classList.remove("immersion-animating");
+      docEl.style.removeProperty("scroll-behavior");
+    }
+  }
+  function stepAnim(ts, id) {
+    if (!anim || anim.id !== id) return;
+    var t = clamp((ts - anim.start) / anim.dur, 0, 1);
+    var e = t < 0.5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2;
+    var y = anim.from + (anim.to - anim.from) * e;
+    window.scrollTo({ top: y, left: 0, behavior: "instant" });
+    if (t < 1) {
+      requestAnimationFrame(function (ts2) { stepAnim(ts2, id); });
+      return;
+    }
+    var to = anim.to;
+    anim = null;
+    window.scrollTo({ top: to, left: 0, behavior: "instant" });
+    docEl.classList.remove("immersion-animating");
+    docEl.style.removeProperty("scroll-behavior");
+    idleSnapAllowedAt = now() + 90;
+  }
+  function animateTo(target, dur) {
+    target = clamp(Math.round(target), 0, maxScroll());
+    var from = scrollY();
+    if (Math.abs(target - from) < 1) return;
+    cancelAnim();
+    var id = ++animSeq;
+    anim = { id: id, from: from, to: target, dur: Math.max(180, dur || 520), start: 0 };
+    docEl.style.setProperty("scroll-behavior", "auto", "important");
+    docEl.classList.add("immersion-animating");
+    requestAnimationFrame(function (ts) {
+      if (!anim || anim.id !== id) return;
+      if (!anim.start) anim.start = ts;
+      stepAnim(ts, id);
+    });
+  }
+  function durationFor(dist, base, factor, min, max) {
+    return clamp(base + dist * factor, min, max);
+  }
+  function goStep(dir) {
+    if (anim) return;
+    var pts = getPoints();
+    if (!pts.length) return;
+    var y = scrollY();
+    var target;
+    var i;
+    if (dir > 0) {
+      target = pts[pts.length - 1];
+      for (i = 0; i < pts.length; i++) {
+        if (pts[i] > y + 2) { target = pts[i]; break; }
+      }
+    } else {
+      target = pts[0];
+      for (i = pts.length - 1; i >= 0; i--) {
+        if (pts[i] < y - 2) { target = pts[i]; break; }
+      }
+    }
+    if (Math.abs(target - y) < 1) return;
+    animateTo(target, durationFor(Math.abs(target - y), 360, 0.22, 420, 760));
+  }
+  function nearestPoint(pts, y) {
+    var best = pts[0];
+    var bd = Math.abs(best - y);
+    for (var i = 1; i < pts.length; i++) {
+      var d = Math.abs(pts[i] - y);
+      if (d < bd) { bd = d; best = pts[i]; }
+    }
+    return best;
+  }
+
+  /* ---------- 松手吸附 ---------- */
+  function onIdle() {
+    idleTimer = 0;
+    if (!enabled || anim || touching) return;
+    if (overlayOpen()) return;
+    if (now() < idleSnapAllowedAt) return;
+    if (now() - lastScrollAt < 100) {
+      idleTimer = setTimeout(onIdle, 110);
+      return;
+    }
+    var pts = getPoints();
+    if (!pts.length) return;
+    var y = scrollY();
+    var best = nearestPoint(pts, y);
+    var d = Math.abs(best - y);
+    if (d > 5) animateTo(best, durationFor(d, 220, 0.28, 260, 520));
+  }
+  function scheduleIdle(delay) {
+    clearTimeout(idleTimer);
+    idleTimer = setTimeout(onIdle, delay || 140);
+  }
+  function onScroll() {
+    lastScrollAt = now();
+    scheduleParallax();
+    if (!enabled || anim) return;
+    if (!(touching || now() < gestureUntil)) return;
+    scheduleIdle(140);
+  }
+
+  /* ---------- 滚轮：一格一屏 ---------- */
+  function resetWheelTimer() {
+    clearTimeout(wheelTimer);
+    wheelTimer = setTimeout(function () { wheelActive = false; resetExclCache(); }, 160);
+  }
+  function onWheel(e) {
+    if (!enabled) return;
+    if (e.ctrlKey || e.metaKey) return;
+    var dx = e.deltaX || 0;
+    var dy = e.deltaY || 0;
+    if (Math.abs(dy) < 1) return;
+    if (Math.abs(dx) > Math.abs(dy) * 1.2) return;
+    if (overlayOpen()) return;
+    // 3D 沙盘 / 流程画布：滚轮归画布自己（缩放、拖拽），不允许带动整页滚动
+    var et = e.target && e.target.nodeType === 1 ? e.target : (e.target && e.target.parentElement);
+    if (et && et.closest && et.closest(".viewport-box, #sbViewportBox, .flow2d")) {
+      if (e.cancelable) e.preventDefault();
+      return;
+    }
+    if (inExcludedArea(e)) return;
+    if (e.cancelable) e.preventDefault();
+    resetWheelTimer();
+    if (anim) { wheelActive = true; return; }
+    if (wheelActive) return;
+    wheelActive = true;
+    goStep(dy > 0 ? 1 : -1);
+  }
+
+  /* ---------- 触屏：手指离开、惯性停止后吸附 ---------- */
+  function onTouchStart(e) {
+    if (!enabled || !e.touches || e.touches.length !== 1) return;
+    if (overlayOpen()) return;
+    var tt = e.target && e.target.nodeType === 1 ? e.target : (e.target && e.target.parentElement);
+    if (tt && tt.closest && tt.closest(".viewport-box, #sbViewportBox, .flow2d")) return; // 画布手势留给 3D 沙盘
+    if (inExcludedArea(e)) return;
+    touchMoved = false;
+    touchStartX = e.touches[0].clientX;
+    touchStartY = e.touches[0].clientY;
+    cancelAnim();
+    touching = true;
+  }
+  function onTouchMove(e) {
+    if (!enabled || !touching || !e.touches || e.touches.length !== 1) return;
+    if (!touchMoved) {
+      var mx = Math.abs(e.touches[0].clientX - touchStartX);
+      var my = Math.abs(e.touches[0].clientY - touchStartY);
+      if (mx + my > 6) touchMoved = true;
+    }
+    if (touchMoved) gestureUntil = now() + 6000;
+  }
+  function onTouchEnd() {
+    if (!touching) return;
+    touching = false;
+    if (touchMoved) {
+      gestureUntil = now() + 4000;
+      if (enabled && !overlayOpen()) scheduleIdle(180);
+    }
+    touchMoved = false;
+  }
+
+  /* ---------- 键盘翻页：自己接管，避免页面全局 smooth 让翻页拖泥带水 ---------- */
+  function onKeyDown(e) {
+    if (!enabled || overlayOpen()) return;
+    var k = e.key;
+    var isSpace = k === " " || k === "Spacebar";
+    var isDown = k === "PageDown" || (isSpace && !e.shiftKey);
+    var isUp = k === "PageUp" || (isSpace && e.shiftKey);
+    if (!(isDown || isUp || k === "Home" || k === "End")) return;
+    if (e.ctrlKey || e.metaKey || e.altKey) return;
+    if (isEditable(e.target)) return;
+    var t = e.target;
+    if (isSpace && t && t.closest && t.closest("button, a, summary, input, label, [role='button']")) return;
+    if (e.cancelable) e.preventDefault();
+    if (e.repeat) return;
+    gestureUntil = now() + 2500;
+    clearTimeout(idleTimer);
+    idleTimer = 0;
+    cancelAnim();
+    if (k === "Home") { animateTo(0, 520); return; }
+    if (k === "End") { animateTo(maxScroll(), 620); return; }
+    goStep(isDown ? 1 : -1);
+  }
+
+  /* ---------- 页内锚点：原生平滑滚完后对齐到准确章节屏 ---------- */
+  function onDocClick(e) {
+    if (!enabled) return;
+    var t = e.target;
+    if (!t || !t.closest) return;
+    var a = t.closest('a[href^="#"]');
+    if (!a) return;
+    var href = a.getAttribute("href") || "";
+    if (href.length < 2) return;
+    if (a.hasAttribute("data-view") || a.hasAttribute("data-scroll") || a.hasAttribute("data-jump-anchor")) return;
+    // 学习台的页内快捷锚点（[data-scroll]）由站点自己的平滑滚动定位到卡片，不参与整屏吸附
+    cancelAnim();
+    gestureUntil = now() + 3200;
+    scheduleIdle(200);
+  }
+
+  /* ---------- 指针按下：兼容滚动条拖动（只认根元素空白处的按下） ---------- */
+  function onPointerDown(e) {
+    if (!enabled) return;
+    if (e.target === docEl || e.target === body) gestureUntil = now() + 2500;
+  }
+
+  /* ---------- 开关状态 ---------- */
+  function applyState(persist) {
+    docEl.classList.toggle("immersion-on", enabled);
+    docEl.classList.toggle("immersion-off", !enabled);
+    btn.classList.toggle("is-off", !enabled);
+    btn.setAttribute("aria-pressed", enabled ? "true" : "false");
+    if (stateEl) stateEl.textContent = enabled ? "开" : "关";
+    if (enabled) {
+      updateParallax();
+    } else {
+      cancelAnim();
+      cancelParallaxFrame();
+      clearTimeout(idleTimer);
+      idleTimer = 0;
+      wheelActive = false;
+      clearTimeout(wheelTimer);
+      touching = false;
+      resetExclCache();
+    }
+    if (persist !== false) {
+      try { localStorage.setItem(STORE_KEY, enabled ? "on" : "off"); } catch (err) {}
+    }
+  }
+  btn.addEventListener("click", function () {
+    enabled = !enabled;
+    applyState(true);
+  });
+
+  /* ---------- 路由切换（学习台 SPA）：停止旧动画，避免带到新视图 ---------- */
+  function onRouteChange() {
+    cancelAnim();
+    cancelParallaxFrame();
+    clearTimeout(idleTimer);
+    idleTimer = 0;
+    wheelActive = false;
+    clearTimeout(wheelTimer);
+    touching = false;
+    gestureUntil = 0;
+    resetExclCache();
+    updateParallax();
+  }
+
+  window.addEventListener("scroll", onScroll, { passive: true });
+  window.addEventListener("wheel", onWheel, { passive: false });
+  window.addEventListener("touchstart", onTouchStart, { passive: true });
+  window.addEventListener("touchmove", onTouchMove, { passive: true });
+  window.addEventListener("touchend", onTouchEnd, { passive: true });
+  window.addEventListener("touchcancel", onTouchEnd, { passive: true });
+  window.addEventListener("keydown", onKeyDown);
+  window.addEventListener("hashchange", onRouteChange);
+  window.addEventListener("resize", function () { resetExclCache(); updateParallax(); });
+  document.addEventListener("click", onDocClick, true);
+  window.addEventListener("pointerdown", onPointerDown, true);
+
+  applyState(false);
+
+  /* ---------- 调试 / 自动化测试接口 ---------- */
+  window.__immersion = {
+    isEnabled: function () { return enabled; },
+    setEnabled: function (v) { enabled = !!v; applyState(true); },
+    getPoints: getPoints,
+    goStep: goStep,
+    nearestPoint: nearestPoint,
+    getShift: function () { return pxShift; },
+    isAnimating: function () { return !!anim; },
+    topOffset: topOffset,
+    tile: function () { return tile; }
+  };
+})();
+</script>
+
+<!-- ===== 专题互跳导航（全站统一注入，可单独删除本段） ===== -->
+<div id="atlasNavRoot" data-current="compliance">
+<style>
+#atlasNavRoot{position:fixed;right:16px;bottom:18px;z-index:2147483000;font-family:"Noto Sans SC","PingFang SC","Microsoft YaHei",system-ui,sans-serif;line-height:1.5;text-align:left;color:#2a241c}
+#atlasNavRoot *{box-sizing:border-box}
+#atlasNavFab{display:inline-flex;align-items:center;gap:8px;height:42px;padding:0 16px;border-radius:999px;border:1px solid rgba(255,255,255,.18);background:#2f2a22;color:#fbf7ef;font:600 13px/1 inherit;cursor:pointer;box-shadow:0 8px 24px rgba(32,24,12,.28);letter-spacing:.02em}
+#atlasNavFab:hover{background:#3b3428}
+#atlasNavFab .an-dot{width:8px;height:8px;border-radius:50%;background:#e26a3d;box-shadow:0 0 0 3px rgba(226,106,61,.25)}
+#atlasNavFab .an-caret{font-size:11px;opacity:.75;transition:transform .16s ease}
+#atlasNavRoot.an-open #atlasNavFab .an-caret{transform:rotate(180deg)}
+#atlasNavPanel{display:none;position:absolute;right:0;bottom:54px;width:min(378px,calc(100vw - 24px));max-height:min(72vh,640px);overflow:auto;background:#fbf7ef;border:1px solid #e4d8c2;border-radius:16px;box-shadow:0 18px 48px rgba(32,24,12,.26);padding:12px}
+#atlasNavRoot.an-open #atlasNavPanel{display:block}
+#atlasNavPanel .an-head{display:flex;align-items:flex-start;justify-content:space-between;gap:10px;padding:2px 2px 10px;border-bottom:1px dashed #e2d5be;margin-bottom:10px}
+#atlasNavPanel .an-head b{display:block;font-size:15px;color:#2a241c}
+#atlasNavPanel .an-head small{display:block;font-size:11.5px;color:#7a6f60;margin-top:2px;line-height:1.55}
+#atlasNavClose{flex:none;width:28px;height:28px;border-radius:50%;border:1px solid #dfd2bb;background:#fffdf8;color:#5b5042;font:700 15px/1 inherit;cursor:pointer}
+#atlasNavPanel .an-quick{display:flex;gap:6px;margin-bottom:10px}
+.an-quick-btn{flex:1;display:flex;align-items:center;justify-content:center;min-height:36px;padding:6px 8px;border-radius:9px;border:1px solid #d9cbb2;background:#fffdf8;color:#3a3228;font:600 12.5px/1.3 inherit;text-decoration:none;text-align:center}
+.an-quick-btn.sim{background:#df4e2c;border-color:#df4e2c;color:#fff}
+.an-quick-btn:hover{border-color:#df4e2c;color:#b53a18}
+.an-quick-btn.sim:hover{background:#c64222;color:#fff}
+.an-quick-btn.is-cur{background:#f1e8d8;color:#7a6f60;border-style:dashed}
+.an-item{display:flex;align-items:center;gap:10px;padding:8px 9px;border-radius:10px;text-decoration:none;color:#2a241c;transition:background .12s ease}
+a.an-item:hover{background:#f3eadb}
+.an-item.is-cur{background:#f6eee0;border:1px dashed #ddcdb1}
+.an-no{flex:none;width:24px;font:700 11px/1 ui-monospace,SFMono-Regular,Menlo,monospace;color:#b84925;letter-spacing:.02em}
+.an-tx{flex:1;min-width:0}
+.an-tx b{display:block;font-size:13px;font-weight:600;color:#2a241c;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.an-tx small{display:block;font-size:11px;color:#7a6f60;margin-top:1px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.an-go{flex:none;color:#a79a86;font-size:13px}
+.an-now{flex:none;font-size:10.5px;font-weight:700;color:#b84925;background:#fbe9df;border-radius:6px;padding:2px 6px}
+#atlasNavPanel .an-foot{margin-top:9px;padding-top:9px;border-top:1px dashed #e2d5be;font-size:11px;color:#8a7e6d;line-height:1.6}
+@media(max-width:520px){#atlasNavRoot{right:12px;bottom:14px}#atlasNavFab{height:40px;padding:0 14px;font-size:12.5px}#atlasNavPanel{bottom:50px;padding:10px;max-height:70vh}}
+</style>
+<button type="button" id="atlasNavFab" aria-expanded="false" aria-controls="atlasNavPanel" aria-label="打开专题互跳导航"><span class="an-dot"></span><span>专题导航</span><span class="an-caret">▲</span></button>
+<div id="atlasNavPanel" role="dialog" aria-label="专题互跳导航" aria-hidden="true">
+  <div class="an-head"><div><b>电商学习台 · 专题导航</b><small>11 张专题图谱 + 经营模拟器，随时互相跳转；点空白处或按 Esc 收起。</small></div><button type="button" id="atlasNavClose" aria-label="收起专题导航">×</button></div>
+  <div class="an-quick"><a class="an-quick-btn" href="../../" target="_blank" rel="noopener">返回学习台</a><a class="an-quick-btn sim" href="../../simulator/" target="_blank" rel="noopener">打开经营模拟器</a></div>
+  <a class="an-item" href="../issues/" target="_blank" rel="noopener"><span class="an-no">01</span><span class="an-tx"><b>电商全流程问题图谱</b><small>12 站全流程 · 72 个真实问题 · 售后急救</small></span><span class="an-go">→</span></a><a class="an-item" href="../platforms/" target="_blank" rel="noopener"><span class="an-no">02</span><span class="an-tx"><b>全球电商平台图谱</b><small>38 个国内/跨境零售平台</small></span><span class="an-go">→</span></a><a class="an-item" href="../sourcing/" target="_blank" rel="noopener"><span class="an-no">03</span><span class="an-tx"><b>全球货源平台图谱</b><small>36 个供应链与货源平台</small></span><span class="an-go">→</span></a><a class="an-item" href="../tracks/" target="_blank" rel="noopener"><span class="an-no">04</span><span class="an-tx"><b>全球电商赛道图谱</b><small>53 个赛道与需求判断</small></span><span class="an-go">→</span></a><a class="an-item" href="../logistics/" target="_blank" rel="noopener"><span class="an-no">05</span><span class="an-tx"><b>全球电商物流图谱</b><small>64 个物流平台与计费规则</small></span><span class="an-go">→</span></a><a class="an-item" href="../traffic/" target="_blank" rel="noopener"><span class="an-no">06</span><span class="an-tx"><b>全球流量转化图谱</b><small>54 种转化方式与难度</small></span><span class="an-go">→</span></a><a class="an-item" href="../loop/" target="_blank" rel="noopener"><span class="an-no">07</span><span class="an-tx"><b>全链路经营闭环图谱</b><small>从选品到复购的闭环</small></span><span class="an-go">→</span></a><a class="an-item" href="../middle/" target="_blank" rel="noopener"><span class="an-no">08</span><span class="an-tx"><b>电商中台与增长图谱</b><small>中台能力与增长实操</small></span><span class="an-go">→</span></a><a class="an-item" href="../ledger/" target="_blank" rel="noopener"><span class="an-no">09</span><span class="an-tx"><b>经营账本与现金流图谱</b><small>利润、账本与现金流</small></span><span class="an-go">→</span></a><div class="an-item is-cur" aria-current="page"><span class="an-no">10</span><span class="an-tx"><b>合规与风险防控图谱</b><small>平台规则与合规红线</small></span><span class="an-now">当前</span></div><a class="an-item" href="../selection/" target="_blank" rel="noopener"><span class="an-no">11</span><span class="an-tx"><b>选品测款与商品页图谱</b><small>选品测款与详情页转化</small></span><span class="an-go">→</span></a>
+  <div class="an-foot">专题按「问题 → 平台/货源/赛道/物流/流量 → 经营闭环/中台/账本/合规/选品」排列。模拟器里有真实市场季节、竞争与存储卡行情，以及一键批量代发和 AI 买家试买。</div>
+</div>
+</div>
+<script>
+(function(){
+  var root=document.getElementById('atlasNavRoot'); if(!root||root.dataset.ready==='1') return; root.dataset.ready='1';
+  var btn=document.getElementById('atlasNavFab'), panel=document.getElementById('atlasNavPanel'), close=document.getElementById('atlasNavClose');
+  function setOpen(open){ root.classList.toggle('an-open',!!open); btn.setAttribute('aria-expanded',String(!!open)); panel.setAttribute('aria-hidden',String(!open)); }
+  btn.addEventListener('click',function(e){ e.stopPropagation(); setOpen(!root.classList.contains('an-open')); });
+  if(close) close.addEventListener('click',function(e){ e.stopPropagation(); setOpen(false); });
+  panel.addEventListener('click',function(e){ e.stopPropagation(); });
+  document.addEventListener('click',function(){ if(root.classList.contains('an-open')) setOpen(false); });
+  document.addEventListener('keydown',function(e){ if(e.key==='Escape'&&root.classList.contains('an-open')) setOpen(false); });
+})();
+</script>
+<!-- ===== /专题互跳导航 ===== -->
+
+</body>
+</html>

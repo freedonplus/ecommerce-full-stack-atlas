@@ -1,0 +1,2450 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>电商中台与增长实操图谱 2026</title>
+<meta name="description" content="补齐电商八大模块里最容易漏掉的基本功：商品与 SKU、库存风控、订单交易、私域留存、传播裂变、数据复盘与 AI 升级，配 4 个可直接算的计算器。">
+<link rel="preconnect" href="https://miaoda.feishu.cn">
+<link rel="stylesheet" href="https://miaoda.feishu.cn/fonts/css2?family=Noto+Sans+SC:wght@300;400;500;600;700&family=Noto+Serif+SC:wght@500;600;700;900&display=swap">
+<style>
+/* ===== 电商全链路新增两页共用样式：纸墨编辑风，对齐既有六张图谱 ===== */
+:root{
+  --ink:#0d1b28;
+  --ink-2:#142738;
+  --ink-3:#1c3448;
+  --paper:#f3eee4;
+  --paper-2:#fbf8f1;
+  --paper-3:#e9e2d4;
+  --line:rgba(13,27,40,.16);
+  --line-strong:rgba(13,27,40,.34);
+  --muted:#65717c;
+  --muted-2:#8b949c;
+  --orange:#df4e2c;
+  --orange-dark:#b83a1e;
+  --teal:#16756e;
+  --gold:#b5852a;
+  --blue:#255f89;
+  --plum:#744b95;
+  --rose:#a54868;
+  --white:#fffdf8;
+  --display:"Noto Serif SC","Songti SC","SimSun",serif;
+  --sans:"Noto Sans SC","PingFang SC","Microsoft YaHei",sans-serif;
+  --mono:ui-monospace,"SFMono-Regular",Menlo,Consolas,monospace;
+  --shadow:0 24px 70px rgba(10,25,38,.12);
+  --shadow-sm:0 8px 24px rgba(10,25,38,.08);
+  --radius:14px;
+}
+*{box-sizing:border-box;}
+html{scroll-behavior:smooth;}
+body{
+  margin:0;
+  background:var(--paper);
+  color:var(--ink);
+  font-family:var(--sans);
+  font-size:15px;
+  line-height:1.7;
+  -webkit-font-smoothing:antialiased;
+  position:relative;
+  overflow-x:hidden;
+}
+body::before{
+  content:"";
+  position:fixed;
+  inset:0;
+  pointer-events:none;
+  z-index:-1;
+  background-image:
+    linear-gradient(rgba(13,27,40,.032) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(13,27,40,.032) 1px, transparent 1px);
+  background-size:52px 52px;
+}
+a{color:inherit;}
+button,select,input{font:inherit;}
+button{color:inherit;}
+::selection{background:var(--orange);color:#fff;}
+.shell{width:min(1320px, calc(100% - 56px));margin:0 auto;}
+h1,h2,h3,h4{font-family:var(--display);line-height:1.28;margin:0;font-weight:700;}
+
+/* ===== 顶部墨色刊头 ===== */
+.masthead{
+  background:var(--ink);
+  color:var(--paper);
+  position:relative;
+  overflow:hidden;
+  border-bottom:1px solid rgba(255,255,255,.12);
+}
+.masthead::before{
+  content:"";
+  position:absolute;
+  right:-8vw;
+  top:-26vh;
+  width:64vw;
+  height:64vw;
+  border-radius:50%;
+  background:radial-gradient(circle, rgba(223,78,44,.20) 0%, rgba(223,78,44,.05) 42%, transparent 70%);
+  pointer-events:none;
+}
+.masthead::after{
+  content:"";
+  position:absolute;
+  inset:0;
+  pointer-events:none;
+  background-image:linear-gradient(90deg, transparent 49.8%, rgba(255,255,255,.06) 50%, transparent 50.2%);
+  background-size:25% 100%;
+}
+.mast-top{
+  position:relative;
+  z-index:2;
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:20px;
+  padding:18px 0;
+  border-bottom:1px solid rgba(255,255,255,.14);
+  font-size:12px;
+  letter-spacing:.1em;
+}
+.brandmark{
+  display:flex;
+  align-items:center;
+  gap:8px;
+  font-family:var(--mono);
+  font-size:12px;
+  letter-spacing:.08em;
+  color:var(--paper);
+  white-space:nowrap;
+}
+.brandmark i{
+  display:inline-block;
+  width:9px;
+  height:9px;
+  background:var(--orange);
+  box-shadow:9px 9px 0 rgba(223,78,44,.35);
+  margin-right:6px;
+  flex:none;
+}
+.mast-nav{display:flex;gap:20px;flex-wrap:wrap;align-items:center;}
+.mast-nav a{
+  text-decoration:none;
+  color:rgba(243,238,228,.68);
+  transition:color .2s;
+  font-size:12px;
+  white-space:nowrap;
+}
+.mast-nav a:hover{color:#fff;}
+.mast-nav a.is-out{
+  color:rgba(243,238,228,.88);
+  border-bottom:1px solid rgba(223,78,44,.6);
+  padding-bottom:2px;
+}
+.cutoff{font-family:var(--mono);color:rgba(243,238,228,.62);white-space:nowrap;font-size:11px;letter-spacing:.06em;}
+
+.hero{
+  position:relative;
+  z-index:2;
+  display:grid;
+  grid-template-columns:minmax(0,1.25fr) minmax(300px,.75fr);
+  gap:44px;
+  padding:52px 0 46px;
+  align-items:center;
+}
+.eyebrow{
+  margin:0 0 16px;
+  font-family:var(--mono);
+  font-size:11px;
+  letter-spacing:.16em;
+  color:rgba(243,238,228,.62);
+  text-transform:uppercase;
+}
+.hero h1{
+  font-size:clamp(32px, 4.3vw, 52px);
+  letter-spacing:-.01em;
+  color:var(--white);
+  margin-bottom:18px;
+}
+.hero h1 em{font-style:normal;color:var(--orange);}
+.hero-lead{
+  margin:0;
+  max-width:70ch;
+  color:rgba(243,238,228,.8);
+  font-size:15.5px;
+  line-height:1.85;
+}
+.hero-actions{display:flex;gap:10px;flex-wrap:wrap;margin-top:22px;}
+.btn{
+  display:inline-flex;
+  align-items:center;
+  justify-content:center;
+  gap:6px;
+  padding:10px 16px;
+  border:1px solid var(--line-strong);
+  background:transparent;
+  color:inherit;
+  text-decoration:none;
+  cursor:pointer;
+  font-size:13px;
+  line-height:1.2;
+  border-radius:2px;
+  transition:background .18s, color .18s, border-color .18s, transform .18s;
+  white-space:nowrap;
+}
+.btn:hover{border-color:var(--orange);color:var(--orange);}
+.btn-primary{background:var(--orange);border-color:var(--orange);color:#fff;}
+.btn-primary:hover{background:var(--orange-dark);border-color:var(--orange-dark);color:#fff;}
+.btn-paper{background:var(--paper);border-color:var(--paper);color:var(--ink);}
+.btn-paper:hover{background:#fff;border-color:#fff;color:var(--ink);}
+.btn-ghost-dark{border-color:rgba(243,238,228,.32);color:var(--paper);}
+.btn-ghost-dark:hover{border-color:var(--orange);color:#fff;}
+.btn-sm{padding:7px 11px;font-size:12px;}
+.hero-note{
+  position:relative;
+  background:rgba(251,248,241,.96);
+  color:var(--ink);
+  padding:24px 24px 22px;
+  border-left:4px solid var(--orange);
+  box-shadow:var(--shadow);
+}
+.hero-note .note-label{
+  font-family:var(--mono);
+  font-size:10.5px;
+  letter-spacing:.14em;
+  color:var(--orange-dark);
+  margin-bottom:10px;
+  display:block;
+}
+.hero-note p{margin:0;font-size:15px;line-height:1.8;}
+.hero-note p + p{margin-top:10px;}
+.hero-note .small{font-size:12.5px;color:var(--muted);}
+.hero-kpis{
+  position:relative;
+  z-index:2;
+  display:grid;
+  grid-template-columns:repeat(4,1fr);
+  border-top:1px solid rgba(255,255,255,.14);
+}
+.hero-kpi{padding:16px 18px 18px 0;}
+.hero-kpi + .hero-kpi{padding-left:18px;border-left:1px solid rgba(255,255,255,.12);}
+.hero-kpi b{display:block;font-family:var(--mono);font-size:24px;color:#fff;line-height:1.1;font-weight:600;}
+.hero-kpi span{display:block;margin-top:4px;font-size:12px;color:rgba(243,238,228,.62);}
+
+/* ===== 通用区块 ===== */
+main{padding-bottom:40px;}
+.section{padding:56px 0 22px;scroll-margin-top:18px;}
+.section + .section{border-top:1px solid var(--line);}
+.sec-head{max-width:980px;margin-bottom:26px;}
+.kicker{
+  display:inline-flex;
+  align-items:center;
+  gap:8px;
+  font-family:var(--mono);
+  font-size:11px;
+  letter-spacing:.14em;
+  color:var(--orange-dark);
+  margin-bottom:10px;
+  text-transform:uppercase;
+}
+.kicker::before{content:"";width:18px;height:2px;background:var(--orange);display:inline-block;}
+.sec-head h2{font-size:clamp(24px, 2.6vw, 34px);letter-spacing:-.01em;}
+.sec-head p{margin:10px 0 0;color:var(--muted);max-width:78ch;font-size:14.5px;}
+.sec-head p b{color:var(--ink);font-weight:600;}
+.sub-head{display:flex;align-items:baseline;justify-content:space-between;gap:14px;flex-wrap:wrap;margin:28px 0 14px;}
+.sub-head h3{font-size:19px;}
+.sub-head span{font-size:12px;color:var(--muted);}
+.grid{display:grid;gap:16px;}
+.grid-2{grid-template-columns:repeat(2,minmax(0,1fr));}
+.grid-3{grid-template-columns:repeat(3,minmax(0,1fr));}
+.grid-4{grid-template-columns:repeat(4,minmax(0,1fr));}
+.card{
+  background:var(--paper-2);
+  border:1px solid var(--line);
+  padding:20px;
+  border-radius:var(--radius);
+  box-shadow:0 2px 0 rgba(13,27,40,.03);
+}
+.card h3{font-size:17px;margin-bottom:8px;}
+.card p{margin:0;font-size:14px;}
+.card .small,.small{font-size:12.5px;color:var(--muted);line-height:1.7;}
+.card.tint-orange{border-top:3px solid var(--orange);}
+.card.tint-teal{border-top:3px solid var(--teal);}
+.card.tint-gold{border-top:3px solid var(--gold);}
+.card.tint-blue{border-top:3px solid var(--blue);}
+.card.tint-plum{border-top:3px solid var(--plum);}
+.card.tint-rose{border-top:3px solid var(--rose);}
+.tag{
+  display:inline-flex;
+  align-items:center;
+  padding:3px 8px;
+  font-size:11px;
+  line-height:1.5;
+  border:1px solid var(--line-strong);
+  border-radius:999px;
+  background:rgba(255,253,248,.7);
+  color:var(--ink-2);
+  white-space:nowrap;
+}
+.tag.orange{background:rgba(223,78,44,.1);border-color:rgba(223,78,44,.35);color:var(--orange-dark);}
+.tag.teal{background:rgba(22,117,110,.1);border-color:rgba(22,117,110,.35);color:var(--teal);}
+.tag.gold{background:rgba(181,133,42,.12);border-color:rgba(181,133,42,.4);color:#806019;}
+.tag.blue{background:rgba(37,95,137,.1);border-color:rgba(37,95,137,.35);color:var(--blue);}
+.tag.plum{background:rgba(116,75,149,.1);border-color:rgba(116,75,149,.35);color:var(--plum);}
+.tag.rose{background:rgba(165,72,104,.1);border-color:rgba(165,72,104,.35);color:var(--rose);}
+.tag.muted{color:var(--muted);}
+.tag-row{display:flex;gap:6px;flex-wrap:wrap;margin-top:10px;}
+.note{
+  background:rgba(251,248,241,.86);
+  border-left:3px solid var(--gold);
+  padding:14px 16px;
+  font-size:13.5px;
+  color:var(--ink-2);
+  border-radius:0 8px 8px 0;
+}
+.note b{font-weight:600;}
+.note.teal{border-left-color:var(--teal);}
+.note.orange{border-left-color:var(--orange);}
+.note.rose{border-left-color:var(--rose);}
+.note + .note{margin-top:10px;}
+ul.plain{margin:0;padding-left:18px;font-size:13.5px;}
+ul.plain li{margin:5px 0;}
+ul.plain li b{font-weight:600;}
+.stack > * + *{margin-top:12px;}
+.jumpbar{
+  display:flex;
+  flex-wrap:wrap;
+  align-items:center;
+  gap:8px;
+  padding:16px 0 0;
+  font-size:12.5px;
+  color:var(--muted);
+}
+.jumpbar a{
+  text-decoration:none;
+  padding:5px 11px;
+  border:1px solid var(--line);
+  border-radius:999px;
+  background:rgba(251,248,241,.72);
+  color:var(--ink-2);
+  transition:all .18s;
+}
+.jumpbar a:hover{border-color:var(--orange);color:var(--orange-dark);background:#fff;}
+.src{
+  font-family:var(--mono);
+  font-size:10px;
+  color:var(--orange-dark);
+  text-decoration:none;
+  vertical-align:super;
+  margin-left:2px;
+}
+.src:hover{text-decoration:underline;}
+
+/* ===== 五环节闭环 ===== */
+.loop-wrap{display:grid;grid-template-columns:minmax(320px,430px) minmax(0,1fr);gap:26px;align-items:start;}
+.loop-stage{
+  position:relative;
+  width:100%;
+  aspect-ratio:1/1;
+  max-width:430px;
+  margin:0 auto;
+  background:radial-gradient(circle at 50% 50%, rgba(251,248,241,.9) 0 38%, rgba(251,248,241,.35) 39% 100%);
+  border:1px solid var(--line);
+  border-radius:50%;
+  box-shadow:var(--shadow-sm);
+}
+.ring-svg{position:absolute;inset:6%;width:88%;height:88%;overflow:visible;pointer-events:none;}
+.ring-arc{fill:none;stroke:rgba(13,27,40,.16);stroke-width:6;transition:stroke .2s, stroke-width .2s;}
+.ring-arc.is-active{stroke:var(--orange);stroke-width:9;}
+.ring-arrow{fill:rgba(13,27,40,.38);transition:fill .2s;}
+.loop-center{
+  position:absolute;
+  left:50%;top:50%;
+  transform:translate(-50%,-50%);
+  width:46%;
+  text-align:center;
+}
+.loop-center .lc-k{font-family:var(--mono);font-size:10px;letter-spacing:.14em;color:var(--orange-dark);display:block;}
+.loop-center .lc-title{font-family:var(--display);font-size:26px;font-weight:700;line-height:1.2;margin:4px 0 4px;color:var(--ink);}
+.loop-center .lc-plain{font-size:12px;line-height:1.55;color:var(--muted);}
+.loop-node{
+  position:absolute;
+  transform:translate(-50%,-50%);
+  width:88px;
+  min-height:68px;
+  padding:8px 6px;
+  border:1px solid var(--line-strong);
+  background:var(--paper-2);
+  border-radius:10px;
+  cursor:pointer;
+  display:flex;
+  flex-direction:column;
+  align-items:center;
+  justify-content:center;
+  gap:2px;
+  box-shadow:0 6px 16px rgba(10,25,38,.10);
+  transition:transform .18s, border-color .18s, background .18s, color .18s, box-shadow .18s;
+  z-index:3;
+  -webkit-tap-highlight-color:transparent;
+}
+.loop-node .ln-no{font-family:var(--mono);font-size:10px;color:var(--muted);line-height:1;}
+.loop-node .ln-name{font-family:var(--display);font-size:16px;font-weight:700;line-height:1.2;}
+.loop-node .ln-sub{font-size:10px;color:var(--muted);line-height:1.2;white-space:nowrap;}
+.loop-node:hover{border-color:var(--orange);transform:translate(-50%,-50%) translateY(-2px);}
+.loop-node.is-active{background:var(--ink);border-color:var(--ink);color:var(--paper);box-shadow:0 10px 22px rgba(13,27,40,.24);}
+.loop-node.is-active .ln-no{color:var(--orange);}
+.loop-node.is-active .ln-sub{color:rgba(243,238,228,.7);}
+.loop-node:focus-visible{outline:2px solid var(--orange);outline-offset:3px;}
+.node-1{left:50%;top:8%;}
+.node-2{left:88%;top:38%;}
+.node-3{left:71%;top:84%;}
+.node-4{left:29%;top:84%;}
+.node-5{left:12%;top:38%;}
+.loop-legend{display:flex;justify-content:center;gap:14px;flex-wrap:wrap;margin-top:10px;font-size:11.5px;color:var(--muted);}
+.loop-legend span{display:inline-flex;align-items:center;gap:6px;}
+.loop-legend i{width:8px;height:8px;background:var(--orange);display:inline-block;}
+.stage-detail{position:relative;background:var(--paper-2);border:1px solid var(--line);border-radius:var(--radius);padding:24px 26px;box-shadow:var(--shadow-sm);min-height:360px;}
+.stage-panel{display:none;}
+.stage-panel.is-active{display:block;}
+.stage-panel .sp-top{display:flex;align-items:center;gap:10px;margin-bottom:8px;flex-wrap:wrap;}
+.stage-panel .sp-no{font-family:var(--mono);font-size:11px;letter-spacing:.12em;color:var(--orange-dark);}
+.stage-panel h3{font-size:25px;margin:2px 0 6px;}
+.stage-panel .sp-plain{font-size:16px;line-height:1.8;margin:0 0 14px;}
+.stage-panel .sp-block{border-top:1px dashed var(--line);padding-top:12px;margin-top:12px;}
+.stage-panel .sp-block .lbl{font-family:var(--mono);font-size:10.5px;letter-spacing:.1em;color:var(--muted);display:block;margin-bottom:4px;}
+.stage-panel .sp-example{font-size:14px;color:var(--ink-2);margin:0;}
+.metric-chips{display:flex;flex-wrap:wrap;gap:6px;margin-top:6px;}
+.metric-chips span{font-size:12px;padding:3px 9px;background:var(--paper);border:1px solid var(--line);border-radius:5px;}
+.sp-actions{display:flex;flex-wrap:wrap;gap:8px;margin-top:16px;}
+.sp-actions button,.sp-actions a{cursor:pointer;}
+.stage-nav{display:flex;justify-content:space-between;align-items:center;margin-top:16px;padding-top:12px;border-top:1px solid var(--line);gap:8px;}
+.stage-dots{display:flex;gap:6px;}
+.stage-dots button{width:22px;height:4px;border:0;background:var(--line-strong);padding:0;cursor:pointer;border-radius:2px;}
+.stage-dots button.is-active{background:var(--orange);}
+
+/* ===== 八大模块 ===== */
+.module-toolbar{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;margin-bottom:16px;}
+.filter-group{display:flex;gap:6px;flex-wrap:wrap;}
+.filter-btn{
+  padding:7px 13px;
+  border:1px solid var(--line-strong);
+  background:transparent;
+  cursor:pointer;
+  font-size:12.5px;
+  border-radius:999px;
+  transition:all .18s;
+}
+.filter-btn:hover{border-color:var(--orange);color:var(--orange-dark);}
+.filter-btn.is-active{background:var(--ink);border-color:var(--ink);color:var(--paper);}
+.filter-count{font-size:12px;color:var(--muted);}
+.module-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;align-items:start;}
+.module-card{
+  background:var(--paper-2);
+  border:1px solid var(--line);
+  border-radius:12px;
+  overflow:hidden;
+  transition:border-color .18s, box-shadow .18s, transform .18s;
+  scroll-margin-top:20px;
+}
+.module-card.is-hidden{display:none;}
+.module-card.is-flash{border-color:var(--orange);box-shadow:0 0 0 3px rgba(223,78,44,.16);}
+.module-card summary{
+  list-style:none;
+  cursor:pointer;
+  padding:18px 20px;
+  display:flex;
+  gap:14px;
+  align-items:flex-start;
+  position:relative;
+}
+.module-card summary::-webkit-details-marker{display:none;}
+.module-card summary:hover{background:rgba(233,226,212,.38);}
+.module-card .m-no{font-family:var(--mono);font-size:12px;color:var(--orange-dark);letter-spacing:.08em;line-height:1.5;flex:none;padding-top:3px;}
+.module-card .m-main{min-width:0;flex:1;}
+.module-card .m-title{display:flex;align-items:center;gap:8px;flex-wrap:wrap;}
+.module-card .m-title h3{font-size:18px;}
+.module-card .m-plain{font-size:13.5px;color:var(--ink-2);margin:6px 0 0;line-height:1.7;}
+.module-card .m-toggle{font-family:var(--mono);font-size:10.5px;color:var(--muted);flex:none;padding-top:6px;white-space:nowrap;}
+.module-card[open] .m-toggle .open-txt{display:none;}
+.module-card .m-toggle .close-txt{display:none;}
+.module-card[open] .m-toggle .close-txt{display:inline;}
+.module-body{padding:0 20px 20px 52px;border-top:1px dashed var(--line);}
+.module-body .m-sec{padding-top:12px;}
+.module-body .m-label{font-family:var(--mono);font-size:10.5px;letter-spacing:.1em;color:var(--muted);display:block;margin-bottom:5px;}
+.module-body ul.plain{font-size:13px;}
+.module-body .m-links{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px;}
+.matrix-wrap{overflow-x:auto;border:1px solid var(--line);border-radius:12px;background:var(--paper-2);margin-top:20px;}
+table.matrix{width:100%;border-collapse:collapse;min-width:760px;font-size:12.5px;}
+table.matrix th,table.matrix td{padding:10px 8px;text-align:center;border-bottom:1px solid var(--line);}
+table.matrix th{font-weight:600;color:var(--ink-2);background:rgba(233,226,212,.5);position:sticky;top:0;z-index:1;}
+table.matrix th:first-child,table.matrix td:first-child{text-align:left;padding-left:14px;min-width:150px;}
+table.matrix td:first-child{font-weight:600;}
+table.matrix td:first-child button{border:0;background:none;padding:0;font:inherit;font-weight:600;cursor:pointer;text-align:left;color:var(--ink);}
+table.matrix td:first-child button:hover{color:var(--orange-dark);}
+.role-main{display:inline-block;padding:2px 8px;border-radius:4px;background:rgba(223,78,44,.12);color:var(--orange-dark);font-weight:600;}
+.role-help{display:inline-block;padding:2px 8px;border-radius:4px;background:rgba(22,117,110,.10);color:var(--teal);}
+.role-none{color:var(--muted-2);}
+.matrix-legend{display:flex;gap:16px;flex-wrap:wrap;font-size:12px;color:var(--muted);margin-top:10px;}
+
+/* ===== 两条路线对照 ===== */
+.route-table-wrap{overflow-x:auto;border:1px solid var(--line);border-radius:12px;background:var(--paper-2);}
+table.route-table{width:100%;border-collapse:collapse;min-width:720px;font-size:13.5px;}
+table.route-table th,table.route-table td{padding:13px 15px;text-align:left;border-bottom:1px solid var(--line);vertical-align:top;}
+table.route-table thead th{font-family:var(--display);font-size:17px;background:rgba(233,226,212,.55);}
+table.route-table thead th:nth-child(2){border-left:3px solid var(--orange);}
+table.route-table thead th:nth-child(3){border-left:3px solid var(--teal);}
+table.route-table tbody th{width:140px;font-weight:600;background:rgba(251,248,241,.6);white-space:nowrap;}
+table.route-table tbody td:nth-child(2){background:rgba(223,78,44,.035);}
+table.route-table tbody td:nth-child(3){background:rgba(22,117,110,.035);}
+table.route-table tbody tr:last-child th,table.route-table tbody tr:last-child td{border-bottom:0;}
+.route-foot{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;margin-top:14px;}
+
+/* ===== 经营体检 ===== */
+.health-wrap{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(300px,.85fr);gap:18px;align-items:start;}
+.health-list{background:var(--paper-2);border:1px solid var(--line);border-radius:12px;padding:8px 18px;}
+.check-item{display:flex;gap:12px;align-items:flex-start;padding:12px 0;border-bottom:1px solid var(--line);cursor:pointer;font-size:14px;}
+.check-item:last-child{border-bottom:0;}
+.check-item input{width:17px;height:17px;accent-color:var(--orange);margin-top:4px;flex:none;cursor:pointer;}
+.check-item .ci-text{flex:1;line-height:1.65;}
+.check-item .ci-mod{font-size:11px;color:var(--muted);display:block;margin-top:2px;}
+.check-item.is-done .ci-text{color:var(--muted);}
+.health-result{background:var(--ink);color:var(--paper);border-radius:12px;padding:22px 22px 20px;position:relative;overflow:hidden;}
+.health-result::after{content:"";position:absolute;right:-60px;top:-60px;width:190px;height:190px;border-radius:50%;background:radial-gradient(circle, rgba(223,78,44,.28), transparent 68%);pointer-events:none;}
+.health-result .hr-label{font-family:var(--mono);font-size:10.5px;letter-spacing:.14em;color:rgba(243,238,228,.6);display:block;}
+.health-result .hr-score{font-family:var(--mono);font-size:44px;line-height:1.05;margin:8px 0 2px;color:#fff;}
+.health-result .hr-score span{font-size:16px;color:rgba(243,238,228,.6);}
+.score-bar{height:6px;background:rgba(255,255,255,.14);border-radius:3px;overflow:hidden;margin:12px 0 10px;position:relative;z-index:1;}
+.score-bar i{display:block;height:100%;width:0%;background:linear-gradient(90deg,var(--orange),var(--gold));transition:width .25s ease;}
+.health-result .hr-tier{font-family:var(--display);font-size:19px;margin:4px 0 6px;position:relative;z-index:1;}
+.health-result .hr-desc{font-size:13px;line-height:1.75;color:rgba(243,238,228,.78);margin:0;position:relative;z-index:1;}
+.health-result .hr-missing{margin-top:14px;border-top:1px solid rgba(255,255,255,.14);padding-top:12px;position:relative;z-index:1;}
+.health-result .hr-missing .lbl{font-family:var(--mono);font-size:10px;letter-spacing:.12em;color:rgba(243,238,228,.56);display:block;margin-bottom:6px;}
+.health-result .hr-missing button{
+  display:flex;align-items:center;justify-content:space-between;gap:8px;width:100%;text-align:left;
+  background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.14);color:var(--paper);
+  padding:8px 10px;font-size:12.5px;cursor:pointer;border-radius:6px;margin-bottom:6px;
+  transition:background .18s,border-color .18s;
+}
+.health-result .hr-missing button:hover{background:rgba(223,78,44,.25);border-color:rgba(223,78,44,.6);}
+.health-result .hr-actions{display:flex;gap:8px;margin-top:14px;flex-wrap:wrap;position:relative;z-index:1;}
+.health-result .hr-actions .btn{font-size:12px;padding:7px 12px;}
+
+/* ===== 八张图谱导览 ===== */
+.atlas-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;}
+.atlas-item{background:var(--paper-2);border:1px solid var(--line);border-radius:10px;padding:15px 15px 14px;display:flex;flex-direction:column;gap:5px;}
+.atlas-item .ai-top{display:flex;justify-content:space-between;align-items:center;gap:6px;}
+.atlas-item .ai-no{font-family:var(--mono);font-size:10.5px;color:var(--orange-dark);letter-spacing:.08em;}
+.atlas-item h4{font-family:var(--display);font-size:15.5px;line-height:1.35;}
+.atlas-item p{margin:0;font-size:12px;color:var(--muted);line-height:1.65;flex:1;}
+.atlas-item .ai-links{display:flex;gap:8px;flex-wrap:wrap;margin-top:6px;font-size:12px;}
+.atlas-item .ai-links a{color:var(--orange-dark);text-decoration:none;border-bottom:1px solid rgba(223,78,44,.35);}
+.atlas-item .ai-links a:hover{border-bottom-color:var(--orange-dark);}
+.atlas-item.is-self{border-color:rgba(223,78,44,.5);background:rgba(251,248,241,.92);}
+.atlas-item.is-new{border-top:3px solid var(--teal);}
+
+/* ===== 页面 B：章节与通用表格 ===== */
+.chapter{padding:54px 0 26px;scroll-margin-top:18px;}
+.chapter + .chapter{border-top:1px solid var(--line);}
+.chap-head{display:grid;grid-template-columns:auto minmax(0,1fr);gap:16px;align-items:start;margin-bottom:22px;}
+.chap-no{font-family:var(--mono);font-size:12px;letter-spacing:.08em;color:var(--orange-dark);padding-top:7px;white-space:nowrap;}
+.chap-head h2{font-size:clamp(24px,2.5vw,33px);}
+.chap-head .one-line{margin:8px 0 0;font-size:15.5px;color:var(--ink-2);max-width:80ch;}
+.chap-head .one-line b{font-weight:600;color:var(--ink);}
+.tbl-wrap{overflow-x:auto;border:1px solid var(--line);border-radius:12px;background:var(--paper-2);}
+table.tbl{width:100%;border-collapse:collapse;min-width:620px;font-size:13px;}
+table.tbl th,table.tbl td{padding:10px 12px;text-align:left;border-bottom:1px solid var(--line);vertical-align:top;}
+table.tbl thead th{background:rgba(233,226,212,.55);font-weight:600;color:var(--ink-2);}
+table.tbl tbody tr:last-child td{border-bottom:0;}
+table.tbl td b{font-weight:600;}
+table.tbl tr.is-highlight td{background:rgba(223,78,44,.06);}
+.steps{display:flex;gap:8px;flex-wrap:wrap;align-items:stretch;margin:0 0 16px;padding:0;list-style:none;counter-reset:st;}
+.steps li{
+  flex:1 1 150px;
+  background:var(--paper-2);
+  border:1px solid var(--line);
+  border-radius:10px;
+  padding:12px 13px 12px 13px;
+  font-size:12.5px;
+  line-height:1.6;
+  position:relative;
+  counter-increment:st;
+}
+.steps li::before{
+  content:counter(st);
+  display:inline-flex;
+  align-items:center;
+  justify-content:center;
+  width:20px;height:20px;
+  background:var(--ink);
+  color:var(--paper);
+  font-family:var(--mono);
+  font-size:10.5px;
+  margin-right:6px;
+  border-radius:3px;
+  vertical-align:1px;
+}
+.steps li b{display:inline;font-weight:600;}
+.flowline{display:flex;flex-wrap:wrap;align-items:center;gap:6px;margin:8px 0 14px;}
+.flowline .fl-node{
+  padding:7px 11px;
+  background:var(--paper-2);
+  border:1px solid var(--line-strong);
+  border-radius:6px;
+  font-size:12.5px;
+  white-space:nowrap;
+}
+.flowline .fl-node.dark{background:var(--ink);color:var(--paper);border-color:var(--ink);}
+.flowline .fl-node.orange{border-color:var(--orange);color:var(--orange-dark);background:rgba(223,78,44,.07);}
+.flowline .fl-node.teal{border-color:var(--teal);color:var(--teal);background:rgba(22,117,110,.07);}
+.flowline .fl-arrow{font-family:var(--mono);color:var(--muted-2);font-size:12px;}
+.calc-card{
+  background:var(--paper-2);
+  border:1px solid var(--line-strong);
+  border-radius:14px;
+  padding:22px 22px 20px;
+  box-shadow:var(--shadow-sm);
+  margin-top:16px;
+}
+.calc-card.calc-orange{border-top:4px solid var(--orange);}
+.calc-card.calc-teal{border-top:4px solid var(--teal);}
+.calc-card.calc-gold{border-top:4px solid var(--gold);}
+.calc-card.calc-blue{border-top:4px solid var(--blue);}
+.calc-head{display:flex;justify-content:space-between;align-items:baseline;gap:12px;flex-wrap:wrap;margin-bottom:6px;}
+.calc-head h3{font-size:19px;}
+.calc-head .calc-badge{font-family:var(--mono);font-size:10.5px;letter-spacing:.08em;color:var(--muted);}
+.calc-desc{font-size:13px;color:var(--muted);margin:0 0 14px;}
+.calc-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px 12px;}
+.calc-grid.cols-3{grid-template-columns:repeat(3,minmax(0,1fr));}
+.calc-grid.cols-2{grid-template-columns:repeat(2,minmax(0,1fr));}
+.field{display:flex;flex-direction:column;gap:4px;}
+.field label{font-size:11.5px;color:var(--muted);line-height:1.4;}
+.field label b{color:var(--ink-2);font-weight:600;}
+.field input,.field select{
+  width:100%;
+  padding:8px 10px;
+  border:1px solid var(--line-strong);
+  background:#fffdf8;
+  color:var(--ink);
+  font-size:14px;
+  border-radius:6px;
+  line-height:1.4;
+  font-variant-numeric:tabular-nums;
+}
+.field input:focus,.field select:focus{outline:2px solid rgba(223,78,44,.35);outline-offset:1px;border-color:var(--orange);}
+.calc-out{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;margin-top:16px;}
+.calc-out.cols-3{grid-template-columns:repeat(3,minmax(0,1fr));}
+.calc-out.cols-5{grid-template-columns:repeat(5,minmax(0,1fr));}
+.kpi-box{background:var(--paper);border:1px solid var(--line);border-radius:8px;padding:11px 12px;min-width:0;}
+.kpi-box .kb-lbl{font-size:11px;color:var(--muted);display:block;line-height:1.4;}
+.kpi-box .kb-val{font-family:var(--mono);font-size:21px;font-weight:600;line-height:1.25;display:block;margin-top:2px;word-break:break-word;}
+.kpi-box .kb-val small{font-size:11px;font-weight:400;color:var(--muted);font-family:var(--sans);}
+.kpi-box .kb-sub{display:block;font-size:11px;color:var(--muted);margin-top:2px;line-height:1.45;}
+.kpi-box.is-main{background:var(--ink);color:var(--paper);border-color:var(--ink);}
+.kpi-box.is-main .kb-lbl,.kpi-box.is-main .kb-sub{color:rgba(243,238,228,.65);}
+.kpi-box.is-main .kb-val{color:#fff;}
+.kpi-box.is-ok{background:rgba(22,117,110,.08);border-color:rgba(22,117,110,.35);}
+.kpi-box.is-ok .kb-val{color:var(--teal);}
+.kpi-box.is-bad{background:rgba(223,78,44,.08);border-color:rgba(223,78,44,.4);}
+.kpi-box.is-bad .kb-val{color:var(--orange-dark);}
+.calc-formula{font-family:var(--mono);font-size:11.5px;color:var(--muted);margin-top:12px;line-height:1.7;background:rgba(233,226,212,.38);padding:9px 11px;border-radius:6px;word-break:break-word;}
+.calc-msg{margin-top:10px;font-size:13px;line-height:1.7;padding:9px 12px;border-radius:6px;background:rgba(181,133,42,.1);border-left:3px solid var(--gold);}
+.calc-msg.ok{background:rgba(22,117,110,.08);border-left-color:var(--teal);}
+.calc-msg.bad{background:rgba(223,78,44,.08);border-left-color:var(--orange);}
+.rfm-out{margin-top:14px;background:var(--paper);border:1px dashed var(--line-strong);border-radius:8px;padding:14px 16px;}
+.rfm-out .rfm-name{font-family:var(--display);font-size:20px;font-weight:700;margin:2px 0 4px;}
+.rfm-out p{margin:0;font-size:13px;line-height:1.7;}
+.rfm-out ul{margin:8px 0 0;padding-left:18px;font-size:12.5px;}
+.mini-grid-3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;}
+.ai-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;}
+.ai-card{background:var(--paper-2);border:1px solid var(--line);border-radius:10px;padding:16px 16px 14px;}
+.ai-card h4{font-family:var(--display);font-size:16.5px;margin-bottom:4px;}
+.ai-card .ai-tag{font-family:var(--mono);font-size:10px;letter-spacing:.08em;color:var(--teal);display:block;margin-bottom:4px;}
+.ai-card p{margin:0;font-size:12.5px;line-height:1.7;}
+.ai-card p + p{margin-top:6px;}
+.ai-card p b{font-weight:600;color:var(--ink);}
+.compare-2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;}
+.good-bad{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;}
+.good-bad .gb{padding:11px 12px;border-radius:8px;font-size:12.5px;line-height:1.65;border:1px solid var(--line);background:var(--paper-2);}
+.good-bad .gb.ok{border-left:3px solid var(--teal);}
+.good-bad .gb.bad{border-left:3px solid var(--orange);}
+.good-bad .gb b{display:block;font-size:11px;font-family:var(--mono);letter-spacing:.06em;margin-bottom:3px;color:var(--muted);}
+.good-bad .gb.ok b{color:var(--teal);}
+.good-bad .gb.bad b{color:var(--orange-dark);}
+
+/* ===== 来源与页脚 ===== */
+.sources{padding:44px 0 26px;border-top:1px solid var(--line);margin-top:14px;scroll-margin-top:18px;}
+.sources h2{font-size:22px;margin-bottom:6px;}
+.sources .src-lead{font-size:13px;color:var(--muted);margin:0 0 14px;}
+ol.src-list{columns:2;column-gap:28px;margin:0;padding-left:20px;font-size:12px;line-height:1.65;color:var(--ink-2);}
+ol.src-list li{break-inside:avoid;margin-bottom:7px;}
+ol.src-list a{color:var(--blue);word-break:break-all;text-decoration:none;border-bottom:1px solid rgba(37,95,137,.25);}
+ol.src-list a:hover{border-bottom-color:var(--blue);}
+.foot{
+  background:var(--ink);
+  color:rgba(243,238,228,.72);
+  padding:28px 0 34px;
+  margin-top:20px;
+  font-size:12px;
+  line-height:1.8;
+}
+.foot .foot-grid{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap;align-items:flex-start;}
+.foot b{color:var(--paper);font-weight:600;}
+.foot a{color:rgba(243,238,228,.88);text-decoration:none;border-bottom:1px solid rgba(243,238,228,.3);}
+.foot a:hover{color:#fff;border-bottom-color:var(--orange);}
+.foot .foot-links{display:flex;gap:14px;flex-wrap:wrap;}
+.toast{
+  position:fixed;
+  left:50%;
+  bottom:26px;
+  transform:translate(-50%, 16px);
+  background:var(--ink);
+  color:var(--paper);
+  padding:9px 16px;
+  border-radius:999px;
+  font-size:12.5px;
+  opacity:0;
+  pointer-events:none;
+  transition:opacity .2s, transform .2s;
+  z-index:90;
+  box-shadow:0 10px 28px rgba(10,25,38,.24);
+}
+.toast.is-show{opacity:1;transform:translate(-50%,0);}
+
+/* ===== 响应式 ===== */
+@media (max-width:1080px){
+  .hero{grid-template-columns:1fr;gap:26px;padding:40px 0 34px;}
+  .hero-note{max-width:660px;}
+  .loop-wrap{grid-template-columns:1fr;}
+  .loop-stage{max-width:400px;}
+  .atlas-grid{grid-template-columns:repeat(3,minmax(0,1fr));}
+  .ai-grid{grid-template-columns:repeat(2,minmax(0,1fr));}
+  .calc-grid{grid-template-columns:repeat(2,minmax(0,1fr));}
+  .calc-out{grid-template-columns:repeat(2,minmax(0,1fr));}
+  .calc-out.cols-5{grid-template-columns:repeat(3,minmax(0,1fr));}
+  .health-wrap{grid-template-columns:1fr;}
+  .grid-4{grid-template-columns:repeat(2,minmax(0,1fr));}
+}
+@media (max-width:760px){
+  .shell{width:calc(100% - 28px);}
+  .mast-top{padding:14px 0;gap:10px;flex-wrap:wrap;}
+  .mast-nav{gap:12px;order:3;width:100%;}
+  .mast-nav a{font-size:11.5px;}
+  .cutoff{font-size:10px;}
+  .hero h1{font-size:31px;}
+  .hero-lead{font-size:14px;}
+  .hero-kpis{grid-template-columns:repeat(2,1fr);}
+  .hero-kpi{padding:12px 12px 14px 0;}
+  .hero-kpi + .hero-kpi{padding-left:0;border-left:0;}
+  .hero-kpi:nth-child(even){padding-left:14px;border-left:1px solid rgba(255,255,255,.12);}
+  .hero-kpi b{font-size:21px;}
+  .section,.chapter{padding:38px 0 16px;}
+  .sec-head h2,.chap-head h2{font-size:24px;}
+  .grid-2,.grid-3,.grid-4,.module-grid,.route-foot,.atlas-grid,.ai-grid,.compare-2,.good-bad,.mini-grid-3{grid-template-columns:1fr;}
+  .calc-grid,.calc-grid.cols-3,.calc-grid.cols-2,.calc-out,.calc-out.cols-3,.calc-out.cols-5{grid-template-columns:repeat(2,minmax(0,1fr));}
+  .loop-stage{max-width:330px;}
+  .loop-center .lc-title{font-size:21px;}
+  .loop-center .lc-plain{font-size:10.5px;}
+  .loop-node{width:70px;min-height:58px;padding:6px 4px;}
+  .loop-node .ln-name{font-size:14px;}
+  .loop-node .ln-sub{display:none;}
+  .stage-detail{padding:18px;}
+  .stage-panel h3{font-size:22px;}
+  .module-card summary{padding:14px 14px;}
+  .module-body{padding:0 14px 16px 14px;}
+  .module-card .m-toggle{display:none;}
+  .health-list{padding:6px 12px;}
+  .sources{padding:32px 0 18px;}
+  ol.src-list{columns:1;}
+  .chap-head{grid-template-columns:1fr;gap:4px;}
+  .chap-no{padding-top:0;}
+  .calc-card{padding:16px 14px;}
+  .kpi-box .kb-val{font-size:18px;}
+  .foot{padding-bottom:64px;}
+}
+@media (max-width:420px){
+  .calc-grid,.calc-out,.calc-out.cols-3{grid-template-columns:1fr;}
+  .loop-stage{max-width:300px;}
+  .loop-node{width:64px;min-height:54px;}
+}
+@media (prefers-reduced-motion:reduce){
+  html{scroll-behavior:auto;}
+  *{transition-duration:.01ms !important;animation-duration:.01ms !important;}
+}
+/* ===== immersion.css ===== */
+/* ===== 整屏吸附 + 半速视差景深（七页共用） ===== */
+.depth-bg {
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  overflow: hidden;
+  pointer-events: none;
+  background-image: repeating-linear-gradient(118deg, rgba(13, 27, 40, .022) 0 1px, transparent 1px 54px);
+}
+html.immersion-off .depth-bg { display: none; }
+.depth-bg__tile {
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: -1200px;
+  height: calc(100vh + 1200px + 1px);
+  background-color: transparent;
+  background-image:
+    radial-gradient(circle at 86% 12%, rgba(223, 78, 44, .13) 0, rgba(223, 78, 44, .05) 6%, transparent 17%),
+    radial-gradient(circle at 8% 58%, rgba(22, 117, 110, .105) 0, rgba(22, 117, 110, .04) 6%, transparent 16%),
+    radial-gradient(circle at 88% 82%, transparent 0 206px, rgba(13, 27, 40, .075) 207px 209px, transparent 210px),
+    radial-gradient(circle at 12% 24%, transparent 0 116px, rgba(181, 133, 42, .12) 117px 119px, transparent 120px);
+  background-size: 100% 1200px, 100% 1200px, 100% 1200px, 100% 1200px;
+  background-repeat: repeat-y;
+  will-change: transform;
+  transform: translate3d(0, 0, 0);
+  contain: layout paint;
+  pointer-events: none;
+}
+html.immersion-off .depth-bg__tile { will-change: auto; }
+
+/* 通用按钮零件（图谱页悬浮按钮 + 学习台顶栏按钮共用） */
+.immersion-dot {
+  width: 7px;
+  height: 7px;
+  display: inline-block;
+  flex: none;
+  background: var(--orange, #df4e2c);
+  transition: background .18s ease;
+}
+.immersion-state { font-variant-numeric: tabular-nums; }
+
+/* 图谱页：左下角悬浮开关（层级低于详情抽屉 90，不遮挡弹层） */
+.immersion-toggle {
+  position: fixed;
+  left: 18px;
+  bottom: 18px;
+  z-index: 60;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0;
+  padding: 8px 12px;
+  border: 1px solid rgba(13, 27, 40, .34);
+  background: var(--ink, #0d1b28);
+  color: var(--paper, #f3eee4);
+  font-family: ui-monospace, "SFMono-Regular", Menlo, Consolas, var(--mono, monospace);
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: .04em;
+  line-height: 1;
+  cursor: pointer;
+  border-radius: 0;
+  box-shadow: 0 10px 26px rgba(10, 25, 38, .22);
+  transition: background .18s ease, color .18s ease, border-color .18s ease;
+  white-space: nowrap;
+  -webkit-tap-highlight-color: transparent;
+  user-select: none;
+}
+.immersion-toggle .immersion-dot { margin-right: 7px; }
+.immersion-toggle .imm-short { display: none; }
+.immersion-toggle:hover {
+  background: var(--orange, #df4e2c);
+  border-color: var(--orange, #df4e2c);
+  color: #fff;
+}
+.immersion-toggle:hover .immersion-dot { background: #fff; }
+.immersion-toggle.is-off {
+  background: var(--paper-2, #fbf8f1);
+  color: var(--ink, #0d1b28);
+  border-color: rgba(13, 27, 40, .34);
+}
+.immersion-toggle.is-off .immersion-dot { background: rgba(13, 27, 40, .28); }
+.immersion-toggle.is-off:hover {
+  background: var(--ink, #0d1b28);
+  color: var(--paper, #f3eee4);
+  border-color: var(--ink, #0d1b28);
+}
+.immersion-toggle.is-off:hover .immersion-dot { background: var(--orange, #df4e2c); }
+
+/* 学习台：顶栏墨色按钮 */
+.immersion-top-btn {
+  display: inline-flex !important;
+  align-items: center;
+  gap: 6px;
+  white-space: nowrap;
+}
+.immersion-top-btn .immersion-dot { width: 6px; height: 6px; margin-right: 0; background: var(--orange, #df4e2c); }
+.immersion-top-btn .imm-long { display: inline; }
+.immersion-top-btn .imm-short { display: none; }
+.immersion-top-btn.is-off { color: rgba(243, 238, 228, .55); border-color: rgba(243, 238, 228, .18); }
+.immersion-top-btn.is-off .immersion-dot { background: rgba(243, 238, 228, .3); }
+.immersion-top-btn:hover .immersion-dot { background: #fff; }
+.immersion-top-btn.is-off:hover { color: #fff; border-color: rgba(223, 78, 44, .72); }
+
+.immersion-toggle:focus-visible,
+.immersion-top-btn:focus-visible {
+  outline: 2px solid var(--orange, #df4e2c);
+  outline-offset: 2px;
+}
+
+@media (max-width: 760px) {
+  .immersion-toggle { left: 10px; bottom: 12px; padding: 7px 10px; font-size: 10.5px; }
+  .immersion-top-btn .imm-long { display: none; }
+  .immersion-top-btn .imm-short { display: inline; }
+}
+</style>
+</head>
+<body id="top">
+<header class="masthead">
+  <div class="shell">
+    <div class="mast-top">
+      <div class="brandmark"><i></i>ECOM MIDDLE &amp; GROWTH / 2026</div>
+      <nav class="mast-nav" aria-label="页面导航">
+        <a href="#product" data-jump-anchor>商品 SKU</a>
+        <a href="#inventory" data-jump-anchor>库存风控</a>
+        <a href="#orders" data-jump-anchor>订单交易</a>
+        <a href="#retention" data-jump-anchor>私域留存</a>
+        <a href="#advocacy" data-jump-anchor>传播裂变</a>
+        <a href="#data" data-jump-anchor>数据复盘</a>
+        <a href="#ai" data-jump-anchor>智能升级</a>
+        <a href="#sources" data-jump-anchor>来源</a>
+        <a class="is-out" href="../../" target="_blank" rel="noopener noreferrer">回学习台</a>
+      </nav>
+      <div class="cutoff">整理与口径核验：2026-12-25</div>
+    </div>
+    <div class="hero">
+      <div>
+        <p class="eyebrow">电商中台与增长实操图谱 · 缺口补齐版</p>
+        <h1>货、库存、订单、老客、口碑、数据：<br>把最容易<em>漏钱的环节</em>一个个补上</h1>
+        <p class="hero-lead">选品、平台、引流、物流、售后，学习台和旧图谱已经讲得很多；这一页专门补八大模块里最容易被忽略、却最影响利润的基本功。每一章都是同一套顺序：先一句话说人话，再看流程和指标，最后用计算器算你自己的数。</p>
+        <div class="hero-actions">
+          <a class="btn btn-primary" href="#inventory" data-jump-anchor>先算安全库存与保本 ROI</a>
+          <a class="btn btn-paper" href="#data" data-jump-anchor>看指标树与周报模板</a>
+          <a class="btn btn-ghost-dark" href="../loop/" target="_blank" rel="noopener noreferrer">先看五环节全景</a>
+        </div>
+      </div>
+      <aside class="hero-note" aria-label="一句话记住中台">
+        <span class="note-label">先记住这一句</span>
+        <p>中台不是大公司才需要的东西。对小白来说，它只干三件事：<strong>货不乱、单不漏、老客不丢</strong>。</p>
+        <p class="small">单量小的时候，一张表 + 平台后台就能当中台；等每天几十单、多平台多店铺忙不过来，再考虑上 ERP / OMS。先有流程，再买工具。</p>
+      </aside>
+    </div>
+    <div class="hero-kpis" aria-label="核心数字">
+      <div class="hero-kpi"><b>7</b><span>必补实操模块</span></div>
+      <div class="hero-kpi"><b>4</b><span>可直接用的计算器</span></div>
+      <div class="hero-kpi"><b>6</b><span>每周必看核心指标</span></div>
+      <div class="hero-kpi"><b>1</b><span>RFM 分层小工具</span></div>
+    </div>
+  </div>
+</header>
+
+<main class="shell">
+  <div class="jumpbar">
+    <span>本页跳转：</span>
+    <a href="#product" data-jump-anchor>01 商品与 SKU</a>
+    <a href="#inventory" data-jump-anchor>02 库存风控</a>
+    <a href="#orders" data-jump-anchor>03 订单交易</a>
+    <a href="#retention" data-jump-anchor>04 私域留存</a>
+    <a href="#advocacy" data-jump-anchor>05 传播裂变</a>
+    <a href="#data" data-jump-anchor>06 数据复盘</a>
+    <a href="#ai" data-jump-anchor>07 智能升级</a>
+    <a href="#sources" data-jump-anchor>来源与口径</a>
+  </div>
+
+  <!-- ===== 01 商品与 SKU ===== -->
+  <section class="chapter" id="product">
+    <div class="chap-head">
+      <div class="chap-no">CHAPTER 01</div>
+      <div>
+        <span class="kicker">货源与商品管理 · 基本功</span>
+        <h2>商品与 SKU 管理：先把「卖什么」写清楚，再谈上架</h2>
+        <p class="one-line"><b>一句话说人话：</b>商品管理不是「传几张图上去」，而是把同一件货的规格、成本、卖点、资质整理成一套能复用到多个平台的标准资料。<a class="src" data-jump-anchor href="#b4">[4]</a></p>
+      </div>
+    </div>
+
+    <div class="grid grid-2">
+      <div class="card tint-gold">
+        <h3>SPU 和 SKU 到底差在哪？</h3>
+        <p><strong>SPU</strong> 是一类商品，比如「儿童雨鞋」；<strong>SKU</strong> 是其中一个具体可卖的规格，比如「黄色 26 码」。</p>
+        <p class="small" style="margin-top:8px;">同一款 T 恤有黑、白 2 色，各有 S / M / L 3 个码，一共就是 6 个 SKU。库存、成本、条码、售价都要管到 SKU 这一层，不能只记「T 恤 100 件」。</p>
+      </div>
+      <div class="card tint-blue">
+        <h3>为什么不能一个平台一套资料？</h3>
+        <p>同一件货要在多个平台卖，标题、属性、类目要求都不一样；如果没有统一的「主数据」，很容易出现：A 店卖 89、B 店卖 79，A 店库存扣了、B 店还在超卖。</p>
+        <p class="small" style="margin-top:8px;">做法：先维护一份商品主资料，再按平台要求做「改编」，而不是每个平台从零重写。<a class="src" data-jump-anchor href="#b5">[5]</a></p>
+      </div>
+    </div>
+
+    <div class="sub-head"><h3>上架前的 5 步标准流程</h3><span>小白照着顺序做，返工最少</span></div>
+    <ol class="steps">
+      <li><b>立项：</b>先定卖给谁、解决什么问题、对标哪个竞品，别先急着拍图。</li>
+      <li><b>建 SKU 与成本卡：</b>一个 SKU 一行，写清采购价、包装重量尺寸、预计售价。</li>
+      <li><b>做内容：</b>主图、详情、标题、视频、核心属性，卖点要和实物一致。</li>
+      <li><b>过资质与类目：</b>核对平台类目、品牌授权、特殊许可证、质检报告。</li>
+      <li><b>多平台发布：</b>分别填平台必填项，检查价格、库存、运费模板再上架。</li>
+    </ol>
+
+    <div class="sub-head"><h3>一张「商品资料表」长什么样</h3><span>可以直接照着在表格软件里建列</span></div>
+    <div class="tbl-wrap">
+      <table class="tbl">
+        <thead><tr><th>字段</th><th>怎么填（以儿童雨鞋为例）</th><th>为什么必须记</th></tr></thead>
+        <tbody>
+          <tr><td><b>SKU 编码</b></td><td>YX-YEL-26（品类-颜色-尺码）</td><td>多平台、多仓库都认这一个码，防错发</td></tr>
+          <tr><td><b>品名 / 规格</b></td><td>儿童防滑雨鞋 黄色 26 码</td><td>买家看到的就是这个规格，标题不能写错</td></tr>
+          <tr><td><b>采购成本</b></td><td>28 元 / 双（含税、含到仓运费）</td><td>算毛利、定价、保本 ROI 的底数</td></tr>
+          <tr><td><b>包装重量 / 尺寸</b></td><td>0.55 kg；28 × 18 × 10 cm</td><td>算快递运费和体积重，避免包邮倒贴</td></tr>
+          <tr><td><b>建议售价 / 毛利</b></td><td>89 元；毛利 = 89 − 28 − 运费 − 平台费</td><td>决定能不能投广告、做活动</td></tr>
+          <tr><td><b>供应商 / 资质</b></td><td>供应商 A，备选 B；营业执照、品牌授权或进货凭证</td><td>断货时有备份；被平台抽检能拿得出</td></tr>
+          <tr><td><b>主图 / 视频 / 属性</b></td><td>6 张白底 + 场景图 + 15 秒视频；材质、尺码、适用年龄</td><td>图不对版是退货和纠纷的第一大原因</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <div class="grid grid-2" style="margin-top:16px;">
+      <div class="card tint-teal">
+        <h3>商品数据清洗：上架前先做 6 件事</h3>
+        <ul class="plain">
+          <li><b>去重：</b>同一货盘里重复的款先删掉，避免自己打自己。</li>
+          <li><b>统一单位与币种：</b>重量用 kg、尺寸用 cm、价格统一人民币，跨境单独换算。</li>
+          <li><b>补齐必填属性：</b>材质、尺码、适用人群、执行标准，缺一项可能被搜索降权。</li>
+          <li><b>图片与文案合规：</b>不用未授权图片，不用「国家级 / 最高级 / 最佳」等极限词。<a class="src" data-jump-anchor href="#b25">[25]</a></li>
+          <li><b>标题不堆砌：</b>写清「品类 + 核心属性 + 使用场景」，比塞一堆关键词更好读。</li>
+          <li><b>成本同步：</b>供应商涨价后，及时改资料表，别用旧成本算利润。</li>
+        </ul>
+      </div>
+      <div class="card tint-rose">
+        <h3>资质审核：开店前要准备的 5 类材料</h3>
+        <ul class="plain">
+          <li><b>主体证照：</b>营业执照（个体户或企业）、法人身份证信息、对公或结算账户。</li>
+          <li><b>品牌 / 进货链路：</b>品牌授权书、进货发票或采购凭证；卖别人的品牌要能证明来源。</li>
+          <li><b>特殊类目许可证：</b>食品、化妆品、保健品、医疗器械、出版物等，以平台类目页清单为准。</li>
+          <li><b>质检 / 检测报告：</b>部分类目抽检需要，报告上的品名 / 型号要和所售 SKU 对得上。</li>
+          <li><b>图片与内容版权：</b>自己拍或已获授权的图片视频，别直接搬别人详情页。</li>
+        </ul>
+        <p class="small" style="margin-top:8px;">平台类目和规则会调整，提交前以你后台显示的入驻 / 发布页面为准。<a class="src" data-jump-anchor href="#b26">[26]</a></p>
+      </div>
+    </div>
+    <div class="note orange" style="margin-top:14px;"><b>三个最常见坑：</b>一是主图与实物不一致，买家收到就退货；二是搬运别人店铺的图和标题，被投诉侵权或判搬运；三是只记「总库存」不记 SKU，卖着卖着不知道哪个码缺货。</div>
+    <div class="sub-head"><h3>去哪里继续查</h3></div>
+    <div style="display:flex;gap:8px;flex-wrap:wrap;">
+      <a class="btn btn-sm btn-primary" href="../tracks/" target="_blank" rel="noopener noreferrer">赛道图谱：卖什么</a>
+      <a class="btn btn-sm" href="../sourcing/" target="_blank" rel="noopener noreferrer">货源平台图谱：去哪进货</a>
+      <a class="btn btn-sm" href="../platforms/" target="_blank" rel="noopener noreferrer">平台图谱：类目与主体要求</a>
+      <a class="btn btn-sm" href="../../#finance" target="_blank" rel="noopener noreferrer">学习台：算账与收款</a>
+    </div>
+  </section>
+
+  <!-- ===== 02 库存风控 ===== -->
+  <section class="chapter" id="inventory">
+    <div class="chap-head">
+      <div class="chap-no">CHAPTER 02</div>
+      <div>
+        <span class="kicker">库存风控管理 · 钱别压死在货架上</span>
+        <h2>库存风控：既不要断货丢单，也不要把钱全压在货上</h2>
+        <p class="one-line"><b>一句话说人话：</b>库存就是「还没变成钱的货」。太少，爆款断货白丢订单；太多，卖不动就把现金流压死。<a class="src" data-jump-anchor href="#b6">[6]</a></p>
+      </div>
+    </div>
+
+    <div class="sub-head"><h3>先搞懂三个库存数：在仓、占用、可用</h3><span>很多超卖都是把这三个数混成一个</span></div>
+    <div class="grid grid-3">
+      <div class="card tint-teal"><h3>在仓 / 在途</h3><p><strong>在仓</strong>是仓库里实际有的；<strong>在途</strong>是已经下单、还没到仓的采购。<strong>在途不能马上卖</strong>，但可以用来决定还要不要补货。<a class="src" data-jump-anchor href="#b14">[14]</a></p></div>
+      <div class="card tint-gold"><h3>订单占用 / 冻结</h3><p>买家已下单但还没发出的货，要从可售里扣掉；残次品、待退货也要单独冻结，不能算可卖。</p></div>
+      <div class="card tint-orange"><h3>可用库存</h3><p><strong>可用 ≈ 在仓 − 订单占用 − 残次冻结</strong>。多平台共享库存时，只按可用库存售卖，并留一点安全缓冲。</p></div>
+    </div>
+
+    <div class="sub-head"><h3>货从下单到退回的完整路径</h3><span>多仓调拨就是在不同仓之间搬这个流程</span></div>
+    <div class="flowline" aria-label="库存流转路径">
+      <span class="fl-node dark">采购下单</span><span class="fl-arrow">→</span>
+      <span class="fl-node">在途</span><span class="fl-arrow">→</span>
+      <span class="fl-node">入库质检</span><span class="fl-arrow">→</span>
+      <span class="fl-node teal">可售库存</span><span class="fl-arrow">→</span>
+      <span class="fl-node orange">订单占用</span><span class="fl-arrow">→</span>
+      <span class="fl-node dark">出库发货</span><span class="fl-arrow">→</span>
+      <span class="fl-node">签收</span><span class="fl-arrow">→</span>
+      <span class="fl-node">退货回仓（良品 / 残次）</span>
+    </div>
+
+    <div class="grid grid-4">
+      <div class="card tint-orange"><h3>防超卖</h3><p class="small">多平台同步库存；给爆款留 5%–10% 缓冲；设超卖阈值自动停售；每天核对平台后台与仓库库存差异。</p></div>
+      <div class="card tint-teal"><h3>低库存预警</h3><p class="small">给主推 SKU 设补货点，低于补货点就提醒；不要等卖到 0 才想起来采购。</p></div>
+      <div class="card tint-blue"><h3>多仓调拨</h3><p class="small">A 仓断货、B 仓压货时，先算调拨运费和时效划不划算，再决定调拨还是停售 A 仓。</p></div>
+      <div class="card tint-gold"><h3>滞销清理</h3><p class="small">超过 60–90 天没动销的 SKU 单独列出来：降价、组合清仓或停采，别让旧货继续占现金。</p></div>
+    </div>
+
+    <!-- 计算器 1：安全库存 -->
+    <div class="calc-card calc-orange" id="calcInventory">
+      <div class="calc-head"><h3>计算器 1：安全库存与补货点</h3><span class="calc-badge">SAFETY STOCK / REORDER POINT</span></div>
+      <p class="calc-desc">先填你最近 30 天的日均销量和大概的日销量波动。不知道标准差时，可以粗估为「（最高日销 − 日均日销）÷ 2」。</p>
+      <div class="calc-grid">
+        <div class="field"><label for="ssDaily"><b>日均销量</b>（件 / 天）</label><input id="ssDaily" type="number" min="0" step="0.1" value="20" inputmode="decimal"></div>
+        <div class="field"><label for="ssSd"><b>日销量标准差</b>（件）</label><input id="ssSd" type="number" min="0" step="0.1" value="6" inputmode="decimal"></div>
+        <div class="field"><label for="ssLead"><b>采购提前期</b>（天）</label><input id="ssLead" type="number" min="0" step="1" value="7" inputmode="decimal"></div>
+        <div class="field"><label for="ssService"><b>目标服务水平</b></label><select id="ssService"><option value="1.28">约 90%（Z = 1.28）</option><option value="1.65" selected>约 95%（Z = 1.65）</option><option value="2.33">约 99%（Z = 2.33）</option></select></div>
+        <div class="field"><label for="ssStock"><b>当前可用库存</b>（件）</label><input id="ssStock" type="number" min="0" step="1" value="80" inputmode="decimal"></div>
+        <div class="field"><label for="ssCover"><b>想覆盖的备货天数</b>（天）</label><input id="ssCover" type="number" min="0" step="1" value="14" inputmode="decimal"></div>
+      </div>
+      <div class="calc-out">
+        <div class="kpi-box is-main"><span class="kb-lbl">安全库存</span><span class="kb-val" id="ssSafety">—</span><span class="kb-sub">应对需求突然变多或供应商延迟</span></div>
+        <div class="kpi-box"><span class="kb-lbl">补货点</span><span class="kb-val" id="ssRop">—</span><span class="kb-sub">可用库存降到这个数就该下单</span></div>
+        <div class="kpi-box"><span class="kb-lbl">建议补货量</span><span class="kb-val" id="ssOrder">—</span><span class="kb-sub">覆盖采购期 + 备货天数 − 现有库存</span></div>
+        <div class="kpi-box" id="ssStateBox"><span class="kb-lbl">当前状态</span><span class="kb-val" id="ssState" style="font-size:16px;">—</span><span class="kb-sub" id="ssStateSub">—</span></div>
+      </div>
+      <div class="calc-formula">安全库存 = Z × 日销量标准差 × 交期开方 = <span id="ssFormula">—</span><br>补货点 = 日均销量 × 提前期 + 安全库存；目标库存 = 日均销量 ×（提前期 + 备货天数）+ 安全库存。<a class="src" data-jump-anchor href="#b6">[6]</a><a class="src" data-jump-anchor href="#b9">[9]</a></div>
+      <div class="calc-msg" id="ssMsg"></div>
+    </div>
+
+    <!-- 计算器 2：库存周转 -->
+    <div class="calc-card calc-teal" id="calcTurnover">
+      <div class="calc-head"><h3>计算器 2：库存周转与动销率</h3><span class="calc-badge">TURNOVER / SELL-THROUGH</span></div>
+      <p class="calc-desc">用一段时间（建议一年或最近 12 个月）的销货成本和库存，判断钱是不是压在卖不动的货上。</p>
+      <div class="calc-grid">
+        <div class="field"><label for="toCogs"><b>年销货成本</b>（元）</label><input id="toCogs" type="number" min="0" step="100" value="120000" inputmode="decimal"></div>
+        <div class="field"><label for="toBegin"><b>期初库存成本</b>（元）</label><input id="toBegin" type="number" min="0" step="100" value="30000" inputmode="decimal"></div>
+        <div class="field"><label for="toEnd"><b>期末库存成本</b>（元）</label><input id="toEnd" type="number" min="0" step="100" value="20000" inputmode="decimal"></div>
+        <div class="field"><label for="toSkuAll"><b>总 SKU 数</b></label><input id="toSkuAll" type="number" min="0" step="1" value="80" inputmode="decimal"></div>
+        <div class="field"><label for="toSkuSell"><b>有销售的 SKU 数</b></label><input id="toSkuSell" type="number" min="0" step="1" value="44" inputmode="decimal"></div>
+      </div>
+      <div class="calc-out">
+        <div class="kpi-box"><span class="kb-lbl">平均库存成本</span><span class="kb-val" id="toAvg">—</span><span class="kb-sub">（期初 + 期末）÷ 2</span></div>
+        <div class="kpi-box is-main"><span class="kb-lbl">库存周转率</span><span class="kb-val" id="toTurn">—</span><span class="kb-sub">一年周转几次，越高越快</span></div>
+        <div class="kpi-box"><span class="kb-lbl">库存周转天数</span><span class="kb-val" id="toDays">—</span><span class="kb-sub">现有库存大约还能卖多少天</span></div>
+        <div class="kpi-box"><span class="kb-lbl">动销率</span><span class="kb-val" id="toSell">—</span><span class="kb-sub">有卖出去的 SKU 占比</span></div>
+      </div>
+      <div class="calc-formula">库存周转率 = 销货成本 ÷ 平均库存；库存周转天数 ≈ 365 ÷ 周转率；动销率 = 有销售 SKU 数 ÷ 总 SKU 数。<a class="src" data-jump-anchor href="#b8">[8]</a><a class="src" data-jump-anchor href="#b34">[34]</a></div>
+      <div class="calc-msg" id="toMsg"></div>
+    </div>
+
+    <div class="note orange" style="margin-top:14px;"><b>常见坑：</b>把「在途」和「订单占用」都当可卖库存；所有 SKU 用同一个拍脑袋的安全库存；大促前不预留直播和老客库存；一边仓里积压、一边另一平台断货却不调拨；只看库存件数不看周转天数。</div>
+    <div class="sub-head"><h3>去哪里继续查</h3></div>
+    <div style="display:flex;gap:8px;flex-wrap:wrap;">
+      <a class="btn btn-sm btn-primary" href="../logistics/" target="_blank" rel="noopener noreferrer">物流发货图谱 64 家：运费与时效</a>
+      <a class="btn btn-sm" href="../sourcing/" target="_blank" rel="noopener noreferrer">货源平台图谱：多找一家备份供应商</a>
+      <a class="btn btn-sm" href="../platforms/" target="_blank" rel="noopener noreferrer">平台图谱：多平台库存与规则</a>
+    </div>
+  </section>
+
+  <!-- ===== 03 订单交易 ===== -->
+  <section class="chapter" id="orders">
+    <div class="chap-head">
+      <div class="chap-no">CHAPTER 03</div>
+      <div>
+        <span class="kicker">订单交易管理 · 别漏单、别发错</span>
+        <h2>订单交易：把多平台订单收进一个池子，一条线走完</h2>
+        <p class="one-line"><b>一句话说人话：</b>订单管理就是「接单 → 检查 → 打单备货 → 发货 → 售后」的标准流水线；单量少靠认真，单量多靠系统和异常清单。<a class="src" data-jump-anchor href="#b3">[3]</a></p>
+      </div>
+    </div>
+
+    <div class="sub-head"><h3>订单状态主线：大部分平台都长这样</h3><span>以平台后台实际状态为准，下面把关键节点和风险点标出来</span></div>
+    <div class="flowline" aria-label="订单状态主线">
+      <span class="fl-node dark">待付款</span><span class="fl-arrow">→</span>
+      <span class="fl-node orange">待发货（含风控审核）</span><span class="fl-arrow">→</span>
+      <span class="fl-node">打单备货</span><span class="fl-arrow">→</span>
+      <span class="fl-node teal">已发货 / 部分发货</span><span class="fl-arrow">→</span>
+      <span class="fl-node">签收</span><span class="fl-arrow">→</span>
+      <span class="fl-node dark">已完成</span>
+    </div>
+    <div class="flowline" aria-label="订单异常分支">
+      <span class="fl-node orange">售后中：退款 / 退货 / 换货 / 补寄</span><span class="fl-arrow">→</span>
+      <span class="fl-node">处理完成回到已完成，或退款后关闭</span>
+      <span class="fl-node" style="margin-left:10px;">未付款超时 / 发货前退款：<b>已关闭</b></span>
+    </div>
+    <div class="note"><b>平台官方状态参考：</b>抖店后台把订单分为待支付、待发货、24 小时内需发货、已发货、超时未发货、售后中、已完成、已关闭；其中「风控审核中」的订单不要提前发货，审核时间一般不计入发货时长。<a class="src" data-jump-anchor href="#b11">[11]</a><a class="src" data-jump-anchor href="#b12">[12]</a> 淘宝开放平台交易状态则包括等待买家付款、等待卖家发货、卖家部分发货、等待买家确认收货、交易成功、交易关闭等。<a class="src" data-jump-anchor href="#b13">[13]</a></div>
+
+    <div class="sub-head"><h3>拆单、合单、异常拦截：订单中台最值钱的三件事</h3></div>
+    <div class="grid grid-3">
+      <div class="card tint-blue">
+        <h3>什么时候要拆单</h3>
+        <ul class="plain">
+          <li>同一订单里的货在不同仓 / 不同供应商，必须分成多个包裹。</li>
+          <li>一部分有货、一部分缺货，先把有货的发掉。</li>
+          <li>超重、超体积或易碎品不能和普通品混装。</li>
+          <li>预售 + 现货混在一起，平台和买家都要求分开时效。</li>
+        </ul>
+      </div>
+      <div class="card tint-teal">
+        <h3>什么时候能合单</h3>
+        <ul class="plain">
+          <li>同一个买家、同一收货地址、同仓现货的多笔订单。</li>
+          <li>平台允许合并发货，且合并后仍能分别回传单号。</li>
+          <li>合并确实省运费、省包材；如果会拖延发货时效，宁可不合。</li>
+        </ul>
+      </div>
+      <div class="card tint-orange">
+        <h3>哪些订单要先拦住</h3>
+        <ul class="plain">
+          <li><b>风控审核中：</b>平台还在审，提前发货可能钱货两空。</li>
+          <li><b>地址异常 / 买家改地址：</b>先确认新地址再打单。</li>
+          <li><b>缺货 / 价格标错 / 重复下单：</b>先沟通再处理，别硬发。</li>
+          <li><b>已付款但申请退款：</b>先看售后状态，避免发了又退。</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="sub-head"><h3>平台后台、ERP、OMS、WMS、CRM、BI 各管什么</h3><span>新手别一上来全买，按单量逐步加</span></div>
+    <div class="tbl-wrap">
+      <table class="tbl">
+        <thead><tr><th>工具 / 系统</th><th>主要管什么</th><th>小白什么时候需要</th></tr></thead>
+        <tbody>
+          <tr><td><b>平台后台</b></td><td>店铺订单、商品、售后、平台活动与规则</td><td>开店第一天就必须用</td></tr>
+          <tr><td><b>ERP / OMS</b></td><td>多平台订单抓取、审核、拆合单、库存同步、打单发货、售后单归集、佣金与利润统计<a class="src" data-jump-anchor href="#b14">[14]</a><a class="src" data-jump-anchor href="#b16">[16]</a></td><td>2 个以上平台或每天几十单、手工容易漏单时</td></tr>
+          <tr><td><b>WMS</b></td><td>仓库内的收货、上架、拣货、复核、打包、盘点、退货入库</td><td>有自己仓库或云仓、SKU 多到靠记忆找不到货时</td></tr>
+          <tr><td><b>CRM</b></td><td>客户资料、标签、会员、复购触达</td><td>开始认真做老客复购时</td></tr>
+          <tr><td><b>BI / 数据表</b></td><td>把订单、广告、库存、退款汇总成指标与报表</td><td>每周复盘时；早期用表格软件就够</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p class="small" style="margin-top:8px;">分工参考：吉客云把电商管理拆成 OMS / WMS / SRM / DRM / FMS / CRM / BI 等模块；用友电商通与 NetSuite Order Management 也强调多平台订单归集、拆合单、库存同步与售后闭环。<a class="src" data-jump-anchor href="#b14">[14]</a><a class="src" data-jump-anchor href="#b15">[15]</a><a class="src" data-jump-anchor href="#b16">[16]</a></p>
+
+    <div class="sub-head"><h3>佣金与每单利润：别把「实付」当「赚到」</h3></div>
+    <div class="card tint-gold">
+      <p style="font-size:15px;"><strong>每单净利 ≈</strong> 买家实付 + 运费收入 − 商品成本 − 快递与包材 − 平台佣金 − 支付手续费 − 达人 / 分销佣金 − 运费险与优惠分摊 − 售后损耗 − 广告分摊</p>
+      <p class="small" style="margin-top:8px;">平台佣金、支付手续费、达人佣金、运费险、优惠券成本都会从「买家实付」里继续扣。建议在 ERP 或表格里按订单记这几列，月底才能知道哪个平台、哪个活动是真的赚钱。</p>
+    </div>
+    <div class="note orange" style="margin-top:14px;"><b>常见坑：</b>多店铺订单不集中导致漏发；已付款订单商家单方面取消或延迟发货，产生赔付；拆单后重复打单；库存不同步导致超卖；只看销售额不看佣金和退货成本。</div>
+  </section>
+
+  <!-- ===== 04 私域留存 ===== -->
+  <section class="chapter" id="retention">
+    <div class="chap-head">
+      <div class="chap-no">CHAPTER 04</div>
+      <div>
+        <span class="kicker">用户与私域运营 · 让老客再买</span>
+        <h2>用户与私域留存：把买过一次的人，变成会回来的人</h2>
+        <p class="one-line"><b>一句话说人话：</b>公域是租来的流量，私域是能反复找得到的关系。留存不是天天发广告，而是在对的时间给对的人一个再买的理由。<a class="src" data-jump-anchor href="#b17">[17]</a></p>
+      </div>
+    </div>
+
+    <div class="sub-head"><h3>淘宝天猫私域 LINK+ 四步：先看平台怎么拆</h3><span>汇聚 → 连接 → 激活 → 复购</span></div>
+    <ol class="steps">
+      <li><b>汇聚（Lead）：</b>用内容、活动、包裹卡把用户吸引进店或进可运营的池子。</li>
+      <li><b>连接（Interlock）：</b>引导用户关注店铺、自愿入会，建立可识别的关系。</li>
+      <li><b>激活（Engage）：</b>通过互动、权益、内容让用户保持活跃和回访。</li>
+      <li><b>复购（Keep）：</b>用专属价、权益、积分、回购券推动再次购买。</li>
+    </ol>
+    <p class="small" style="margin-top:-6px;">来源：淘宝天猫商家私域经营手册（LINK+ 方法论）。<a class="src" data-jump-anchor href="#b17">[17]</a></p>
+
+    <div class="sub-head"><h3>RFM 分层：用 3 个最简单的数给客户分群</h3><span>R = 最近一次购买；F = 购买次数；M = 消费金额</span></div>
+    <div class="tbl-wrap">
+      <table class="tbl">
+        <thead><tr><th>客户类型</th><th>典型特征</th><th>先做什么</th></tr></thead>
+        <tbody>
+          <tr><td><b>核心高价值客户</b></td><td>最近买过、买得频繁、消费金额高</td><td>给会员 / 早鸟权益、专属客服，邀请真实评价和转介绍，别只会打折</td></tr>
+          <tr><td><b>忠诚客户</b></td><td>买得频繁但客单中等</td><td>用套装、会员等级和积分推高客单</td></tr>
+          <tr><td><b>新客 / 潜力客户</b></td><td>最近第一次买或只买过一次</td><td>签收后使用指导 + 第二次购买券，目标是把首购变二购</td></tr>
+          <tr><td><b>高价值预警客户</b></td><td>以前买得多、金额高，但很久没来</td><td>一对一回访，问清原因，给有期限的召回权益</td></tr>
+          <tr><td><b>正在流失的老客</b></td><td>买过多次，最近很久没来</td><td>按消耗周期提醒 + 老客专享价，别群发轰炸</td></tr>
+          <tr><td><b>沉睡客户</b></td><td>很久没买且次数少</td><td>低打扰召回一次；没反应就放低优先级，别烧短信费</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p class="small" style="margin-top:8px;">RFM 是把客户按 R / F / M 三个维度评分（常用 1–5 分）后分成若干可执行人群；分群名称和阈值可以按自己品类调整，不是固定标准。<a class="src" data-jump-anchor href="#b19">[19]</a><a class="src" data-jump-anchor href="#b20">[20]</a></p>
+
+    <!-- RFM 小工具 -->
+    <div class="calc-card calc-blue" id="calcRfm" style="margin-top:16px;">
+      <div class="calc-head"><h3>小工具：RFM 快速分层</h3><span class="calc-badge">按一个老客的情况选一下</span></div>
+      <p class="calc-desc">这里的阈值只用来说明分层思路，你可以按自己商品的使用周期调整。</p>
+      <div class="mini-grid-3">
+        <div class="field"><label for="rfmR"><b>R 最近一次购买</b></label><select id="rfmR"><option value="3">30 天内（最近）</option><option value="2">31–90 天</option><option value="1" selected>90 天以上（很久）</option></select></div>
+        <div class="field"><label for="rfmF"><b>F 购买次数</b></label><select id="rfmF"><option value="3">4 次及以上</option><option value="2">2–3 次</option><option value="1" selected>1 次</option></select></div>
+        <div class="field"><label for="rfmM"><b>M 累计消费</b></label><select id="rfmM"><option value="3">高（品类前 20%）</option><option value="2">中</option><option value="1" selected>低（刚首购）</option></select></div>
+      </div>
+      <div class="rfm-out" aria-live="polite">
+        <span class="small" id="rfmCode">参考分层：—</span>
+        <div class="rfm-name" id="rfmName">—</div>
+        <p id="rfmDesc">选择上方三项，查看这个客户属于哪一类以及先做什么。</p>
+        <ul id="rfmActions"></ul>
+      </div>
+    </div>
+
+    <div class="sub-head"><h3>会员与触达节奏：什么时候找老客最合适</h3></div>
+    <div class="tbl-wrap">
+      <table class="tbl">
+        <thead><tr><th>时机</th><th>做什么</th><th>合规提醒</th></tr></thead>
+        <tbody>
+          <tr><td><b>签收后 1–3 天</b></td><td>发使用指导 / 保养说明，降低不会用导致的退货和差评</td><td>只发必要售后信息，不夹带骚扰广告</td></tr>
+          <tr><td><b>使用周期前 3–5 天</b></td><td>发一张有期限的回购券，提醒该补货了（如 30 天用量的洗护品）</td><td>按真实消耗周期，别天天推</td></tr>
+          <tr><td><b>30 天未回购</b></td><td>发一次新品 / 搭配建议，问一句使用感受</td><td>提供退订方式，不重复轰炸</td></tr>
+          <tr><td><b>60–90 天未回购</b></td><td>老客召回：专属权益 + 真实评价或新品推荐</td><td>先确认用户同意接收营销信息</td></tr>
+          <tr><td><b>会员日 / 积分到期</b></td><td>积分兑换、会员专享价、储值或券包</td><td>规则提前公示，不临时改兑付条件</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <div class="note teal" style="margin-top:12px;"><b>真实案例参考：</b>腾讯营销分享过一个洗护商家的做法：按商品使用周期发 30 天有效回购券，并打通微信小店订单与小程序会员积分；该商家 30 天复购率提升 8 个百分点、老客客单价提升 75%。这是一个商家的结果，不是平台平均值，但能看清「周期提醒 + 会员权益」怎么落地。<a class="src" data-jump-anchor href="#b18">[18]</a></div>
+
+    <!-- 计算器 3：LTV / 复购 -->
+    <div class="calc-card calc-gold" id="calcLtv">
+      <div class="calc-head"><h3>计算器 3：复购率、LTV 与 LTV : CAC</h3><span class="calc-badge">RETENTION / UNIT ECONOMICS</span></div>
+      <p class="calc-desc">LTV 有两种口径：收入口径看起来更大，但真正能拿去买流量的是「毛利口径」。下面同时给出两个，判断健康度以毛利口径为主。</p>
+      <div class="calc-grid">
+        <div class="field"><label for="ltvAov"><b>客单价</b>（元）</label><input id="ltvAov" type="number" min="0" step="1" value="89" inputmode="decimal"></div>
+        <div class="field"><label for="ltvFreq"><b>每年购买次数</b></label><input id="ltvFreq" type="number" min="0" step="0.1" value="3.2" inputmode="decimal"></div>
+        <div class="field"><label for="ltvMargin"><b>毛利率</b>（%）</label><input id="ltvMargin" type="number" min="0" max="100" step="1" value="35" inputmode="decimal"></div>
+        <div class="field"><label for="ltvYears"><b>平均留存年数</b></label><input id="ltvYears" type="number" min="0" step="0.5" value="2" inputmode="decimal"></div>
+        <div class="field"><label for="ltvCac"><b>获客成本 CAC</b>（元 / 人）</label><input id="ltvCac" type="number" min="0" step="1" value="45" inputmode="decimal"></div>
+        <div class="field"><label for="ltvCustomers"><b>成交客户总数</b></label><input id="ltvCustomers" type="number" min="0" step="1" value="1000" inputmode="decimal"></div>
+        <div class="field"><label for="ltvRepeat"><b>其中复购客户数</b></label><input id="ltvRepeat" type="number" min="0" step="1" value="220" inputmode="decimal"></div>
+      </div>
+      <div class="calc-out cols-5">
+        <div class="kpi-box"><span class="kb-lbl">复购率</span><span class="kb-val" id="ltvRepurchase">—</span><span class="kb-sub">复购客户 ÷ 成交客户</span></div>
+        <div class="kpi-box"><span class="kb-lbl">LTV（收入口径）</span><span class="kb-val" id="ltvRev">—</span><span class="kb-sub">客单价 × 年频次 × 年数</span></div>
+        <div class="kpi-box is-main"><span class="kb-lbl">LTV（毛利口径）</span><span class="kb-val" id="ltvProfit">—</span><span class="kb-sub">再乘毛利率，更保守</span></div>
+        <div class="kpi-box" id="ltvRatioBox"><span class="kb-lbl">毛利 LTV : CAC</span><span class="kb-val" id="ltvRatio">—</span><span class="kb-sub">3 倍以上常被视为健康参考</span></div>
+        <div class="kpi-box"><span class="kb-lbl">回本需几单</span><span class="kb-val" id="ltvPayback">—</span><span class="kb-sub">CAC ÷ 单均毛利</span></div>
+      </div>
+      <div class="calc-formula">复购率 = 复购客户数 ÷ 成交客户数；LTV（收入）= 客单价 × 年购买次数 × 留存年数；LTV（毛利）= 收入 LTV × 毛利率；回本单数 = CAC ÷（客单价 × 毛利率）。<a class="src" data-jump-anchor href="#b19">[19]</a><a class="src" data-jump-anchor href="#b33">[33]</a></div>
+      <div class="calc-msg" id="ltvMsg"></div>
+    </div>
+    <div class="note orange" style="margin-top:14px;"><b>常见坑：</b>未经同意收集手机号或批量群发；只追求会员数量不看复购贡献；只发券不做服务；把客户往私人微信或站外交易引，绕开平台监管；用「储值 / 会员」名义设置不合理的退款门槛。</div>
+  </section>
+
+  <!-- ===== 05 传播裂变 ===== -->
+  <section class="chapter" id="advocacy">
+    <div class="chap-head">
+      <div class="chap-no">CHAPTER 05</div>
+      <div>
+        <span class="kicker">传播与裂变 · 免费增长，但别踩红线</span>
+        <h2>传播裂变：让满意的人愿意晒、愿意推荐，而不是求人转发</h2>
+        <p class="one-line"><b>一句话说人话：</b>传播的本质是「体验好到值得说 + 说出去双方都有合理好处」。评价、晒图、老带新、分销都能做，但平台和法规有几条硬红线不能碰。<a class="src" data-jump-anchor href="#b24">[24]</a></p>
+      </div>
+    </div>
+
+    <div class="flowline" aria-label="口碑传播闭环">
+      <span class="fl-node dark">收货体验</span><span class="fl-arrow">→</span>
+      <span class="fl-node teal">真实评价</span><span class="fl-arrow">→</span>
+      <span class="fl-node">晒图 / UGC</span><span class="fl-arrow">→</span>
+      <span class="fl-node orange">老带新 / 官方分销</span><span class="fl-arrow">→</span>
+      <span class="fl-node">新客因信任下单</span><span class="fl-arrow">→</span>
+      <span class="fl-node dark">再体验、再传播</span>
+    </div>
+
+    <div class="sub-head"><h3>五种常见玩法的合规做法与红线</h3><span>做之前先对照，不确定就以平台规则中心为准</span></div>
+    <div class="tbl-wrap">
+      <table class="tbl">
+        <thead><tr><th>玩法</th><th>合规怎么做</th><th>绝对别做</th></tr></thead>
+        <tbody>
+          <tr><td><b>评价 / 晒图</b></td><td>签收后邀请真实评价；对问题先售后解决；展示真实好评也保留真实差评</td><td>刷单炒信、虚构评价、好评返现、删除 / 屏蔽真实差评</td></tr>
+          <tr><td><b>老带新</b></td><td>老客分享真实购买体验，新客首单成交后双方获得可核算的优惠或积分</td><td>把「拉人头数量」当奖励依据；收会员费才能参与</td></tr>
+          <tr><td><b>达人 / 分销</b></td><td>用平台官方分销 / 达人工具，按真实成交结算佣金，按要求标注广告</td><td>多层级团队计酬、发展下线抽成、私下转账绕平台</td></tr>
+          <tr><td><b>抽奖 / 裂变活动</b></td><td>规则、奖品、名额、有效期提前公示；抽奖最高奖金额不超过法定限额</td><td>奖品超限、临时改规则、集赞不兑现、虚假库存抢购</td></tr>
+          <tr><td><b>内容种草</b></td><td>真实展示产品；商业推广按平台要求标注「广告」；不夸大功效</td><td>用 AI 换脸 / 仿冒他人形象带货；绝对化用语；普通商品宣称治病</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <div class="note orange" style="margin-top:12px;"><b>分销三条刑事 / 行政红线（记住这三个词）：</b>入门费（交钱或买礼包才能加入）、拉人头（按发展人数计酬或返利）、层级团队计酬（按下线业绩给上线多层提成）。具体案件认定要看实质，但做分销设计时坚决避开这三件事。<a class="src" data-jump-anchor href="#b27">[27]</a><a class="src" data-jump-anchor href="#b28">[28]</a></div>
+    <p class="small" style="margin-top:8px;">法规依据：《广告法》禁止使用「国家级」「最高级」「最佳」等绝对化用语；《网络交易监督管理办法》禁止虚构交易、编造用户评价、误导性展示评价；抽奖式有奖销售最高奖金额不得超过 5 万元。<a class="src" data-jump-anchor href="#b24">[24]</a><a class="src" data-jump-anchor href="#b25">[25]</a><a class="src" data-jump-anchor href="#b28">[28]</a></p>
+
+    <div class="sub-head"><h3>话术对比：同一件事，合规与违规只差一句</h3></div>
+    <div class="good-bad">
+      <div class="gb ok"><b>合规 · 邀请真实评价</b>「收到后先用用看。有任何问题先找客服，我们 24 小时内处理；用得好也欢迎晒图分享真实感受。」</div>
+      <div class="gb bad"><b>违规 · 好评返现</b>「五星好评 + 3 张图，截图找客服返 10 元。」——属于以利益诱导评价、虚构评价，平台可处罚。</div>
+      <div class="gb ok"><b>合规 · 老带新</b>「老客分享给朋友，朋友首单成交后，双方各得一张无门槛券；券由店铺承担，规则在活动页写明。」</div>
+      <div class="gb bad"><b>违规 · 拉人头</b>「交 199 元成为代理，再拉 3 个人升级，下面每个人的消费都给你抽成。」——同时踩入门费、拉人头、层级计酬。</div>
+    </div>
+
+    <div class="sub-head"><h3>传播要看什么数</h3></div>
+    <div class="grid grid-4">
+      <div class="card tint-teal"><h3>转介绍率</h3><p class="small">带来过新客的老客数 ÷ 老客总数。先看有没有人愿意推荐，再谈放大。</p></div>
+      <div class="card tint-gold"><h3>传播系数 K</h3><p class="small">平均每位老客带来的新客数。比如 50 个老客带来 12 个新客，K = 0.24；K 接近或超过 1 才是自增长，别硬凑。</p></div>
+      <div class="card tint-blue"><h3>转介绍获客成本</h3><p class="small">激励总成本 ÷ 带来新客数。比如花 600 元带来 12 个新客，每个 50 元；低于新客首单毛利就划算。</p></div>
+      <div class="card tint-rose"><h3>好评率与 UGC 数</h3><p class="small">好评率要结合品类基线看；晒图 / 追评数量比单纯星级更能反映真实体验。</p></div>
+    </div>
+    <div class="note orange" style="margin-top:14px;"><b>常见坑：</b>把「传播」理解成刷屏发广告；用好评返现、刷单换数据；让老客拉人却把奖励挂在下线人数上；忘记给种草 / 达人内容标注广告；为了传播设计超限抽奖。</div>
+  </section>
+
+  <!-- ===== 06 数据复盘 ===== -->
+  <section class="chapter" id="data">
+    <div class="chap-head">
+      <div class="chap-no">CHAPTER 06</div>
+      <div>
+        <span class="kicker">数据复盘与智能决策 · 用数说话</span>
+        <h2>数据复盘：每月只回答三个问题——钱从哪来、漏在哪、下月改什么</h2>
+        <p class="one-line"><b>一句话说人话：</b>复盘不是做漂亮报表，而是用一串互相对得上的指标，找到最漏钱的那一处，然后下个月只改一件事。<a class="src" data-jump-anchor href="#b3">[3]</a></p>
+      </div>
+    </div>
+
+    <div class="sub-head"><h3>电商经营指标树：从流量到传播，一层层找漏点</h3><span>每一层都先问一句：这一层漏在哪？</span></div>
+    <div class="grid grid-3">
+      <div class="card tint-blue"><h3>1. 流量</h3><p class="small"><b>曝光 → 点击率 → 进店 UV → 获客成本 CAC</b><br>漏点：曝光少、点击率低、进店贵。先看主图标题和渠道，不要只怪产品。</p></div>
+      <div class="card tint-blue"><h3>2. 转化</h3><p class="small"><b>加购率 → 支付转化率 → 客单价 AOV → GMV</b><br>漏点：进来不买。看价格、运费、评价、详情、客服响应。</p></div>
+      <div class="card tint-teal"><h3>3. 履约</h3><p class="small"><b>发货及时率 → 缺货率 → 退款率 → 履约成本</b><br>漏点：发了亏、发慢了退。看库存准确率、快递成本和包装。</p></div>
+      <div class="card tint-gold"><h3>4. 回款</h3><p class="small"><b>实收金额 → 平台佣金 → 账期 → 单均贡献毛利</b><br>漏点：GMV 很热闹，扣完佣金、退款、广告没剩钱。</p></div>
+      <div class="card tint-plum"><h3>5. 留存</h3><p class="small"><b>复购率 → 30 / 60 / 90 天回访 → 会员复购占比 → LTV</b><br>漏点：每单都靠新客，获客成本越滚越高。</p></div>
+      <div class="card tint-rose"><h3>6. 传播</h3><p class="small"><b>好评率 → 晒图数 → 转介绍率 → 传播系数 K</b><br>漏点：买家满意但不说话，自然流量起不来。</p></div>
+    </div>
+
+    <!-- 计算器 4：保本 ROI / ROAS -->
+    <div class="calc-card calc-orange" id="calcRoas">
+      <div class="calc-head"><h3>计算器 4：保本 ROAS / 广告到底赚不赚</h3><span class="calc-badge">BREAK-EVEN ROAS</span></div>
+      <p class="calc-desc">这里按「实收净额」口径算：退款后的实收，扣掉商品成本、运费包装和平台费，剩下的贡献毛利刚好覆盖广告费，就是保本线。没算固定人工房租，所以是单笔贡献保本，不是最终净利。</p>
+      <div class="calc-grid">
+        <div class="field"><label for="roPrice"><b>售价</b>（元）</label><input id="roPrice" type="number" min="0" step="1" value="129" inputmode="decimal"></div>
+        <div class="field"><label for="roCost"><b>商品成本</b>（元 / 单）</label><input id="roCost" type="number" min="0" step="1" value="48" inputmode="decimal"></div>
+        <div class="field"><label for="roShip"><b>运费 + 包材</b>（元 / 单）</label><input id="roShip" type="number" min="0" step="1" value="9" inputmode="decimal"></div>
+        <div class="field"><label for="roFee"><b>平台佣金 + 支付费率</b>（%）</label><input id="roFee" type="number" min="0" max="100" step="0.1" value="6" inputmode="decimal"></div>
+        <div class="field"><label for="roRefund"><b>退款率</b>（%）</label><input id="roRefund" type="number" min="0" max="100" step="0.1" value="8" inputmode="decimal"></div>
+        <div class="field"><label for="roAdSpend"><b>统计周期广告花费</b>（元）</label><input id="roAdSpend" type="number" min="0" step="100" value="3000" inputmode="decimal"></div>
+        <div class="field"><label for="roAdOrders"><b>广告带来的订单数</b></label><input id="roAdOrders" type="number" min="1" step="1" value="60" inputmode="decimal"></div>
+      </div>
+      <div class="calc-out cols-5">
+        <div class="kpi-box"><span class="kb-lbl">每单实收净额</span><span class="kb-val" id="roNet">—</span><span class="kb-sub">售价 ×（1 − 退款率）</span></div>
+        <div class="kpi-box"><span class="kb-lbl">每单贡献毛利</span><span class="kb-val" id="roProfit">—</span><span class="kb-sub">实收 − 成本 − 运费 − 平台费</span></div>
+        <div class="kpi-box is-main"><span class="kb-lbl">保本 ROAS</span><span class="kb-val" id="roBe">—</span><span class="kb-sub">每花 1 元广告至少要带回的实收</span></div>
+        <div class="kpi-box"><span class="kb-lbl">当前 ROAS（实收口径）</span><span class="kb-val" id="roActual">—</span><span class="kb-sub">实收净额 ÷ 单均广告费</span></div>
+        <div class="kpi-box" id="roVerdictBox"><span class="kb-lbl">单均净利</span><span class="kb-val" id="roNetProfit">—</span><span class="kb-sub" id="roVerdict">—</span></div>
+      </div>
+      <div class="calc-formula">实收净额 = 售价 ×（1 − 退款率）；贡献毛利 = 实收净额 − 商品成本 − 运费包材 − 售价 × 平台费率；保本 ROAS = 实收净额 ÷ 贡献毛利 = 1 ÷ 贡献毛利率；当前 ROAS = 实收净额 ÷（广告花费 ÷ 广告订单数）。<a class="src" data-jump-anchor href="#b22">[22]</a><a class="src" data-jump-anchor href="#b23">[23]</a></div>
+      <div class="calc-msg" id="roMsg"></div>
+    </div>
+
+    <div class="sub-head"><h3>每周 10 分钟：复制这张周报模板</h3><span>只填数和原因，别写长篇感受</span></div>
+    <div class="tbl-wrap">
+      <table class="tbl">
+        <thead><tr><th>指标</th><th>本周</th><th>上周</th><th>变化</th><th>原因 / 下周动作</th></tr></thead>
+        <tbody>
+          <tr><td><b>真实 GMV</b>（扣退款前 GMV + 退款金额）</td><td>—</td><td>—</td><td>—</td><td>—</td></tr>
+          <tr><td><b>支付转化率</b></td><td>—</td><td>—</td><td>—</td><td>—</td></tr>
+          <tr><td><b>客单价 AOV</b></td><td>—</td><td>—</td><td>—</td><td>—</td></tr>
+          <tr><td><b>退款率</b></td><td>—</td><td>—</td><td>—</td><td>—</td></tr>
+          <tr><td><b>毛利率 / 单均贡献毛利</b></td><td>—</td><td>—</td><td>—</td><td>—</td></tr>
+          <tr><td><b>保本 ROAS / 实际 ROAS</b></td><td>—</td><td>—</td><td>—</td><td>—</td></tr>
+          <tr><td><b>库存周转天数</b></td><td>—</td><td>—</td><td>—</td><td>—</td></tr>
+          <tr><td><b>复购率 / 老客占比</b></td><td>—</td><td>—</td><td>—</td><td>—</td></tr>
+          <tr><td><b>好评率 / 转介绍新客数</b></td><td>—</td><td>—</td><td>—</td><td>—</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <div style="margin-top:10px;display:flex;gap:8px;flex-wrap:wrap;align-items:center;">
+      <button type="button" class="btn btn-sm btn-primary" id="copyTemplate">复制文字版周报模板</button>
+      <span class="small">粘贴到备忘录或表格里，每周照着填。</span>
+    </div>
+
+    <div class="sub-head"><h3>经营诊断清单：每周问自己 5 个问题</h3></div>
+    <div class="grid grid-2">
+      <div class="card tint-teal"><h3>1. 哪个 SKU 贡献最多毛利？</h3><p class="small">不是销售额最高，是扣完成本、运费、退款后毛利最多。把资源往它倾斜。</p></div>
+      <div class="card tint-teal"><h3>2. 哪个渠道在保本 ROAS 以上？</h3><p class="small">低于保本线的广告计划先减预算或改素材；高于的再逐步放量。</p></div>
+      <div class="card tint-gold"><h3>3. 退货原因前三是哪三个？</h3><p class="small">尺码不准、与描述不符、物流破损，分别对应改详情、改供应链、换快递。</p></div>
+      <div class="card tint-gold"><h3>4. 哪些 SKU 超过 60 天没动销？</h3><p class="small">列出来清仓或停采；别让旧库存继续占现金和仓位。</p></div>
+      <div class="card tint-rose"><h3>5. 老客复购和传播有没有变好？</h3><p class="small">看复购率、老客占比、转介绍新客数；只靠新客增长，迟早被流量成本拖垮。</p></div>
+    </div>
+    <div class="note orange" style="margin-top:14px;"><b>常见坑：</b>把 GMV 当收入；只看 ROI 倍数不看毛利率和退款率；报表做了一堆但不落到「下周改哪个动作」；各部门各用一套口径，流量、订单、财务对不上。</div>
+  </section>
+
+  <!-- ===== 07 智能升级 ===== -->
+  <section class="chapter" id="ai">
+    <div class="chap-head">
+      <div class="chap-no">CHAPTER 07</div>
+      <div>
+        <span class="kicker">智能电商升级 · 先当实习生，别当老板</span>
+        <h2>AI 智能升级：哪些是真帮忙，哪些只是听起来热闹</h2>
+        <p class="one-line"><b>一句话说人话：</b>AI 不是魔法。先把它当「便宜实习生」：重复活交给它，定价、承诺、售后担责还是人。先算清省了多少时间、多赚了多少钱，再决定要不要花钱。<a class="src" data-jump-anchor href="#b29">[29]</a><a class="src" data-jump-anchor href="#b30">[30]</a></p>
+      </div>
+    </div>
+
+    <div class="ai-grid">
+      <div class="ai-card"><span class="ai-tag">01 · 推荐算法</span><h4>从「人找货」到「货找人」</h4><p><b>解决什么：</b>平台根据用户浏览、购买、停留等行为，把更可能感兴趣的商品推到面前。</p><p><b>小白何时用：</b>先把商品标题、属性、主图和人群标签填准，比研究算法更重要。</p><p><b>常见误解：</b>以为买流量就能逆天改命；标签混乱会把货推给不对的人。</p></div>
+      <div class="ai-card"><span class="ai-tag">02 · AI Agent</span><h4>会自己拆步骤干活的 AI</h4><p><b>解决什么：</b>不只聊天，还能按目标调用工具完成多步任务，如查数、出周报、生成素材初稿。<a class="src" data-jump-anchor href="#b30">[30]</a></p><p><b>小白何时用：</b>有稳定流程和表格数据之后，让 Agent 帮你写初稿、做汇总，人复核再执行。</p><p><b>常见误解：</b>一上来让它自动调价、自动回复、自动打款，没有人工兜底。</p></div>
+      <div class="ai-card"><span class="ai-tag">03 · 数字人直播</span><h4>夜班和补时长的帮手</h4><p><b>解决什么：</b>低成本 7×24 小时开播、讲解标准话术；行业报道显示数字人成本可低至真人主播的一小部分，但效果因品类和脚本差异很大。<a class="src" data-jump-anchor href="#b31">[31]</a></p><p><b>小白何时用：</b>已有稳定货盘和真人直播脚本，想用数字人补夜间或长尾时段。</p><p><b>常见误解：</b>以为开个数字人就能自动卖爆；话术、货盘、优惠不给力，换谁播都没用。</p></div>
+      <div class="ai-card"><span class="ai-tag">04 · 智能客服</span><h4>先接常见问题，再转人工</h4><p><b>解决什么：</b>自动回答物流、尺码、退换货等高频问题，降低重复劳动；复杂售后仍要人工。<a class="src" data-jump-anchor href="#b31">[31]</a><a class="src" data-jump-anchor href="#b32">[32]</a></p><p><b>小白何时用：</b>每天重复回答超过 1 小时，先把 20 个高频问题和标准答案整理出来，再启用平台原生客服工具。</p><p><b>常见误解：</b>让 AI 随意承诺赔付、时效、功效；没有价格 / 库存 / 售后规则兜底。</p></div>
+      <div class="ai-card"><span class="ai-tag">05 · 智能库存预测</span><h4>用历史销量给补货建议</h4><p><b>解决什么：</b>根据历史销量、季节、活动预测需求，给出采购或补货建议，减少拍脑袋。<a class="src" data-jump-anchor href="#b14">[14]</a></p><p><b>小白何时用：</b>已经积累 3–6 个月干净的销量和退货数据，且 SKU 多于 20 个时。</p><p><b>常见误解：</b>数据本身乱七八糟就指望 AI 预测准；大促、新品冷启动仍需人工判断。</p></div>
+      <div class="ai-card"><span class="ai-tag">06 · AIGC 素材与经营助手</span><h4>主图、标题、短视频初稿</h4><p><b>解决什么：</b>快速生成主图背景、短视频脚本、标题卖点初稿、周报摘要；有平台称 AI 美工能明显降低素材成本、提升点击率。<a class="src" data-jump-anchor href="#b31">[31]</a></p><p><b>小白何时用：</b>先用来做 A/B 测试的多个版本，再人工挑图、改文案，确认与实物一致。</p><p><b>常见误解：</b>AI 生成的图与实物不一致、文案出现极限词或虚假功效，等于给自己埋售后和违规雷。</p></div>
+    </div>
+
+    <div class="sub-head"><h3>小白上 AI 的顺序：先零成本，再付费</h3></div>
+    <ol class="steps">
+      <li><b>先用平台原生工具：</b>平台自带 AI 客服、AI 素材、AI 数据助手，通常已在后台，先学会用。</li>
+      <li><b>再用 AI 做初稿 + 人复核：</b>标题、卖点、周报、活动方案让 AI 起草，人核对事实、价格、库存和合规。</li>
+      <li><b>最后再考虑付费工具：</b>单量稳定、流程清楚后，再评估数字人直播、智能补货、第三方 Agent；用指标验收效果。</li>
+    </ol>
+    <div class="note teal"><b>用 AI 的 4 条底线：</b>第一，不虚构功效、销量、评价，不用 AI 换脸或仿冒他人带货；第二，AI 生成内容按平台要求标识，商业推广标「广告」；第三，价格、库存、售后承诺必须由系统真实数据兜底并有人复核；第四，客户数据收集使用遵守合法、正当、必要和同意原则。<a class="src" data-jump-anchor href="#b24">[24]</a><a class="src" data-jump-anchor href="#b25">[25]</a></div>
+    <div class="note orange" style="margin-top:10px;"><b>常见坑：</b>为了「跟上 AI」先买一堆用不上的工具；把 AI 当最终决策者；用 AI 生成的内容直接发布不校对；不记录节省的时间和带来的增量，花了钱也说不清值不值。</div>
+  </section>
+
+  <!-- ===== 来源 ===== -->
+  <section class="sources" id="sources">
+    <h2>来源与口径说明</h2>
+    <p class="src-lead">页面整理自公开行业资料、平台官方帮助 / 开放文档、法规与监管提示，核验日期 2026-12-25。平台规则、费率、工具和功能会调整，实操前请以你所在平台的最新官方页面为准；计算器为教学简化模型，不构成收益承诺、税务或法律意见。</p>
+    <ol class="src-list">
+      <li id="b1">搜狐号行业文章（用户提供）：电商全链路五大环节拆解。<a href="https://www.sohu.com/a/1035649210_122542634" target="_blank" rel="noopener noreferrer">www.sohu.com/a/1035649210_122542634</a></li>
+      <li id="b2">知乎专栏（用户提供）：全链路八大业务模块闭环场景。<a href="https://zhuanlan.zhihu.com/p/2042194134312736700" target="_blank" rel="noopener noreferrer">zhuanlan.zhihu.com/p/2042194134312736700</a></li>
+      <li id="b3">17TRACK Learning：电子商务价值链的关键阶段（产品采购、库存、订单处理、履约、退货与学习）。<a href="https://www.17track.net/zh-cn/blog/ecommerce-value-chain-explained-key-stages-examples-and-post-purchase-opportunities" target="_blank" rel="noopener noreferrer">17track.net 电商价值链解析</a></li>
+      <li id="b4">Shopify：Product Content Management in Ecommerce（商品内容、结构化属性、跨渠道一致性）。<a href="https://www.shopify.com/au/enterprise/blog/product-content-management-ecommerce" target="_blank" rel="noopener noreferrer">shopify.com 商品内容管理</a></li>
+      <li id="b5">Shopify：Product Master Data Management（ERP + PIM / MDM 分工，商品主数据治理）。<a href="https://www.shopify.com/id/enterprise/blog/product-master-data-management" target="_blank" rel="noopener noreferrer">shopify.com 商品主数据管理</a></li>
+      <li id="b6">Amazon Business：Safety stock 公式、Z 值与重订货点示例。<a href="https://business.amazon.com/en/blog/safety-stock" target="_blank" rel="noopener noreferrer">business.amazon.com/en/blog/safety-stock</a></li>
+      <li id="b7">Shopify：Inventory Forecasting（提前期需求、安全库存简易算法、补货点与订货量）。<a href="https://www.shopify.com/il/blog/inventory-forecasting" target="_blank" rel="noopener noreferrer">shopify.com/il/blog/inventory-forecasting</a></li>
+      <li id="b8">Shopify：5 Common Inventory Management Formulas（库存周转率、周转天数、售罄率）。<a href="https://www.shopify.com/ca/blog/inventory-formulas" target="_blank" rel="noopener noreferrer">shopify.com/ca/blog/inventory-formulas</a></li>
+      <li id="b9">SPS Commerce：Safety Stock vs Reorder Point 公式与服务水平说明。<a href="https://www.spscommerce.com/community/articles/how-to-calculate-safety-stock-formulas-and-methods-that-fit-your-data" target="_blank" rel="noopener noreferrer">spscommerce.com 安全库存公式</a></li>
+      <li id="b10">Anchanto：Top Inventory Management KPIs（周转率、GMROI、缺货率、DSI）。<a href="https://anchanto.com/en-ph/inventory-management-kpis/" target="_blank" rel="noopener noreferrer">anchanto.com 库存 KPI</a></li>
+      <li id="b11">抖音电商学习中心：订单状态有哪些（待支付、待发货、售后中、已完成、已关闭等）。<a href="https://school.jinritemai.com/doudian/web/knowledge/kJVAgEhL8iUq" target="_blank" rel="noopener noreferrer">school.jinritemai.com 订单状态</a></li>
+      <li id="b12">抖店开放平台：订单消息（TradeCreate、TradePaid、TradePartlySellerShip、TradeSuccess 等）。<a href="https://op.jinritemai.com/docs/message-docs/30" target="_blank" rel="noopener noreferrer">op.jinritemai.com 订单消息</a></li>
+      <li id="b13">淘宝开放平台：taobao.trade.fullinfo.get 交易状态字段（WAIT_BUYER_PAY、WAIT_SELLER_SEND_GOODS 等）。<a href="https://developer.alibaba.com/docs/doc.htm?treeId=568&amp;articleId=54&amp;docType=2" target="_blank" rel="noopener noreferrer">developer.alibaba.com 交易详情文档</a></li>
+      <li id="b14">吉客云电商 ERP：OMS / WMS / SRM / DRM / FMS / CRM / BI 分工、多平台库存同步、智能采购建议。<a href="https://m.jackyun.com/onlineERP.html#/" target="_blank" rel="noopener noreferrer">m.jackyun.com/onlineERP.html</a></li>
+      <li id="b15">用友电商通：多平台订单归集、拆单合单、库存同步、财务对账。<a href="http://subject.yonyou.com/zt/20170905hh/img/pdf/pdf2/8.pdf" target="_blank" rel="noopener noreferrer">用友电商通案例 PDF</a></li>
+      <li id="b16">NetSuite：Order Management（订单编排、拆单发货、库存可视化、退货与换货）。<a href="https://www.netsuite.co.uk/portal/assets/pdf/ds-order-management-system.pdf" target="_blank" rel="noopener noreferrer">NetSuite Order Management PDF</a></li>
+      <li id="b17">淘宝天猫商家私域经营手册（LINK+：汇聚、连接、激活、复购；会员与复购玩法）。<a href="https://ossgw.alicdn.com/tblearn/content/document/20231127/1701063853000/1701063853000-9557587948.pdf" target="_blank" rel="noopener noreferrer">淘宝天猫商家私域经营手册 PDF</a></li>
+      <li id="b18">腾讯营销微信小店 FAQ：按使用周期设回购券 + 会员积分打通复购的单个商家案例。<a href="https://e.qq.com/faq/wechat-store/growth/faq-zcjc-005/" target="_blank" rel="noopener noreferrer">e.qq.com 微信小店私域复购 FAQ</a></li>
+      <li id="b19">Shopify：RFM Analysis 定义、评分与分群（Champions、Loyal、At Risk 等）。<a href="https://www.shopify.com/blog/rfm-analysis" target="_blank" rel="noopener noreferrer">shopify.com/blog/rfm-analysis</a></li>
+      <li id="b20">Shopify：Customer Scoring Models（CLV 公式、RFM 1–5 分示例）。<a href="https://www.shopify.com/id/blog/customer-scoring-models" target="_blank" rel="noopener noreferrer">shopify.com/id/blog/customer-scoring-models</a></li>
+      <li id="b21">艾瑞咨询：2025 年中国私域电商行业趋势白皮书（精细化运营、AI 赋能、用户全生命周期）。<a href="https://report.iresearch.cn/report_pdf.aspx?id=4752" target="_blank" rel="noopener noreferrer">report.iresearch.cn/report_pdf.aspx?id=4752</a></li>
+      <li id="b22">Shopify：Break-Even ROAS Calculator（保本 ROAS = 1 ÷ 毛利率）。<a href="https://www.shopify.com/hk-en/blog/break-even-roas-calculator" target="_blank" rel="noopener noreferrer">shopify.com/hk-en/blog/break-even-roas-calculator</a></li>
+      <li id="b23">Amazon Ads：Ads math（ROAS、毛利率与保本 ROAS 计算示例）。<a href="https://advertising.amazon.com/library/guides/ads-math" target="_blank" rel="noopener noreferrer">advertising.amazon.com/library/guides/ads-math</a></li>
+      <li id="b24">中国政府网：《网络交易监督管理办法》（个人信息、虚假宣传、虚构评价等）。<a href="https://www.gov.cn/gongbao/content/2021/content_5602020.htm" target="_blank" rel="noopener noreferrer">gov.cn 网络交易监督管理办法</a></li>
+      <li id="b25">商洛市市场监督管理局：电商经营合规提示（绝对化用语、刷单炒信、主体登记等）。<a href="https://www.shangluo.gov.cn/scjg/info/1017/12470.htm" target="_blank" rel="noopener noreferrer">shangluo.gov.cn 电商经营合规提示</a></li>
+      <li id="b26">抖音电商学习中心：抖音电商创作者管理总则（虚假夸大、极限词、诱导私下交易等）。<a href="https://school.jinritemai.com/doudian/web/articlev0/102117" target="_blank" rel="noopener noreferrer">school.jinritemai.com 创作者管理总则</a></li>
+      <li id="b27">最高人民检察院：治理电商平台「团队计酬」式传销（入门费、拉人头、层级计酬认定边界）。<a href="https://www.spp.gov.cn/spp/llyj/202609/t20260911_736477.shtml" target="_blank" rel="noopener noreferrer">spp.gov.cn 团队计酬式传销治理</a></li>
+      <li id="b28">海南省市场监督管理局：6.18 网络促销经营风险提示（有奖销售 5 万元限额、绝对化用语、虚假宣传案例）。<a href="https://amr.hainan.gov.cn/yw/gzdt/202606/t20260612_4092424.html" target="_blank" rel="noopener noreferrer">amr.hainan.gov.cn 促销风险提示</a></li>
+      <li id="b29">商务部电子商务和信息化司：《2025 年中国电子商务发展年度特征》（人工智能加速落地等）。<a href="https://dzswgf.mofcom.gov.cn/news/5/2026/10/1791960526224.html" target="_blank" rel="noopener noreferrer">dzswgf.mofcom.gov.cn</a></li>
+      <li id="b30">上海市商务委员会：AI 赋能电商，人、货、场三要素与 AI Agent 入口趋势。<a href="https://sww.sh.gov.cn/swdt/20251114/92001b3c66e04d78b69de282078406b3.html" target="_blank" rel="noopener noreferrer">sww.sh.gov.cn</a></li>
+      <li id="b31">腾讯网：双十一微观察，AI 导购、数字人直播、智能客服应用与商家降本数据。<a href="https://view.inews.qq.com/a/20251112A05EBW00" target="_blank" rel="noopener noreferrer">view.inews.qq.com AI 赋能双十一</a></li>
+      <li id="b32">36 氪：平台的 AI 电商工具与商家应用（智能客服、AI 经营助手等）。<a href="https://36kr.com/p/3677280472113799" target="_blank" rel="noopener noreferrer">36kr.com/p/3677280472113799</a></li>
+      <li id="b33">Shopify：Customer Acquisition Metrics（CLV 公式、CLV : CAC 与渠道差异）。<a href="https://www.shopify.com/au/enterprise/blog/44310083-warning-most-conversion-optimization-tips-are-bs-heres-why" target="_blank" rel="noopener noreferrer">shopify.com 客户获取指标</a></li>
+      <li id="b34">全国团体标准信息平台：连锁经营零售企业全渠道经营关键指标（库存周转天数、缺货率等公式）。<a href="https://www.ttbz.org.cn/upload/file/20210220/6374941061685526612127174.pdf" target="_blank" rel="noopener noreferrer">ttbz.org.cn 全渠道经营关键指标 PDF</a></li>
+    </ol>
+  </section>
+</main>
+
+<footer class="foot">
+  <div class="shell">
+    <div class="foot-grid">
+      <div>
+        <b>电商中台与增长实操图谱 2026</b><br>
+        商品 SKU · 库存风控 · 订单交易 · 私域留存 · 传播裂变 · 数据复盘 · AI 升级<br>
+        教学整理，不构成收益承诺、税务或法律意见；平台规则以官方最新页面为准。
+      </div>
+      <div class="foot-links">
+        <a href="../../" target="_blank" rel="noopener noreferrer">回学习台</a>
+        <a href="../loop/" target="_blank" rel="noopener noreferrer">五环节闭环图谱</a>
+        <a href="../traffic/" target="_blank" rel="noopener noreferrer">流量转化图谱</a>
+        <a href="../issues/" target="_blank" rel="noopener noreferrer">问题与售后图谱</a>
+        <a href="#top" data-jump-anchor>回到顶部</a>
+      </div>
+    </div>
+  </div>
+</footer>
+
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<script>
+/* ===== 电商中台与增长实操图谱：4 个计算器 + RFM 分层 + 周报复制 ===== */
+(function () {
+  "use strict";
+
+  function $(id) { return document.getElementById(id); }
+  function val(id) {
+    var el = $(id);
+    if (!el) return 0;
+    var n = parseFloat(el.value);
+    return isFinite(n) ? n : 0;
+  }
+  function fmt(n, digits) {
+    if (!isFinite(n)) return "—";
+    var d = digits == null ? 0 : digits;
+    return Number(n).toLocaleString("zh-CN", { minimumFractionDigits: d, maximumFractionDigits: d });
+  }
+  function setText(id, text) { var el = $(id); if (el) el.textContent = text; }
+  function setBoxTone(id, color) {
+    var box = $(id);
+    if (!box) return;
+    var v = box.querySelector(".kb-val");
+    if (v) v.style.color = color || "";
+    box.style.borderColor = color || "";
+  }
+  function setMsg(el, text, tone) {
+    if (!el) return;
+    el.textContent = text;
+    el.classList.remove("warn", "ok", "bad");
+    if (tone) el.classList.add(tone);
+  }
+
+  /* ---------- 计算器 1：安全库存与补货点 ---------- */
+  function calcInventory() {
+    if (!$("ssDaily")) return;
+    var d = Math.max(0, val("ssDaily"));
+    var sd = Math.max(0, val("ssSd"));
+    var L = Math.max(0, val("ssLead"));
+    var zEl = $("ssService");
+    var z = zEl ? parseFloat(zEl.value) : 1.65;
+    if (!isFinite(z)) z = 1.65;
+    var stock = Math.max(0, val("ssStock"));
+    var cover = Math.max(0, val("ssCover"));
+
+    var ss = Math.ceil(z * sd * Math.sqrt(L));
+    var rop = Math.ceil(d * L + ss);
+    var target = Math.ceil(d * (L + cover) + ss);
+    var order = Math.max(0, target - stock);
+
+    setText("ssSafety", ss + " 件");
+    setText("ssRop", rop + " 件");
+    setText("ssOrder", order > 0 ? order + " 件" : "0 件（暂不补）");
+    setText("ssFormula", z + " × " + fmt(sd, 1) + " × √" + fmt(L, 0) + " = " + ss);
+
+    var state, sub, tone, msg;
+    if (d <= 0 || L <= 0) {
+      state = "参数不足";
+      sub = "日均销量和提前期要大于 0";
+      tone = "";
+      msg = "日均销量或采购提前期还是 0，先把这两个数填上才能算。日均销量可以用最近 30 天销量 ÷ 30。";
+      setMsg($("ssMsg"), msg, "warn");
+    } else if (stock <= rop) {
+      state = "该补货了";
+      sub = "可用 " + fmt(stock) + " 件 ≤ 补货点 " + fmt(rop) + " 件";
+      tone = "var(--c-orange)";
+      msg = "当前可用库存已降到补货点以下。按提前期 " + fmt(L) + " 天、想再覆盖 " + fmt(cover) + " 天备货，建议补 " + fmt(order) + " 件；下单前记得确认在途数量，别重复采购。";
+      setMsg($("ssMsg"), msg, "warn");
+    } else if (order > 0) {
+      state = "暂时安全";
+      sub = "高于补货点，但距备货目标还差 " + fmt(order) + " 件";
+      tone = "var(--c-teal)";
+      msg = "现在可用库存 " + fmt(stock) + " 件仍高于补货点 " + fmt(rop) + " 件，可以先不急着下单；按备货目标算还差 " + fmt(order) + " 件，等降到补货点附近再补即可。";
+      setMsg($("ssMsg"), msg, "ok");
+    } else {
+      state = "库存充足";
+      sub = "已覆盖提前期 + " + fmt(cover) + " 天备货";
+      tone = "var(--c-teal)";
+      msg = "当前可用库存 " + fmt(stock) + " 件已能覆盖采购提前期和 " + fmt(cover) + " 天备货，暂时不用补货；记得定期更新日均销量，大促前单独加安全库存。";
+      setMsg($("ssMsg"), msg, "ok");
+    }
+    setText("ssState", state);
+    setText("ssStateSub", sub);
+    setBoxTone("ssStateBox", tone);
+  }
+
+  /* ---------- 计算器 2：库存周转与动销率 ---------- */
+  function calcTurnover() {
+    if (!$("toCogs")) return;
+    var cogs = Math.max(0, val("toCogs"));
+    var begin = Math.max(0, val("toBegin"));
+    var end = Math.max(0, val("toEnd"));
+    var skuAll = Math.max(0, val("toSkuAll"));
+    var skuSell = Math.max(0, val("toSkuSell"));
+    var avg = (begin + end) / 2;
+    var msgEl = $("toMsg");
+
+    if (cogs <= 0 || avg <= 0) {
+      setText("toAvg", avg > 0 ? "¥" + fmt(avg) : "—");
+      setText("toTurn", "—");
+      setText("toDays", "—");
+      setText("toSell", "—");
+      setMsg(msgEl, "请填写大于 0 的年销货成本、期初库存和期末库存。销货成本不是销售额，是你卖出去那些货的进货成本。", "warn");
+      return;
+    }
+    var turn = cogs / avg;
+    var days = 365 / turn;
+    var sell = skuAll > 0 ? Math.min(skuSell, skuAll) / skuAll * 100 : 0;
+    setText("toAvg", "¥" + fmt(avg, 0));
+    setText("toTurn", fmt(turn, 2) + " 次");
+    setText("toDays", fmt(days, 1) + " 天");
+    setText("toSell", skuAll > 0 ? fmt(sell, 1) + "%" : "—");
+
+    var parts = [];
+    var tone = "ok";
+    if (turn < 4) {
+      parts.push("一年只周转 " + fmt(turn, 1) + " 次，库存大约要 " + fmt(days, 0) + " 天才卖完，资金压得偏久，先查是不是有滞销款。");
+      tone = "warn";
+    } else if (turn <= 8) {
+      parts.push("一年周转 " + fmt(turn, 1) + " 次，库存大约 " + fmt(days, 0) + " 天卖完，属于多数零售较常见的中等节奏，可以对照自己品类再判断。");
+    } else {
+      parts.push("一年周转 " + fmt(turn, 1) + " 次，库存大约 " + fmt(days, 0) + " 天卖完，周转很快；要同时确认不是经常断货。");
+    }
+    if (skuAll > 0) {
+      if (sell < 60) {
+        parts.push("动销率只有 " + fmt(sell, 1) + "%，超过四成 SKU 没卖出，建议把 60 天没动销的款列出来清仓或停采。");
+        tone = "warn";
+      } else if (sell >= 80) {
+        parts.push("动销率 " + fmt(sell, 1) + "%，大部分 SKU 都在出单，结构比较健康。");
+      } else {
+        parts.push("动销率 " + fmt(sell, 1) + "%，还有一批陪跑 SKU，可以逐步精简。");
+      }
+    }
+    setMsg(msgEl, parts.join(" "), tone);
+  }
+
+  /* ---------- RFM 快速分层 ---------- */
+  function calcRfm() {
+    if (!$("rfmR")) return;
+    var r = parseInt(val("rfmR"), 10);
+    var f = parseInt(val("rfmF"), 10);
+    var m = parseInt(val("rfmM"), 10);
+    var name = "", desc = "", actions = [], code = "";
+
+    if (f === 1) {
+      if (r === 3 && m >= 2) {
+        code = "新客 · 首单高客单";
+        name = "潜力新客（首单高客单）";
+        desc = "刚买第一次且客单不低，是最值得认真服务的二购候选。";
+        actions = ["签收后 1–3 天发使用指导，降低不会用导致的退货", "在消耗周期前发第二单专属券，目标把首购变二购", "邀请真实评价，但不做好评返现"];
+      } else if (r === 3) {
+        code = "新客 · 首购";
+        name = "新客 / 潜力客户";
+        desc = "最近刚完成首购、消费金额还不高，关键是让他记得你并愿意第二次下单。";
+        actions = ["先做好签收和售后体验，别急着推一堆商品", "按使用周期发一张有期限的回购券", "用套装 / 凑单把客单价往上带一点"];
+      } else if (r === 2) {
+        code = "首购后待激活";
+        name = "待激活新客（需关注）";
+        desc = "只买过一次，已经过了一段时间还没回来，有流失风险但还来得及提醒。";
+        actions = ["发一次使用回访或新品提醒，别只甩广告", "给老客专享的小额无门槛券，设置明确有效期", "记录未回购原因（价格、效果、物流），反哺商品和详情"];
+      } else {
+        code = "一次性沉睡客户";
+        name = "沉睡 / 一次性客户（Hibernating）";
+        desc = "很久以前只买过一次，优先级最低，别在他们身上烧太多短信费。";
+        actions = ["低成本触达一次即可（店铺活动 / 内容），不反复打扰", "有清仓或强相关新品时顺手通知", "把预算优先留给新客和复购客户"];
+      }
+    } else if (f === 2) {
+      if (r === 3 && m >= 2) {
+        code = "活跃老客";
+        name = "忠诚客户（Loyal）";
+        desc = "最近买过、买过不止一次，已经认可你，是推高客单和转介绍的主力。";
+        actions = ["用套装 / 会员等级 / 积分推高客单", "邀请加入自愿会员，给早鸟价或会员日权益", "邀请真实晒图，设计合规的老带新双向券"];
+      } else if (r === 3) {
+        code = "活跃 · 低客单老客";
+        name = "活跃低客单老客（需关注）";
+        desc = "最近有复购、频次不错，但每次买得少，利润贡献有限。";
+        actions = ["推组合装、满减阶梯或大规格，提高单次购买金额", "看是不是只买引流款，引导尝试高毛利款", "控制营销成本，别用高额券换低毛利订单"];
+      } else if (r === 2) {
+        code = "老客 · 有流失迹象";
+        name = m >= 3 ? "高价值预警客户（At Risk）" : "正在流失的老客（At Risk）";
+        desc = m >= 3 ? "以前消费金额高、买过多次，但最近很久没来，是最需要一对一回访的人。" : "买过不止一次但最近没来，关系正在变淡。";
+        actions = ["先一对一回访问原因，别直接群发优惠券", "针对原因给有期限的召回权益（专属价 / 赠品 / 免邮）", "复盘是不是使用周期到了没提醒，或上次体验出了问题"];
+      } else {
+        code = "沉睡老客";
+        name = "沉睡老客（Hibernating）";
+        desc = "曾经买过两次以上，但已经超过 90 天没来，需要一次有理由的唤醒。";
+        actions = ["结合消耗周期或换季节点，发一次召回信息", "给个明确理由：新品、升级款或老客专属价", "只唤醒一次，没反应就降低触达频率"];
+      }
+    } else {
+      if (r === 3 && m >= 2) {
+        code = "核心高价值";
+        name = "核心高价值客户（Champions）";
+        desc = "最近买过、买得频繁、累计消费高，是最该被珍惜的一群人。";
+        actions = ["给专属客服 / 会员早鸟权益，别只用打折对待他们", "邀请真实评价、晒图和合规转介绍", "新品优先体验，认真听取建议并快速响应售后"];
+      } else if (r === 3) {
+        code = "高频低客单";
+        name = "忠诚客户（客单待提升）";
+        desc = "最近还在买、频次也高，只是每次金额偏低，对价格可能比较敏感。";
+        actions = ["用套装、满减阶梯和会员积分提高客单", "识别消耗周期，做定时补货提醒", "别把所有预算都砸在打折上，提升组合价值"];
+      } else if (r === 2) {
+        code = "高频老客 · 预警";
+        name = m >= 3 ? "高价值预警客户（Can't Lose Them）" : "活跃老客（有流失迹象）";
+        desc = "以前买得很多，最近很久没来，一旦彻底流失损失很大。";
+        actions = ["老板或客服一对一回访，问清为什么没再来", "给一次力度足够但有期限的专属召回权益", "检查是不是竞品更便宜、缺货或上次售后没处理好"];
+      } else {
+        code = "高价值沉睡";
+        name = m >= 3 ? "高价值沉睡客户（Can't Lose Them）" : "沉睡老客（Hibernating）";
+        desc = "以前买得多但已经很久没出现，值得认真做一次召回，但别天天打扰。";
+        actions = ["发一次真诚的一对一回访，别只丢优惠券", "结合新品 / 换季给专属召回方案", "如果仍无回应，保留低频内容触达即可"];
+      }
+    }
+
+    setText("rfmCode", "参考分层 · R" + r + " F" + f + " M" + m);
+    setText("rfmName", name);
+    setText("rfmDesc", desc);
+    var list = $("rfmActions");
+    if (list) {
+      list.innerHTML = actions.map(function (a) { return "<li>" + a + "</li>"; }).join("");
+    }
+  }
+
+  /* ---------- 计算器 3：复购率、LTV 与 LTV:CAC ---------- */
+  function calcLtv() {
+    if (!$("ltvAov")) return;
+    var aov = Math.max(0, val("ltvAov"));
+    var freq = Math.max(0, val("ltvFreq"));
+    var margin = Math.min(100, Math.max(0, val("ltvMargin")));
+    var years = Math.max(0, val("ltvYears"));
+    var cac = Math.max(0, val("ltvCac"));
+    var customers = Math.max(0, val("ltvCustomers"));
+    var repeat = Math.max(0, val("ltvRepeat"));
+
+    var repurchase = customers > 0 ? Math.min(repeat, customers) / customers * 100 : 0;
+    var rev = aov * freq * years;
+    var profit = rev * margin / 100;
+    var singleProfit = aov * margin / 100;
+    var ratio = cac > 0 ? profit / cac : 0;
+    var payback = singleProfit > 0 ? Math.ceil(cac / singleProfit) : 0;
+
+    setText("ltvRepurchase", customers > 0 ? fmt(repurchase, 1) + "%" : "—");
+    setText("ltvRev", "¥" + fmt(rev, 0));
+    setText("ltvProfit", "¥" + fmt(profit, 0));
+    setText("ltvRatio", cac > 0 ? fmt(ratio, 2) + " 倍" : "—");
+    setText("ltvPayback", singleProfit > 0 ? payback + " 单" : "—");
+
+    var msgEl = $("ltvMsg");
+    if (customers > 0 && repeat > customers) {
+      setMsg(msgEl, "复购客户数比成交客户总数还大，请检查数据；复购率已按不超过 100% 显示。", "warn");
+      setBoxTone("ltvRatioBox", "");
+      return;
+    }
+    if (aov <= 0 || margin <= 0) {
+      setMsg(msgEl, "客单价或毛利率为 0，算不出有效的 LTV。先把售价和毛利率填对。", "warn");
+      setBoxTone("ltvRatioBox", "");
+      return;
+    }
+    var tone = "ok", text = "";
+    if (cac <= 0) {
+      tone = "warn";
+      text = "还没填获客成本 CAC（广告花费 ÷ 新客数，或含人工、赠品等总获客成本）。填上后才能判断这个 LTV 健不健康。";
+      setBoxTone("ltvRatioBox", "var(--c-orange)");
+    } else if (ratio >= 3) {
+      text = "毛利口径 LTV 约是 CAC 的 " + fmt(ratio, 2) + " 倍，通常 3 倍以上被视为健康参考；按客单毛利算大约 " + payback + " 单回本。前提是留存年数和复购次数别拍脑袋高估。";
+      setBoxTone("ltvRatioBox", "var(--c-teal)");
+    } else if (ratio >= 1) {
+      tone = "warn";
+      text = "毛利口径 LTV 只有 CAC 的 " + fmt(ratio, 2) + " 倍，能回本但偏紧（常见健康参考是 3 倍以上）。优先降 CAC 或提高复购次数，别急着放量投广告。";
+      setBoxTone("ltvRatioBox", "var(--c-orange)");
+    } else {
+      tone = "bad";
+      text = "毛利口径 LTV 低于 CAC，按这个模型每获取一个客户就亏钱。先改毛利、复购或获客成本，再考虑加大投放。";
+      setBoxTone("ltvRatioBox", "var(--c-rose)");
+    }
+    setMsg(msgEl, text, tone);
+  }
+
+  /* ---------- 计算器 4：保本 ROAS ---------- */
+  function calcRoas() {
+    if (!$("roPrice")) return;
+    var price = Math.max(0, val("roPrice"));
+    var cost = Math.max(0, val("roCost"));
+    var ship = Math.max(0, val("roShip"));
+    var fee = Math.min(100, Math.max(0, val("roFee")));
+    var refund = Math.min(100, Math.max(0, val("roRefund")));
+    var spend = Math.max(0, val("roAdSpend"));
+    var orders = Math.max(0, val("roAdOrders"));
+    var msgEl = $("roMsg");
+
+    var net = price * (1 - refund / 100);
+    var feeCost = price * fee / 100;
+    var profit = net - cost - ship - feeCost;
+
+    setText("roNet", "¥" + fmt(net, 2));
+    setText("roProfit", "¥" + fmt(profit, 2));
+
+    if (price <= 0 || orders <= 0) {
+      setText("roBe", "—");
+      setText("roActual", "—");
+      setText("roNetProfit", "—");
+      setText("roVerdict", "请补全售价和广告订单数");
+      setBoxTone("roVerdictBox", "");
+      setMsg(msgEl, "售价或广告订单数不能为 0，否则无法计算单均广告费和保本 ROAS。", "warn");
+      return;
+    }
+
+    if (profit <= 0) {
+      setText("roBe", "不保本");
+      setText("roActual", "—");
+      setText("roNetProfit", "—");
+      setText("roVerdict", "每卖一单贡献毛利 ≤ 0");
+      setBoxTone("roVerdictBox", "var(--c-rose)");
+      setMsg(msgEl, "每单实收净额 ¥" + fmt(net, 2) + " 扣掉商品成本、运费包材和平台费后贡献毛利为 ¥" + fmt(profit, 2) + "（≤ 0）。这种情况投多少广告都亏，先改售价、进货成本、运费或退款率，再谈投流。", "bad");
+      return;
+    }
+
+    var be = net / profit;
+    var cpa = spend / orders;
+    var actual = cpa > 0 ? net / cpa : 0;
+    var netProfit = profit - cpa;
+    var totalProfit = netProfit * orders;
+    setText("roBe", fmt(be, 2));
+    setText("roActual", cpa > 0 ? fmt(actual, 2) : "—");
+    setText("roNetProfit", "¥" + fmt(netProfit, 2));
+    setText("roVerdict", netProfit >= 0 ? "刚好保本或微赚" : "每单在亏");
+    setBoxTone("roVerdictBox", netProfit >= 0 ? "var(--c-teal)" : "var(--c-rose)");
+
+    var text = "每单：实收净额 ¥" + fmt(net, 2) + " − 商品成本 ¥" + fmt(cost, 2) + " − 运费包材 ¥" + fmt(ship, 2) + " − 平台费 ¥" + fmt(feeCost, 2) + " = 贡献毛利 ¥" + fmt(profit, 2) + "；单均广告费 ¥" + fmt(cpa, 2) + "（" + fmt(spend, 0) + " 元 ÷ " + fmt(orders, 0) + " 单）。";
+    if (netProfit >= 0) {
+      text += "当前实收 ROAS " + fmt(actual, 2) + "，高于保本线 " + fmt(be, 2) + "，这个周期预计净赚 ¥" + fmt(totalProfit, 0) + "。";
+      setMsg(msgEl, text, "ok");
+    } else {
+      text += "当前实收 ROAS " + fmt(actual, 2) + "，低于保本线 " + fmt(be, 2) + "，这个周期预计亏 ¥" + fmt(Math.abs(totalProfit), 0) + "。先降单均广告费或提客单 / 毛利，别继续放量。";
+      setMsg(msgEl, text, "bad");
+    }
+  }
+
+  /* ---------- 统一重算与事件绑定 ---------- */
+  function recalcAll() {
+    calcInventory();
+    calcTurnover();
+    calcLtv();
+    calcRoas();
+  }
+  document.addEventListener("input", function (e) {
+    var id = e.target && e.target.id;
+    if (!id) return;
+    if (id.indexOf("ss") === 0) calcInventory();
+    else if (id.indexOf("to") === 0) calcTurnover();
+    else if (id.indexOf("ltv") === 0) calcLtv();
+    else if (id.indexOf("ro") === 0) calcRoas();
+  });
+  document.addEventListener("change", function (e) {
+    var id = e.target && e.target.id;
+    if (!id) return;
+    if (id === "ssService") calcInventory();
+    else if (id === "rfmR" || id === "rfmF" || id === "rfmM") calcRfm();
+  });
+
+  /* ---------- 周报模板复制 ---------- */
+  var WEEKLY_TEXT = [
+    "【电商经营周报】",
+    "周期：____ 月 ____ 日 ~ ____ 月 ____ 日",
+    "",
+    "1. 真实 GMV（含退款前 GMV / 退款金额）：",
+    "2. 支付转化率：",
+    "3. 客单价 AOV：",
+    "4. 退款率：",
+    "5. 毛利率 / 单均贡献毛利：",
+    "6. 保本 ROAS / 实际 ROAS：",
+    "7. 库存周转天数 / 60 天未动销 SKU 数：",
+    "8. 复购率 / 老客占比：",
+    "9. 好评率 / 转介绍新客数：",
+    "",
+    "本周最漏钱的一处是：",
+    "原因判断（只写一条）：",
+    "下周只改这一件事：",
+    "下周验收指标："
+  ].join("\n");
+
+  var toastTimer = null;
+  function showToast(text) {
+    var t = $("toast");
+    if (!t) return;
+    t.textContent = text;
+    t.classList.add("is-show");
+    if (toastTimer) window.clearTimeout(toastTimer);
+    toastTimer = window.setTimeout(function () { t.classList.remove("is-show"); }, 2400);
+  }
+  function fallbackCopy(text) {
+    try {
+      var ta = document.createElement("textarea");
+      ta.value = text;
+      ta.setAttribute("readonly", "");
+      ta.style.position = "fixed";
+      ta.style.left = "-9999px";
+      document.body.appendChild(ta);
+      ta.select();
+      var ok = document.execCommand("copy");
+      document.body.removeChild(ta);
+      showToast(ok ? "已复制周报模板，去粘贴到备忘录或表格里" : "复制失败：请手动全选表格或输入框里的文字复制");
+    } catch (err) {
+      showToast("复制失败：请手动选中周报文字复制");
+    }
+  }
+  var copyBtn = $("copyTemplate");
+  if (copyBtn) {
+    copyBtn.addEventListener("click", function () {
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(WEEKLY_TEXT).then(function () {
+          showToast("已复制周报模板，去粘贴到备忘录或表格里");
+        }).catch(function () { fallbackCopy(WEEKLY_TEXT); });
+      } else {
+        fallbackCopy(WEEKLY_TEXT);
+      }
+    });
+  }
+
+  recalcAll();
+  calcRfm();
+
+  window.__middlePage = {
+    recalcAll: recalcAll,
+    calcInventory: calcInventory,
+    calcTurnover: calcTurnover,
+    calcLtv: calcLtv,
+    calcRoas: calcRoas,
+    calcRfm: calcRfm,
+    weeklyText: WEEKLY_TEXT,
+    showToast: showToast
+  };
+})();
+</script>
+<script>
+/* ===== 整屏吸附 + 半速视差景深（七页共用） =====
+   - 整屏：按视口高度切屏（学习台扣掉吸顶栏高度），不改页面内容分区，不插入占位；
+     每屏间隔一个视口，最后一屏落在页面底部。
+   - 松手吸附：滚轮一格一屏（方向感知、带缓动）；触屏 / 键盘翻页 / 锚点跳转松手后吸附最近一屏；
+     程序化滚动（筛选重绘、3D 沙盘、表格内部滚动）不拦截、不吸附。
+   - 半速视差：固定背景层（.depth-bg__tile）以滚动距离的 0.5 倍做 GPU 位移（1200px 无缝循环），
+     前景文字按正常速度滚动，形成景深；关闭开关后背景停止位移并隐藏。
+   - 手机可关闭：所有页面都有“整屏吸附：开 / 关”开关，状态存 localStorage；手机卡顿一键关闭。 */
+(function () {
+  "use strict";
+  if (window.__ecomImmersionLoaded) return;
+  window.__ecomImmersionLoaded = true;
+
+  var docEl = document.documentElement;
+  var body = document.body;
+  var isPlatform = !!document.getElementById("view-home");
+  var STORE_KEY = "ecom-immersion-v1";
+  var TILE = 1200;
+  var HALF = 0.5;
+
+  /* ---------- 背景景深层 ---------- */
+  var depth = document.querySelector(".depth-bg");
+  if (!depth) {
+    depth = document.createElement("div");
+    depth.className = "depth-bg";
+    depth.setAttribute("aria-hidden", "true");
+    depth.innerHTML = '<div class="depth-bg__tile"></div>';
+    body.insertBefore(depth, body.firstChild);
+  }
+  var tile = depth.querySelector(".depth-bg__tile");
+
+  /* ---------- 开关（学习台在顶栏模板里；六个图谱页自动在左下角生成） ---------- */
+  var btn = document.getElementById("immersionToggle");
+  if (!btn) {
+    btn = document.createElement("button");
+    btn.type = "button";
+    btn.id = "immersionToggle";
+    btn.className = "immersion-toggle";
+    btn.title = "整屏吸附与半速视差滚动开关：滚动松手后自动对齐最近一屏；手机卡顿时可关闭";
+    btn.innerHTML = '<span class="immersion-dot" aria-hidden="true"></span><span class="imm-long">整屏吸附</span><span class="imm-short">吸附</span>：<span class="immersion-state">开</span>';
+    body.appendChild(btn);
+  }
+  var stateEl = btn.querySelector(".immersion-state");
+
+  var enabled = true;
+  try {
+    if (localStorage.getItem(STORE_KEY) === "off") enabled = false;
+  } catch (err) {}
+
+  /* ---------- 状态 ---------- */
+  var anim = null;
+  var animSeq = 0;
+  var pxShift = 0;
+  var idleTimer = 0;
+  var idleSnapAllowedAt = 0;
+  var lastScrollAt = 0;
+  var gestureUntil = 0;
+  var touching = false;
+  var touchMoved = false;
+  var touchStartX = 0;
+  var touchStartY = 0;
+  var wheelActive = false;
+  var wheelTimer = 0;
+  var pxRaf = 0;
+  var exclCache = new WeakMap();
+
+  /* ---------- 工具 ---------- */
+  function clamp(v, a, b) { return v < a ? a : (v > b ? b : v); }
+  function now() { return Date.now(); }
+  function scrollY() { return window.scrollY || window.pageYOffset || docEl.scrollTop || 0; }
+  function maxScroll() {
+    return Math.max(0, Math.max(docEl.scrollHeight, body.scrollHeight) - window.innerHeight);
+  }
+  function topOffset() {
+    if (!isPlatform) return 0;
+    var tb = document.querySelector(".topbar");
+    if (!tb) return 0;
+    var r = tb.getBoundingClientRect();
+    return r.height > 0 ? Math.round(r.height) : 0;
+  }
+  function isEditable(t) {
+    if (!t || t.nodeType !== 1) return false;
+    var tag = t.tagName;
+    if (tag === "INPUT" || tag === "TEXTAREA" || tag === "SELECT" || tag === "OPTION") return true;
+    return !!t.isContentEditable;
+  }
+  function overlayOpen() {
+    if (body.classList.contains("drawer-open") || body.classList.contains("rx-lock")) return true;
+    return !!document.querySelector(".drawer.open, .drawer-mask.open, .detail-panel.open, .drawer-backdrop.open, .rx-backdrop.open, .rx-list-panel.open, .rx-panel.open");
+  }
+  function inExcludedArea(e) {
+    var t = e && e.target;
+    if (t && t.nodeType !== 1) t = t.parentElement;
+    if (!t || !t.closest) return false;
+    if (isEditable(t)) return true;
+    if (t.closest(".viewport-box, #sbViewportBox, .flow2d, .atlas-menu[open], [data-immersion-skip]")) return true;
+    var cached = exclCache.get(t);
+    if (cached !== undefined) return cached;
+    var res = false;
+    var el = t;
+    while (el && el !== body && el !== docEl) {
+      // 先读数值，绝大多数元素 scrollHeight == clientHeight，不必调用 getComputedStyle
+      if (el.scrollHeight > el.clientHeight + 4 && el.clientHeight > 40) {
+        var oy = window.getComputedStyle(el).overflowY;
+        if (oy === "auto" || oy === "scroll") { res = true; break; }
+      }
+      el = el.parentElement;
+    }
+    exclCache.set(t, res);
+    return res;
+  }
+  function resetExclCache() { exclCache = new WeakMap(); }
+
+  /* ---------- 整屏吸附点：纯按视口高度切屏，不改动页面内容分区 ----------
+     每屏 = 一个视口（学习台扣掉吸顶栏高度，对齐到顶栏下方）；
+     最后一屏落到页面底部；页尾残尾过短（< 35% 屏高）时并进上一屏，避免碎屏。
+     纯数学计算，不查询 DOM，每次手势只读一次 scrollHeight，性能零负担。 */
+  function getPoints() {
+    var vh = window.innerHeight || docEl.clientHeight || 900;
+    var off = topOffset();
+    var step = Math.max(320, vh - off);
+    var maxY = Math.round(maxScroll());
+    if (maxY <= 8) return [0, Math.max(0, maxY)];
+    var pts = [0];
+    var y = step;
+    while (y < maxY - step * 0.25) {
+      pts.push(Math.round(y));
+      y += step;
+    }
+    var last = pts[pts.length - 1];
+    var tail = maxY - last;
+    if (tail < step * 0.35 && pts.length > 1) {
+      // 残尾太短：丢弃最后一个整屏点，把上一屏直接延到页面底部（最多约 1.35 屏，平滑不突兀）
+      pts[pts.length - 1] = maxY;
+    } else {
+      pts.push(maxY);
+    }
+    // 去重，保证严格递增
+    var out = [pts[0]];
+    for (var i = 1; i < pts.length; i++) {
+      if (pts[i] - out[out.length - 1] >= 8) out.push(pts[i]);
+    }
+    return out;
+  }
+
+  /* ---------- 半速视差：rAF 合帧，一帧最多写一次 transform，空闲时零开销 ---------- */
+  function updateParallax() {
+    if (!enabled) return;
+    var shift = ((scrollY() * HALF) % TILE + TILE) % TILE;
+    pxShift = shift;
+    if (tile) tile.style.transform = "translate3d(0," + shift.toFixed(2) + "px,0)";
+  }
+  function scheduleParallax() {
+    if (!enabled || pxRaf) return;
+    pxRaf = requestAnimationFrame(function () {
+      pxRaf = 0;
+      updateParallax();
+    });
+  }
+  function cancelParallaxFrame() {
+    if (pxRaf) { cancelAnimationFrame(pxRaf); pxRaf = 0; }
+  }
+
+  /* ---------- 缓动滚动 ---------- */
+  function cancelAnim() {
+    animSeq += 1;
+    if (anim) {
+      anim = null;
+      docEl.classList.remove("immersion-animating");
+      docEl.style.removeProperty("scroll-behavior");
+    }
+  }
+  function stepAnim(ts, id) {
+    if (!anim || anim.id !== id) return;
+    var t = clamp((ts - anim.start) / anim.dur, 0, 1);
+    var e = t < 0.5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2;
+    var y = anim.from + (anim.to - anim.from) * e;
+    window.scrollTo({ top: y, left: 0, behavior: "instant" });
+    if (t < 1) {
+      requestAnimationFrame(function (ts2) { stepAnim(ts2, id); });
+      return;
+    }
+    var to = anim.to;
+    anim = null;
+    window.scrollTo({ top: to, left: 0, behavior: "instant" });
+    docEl.classList.remove("immersion-animating");
+    docEl.style.removeProperty("scroll-behavior");
+    idleSnapAllowedAt = now() + 90;
+  }
+  function animateTo(target, dur) {
+    target = clamp(Math.round(target), 0, maxScroll());
+    var from = scrollY();
+    if (Math.abs(target - from) < 1) return;
+    cancelAnim();
+    var id = ++animSeq;
+    anim = { id: id, from: from, to: target, dur: Math.max(180, dur || 520), start: 0 };
+    docEl.style.setProperty("scroll-behavior", "auto", "important");
+    docEl.classList.add("immersion-animating");
+    requestAnimationFrame(function (ts) {
+      if (!anim || anim.id !== id) return;
+      if (!anim.start) anim.start = ts;
+      stepAnim(ts, id);
+    });
+  }
+  function durationFor(dist, base, factor, min, max) {
+    return clamp(base + dist * factor, min, max);
+  }
+  function goStep(dir) {
+    if (anim) return;
+    var pts = getPoints();
+    if (!pts.length) return;
+    var y = scrollY();
+    var target;
+    var i;
+    if (dir > 0) {
+      target = pts[pts.length - 1];
+      for (i = 0; i < pts.length; i++) {
+        if (pts[i] > y + 2) { target = pts[i]; break; }
+      }
+    } else {
+      target = pts[0];
+      for (i = pts.length - 1; i >= 0; i--) {
+        if (pts[i] < y - 2) { target = pts[i]; break; }
+      }
+    }
+    if (Math.abs(target - y) < 1) return;
+    animateTo(target, durationFor(Math.abs(target - y), 360, 0.22, 420, 760));
+  }
+  function nearestPoint(pts, y) {
+    var best = pts[0];
+    var bd = Math.abs(best - y);
+    for (var i = 1; i < pts.length; i++) {
+      var d = Math.abs(pts[i] - y);
+      if (d < bd) { bd = d; best = pts[i]; }
+    }
+    return best;
+  }
+
+  /* ---------- 松手吸附 ---------- */
+  function onIdle() {
+    idleTimer = 0;
+    if (!enabled || anim || touching) return;
+    if (overlayOpen()) return;
+    if (now() < idleSnapAllowedAt) return;
+    if (now() - lastScrollAt < 100) {
+      idleTimer = setTimeout(onIdle, 110);
+      return;
+    }
+    var pts = getPoints();
+    if (!pts.length) return;
+    var y = scrollY();
+    var best = nearestPoint(pts, y);
+    var d = Math.abs(best - y);
+    if (d > 5) animateTo(best, durationFor(d, 220, 0.28, 260, 520));
+  }
+  function scheduleIdle(delay) {
+    clearTimeout(idleTimer);
+    idleTimer = setTimeout(onIdle, delay || 140);
+  }
+  function onScroll() {
+    lastScrollAt = now();
+    scheduleParallax();
+    if (!enabled || anim) return;
+    if (!(touching || now() < gestureUntil)) return;
+    scheduleIdle(140);
+  }
+
+  /* ---------- 滚轮：一格一屏 ---------- */
+  function resetWheelTimer() {
+    clearTimeout(wheelTimer);
+    wheelTimer = setTimeout(function () { wheelActive = false; resetExclCache(); }, 160);
+  }
+  function onWheel(e) {
+    if (!enabled) return;
+    if (e.ctrlKey || e.metaKey) return;
+    var dx = e.deltaX || 0;
+    var dy = e.deltaY || 0;
+    if (Math.abs(dy) < 1) return;
+    if (Math.abs(dx) > Math.abs(dy) * 1.2) return;
+    if (overlayOpen()) return;
+    // 3D 沙盘 / 流程画布：滚轮归画布自己（缩放、拖拽），不允许带动整页滚动
+    var et = e.target && e.target.nodeType === 1 ? e.target : (e.target && e.target.parentElement);
+    if (et && et.closest && et.closest(".viewport-box, #sbViewportBox, .flow2d")) {
+      if (e.cancelable) e.preventDefault();
+      return;
+    }
+    if (inExcludedArea(e)) return;
+    if (e.cancelable) e.preventDefault();
+    resetWheelTimer();
+    if (anim) { wheelActive = true; return; }
+    if (wheelActive) return;
+    wheelActive = true;
+    goStep(dy > 0 ? 1 : -1);
+  }
+
+  /* ---------- 触屏：手指离开、惯性停止后吸附 ---------- */
+  function onTouchStart(e) {
+    if (!enabled || !e.touches || e.touches.length !== 1) return;
+    if (overlayOpen()) return;
+    var tt = e.target && e.target.nodeType === 1 ? e.target : (e.target && e.target.parentElement);
+    if (tt && tt.closest && tt.closest(".viewport-box, #sbViewportBox, .flow2d")) return; // 画布手势留给 3D 沙盘
+    if (inExcludedArea(e)) return;
+    touchMoved = false;
+    touchStartX = e.touches[0].clientX;
+    touchStartY = e.touches[0].clientY;
+    cancelAnim();
+    touching = true;
+  }
+  function onTouchMove(e) {
+    if (!enabled || !touching || !e.touches || e.touches.length !== 1) return;
+    if (!touchMoved) {
+      var mx = Math.abs(e.touches[0].clientX - touchStartX);
+      var my = Math.abs(e.touches[0].clientY - touchStartY);
+      if (mx + my > 6) touchMoved = true;
+    }
+    if (touchMoved) gestureUntil = now() + 6000;
+  }
+  function onTouchEnd() {
+    if (!touching) return;
+    touching = false;
+    if (touchMoved) {
+      gestureUntil = now() + 4000;
+      if (enabled && !overlayOpen()) scheduleIdle(180);
+    }
+    touchMoved = false;
+  }
+
+  /* ---------- 键盘翻页：自己接管，避免页面全局 smooth 让翻页拖泥带水 ---------- */
+  function onKeyDown(e) {
+    if (!enabled || overlayOpen()) return;
+    var k = e.key;
+    var isSpace = k === " " || k === "Spacebar";
+    var isDown = k === "PageDown" || (isSpace && !e.shiftKey);
+    var isUp = k === "PageUp" || (isSpace && e.shiftKey);
+    if (!(isDown || isUp || k === "Home" || k === "End")) return;
+    if (e.ctrlKey || e.metaKey || e.altKey) return;
+    if (isEditable(e.target)) return;
+    var t = e.target;
+    if (isSpace && t && t.closest && t.closest("button, a, summary, input, label, [role='button']")) return;
+    if (e.cancelable) e.preventDefault();
+    if (e.repeat) return;
+    gestureUntil = now() + 2500;
+    clearTimeout(idleTimer);
+    idleTimer = 0;
+    cancelAnim();
+    if (k === "Home") { animateTo(0, 520); return; }
+    if (k === "End") { animateTo(maxScroll(), 620); return; }
+    goStep(isDown ? 1 : -1);
+  }
+
+  /* ---------- 页内锚点：原生平滑滚完后对齐到准确章节屏 ---------- */
+  function onDocClick(e) {
+    if (!enabled) return;
+    var t = e.target;
+    if (!t || !t.closest) return;
+    var a = t.closest('a[href^="#"]');
+    if (!a) return;
+    var href = a.getAttribute("href") || "";
+    if (href.length < 2) return;
+    if (a.hasAttribute("data-view") || a.hasAttribute("data-scroll") || a.hasAttribute("data-jump-anchor")) return;
+    // 学习台的页内快捷锚点（[data-scroll]）由站点自己的平滑滚动定位到卡片，不参与整屏吸附
+    cancelAnim();
+    gestureUntil = now() + 3200;
+    scheduleIdle(200);
+  }
+
+  /* ---------- 指针按下：兼容滚动条拖动（只认根元素空白处的按下） ---------- */
+  function onPointerDown(e) {
+    if (!enabled) return;
+    if (e.target === docEl || e.target === body) gestureUntil = now() + 2500;
+  }
+
+  /* ---------- 开关状态 ---------- */
+  function applyState(persist) {
+    docEl.classList.toggle("immersion-on", enabled);
+    docEl.classList.toggle("immersion-off", !enabled);
+    btn.classList.toggle("is-off", !enabled);
+    btn.setAttribute("aria-pressed", enabled ? "true" : "false");
+    if (stateEl) stateEl.textContent = enabled ? "开" : "关";
+    if (enabled) {
+      updateParallax();
+    } else {
+      cancelAnim();
+      cancelParallaxFrame();
+      clearTimeout(idleTimer);
+      idleTimer = 0;
+      wheelActive = false;
+      clearTimeout(wheelTimer);
+      touching = false;
+      resetExclCache();
+    }
+    if (persist !== false) {
+      try { localStorage.setItem(STORE_KEY, enabled ? "on" : "off"); } catch (err) {}
+    }
+  }
+  btn.addEventListener("click", function () {
+    enabled = !enabled;
+    applyState(true);
+  });
+
+  /* ---------- 路由切换（学习台 SPA）：停止旧动画，避免带到新视图 ---------- */
+  function onRouteChange() {
+    cancelAnim();
+    cancelParallaxFrame();
+    clearTimeout(idleTimer);
+    idleTimer = 0;
+    wheelActive = false;
+    clearTimeout(wheelTimer);
+    touching = false;
+    gestureUntil = 0;
+    resetExclCache();
+    updateParallax();
+  }
+
+  window.addEventListener("scroll", onScroll, { passive: true });
+  window.addEventListener("wheel", onWheel, { passive: false });
+  window.addEventListener("touchstart", onTouchStart, { passive: true });
+  window.addEventListener("touchmove", onTouchMove, { passive: true });
+  window.addEventListener("touchend", onTouchEnd, { passive: true });
+  window.addEventListener("touchcancel", onTouchEnd, { passive: true });
+  window.addEventListener("keydown", onKeyDown);
+  window.addEventListener("hashchange", onRouteChange);
+  window.addEventListener("resize", function () { resetExclCache(); updateParallax(); });
+  document.addEventListener("click", onDocClick, true);
+  window.addEventListener("pointerdown", onPointerDown, true);
+
+  applyState(false);
+
+  /* ---------- 调试 / 自动化测试接口 ---------- */
+  window.__immersion = {
+    isEnabled: function () { return enabled; },
+    setEnabled: function (v) { enabled = !!v; applyState(true); },
+    getPoints: getPoints,
+    goStep: goStep,
+    nearestPoint: nearestPoint,
+    getShift: function () { return pxShift; },
+    isAnimating: function () { return !!anim; },
+    topOffset: topOffset,
+    tile: function () { return tile; }
+  };
+})();
+</script>
+
+<!-- ===== 专题互跳导航（全站统一注入，可单独删除本段） ===== -->
+<div id="atlasNavRoot" data-current="middle">
+<style>
+#atlasNavRoot{position:fixed;right:16px;bottom:18px;z-index:2147483000;font-family:"Noto Sans SC","PingFang SC","Microsoft YaHei",system-ui,sans-serif;line-height:1.5;text-align:left;color:#2a241c}
+#atlasNavRoot *{box-sizing:border-box}
+#atlasNavFab{display:inline-flex;align-items:center;gap:8px;height:42px;padding:0 16px;border-radius:999px;border:1px solid rgba(255,255,255,.18);background:#2f2a22;color:#fbf7ef;font:600 13px/1 inherit;cursor:pointer;box-shadow:0 8px 24px rgba(32,24,12,.28);letter-spacing:.02em}
+#atlasNavFab:hover{background:#3b3428}
+#atlasNavFab .an-dot{width:8px;height:8px;border-radius:50%;background:#e26a3d;box-shadow:0 0 0 3px rgba(226,106,61,.25)}
+#atlasNavFab .an-caret{font-size:11px;opacity:.75;transition:transform .16s ease}
+#atlasNavRoot.an-open #atlasNavFab .an-caret{transform:rotate(180deg)}
+#atlasNavPanel{display:none;position:absolute;right:0;bottom:54px;width:min(378px,calc(100vw - 24px));max-height:min(72vh,640px);overflow:auto;background:#fbf7ef;border:1px solid #e4d8c2;border-radius:16px;box-shadow:0 18px 48px rgba(32,24,12,.26);padding:12px}
+#atlasNavRoot.an-open #atlasNavPanel{display:block}
+#atlasNavPanel .an-head{display:flex;align-items:flex-start;justify-content:space-between;gap:10px;padding:2px 2px 10px;border-bottom:1px dashed #e2d5be;margin-bottom:10px}
+#atlasNavPanel .an-head b{display:block;font-size:15px;color:#2a241c}
+#atlasNavPanel .an-head small{display:block;font-size:11.5px;color:#7a6f60;margin-top:2px;line-height:1.55}
+#atlasNavClose{flex:none;width:28px;height:28px;border-radius:50%;border:1px solid #dfd2bb;background:#fffdf8;color:#5b5042;font:700 15px/1 inherit;cursor:pointer}
+#atlasNavPanel .an-quick{display:flex;gap:6px;margin-bottom:10px}
+.an-quick-btn{flex:1;display:flex;align-items:center;justify-content:center;min-height:36px;padding:6px 8px;border-radius:9px;border:1px solid #d9cbb2;background:#fffdf8;color:#3a3228;font:600 12.5px/1.3 inherit;text-decoration:none;text-align:center}
+.an-quick-btn.sim{background:#df4e2c;border-color:#df4e2c;color:#fff}
+.an-quick-btn:hover{border-color:#df4e2c;color:#b53a18}
+.an-quick-btn.sim:hover{background:#c64222;color:#fff}
+.an-quick-btn.is-cur{background:#f1e8d8;color:#7a6f60;border-style:dashed}
+.an-item{display:flex;align-items:center;gap:10px;padding:8px 9px;border-radius:10px;text-decoration:none;color:#2a241c;transition:background .12s ease}
+a.an-item:hover{background:#f3eadb}
+.an-item.is-cur{background:#f6eee0;border:1px dashed #ddcdb1}
+.an-no{flex:none;width:24px;font:700 11px/1 ui-monospace,SFMono-Regular,Menlo,monospace;color:#b84925;letter-spacing:.02em}
+.an-tx{flex:1;min-width:0}
+.an-tx b{display:block;font-size:13px;font-weight:600;color:#2a241c;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.an-tx small{display:block;font-size:11px;color:#7a6f60;margin-top:1px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.an-go{flex:none;color:#a79a86;font-size:13px}
+.an-now{flex:none;font-size:10.5px;font-weight:700;color:#b84925;background:#fbe9df;border-radius:6px;padding:2px 6px}
+#atlasNavPanel .an-foot{margin-top:9px;padding-top:9px;border-top:1px dashed #e2d5be;font-size:11px;color:#8a7e6d;line-height:1.6}
+@media(max-width:520px){#atlasNavRoot{right:12px;bottom:14px}#atlasNavFab{height:40px;padding:0 14px;font-size:12.5px}#atlasNavPanel{bottom:50px;padding:10px;max-height:70vh}}
+</style>
+<button type="button" id="atlasNavFab" aria-expanded="false" aria-controls="atlasNavPanel" aria-label="打开专题互跳导航"><span class="an-dot"></span><span>专题导航</span><span class="an-caret">▲</span></button>
+<div id="atlasNavPanel" role="dialog" aria-label="专题互跳导航" aria-hidden="true">
+  <div class="an-head"><div><b>电商学习台 · 专题导航</b><small>11 张专题图谱 + 经营模拟器，随时互相跳转；点空白处或按 Esc 收起。</small></div><button type="button" id="atlasNavClose" aria-label="收起专题导航">×</button></div>
+  <div class="an-quick"><a class="an-quick-btn" href="../../" target="_blank" rel="noopener">返回学习台</a><a class="an-quick-btn sim" href="../../simulator/" target="_blank" rel="noopener">打开经营模拟器</a></div>
+  <a class="an-item" href="../issues/" target="_blank" rel="noopener"><span class="an-no">01</span><span class="an-tx"><b>电商全流程问题图谱</b><small>12 站全流程 · 72 个真实问题 · 售后急救</small></span><span class="an-go">→</span></a><a class="an-item" href="../platforms/" target="_blank" rel="noopener"><span class="an-no">02</span><span class="an-tx"><b>全球电商平台图谱</b><small>38 个国内/跨境零售平台</small></span><span class="an-go">→</span></a><a class="an-item" href="../sourcing/" target="_blank" rel="noopener"><span class="an-no">03</span><span class="an-tx"><b>全球货源平台图谱</b><small>36 个供应链与货源平台</small></span><span class="an-go">→</span></a><a class="an-item" href="../tracks/" target="_blank" rel="noopener"><span class="an-no">04</span><span class="an-tx"><b>全球电商赛道图谱</b><small>53 个赛道与需求判断</small></span><span class="an-go">→</span></a><a class="an-item" href="../logistics/" target="_blank" rel="noopener"><span class="an-no">05</span><span class="an-tx"><b>全球电商物流图谱</b><small>64 个物流平台与计费规则</small></span><span class="an-go">→</span></a><a class="an-item" href="../traffic/" target="_blank" rel="noopener"><span class="an-no">06</span><span class="an-tx"><b>全球流量转化图谱</b><small>54 种转化方式与难度</small></span><span class="an-go">→</span></a><a class="an-item" href="../loop/" target="_blank" rel="noopener"><span class="an-no">07</span><span class="an-tx"><b>全链路经营闭环图谱</b><small>从选品到复购的闭环</small></span><span class="an-go">→</span></a><div class="an-item is-cur" aria-current="page"><span class="an-no">08</span><span class="an-tx"><b>电商中台与增长图谱</b><small>中台能力与增长实操</small></span><span class="an-now">当前</span></div><a class="an-item" href="../ledger/" target="_blank" rel="noopener"><span class="an-no">09</span><span class="an-tx"><b>经营账本与现金流图谱</b><small>利润、账本与现金流</small></span><span class="an-go">→</span></a><a class="an-item" href="../compliance/" target="_blank" rel="noopener"><span class="an-no">10</span><span class="an-tx"><b>合规与风险防控图谱</b><small>平台规则与合规红线</small></span><span class="an-go">→</span></a><a class="an-item" href="../selection/" target="_blank" rel="noopener"><span class="an-no">11</span><span class="an-tx"><b>选品测款与商品页图谱</b><small>选品测款与详情页转化</small></span><span class="an-go">→</span></a>
+  <div class="an-foot">专题按「问题 → 平台/货源/赛道/物流/流量 → 经营闭环/中台/账本/合规/选品」排列。模拟器里有真实市场季节、竞争与存储卡行情，以及一键批量代发和 AI 买家试买。</div>
+</div>
+</div>
+<script>
+(function(){
+  var root=document.getElementById('atlasNavRoot'); if(!root||root.dataset.ready==='1') return; root.dataset.ready='1';
+  var btn=document.getElementById('atlasNavFab'), panel=document.getElementById('atlasNavPanel'), close=document.getElementById('atlasNavClose');
+  function setOpen(open){ root.classList.toggle('an-open',!!open); btn.setAttribute('aria-expanded',String(!!open)); panel.setAttribute('aria-hidden',String(!open)); }
+  btn.addEventListener('click',function(e){ e.stopPropagation(); setOpen(!root.classList.contains('an-open')); });
+  if(close) close.addEventListener('click',function(e){ e.stopPropagation(); setOpen(false); });
+  panel.addEventListener('click',function(e){ e.stopPropagation(); });
+  document.addEventListener('click',function(){ if(root.classList.contains('an-open')) setOpen(false); });
+  document.addEventListener('keydown',function(e){ if(e.key==='Escape'&&root.classList.contains('an-open')) setOpen(false); });
+})();
+</script>
+<!-- ===== /专题互跳导航 ===== -->
+
+</body>
+</html>

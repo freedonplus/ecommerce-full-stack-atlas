@@ -1,0 +1,2278 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>电商全链路经营闭环图谱 2026</title>
+<meta name="description" content="用一张闭环图看懂电商全链路五大环节与八大业务模块：触达、转化、交付、留存、传播，每个概念配人话解释、小店例子和关键指标。">
+<link rel="preconnect" href="https://miaoda.feishu.cn">
+<link rel="stylesheet" href="https://miaoda.feishu.cn/fonts/css2?family=Noto+Sans+SC:wght@300;400;500;600;700&family=Noto+Serif+SC:wght@500;600;700;900&display=swap">
+<style>
+/* ===== 电商全链路新增两页共用样式：纸墨编辑风，对齐既有六张图谱 ===== */
+:root{
+  --ink:#0d1b28;
+  --ink-2:#142738;
+  --ink-3:#1c3448;
+  --paper:#f3eee4;
+  --paper-2:#fbf8f1;
+  --paper-3:#e9e2d4;
+  --line:rgba(13,27,40,.16);
+  --line-strong:rgba(13,27,40,.34);
+  --muted:#65717c;
+  --muted-2:#8b949c;
+  --orange:#df4e2c;
+  --orange-dark:#b83a1e;
+  --teal:#16756e;
+  --gold:#b5852a;
+  --blue:#255f89;
+  --plum:#744b95;
+  --rose:#a54868;
+  --white:#fffdf8;
+  --display:"Noto Serif SC","Songti SC","SimSun",serif;
+  --sans:"Noto Sans SC","PingFang SC","Microsoft YaHei",sans-serif;
+  --mono:ui-monospace,"SFMono-Regular",Menlo,Consolas,monospace;
+  --shadow:0 24px 70px rgba(10,25,38,.12);
+  --shadow-sm:0 8px 24px rgba(10,25,38,.08);
+  --radius:14px;
+}
+*{box-sizing:border-box;}
+html{scroll-behavior:smooth;}
+body{
+  margin:0;
+  background:var(--paper);
+  color:var(--ink);
+  font-family:var(--sans);
+  font-size:15px;
+  line-height:1.7;
+  -webkit-font-smoothing:antialiased;
+  position:relative;
+  overflow-x:hidden;
+}
+body::before{
+  content:"";
+  position:fixed;
+  inset:0;
+  pointer-events:none;
+  z-index:-1;
+  background-image:
+    linear-gradient(rgba(13,27,40,.032) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(13,27,40,.032) 1px, transparent 1px);
+  background-size:52px 52px;
+}
+a{color:inherit;}
+button,select,input{font:inherit;}
+button{color:inherit;}
+::selection{background:var(--orange);color:#fff;}
+.shell{width:min(1320px, calc(100% - 56px));margin:0 auto;}
+h1,h2,h3,h4{font-family:var(--display);line-height:1.28;margin:0;font-weight:700;}
+
+/* ===== 顶部墨色刊头 ===== */
+.masthead{
+  background:var(--ink);
+  color:var(--paper);
+  position:relative;
+  overflow:hidden;
+  border-bottom:1px solid rgba(255,255,255,.12);
+}
+.masthead::before{
+  content:"";
+  position:absolute;
+  right:-8vw;
+  top:-26vh;
+  width:64vw;
+  height:64vw;
+  border-radius:50%;
+  background:radial-gradient(circle, rgba(223,78,44,.20) 0%, rgba(223,78,44,.05) 42%, transparent 70%);
+  pointer-events:none;
+}
+.masthead::after{
+  content:"";
+  position:absolute;
+  inset:0;
+  pointer-events:none;
+  background-image:linear-gradient(90deg, transparent 49.8%, rgba(255,255,255,.06) 50%, transparent 50.2%);
+  background-size:25% 100%;
+}
+.mast-top{
+  position:relative;
+  z-index:2;
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:20px;
+  padding:18px 0;
+  border-bottom:1px solid rgba(255,255,255,.14);
+  font-size:12px;
+  letter-spacing:.1em;
+}
+.brandmark{
+  display:flex;
+  align-items:center;
+  gap:8px;
+  font-family:var(--mono);
+  font-size:12px;
+  letter-spacing:.08em;
+  color:var(--paper);
+  white-space:nowrap;
+}
+.brandmark i{
+  display:inline-block;
+  width:9px;
+  height:9px;
+  background:var(--orange);
+  box-shadow:9px 9px 0 rgba(223,78,44,.35);
+  margin-right:6px;
+  flex:none;
+}
+.mast-nav{display:flex;gap:20px;flex-wrap:wrap;align-items:center;}
+.mast-nav a{
+  text-decoration:none;
+  color:rgba(243,238,228,.68);
+  transition:color .2s;
+  font-size:12px;
+  white-space:nowrap;
+}
+.mast-nav a:hover{color:#fff;}
+.mast-nav a.is-out{
+  color:rgba(243,238,228,.88);
+  border-bottom:1px solid rgba(223,78,44,.6);
+  padding-bottom:2px;
+}
+.cutoff{font-family:var(--mono);color:rgba(243,238,228,.62);white-space:nowrap;font-size:11px;letter-spacing:.06em;}
+
+.hero{
+  position:relative;
+  z-index:2;
+  display:grid;
+  grid-template-columns:minmax(0,1.25fr) minmax(300px,.75fr);
+  gap:44px;
+  padding:52px 0 46px;
+  align-items:center;
+}
+.eyebrow{
+  margin:0 0 16px;
+  font-family:var(--mono);
+  font-size:11px;
+  letter-spacing:.16em;
+  color:rgba(243,238,228,.62);
+  text-transform:uppercase;
+}
+.hero h1{
+  font-size:clamp(32px, 4.3vw, 52px);
+  letter-spacing:-.01em;
+  color:var(--white);
+  margin-bottom:18px;
+}
+.hero h1 em{font-style:normal;color:var(--orange);}
+.hero-lead{
+  margin:0;
+  max-width:70ch;
+  color:rgba(243,238,228,.8);
+  font-size:15.5px;
+  line-height:1.85;
+}
+.hero-actions{display:flex;gap:10px;flex-wrap:wrap;margin-top:22px;}
+.btn{
+  display:inline-flex;
+  align-items:center;
+  justify-content:center;
+  gap:6px;
+  padding:10px 16px;
+  border:1px solid var(--line-strong);
+  background:transparent;
+  color:inherit;
+  text-decoration:none;
+  cursor:pointer;
+  font-size:13px;
+  line-height:1.2;
+  border-radius:2px;
+  transition:background .18s, color .18s, border-color .18s, transform .18s;
+  white-space:nowrap;
+}
+.btn:hover{border-color:var(--orange);color:var(--orange);}
+.btn-primary{background:var(--orange);border-color:var(--orange);color:#fff;}
+.btn-primary:hover{background:var(--orange-dark);border-color:var(--orange-dark);color:#fff;}
+.btn-paper{background:var(--paper);border-color:var(--paper);color:var(--ink);}
+.btn-paper:hover{background:#fff;border-color:#fff;color:var(--ink);}
+.btn-ghost-dark{border-color:rgba(243,238,228,.32);color:var(--paper);}
+.btn-ghost-dark:hover{border-color:var(--orange);color:#fff;}
+.btn-sm{padding:7px 11px;font-size:12px;}
+.hero-note{
+  position:relative;
+  background:rgba(251,248,241,.96);
+  color:var(--ink);
+  padding:24px 24px 22px;
+  border-left:4px solid var(--orange);
+  box-shadow:var(--shadow);
+}
+.hero-note .note-label{
+  font-family:var(--mono);
+  font-size:10.5px;
+  letter-spacing:.14em;
+  color:var(--orange-dark);
+  margin-bottom:10px;
+  display:block;
+}
+.hero-note p{margin:0;font-size:15px;line-height:1.8;}
+.hero-note p + p{margin-top:10px;}
+.hero-note .small{font-size:12.5px;color:var(--muted);}
+.hero-kpis{
+  position:relative;
+  z-index:2;
+  display:grid;
+  grid-template-columns:repeat(4,1fr);
+  border-top:1px solid rgba(255,255,255,.14);
+}
+.hero-kpi{padding:16px 18px 18px 0;}
+.hero-kpi + .hero-kpi{padding-left:18px;border-left:1px solid rgba(255,255,255,.12);}
+.hero-kpi b{display:block;font-family:var(--mono);font-size:24px;color:#fff;line-height:1.1;font-weight:600;}
+.hero-kpi span{display:block;margin-top:4px;font-size:12px;color:rgba(243,238,228,.62);}
+
+/* ===== 通用区块 ===== */
+main{padding-bottom:40px;}
+.section{padding:56px 0 22px;scroll-margin-top:18px;}
+.section + .section{border-top:1px solid var(--line);}
+.sec-head{max-width:980px;margin-bottom:26px;}
+.kicker{
+  display:inline-flex;
+  align-items:center;
+  gap:8px;
+  font-family:var(--mono);
+  font-size:11px;
+  letter-spacing:.14em;
+  color:var(--orange-dark);
+  margin-bottom:10px;
+  text-transform:uppercase;
+}
+.kicker::before{content:"";width:18px;height:2px;background:var(--orange);display:inline-block;}
+.sec-head h2{font-size:clamp(24px, 2.6vw, 34px);letter-spacing:-.01em;}
+.sec-head p{margin:10px 0 0;color:var(--muted);max-width:78ch;font-size:14.5px;}
+.sec-head p b{color:var(--ink);font-weight:600;}
+.sub-head{display:flex;align-items:baseline;justify-content:space-between;gap:14px;flex-wrap:wrap;margin:28px 0 14px;}
+.sub-head h3{font-size:19px;}
+.sub-head span{font-size:12px;color:var(--muted);}
+.grid{display:grid;gap:16px;}
+.grid-2{grid-template-columns:repeat(2,minmax(0,1fr));}
+.grid-3{grid-template-columns:repeat(3,minmax(0,1fr));}
+.grid-4{grid-template-columns:repeat(4,minmax(0,1fr));}
+.card{
+  background:var(--paper-2);
+  border:1px solid var(--line);
+  padding:20px;
+  border-radius:var(--radius);
+  box-shadow:0 2px 0 rgba(13,27,40,.03);
+}
+.card h3{font-size:17px;margin-bottom:8px;}
+.card p{margin:0;font-size:14px;}
+.card .small,.small{font-size:12.5px;color:var(--muted);line-height:1.7;}
+.card.tint-orange{border-top:3px solid var(--orange);}
+.card.tint-teal{border-top:3px solid var(--teal);}
+.card.tint-gold{border-top:3px solid var(--gold);}
+.card.tint-blue{border-top:3px solid var(--blue);}
+.card.tint-plum{border-top:3px solid var(--plum);}
+.card.tint-rose{border-top:3px solid var(--rose);}
+.tag{
+  display:inline-flex;
+  align-items:center;
+  padding:3px 8px;
+  font-size:11px;
+  line-height:1.5;
+  border:1px solid var(--line-strong);
+  border-radius:999px;
+  background:rgba(255,253,248,.7);
+  color:var(--ink-2);
+  white-space:nowrap;
+}
+.tag.orange{background:rgba(223,78,44,.1);border-color:rgba(223,78,44,.35);color:var(--orange-dark);}
+.tag.teal{background:rgba(22,117,110,.1);border-color:rgba(22,117,110,.35);color:var(--teal);}
+.tag.gold{background:rgba(181,133,42,.12);border-color:rgba(181,133,42,.4);color:#806019;}
+.tag.blue{background:rgba(37,95,137,.1);border-color:rgba(37,95,137,.35);color:var(--blue);}
+.tag.plum{background:rgba(116,75,149,.1);border-color:rgba(116,75,149,.35);color:var(--plum);}
+.tag.rose{background:rgba(165,72,104,.1);border-color:rgba(165,72,104,.35);color:var(--rose);}
+.tag.muted{color:var(--muted);}
+.tag-row{display:flex;gap:6px;flex-wrap:wrap;margin-top:10px;}
+.note{
+  background:rgba(251,248,241,.86);
+  border-left:3px solid var(--gold);
+  padding:14px 16px;
+  font-size:13.5px;
+  color:var(--ink-2);
+  border-radius:0 8px 8px 0;
+}
+.note b{font-weight:600;}
+.note.teal{border-left-color:var(--teal);}
+.note.orange{border-left-color:var(--orange);}
+.note.rose{border-left-color:var(--rose);}
+.note + .note{margin-top:10px;}
+ul.plain{margin:0;padding-left:18px;font-size:13.5px;}
+ul.plain li{margin:5px 0;}
+ul.plain li b{font-weight:600;}
+.stack > * + *{margin-top:12px;}
+.jumpbar{
+  display:flex;
+  flex-wrap:wrap;
+  align-items:center;
+  gap:8px;
+  padding:16px 0 0;
+  font-size:12.5px;
+  color:var(--muted);
+}
+.jumpbar a{
+  text-decoration:none;
+  padding:5px 11px;
+  border:1px solid var(--line);
+  border-radius:999px;
+  background:rgba(251,248,241,.72);
+  color:var(--ink-2);
+  transition:all .18s;
+}
+.jumpbar a:hover{border-color:var(--orange);color:var(--orange-dark);background:#fff;}
+.src{
+  font-family:var(--mono);
+  font-size:10px;
+  color:var(--orange-dark);
+  text-decoration:none;
+  vertical-align:super;
+  margin-left:2px;
+}
+.src:hover{text-decoration:underline;}
+
+/* ===== 五环节闭环 ===== */
+.loop-wrap{display:grid;grid-template-columns:minmax(320px,430px) minmax(0,1fr);gap:26px;align-items:start;}
+.loop-stage{
+  position:relative;
+  width:100%;
+  aspect-ratio:1/1;
+  max-width:430px;
+  margin:0 auto;
+  background:radial-gradient(circle at 50% 50%, rgba(251,248,241,.9) 0 38%, rgba(251,248,241,.35) 39% 100%);
+  border:1px solid var(--line);
+  border-radius:50%;
+  box-shadow:var(--shadow-sm);
+}
+.ring-svg{position:absolute;inset:6%;width:88%;height:88%;overflow:visible;pointer-events:none;}
+.ring-arc{fill:none;stroke:rgba(13,27,40,.16);stroke-width:6;transition:stroke .2s, stroke-width .2s;}
+.ring-arc.is-active{stroke:var(--orange);stroke-width:9;}
+.ring-arrow{fill:rgba(13,27,40,.38);transition:fill .2s;}
+.loop-center{
+  position:absolute;
+  left:50%;top:50%;
+  transform:translate(-50%,-50%);
+  width:46%;
+  text-align:center;
+}
+.loop-center .lc-k{font-family:var(--mono);font-size:10px;letter-spacing:.14em;color:var(--orange-dark);display:block;}
+.loop-center .lc-title{font-family:var(--display);font-size:26px;font-weight:700;line-height:1.2;margin:4px 0 4px;color:var(--ink);}
+.loop-center .lc-plain{font-size:12px;line-height:1.55;color:var(--muted);}
+.loop-node{
+  position:absolute;
+  transform:translate(-50%,-50%);
+  width:88px;
+  min-height:68px;
+  padding:8px 6px;
+  border:1px solid var(--line-strong);
+  background:var(--paper-2);
+  border-radius:10px;
+  cursor:pointer;
+  display:flex;
+  flex-direction:column;
+  align-items:center;
+  justify-content:center;
+  gap:2px;
+  box-shadow:0 6px 16px rgba(10,25,38,.10);
+  transition:transform .18s, border-color .18s, background .18s, color .18s, box-shadow .18s;
+  z-index:3;
+  -webkit-tap-highlight-color:transparent;
+}
+.loop-node .ln-no{font-family:var(--mono);font-size:10px;color:var(--muted);line-height:1;}
+.loop-node .ln-name{font-family:var(--display);font-size:16px;font-weight:700;line-height:1.2;}
+.loop-node .ln-sub{font-size:10px;color:var(--muted);line-height:1.2;white-space:nowrap;}
+.loop-node:hover{border-color:var(--orange);transform:translate(-50%,-50%) translateY(-2px);}
+.loop-node.is-active{background:var(--ink);border-color:var(--ink);color:var(--paper);box-shadow:0 10px 22px rgba(13,27,40,.24);}
+.loop-node.is-active .ln-no{color:var(--orange);}
+.loop-node.is-active .ln-sub{color:rgba(243,238,228,.7);}
+.loop-node:focus-visible{outline:2px solid var(--orange);outline-offset:3px;}
+.node-1{left:50%;top:8%;}
+.node-2{left:88%;top:38%;}
+.node-3{left:71%;top:84%;}
+.node-4{left:29%;top:84%;}
+.node-5{left:12%;top:38%;}
+.loop-legend{display:flex;justify-content:center;gap:14px;flex-wrap:wrap;margin-top:10px;font-size:11.5px;color:var(--muted);}
+.loop-legend span{display:inline-flex;align-items:center;gap:6px;}
+.loop-legend i{width:8px;height:8px;background:var(--orange);display:inline-block;}
+.stage-detail{position:relative;background:var(--paper-2);border:1px solid var(--line);border-radius:var(--radius);padding:24px 26px;box-shadow:var(--shadow-sm);min-height:360px;}
+.stage-panel{display:none;}
+.stage-panel.is-active{display:block;}
+.stage-panel .sp-top{display:flex;align-items:center;gap:10px;margin-bottom:8px;flex-wrap:wrap;}
+.stage-panel .sp-no{font-family:var(--mono);font-size:11px;letter-spacing:.12em;color:var(--orange-dark);}
+.stage-panel h3{font-size:25px;margin:2px 0 6px;}
+.stage-panel .sp-plain{font-size:16px;line-height:1.8;margin:0 0 14px;}
+.stage-panel .sp-block{border-top:1px dashed var(--line);padding-top:12px;margin-top:12px;}
+.stage-panel .sp-block .lbl{font-family:var(--mono);font-size:10.5px;letter-spacing:.1em;color:var(--muted);display:block;margin-bottom:4px;}
+.stage-panel .sp-example{font-size:14px;color:var(--ink-2);margin:0;}
+.metric-chips{display:flex;flex-wrap:wrap;gap:6px;margin-top:6px;}
+.metric-chips span{font-size:12px;padding:3px 9px;background:var(--paper);border:1px solid var(--line);border-radius:5px;}
+.sp-actions{display:flex;flex-wrap:wrap;gap:8px;margin-top:16px;}
+.sp-actions button,.sp-actions a{cursor:pointer;}
+.stage-nav{display:flex;justify-content:space-between;align-items:center;margin-top:16px;padding-top:12px;border-top:1px solid var(--line);gap:8px;}
+.stage-dots{display:flex;gap:6px;}
+.stage-dots button{width:22px;height:4px;border:0;background:var(--line-strong);padding:0;cursor:pointer;border-radius:2px;}
+.stage-dots button.is-active{background:var(--orange);}
+
+/* ===== 八大模块 ===== */
+.module-toolbar{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;margin-bottom:16px;}
+.filter-group{display:flex;gap:6px;flex-wrap:wrap;}
+.filter-btn{
+  padding:7px 13px;
+  border:1px solid var(--line-strong);
+  background:transparent;
+  cursor:pointer;
+  font-size:12.5px;
+  border-radius:999px;
+  transition:all .18s;
+}
+.filter-btn:hover{border-color:var(--orange);color:var(--orange-dark);}
+.filter-btn.is-active{background:var(--ink);border-color:var(--ink);color:var(--paper);}
+.filter-count{font-size:12px;color:var(--muted);}
+.module-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;align-items:start;}
+.module-card{
+  background:var(--paper-2);
+  border:1px solid var(--line);
+  border-radius:12px;
+  overflow:hidden;
+  transition:border-color .18s, box-shadow .18s, transform .18s;
+  scroll-margin-top:20px;
+}
+.module-card.is-hidden{display:none;}
+.module-card.is-flash{border-color:var(--orange);box-shadow:0 0 0 3px rgba(223,78,44,.16);}
+.module-card summary{
+  list-style:none;
+  cursor:pointer;
+  padding:18px 20px;
+  display:flex;
+  gap:14px;
+  align-items:flex-start;
+  position:relative;
+}
+.module-card summary::-webkit-details-marker{display:none;}
+.module-card summary:hover{background:rgba(233,226,212,.38);}
+.module-card .m-no{font-family:var(--mono);font-size:12px;color:var(--orange-dark);letter-spacing:.08em;line-height:1.5;flex:none;padding-top:3px;}
+.module-card .m-main{min-width:0;flex:1;}
+.module-card .m-title{display:flex;align-items:center;gap:8px;flex-wrap:wrap;}
+.module-card .m-title h3{font-size:18px;}
+.module-card .m-plain{font-size:13.5px;color:var(--ink-2);margin:6px 0 0;line-height:1.7;}
+.module-card .m-toggle{font-family:var(--mono);font-size:10.5px;color:var(--muted);flex:none;padding-top:6px;white-space:nowrap;}
+.module-card[open] .m-toggle .open-txt{display:none;}
+.module-card .m-toggle .close-txt{display:none;}
+.module-card[open] .m-toggle .close-txt{display:inline;}
+.module-body{padding:0 20px 20px 52px;border-top:1px dashed var(--line);}
+.module-body .m-sec{padding-top:12px;}
+.module-body .m-label{font-family:var(--mono);font-size:10.5px;letter-spacing:.1em;color:var(--muted);display:block;margin-bottom:5px;}
+.module-body ul.plain{font-size:13px;}
+.module-body .m-links{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px;}
+.matrix-wrap{overflow-x:auto;border:1px solid var(--line);border-radius:12px;background:var(--paper-2);margin-top:20px;}
+table.matrix{width:100%;border-collapse:collapse;min-width:760px;font-size:12.5px;}
+table.matrix th,table.matrix td{padding:10px 8px;text-align:center;border-bottom:1px solid var(--line);}
+table.matrix th{font-weight:600;color:var(--ink-2);background:rgba(233,226,212,.5);position:sticky;top:0;z-index:1;}
+table.matrix th:first-child,table.matrix td:first-child{text-align:left;padding-left:14px;min-width:150px;}
+table.matrix td:first-child{font-weight:600;}
+table.matrix td:first-child button{border:0;background:none;padding:0;font:inherit;font-weight:600;cursor:pointer;text-align:left;color:var(--ink);}
+table.matrix td:first-child button:hover{color:var(--orange-dark);}
+.role-main{display:inline-block;padding:2px 8px;border-radius:4px;background:rgba(223,78,44,.12);color:var(--orange-dark);font-weight:600;}
+.role-help{display:inline-block;padding:2px 8px;border-radius:4px;background:rgba(22,117,110,.10);color:var(--teal);}
+.role-none{color:var(--muted-2);}
+.matrix-legend{display:flex;gap:16px;flex-wrap:wrap;font-size:12px;color:var(--muted);margin-top:10px;}
+
+/* ===== 两条路线对照 ===== */
+.route-table-wrap{overflow-x:auto;border:1px solid var(--line);border-radius:12px;background:var(--paper-2);}
+table.route-table{width:100%;border-collapse:collapse;min-width:720px;font-size:13.5px;}
+table.route-table th,table.route-table td{padding:13px 15px;text-align:left;border-bottom:1px solid var(--line);vertical-align:top;}
+table.route-table thead th{font-family:var(--display);font-size:17px;background:rgba(233,226,212,.55);}
+table.route-table thead th:nth-child(2){border-left:3px solid var(--orange);}
+table.route-table thead th:nth-child(3){border-left:3px solid var(--teal);}
+table.route-table tbody th{width:140px;font-weight:600;background:rgba(251,248,241,.6);white-space:nowrap;}
+table.route-table tbody td:nth-child(2){background:rgba(223,78,44,.035);}
+table.route-table tbody td:nth-child(3){background:rgba(22,117,110,.035);}
+table.route-table tbody tr:last-child th,table.route-table tbody tr:last-child td{border-bottom:0;}
+.route-foot{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;margin-top:14px;}
+
+/* ===== 经营体检 ===== */
+.health-wrap{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(300px,.85fr);gap:18px;align-items:start;}
+.health-list{background:var(--paper-2);border:1px solid var(--line);border-radius:12px;padding:8px 18px;}
+.check-item{display:flex;gap:12px;align-items:flex-start;padding:12px 0;border-bottom:1px solid var(--line);cursor:pointer;font-size:14px;}
+.check-item:last-child{border-bottom:0;}
+.check-item input{width:17px;height:17px;accent-color:var(--orange);margin-top:4px;flex:none;cursor:pointer;}
+.check-item .ci-text{flex:1;line-height:1.65;}
+.check-item .ci-mod{font-size:11px;color:var(--muted);display:block;margin-top:2px;}
+.check-item.is-done .ci-text{color:var(--muted);}
+.health-result{background:var(--ink);color:var(--paper);border-radius:12px;padding:22px 22px 20px;position:relative;overflow:hidden;}
+.health-result::after{content:"";position:absolute;right:-60px;top:-60px;width:190px;height:190px;border-radius:50%;background:radial-gradient(circle, rgba(223,78,44,.28), transparent 68%);pointer-events:none;}
+.health-result .hr-label{font-family:var(--mono);font-size:10.5px;letter-spacing:.14em;color:rgba(243,238,228,.6);display:block;}
+.health-result .hr-score{font-family:var(--mono);font-size:44px;line-height:1.05;margin:8px 0 2px;color:#fff;}
+.health-result .hr-score span{font-size:16px;color:rgba(243,238,228,.6);}
+.score-bar{height:6px;background:rgba(255,255,255,.14);border-radius:3px;overflow:hidden;margin:12px 0 10px;position:relative;z-index:1;}
+.score-bar i{display:block;height:100%;width:0%;background:linear-gradient(90deg,var(--orange),var(--gold));transition:width .25s ease;}
+.health-result .hr-tier{font-family:var(--display);font-size:19px;margin:4px 0 6px;position:relative;z-index:1;}
+.health-result .hr-desc{font-size:13px;line-height:1.75;color:rgba(243,238,228,.78);margin:0;position:relative;z-index:1;}
+.health-result .hr-missing{margin-top:14px;border-top:1px solid rgba(255,255,255,.14);padding-top:12px;position:relative;z-index:1;}
+.health-result .hr-missing .lbl{font-family:var(--mono);font-size:10px;letter-spacing:.12em;color:rgba(243,238,228,.56);display:block;margin-bottom:6px;}
+.health-result .hr-missing button{
+  display:flex;align-items:center;justify-content:space-between;gap:8px;width:100%;text-align:left;
+  background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.14);color:var(--paper);
+  padding:8px 10px;font-size:12.5px;cursor:pointer;border-radius:6px;margin-bottom:6px;
+  transition:background .18s,border-color .18s;
+}
+.health-result .hr-missing button:hover{background:rgba(223,78,44,.25);border-color:rgba(223,78,44,.6);}
+.health-result .hr-actions{display:flex;gap:8px;margin-top:14px;flex-wrap:wrap;position:relative;z-index:1;}
+.health-result .hr-actions .btn{font-size:12px;padding:7px 12px;}
+
+/* ===== 八张图谱导览 ===== */
+.atlas-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;}
+.atlas-item{background:var(--paper-2);border:1px solid var(--line);border-radius:10px;padding:15px 15px 14px;display:flex;flex-direction:column;gap:5px;}
+.atlas-item .ai-top{display:flex;justify-content:space-between;align-items:center;gap:6px;}
+.atlas-item .ai-no{font-family:var(--mono);font-size:10.5px;color:var(--orange-dark);letter-spacing:.08em;}
+.atlas-item h4{font-family:var(--display);font-size:15.5px;line-height:1.35;}
+.atlas-item p{margin:0;font-size:12px;color:var(--muted);line-height:1.65;flex:1;}
+.atlas-item .ai-links{display:flex;gap:8px;flex-wrap:wrap;margin-top:6px;font-size:12px;}
+.atlas-item .ai-links a{color:var(--orange-dark);text-decoration:none;border-bottom:1px solid rgba(223,78,44,.35);}
+.atlas-item .ai-links a:hover{border-bottom-color:var(--orange-dark);}
+.atlas-item.is-self{border-color:rgba(223,78,44,.5);background:rgba(251,248,241,.92);}
+.atlas-item.is-new{border-top:3px solid var(--teal);}
+
+/* ===== 页面 B：章节与通用表格 ===== */
+.chapter{padding:54px 0 26px;scroll-margin-top:18px;}
+.chapter + .chapter{border-top:1px solid var(--line);}
+.chap-head{display:grid;grid-template-columns:auto minmax(0,1fr);gap:16px;align-items:start;margin-bottom:22px;}
+.chap-no{font-family:var(--mono);font-size:12px;letter-spacing:.08em;color:var(--orange-dark);padding-top:7px;white-space:nowrap;}
+.chap-head h2{font-size:clamp(24px,2.5vw,33px);}
+.chap-head .one-line{margin:8px 0 0;font-size:15.5px;color:var(--ink-2);max-width:80ch;}
+.chap-head .one-line b{font-weight:600;color:var(--ink);}
+.tbl-wrap{overflow-x:auto;border:1px solid var(--line);border-radius:12px;background:var(--paper-2);}
+table.tbl{width:100%;border-collapse:collapse;min-width:620px;font-size:13px;}
+table.tbl th,table.tbl td{padding:10px 12px;text-align:left;border-bottom:1px solid var(--line);vertical-align:top;}
+table.tbl thead th{background:rgba(233,226,212,.55);font-weight:600;color:var(--ink-2);}
+table.tbl tbody tr:last-child td{border-bottom:0;}
+table.tbl td b{font-weight:600;}
+table.tbl tr.is-highlight td{background:rgba(223,78,44,.06);}
+.steps{display:flex;gap:8px;flex-wrap:wrap;align-items:stretch;margin:0 0 16px;padding:0;list-style:none;counter-reset:st;}
+.steps li{
+  flex:1 1 150px;
+  background:var(--paper-2);
+  border:1px solid var(--line);
+  border-radius:10px;
+  padding:12px 13px 12px 13px;
+  font-size:12.5px;
+  line-height:1.6;
+  position:relative;
+  counter-increment:st;
+}
+.steps li::before{
+  content:counter(st);
+  display:inline-flex;
+  align-items:center;
+  justify-content:center;
+  width:20px;height:20px;
+  background:var(--ink);
+  color:var(--paper);
+  font-family:var(--mono);
+  font-size:10.5px;
+  margin-right:6px;
+  border-radius:3px;
+  vertical-align:1px;
+}
+.steps li b{display:inline;font-weight:600;}
+.flowline{display:flex;flex-wrap:wrap;align-items:center;gap:6px;margin:8px 0 14px;}
+.flowline .fl-node{
+  padding:7px 11px;
+  background:var(--paper-2);
+  border:1px solid var(--line-strong);
+  border-radius:6px;
+  font-size:12.5px;
+  white-space:nowrap;
+}
+.flowline .fl-node.dark{background:var(--ink);color:var(--paper);border-color:var(--ink);}
+.flowline .fl-node.orange{border-color:var(--orange);color:var(--orange-dark);background:rgba(223,78,44,.07);}
+.flowline .fl-node.teal{border-color:var(--teal);color:var(--teal);background:rgba(22,117,110,.07);}
+.flowline .fl-arrow{font-family:var(--mono);color:var(--muted-2);font-size:12px;}
+.calc-card{
+  background:var(--paper-2);
+  border:1px solid var(--line-strong);
+  border-radius:14px;
+  padding:22px 22px 20px;
+  box-shadow:var(--shadow-sm);
+  margin-top:16px;
+}
+.calc-card.calc-orange{border-top:4px solid var(--orange);}
+.calc-card.calc-teal{border-top:4px solid var(--teal);}
+.calc-card.calc-gold{border-top:4px solid var(--gold);}
+.calc-card.calc-blue{border-top:4px solid var(--blue);}
+.calc-head{display:flex;justify-content:space-between;align-items:baseline;gap:12px;flex-wrap:wrap;margin-bottom:6px;}
+.calc-head h3{font-size:19px;}
+.calc-head .calc-badge{font-family:var(--mono);font-size:10.5px;letter-spacing:.08em;color:var(--muted);}
+.calc-desc{font-size:13px;color:var(--muted);margin:0 0 14px;}
+.calc-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px 12px;}
+.calc-grid.cols-3{grid-template-columns:repeat(3,minmax(0,1fr));}
+.calc-grid.cols-2{grid-template-columns:repeat(2,minmax(0,1fr));}
+.field{display:flex;flex-direction:column;gap:4px;}
+.field label{font-size:11.5px;color:var(--muted);line-height:1.4;}
+.field label b{color:var(--ink-2);font-weight:600;}
+.field input,.field select{
+  width:100%;
+  padding:8px 10px;
+  border:1px solid var(--line-strong);
+  background:#fffdf8;
+  color:var(--ink);
+  font-size:14px;
+  border-radius:6px;
+  line-height:1.4;
+  font-variant-numeric:tabular-nums;
+}
+.field input:focus,.field select:focus{outline:2px solid rgba(223,78,44,.35);outline-offset:1px;border-color:var(--orange);}
+.calc-out{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;margin-top:16px;}
+.calc-out.cols-3{grid-template-columns:repeat(3,minmax(0,1fr));}
+.calc-out.cols-5{grid-template-columns:repeat(5,minmax(0,1fr));}
+.kpi-box{background:var(--paper);border:1px solid var(--line);border-radius:8px;padding:11px 12px;min-width:0;}
+.kpi-box .kb-lbl{font-size:11px;color:var(--muted);display:block;line-height:1.4;}
+.kpi-box .kb-val{font-family:var(--mono);font-size:21px;font-weight:600;line-height:1.25;display:block;margin-top:2px;word-break:break-word;}
+.kpi-box .kb-val small{font-size:11px;font-weight:400;color:var(--muted);font-family:var(--sans);}
+.kpi-box .kb-sub{display:block;font-size:11px;color:var(--muted);margin-top:2px;line-height:1.45;}
+.kpi-box.is-main{background:var(--ink);color:var(--paper);border-color:var(--ink);}
+.kpi-box.is-main .kb-lbl,.kpi-box.is-main .kb-sub{color:rgba(243,238,228,.65);}
+.kpi-box.is-main .kb-val{color:#fff;}
+.kpi-box.is-ok{background:rgba(22,117,110,.08);border-color:rgba(22,117,110,.35);}
+.kpi-box.is-ok .kb-val{color:var(--teal);}
+.kpi-box.is-bad{background:rgba(223,78,44,.08);border-color:rgba(223,78,44,.4);}
+.kpi-box.is-bad .kb-val{color:var(--orange-dark);}
+.calc-formula{font-family:var(--mono);font-size:11.5px;color:var(--muted);margin-top:12px;line-height:1.7;background:rgba(233,226,212,.38);padding:9px 11px;border-radius:6px;word-break:break-word;}
+.calc-msg{margin-top:10px;font-size:13px;line-height:1.7;padding:9px 12px;border-radius:6px;background:rgba(181,133,42,.1);border-left:3px solid var(--gold);}
+.calc-msg.ok{background:rgba(22,117,110,.08);border-left-color:var(--teal);}
+.calc-msg.bad{background:rgba(223,78,44,.08);border-left-color:var(--orange);}
+.rfm-out{margin-top:14px;background:var(--paper);border:1px dashed var(--line-strong);border-radius:8px;padding:14px 16px;}
+.rfm-out .rfm-name{font-family:var(--display);font-size:20px;font-weight:700;margin:2px 0 4px;}
+.rfm-out p{margin:0;font-size:13px;line-height:1.7;}
+.rfm-out ul{margin:8px 0 0;padding-left:18px;font-size:12.5px;}
+.mini-grid-3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;}
+.ai-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;}
+.ai-card{background:var(--paper-2);border:1px solid var(--line);border-radius:10px;padding:16px 16px 14px;}
+.ai-card h4{font-family:var(--display);font-size:16.5px;margin-bottom:4px;}
+.ai-card .ai-tag{font-family:var(--mono);font-size:10px;letter-spacing:.08em;color:var(--teal);display:block;margin-bottom:4px;}
+.ai-card p{margin:0;font-size:12.5px;line-height:1.7;}
+.ai-card p + p{margin-top:6px;}
+.ai-card p b{font-weight:600;color:var(--ink);}
+.compare-2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;}
+.good-bad{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;}
+.good-bad .gb{padding:11px 12px;border-radius:8px;font-size:12.5px;line-height:1.65;border:1px solid var(--line);background:var(--paper-2);}
+.good-bad .gb.ok{border-left:3px solid var(--teal);}
+.good-bad .gb.bad{border-left:3px solid var(--orange);}
+.good-bad .gb b{display:block;font-size:11px;font-family:var(--mono);letter-spacing:.06em;margin-bottom:3px;color:var(--muted);}
+.good-bad .gb.ok b{color:var(--teal);}
+.good-bad .gb.bad b{color:var(--orange-dark);}
+
+/* ===== 来源与页脚 ===== */
+.sources{padding:44px 0 26px;border-top:1px solid var(--line);margin-top:14px;scroll-margin-top:18px;}
+.sources h2{font-size:22px;margin-bottom:6px;}
+.sources .src-lead{font-size:13px;color:var(--muted);margin:0 0 14px;}
+ol.src-list{columns:2;column-gap:28px;margin:0;padding-left:20px;font-size:12px;line-height:1.65;color:var(--ink-2);}
+ol.src-list li{break-inside:avoid;margin-bottom:7px;}
+ol.src-list a{color:var(--blue);word-break:break-all;text-decoration:none;border-bottom:1px solid rgba(37,95,137,.25);}
+ol.src-list a:hover{border-bottom-color:var(--blue);}
+.foot{
+  background:var(--ink);
+  color:rgba(243,238,228,.72);
+  padding:28px 0 34px;
+  margin-top:20px;
+  font-size:12px;
+  line-height:1.8;
+}
+.foot .foot-grid{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap;align-items:flex-start;}
+.foot b{color:var(--paper);font-weight:600;}
+.foot a{color:rgba(243,238,228,.88);text-decoration:none;border-bottom:1px solid rgba(243,238,228,.3);}
+.foot a:hover{color:#fff;border-bottom-color:var(--orange);}
+.foot .foot-links{display:flex;gap:14px;flex-wrap:wrap;}
+.toast{
+  position:fixed;
+  left:50%;
+  bottom:26px;
+  transform:translate(-50%, 16px);
+  background:var(--ink);
+  color:var(--paper);
+  padding:9px 16px;
+  border-radius:999px;
+  font-size:12.5px;
+  opacity:0;
+  pointer-events:none;
+  transition:opacity .2s, transform .2s;
+  z-index:90;
+  box-shadow:0 10px 28px rgba(10,25,38,.24);
+}
+.toast.is-show{opacity:1;transform:translate(-50%,0);}
+
+/* ===== 响应式 ===== */
+@media (max-width:1080px){
+  .hero{grid-template-columns:1fr;gap:26px;padding:40px 0 34px;}
+  .hero-note{max-width:660px;}
+  .loop-wrap{grid-template-columns:1fr;}
+  .loop-stage{max-width:400px;}
+  .atlas-grid{grid-template-columns:repeat(3,minmax(0,1fr));}
+  .ai-grid{grid-template-columns:repeat(2,minmax(0,1fr));}
+  .calc-grid{grid-template-columns:repeat(2,minmax(0,1fr));}
+  .calc-out{grid-template-columns:repeat(2,minmax(0,1fr));}
+  .calc-out.cols-5{grid-template-columns:repeat(3,minmax(0,1fr));}
+  .health-wrap{grid-template-columns:1fr;}
+  .grid-4{grid-template-columns:repeat(2,minmax(0,1fr));}
+}
+@media (max-width:760px){
+  .shell{width:calc(100% - 28px);}
+  .mast-top{padding:14px 0;gap:10px;flex-wrap:wrap;}
+  .mast-nav{gap:12px;order:3;width:100%;}
+  .mast-nav a{font-size:11.5px;}
+  .cutoff{font-size:10px;}
+  .hero h1{font-size:31px;}
+  .hero-lead{font-size:14px;}
+  .hero-kpis{grid-template-columns:repeat(2,1fr);}
+  .hero-kpi{padding:12px 12px 14px 0;}
+  .hero-kpi + .hero-kpi{padding-left:0;border-left:0;}
+  .hero-kpi:nth-child(even){padding-left:14px;border-left:1px solid rgba(255,255,255,.12);}
+  .hero-kpi b{font-size:21px;}
+  .section,.chapter{padding:38px 0 16px;}
+  .sec-head h2,.chap-head h2{font-size:24px;}
+  .grid-2,.grid-3,.grid-4,.module-grid,.route-foot,.atlas-grid,.ai-grid,.compare-2,.good-bad,.mini-grid-3{grid-template-columns:1fr;}
+  .calc-grid,.calc-grid.cols-3,.calc-grid.cols-2,.calc-out,.calc-out.cols-3,.calc-out.cols-5{grid-template-columns:repeat(2,minmax(0,1fr));}
+  .loop-stage{max-width:330px;}
+  .loop-center .lc-title{font-size:21px;}
+  .loop-center .lc-plain{font-size:10.5px;}
+  .loop-node{width:70px;min-height:58px;padding:6px 4px;}
+  .loop-node .ln-name{font-size:14px;}
+  .loop-node .ln-sub{display:none;}
+  .stage-detail{padding:18px;}
+  .stage-panel h3{font-size:22px;}
+  .module-card summary{padding:14px 14px;}
+  .module-body{padding:0 14px 16px 14px;}
+  .module-card .m-toggle{display:none;}
+  .health-list{padding:6px 12px;}
+  .sources{padding:32px 0 18px;}
+  ol.src-list{columns:1;}
+  .chap-head{grid-template-columns:1fr;gap:4px;}
+  .chap-no{padding-top:0;}
+  .calc-card{padding:16px 14px;}
+  .kpi-box .kb-val{font-size:18px;}
+  .foot{padding-bottom:64px;}
+}
+@media (max-width:420px){
+  .calc-grid,.calc-out,.calc-out.cols-3{grid-template-columns:1fr;}
+  .loop-stage{max-width:300px;}
+  .loop-node{width:64px;min-height:54px;}
+}
+@media (prefers-reduced-motion:reduce){
+  html{scroll-behavior:auto;}
+  *{transition-duration:.01ms !important;animation-duration:.01ms !important;}
+}
+/* ===== immersion.css ===== */
+/* ===== 整屏吸附 + 半速视差景深（七页共用） ===== */
+.depth-bg {
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  overflow: hidden;
+  pointer-events: none;
+  background-image: repeating-linear-gradient(118deg, rgba(13, 27, 40, .022) 0 1px, transparent 1px 54px);
+}
+html.immersion-off .depth-bg { display: none; }
+.depth-bg__tile {
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: -1200px;
+  height: calc(100vh + 1200px + 1px);
+  background-color: transparent;
+  background-image:
+    radial-gradient(circle at 86% 12%, rgba(223, 78, 44, .13) 0, rgba(223, 78, 44, .05) 6%, transparent 17%),
+    radial-gradient(circle at 8% 58%, rgba(22, 117, 110, .105) 0, rgba(22, 117, 110, .04) 6%, transparent 16%),
+    radial-gradient(circle at 88% 82%, transparent 0 206px, rgba(13, 27, 40, .075) 207px 209px, transparent 210px),
+    radial-gradient(circle at 12% 24%, transparent 0 116px, rgba(181, 133, 42, .12) 117px 119px, transparent 120px);
+  background-size: 100% 1200px, 100% 1200px, 100% 1200px, 100% 1200px;
+  background-repeat: repeat-y;
+  will-change: transform;
+  transform: translate3d(0, 0, 0);
+  contain: layout paint;
+  pointer-events: none;
+}
+html.immersion-off .depth-bg__tile { will-change: auto; }
+
+/* 通用按钮零件（图谱页悬浮按钮 + 学习台顶栏按钮共用） */
+.immersion-dot {
+  width: 7px;
+  height: 7px;
+  display: inline-block;
+  flex: none;
+  background: var(--orange, #df4e2c);
+  transition: background .18s ease;
+}
+.immersion-state { font-variant-numeric: tabular-nums; }
+
+/* 图谱页：左下角悬浮开关（层级低于详情抽屉 90，不遮挡弹层） */
+.immersion-toggle {
+  position: fixed;
+  left: 18px;
+  bottom: 18px;
+  z-index: 60;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0;
+  padding: 8px 12px;
+  border: 1px solid rgba(13, 27, 40, .34);
+  background: var(--ink, #0d1b28);
+  color: var(--paper, #f3eee4);
+  font-family: ui-monospace, "SFMono-Regular", Menlo, Consolas, var(--mono, monospace);
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: .04em;
+  line-height: 1;
+  cursor: pointer;
+  border-radius: 0;
+  box-shadow: 0 10px 26px rgba(10, 25, 38, .22);
+  transition: background .18s ease, color .18s ease, border-color .18s ease;
+  white-space: nowrap;
+  -webkit-tap-highlight-color: transparent;
+  user-select: none;
+}
+.immersion-toggle .immersion-dot { margin-right: 7px; }
+.immersion-toggle .imm-short { display: none; }
+.immersion-toggle:hover {
+  background: var(--orange, #df4e2c);
+  border-color: var(--orange, #df4e2c);
+  color: #fff;
+}
+.immersion-toggle:hover .immersion-dot { background: #fff; }
+.immersion-toggle.is-off {
+  background: var(--paper-2, #fbf8f1);
+  color: var(--ink, #0d1b28);
+  border-color: rgba(13, 27, 40, .34);
+}
+.immersion-toggle.is-off .immersion-dot { background: rgba(13, 27, 40, .28); }
+.immersion-toggle.is-off:hover {
+  background: var(--ink, #0d1b28);
+  color: var(--paper, #f3eee4);
+  border-color: var(--ink, #0d1b28);
+}
+.immersion-toggle.is-off:hover .immersion-dot { background: var(--orange, #df4e2c); }
+
+/* 学习台：顶栏墨色按钮 */
+.immersion-top-btn {
+  display: inline-flex !important;
+  align-items: center;
+  gap: 6px;
+  white-space: nowrap;
+}
+.immersion-top-btn .immersion-dot { width: 6px; height: 6px; margin-right: 0; background: var(--orange, #df4e2c); }
+.immersion-top-btn .imm-long { display: inline; }
+.immersion-top-btn .imm-short { display: none; }
+.immersion-top-btn.is-off { color: rgba(243, 238, 228, .55); border-color: rgba(243, 238, 228, .18); }
+.immersion-top-btn.is-off .immersion-dot { background: rgba(243, 238, 228, .3); }
+.immersion-top-btn:hover .immersion-dot { background: #fff; }
+.immersion-top-btn.is-off:hover { color: #fff; border-color: rgba(223, 78, 44, .72); }
+
+.immersion-toggle:focus-visible,
+.immersion-top-btn:focus-visible {
+  outline: 2px solid var(--orange, #df4e2c);
+  outline-offset: 2px;
+}
+
+@media (max-width: 760px) {
+  .immersion-toggle { left: 10px; bottom: 12px; padding: 7px 10px; font-size: 10.5px; }
+  .immersion-top-btn .imm-long { display: none; }
+  .immersion-top-btn .imm-short { display: inline; }
+}
+</style>
+</head>
+<body id="top">
+<header class="masthead">
+  <div class="shell">
+    <div class="mast-top">
+      <div class="brandmark"><i></i>ECOM LOOP / 2026</div>
+      <nav class="mast-nav" aria-label="页面导航">
+        <a href="#loop" data-jump-anchor>五环节闭环</a>
+        <a href="#modules" data-jump-anchor>八大模块</a>
+        <a href="#routes" data-jump-anchor>两条路线</a>
+        <a href="#health" data-jump-anchor>经营体检</a>
+        <a href="#atlasHub" data-jump-anchor>十一张图谱</a>
+        <a href="#sources" data-jump-anchor>来源</a>
+        <a class="is-out" href="../../" target="_blank" rel="noopener noreferrer">回学习台</a>
+      </nav>
+      <div class="cutoff">整理与规则核验：2026-12-25</div>
+    </div>
+    <div class="hero">
+      <div>
+        <p class="eyebrow">电商全链路经营闭环图谱 · 新手全景版</p>
+        <h1>一单生意，从被看见到被推荐，<br>中间到底经过<em>哪些环节</em>？</h1>
+        <p class="hero-lead">行业里常说的「五大环节」是买家视角：触达、转化、交付、留存、传播；「八大模块」是卖家视角：商品、库存、订单、物流、营销、用户、售后、数据。这张页面先把这两条线对在一起，让你知道自己学的每一步在整条链路里管什么用。</p>
+        <div class="hero-actions">
+          <a class="btn btn-primary" href="#loop" data-jump-anchor>先看五环节闭环</a>
+          <a class="btn btn-paper" href="#health" data-jump-anchor>做 3 分钟经营体检</a>
+          <a class="btn btn-ghost-dark" href="../middle/" target="_blank" rel="noopener noreferrer">去中台与增长实操图谱</a>
+        </div>
+      </div>
+      <aside class="hero-note" aria-label="一句话记住全链路">
+        <span class="note-label">先记住这一句</span>
+        <p>电商不是「上架就能卖」，而是把<strong>被看见、愿意买、收得到、还会买、愿意推荐</strong>串成一个圈。</p>
+        <p class="small">圈里任何一处漏水，利润都会从这里漏出去：流量贵漏在触达，图片差漏在转化，缺货漏在交付，没人维护漏在留存，差评不处理漏在传播。</p>
+      </aside>
+    </div>
+    <div class="hero-kpis" aria-label="核心数字">
+      <div class="hero-kpi"><b>5</b><span>消费者链路环节</span></div>
+      <div class="hero-kpi"><b>8</b><span>卖家业务模块</span></div>
+      <div class="hero-kpi"><b>2</b><span>有货源 / 无货源路线</span></div>
+      <div class="hero-kpi"><b>10 项</b><span>经营体检清单</span></div>
+    </div>
+  </div>
+</header>
+
+<main class="shell">
+  <div class="jumpbar">
+    <span>本页跳转：</span>
+    <a href="#loop" data-jump-anchor>五环节闭环</a>
+    <a href="#modules" data-jump-anchor>八大模块</a>
+    <a href="#routes" data-jump-anchor>有货源 vs 无货源</a>
+    <a href="#health" data-jump-anchor>3 分钟经营体检</a>
+    <a href="#atlasHub" data-jump-anchor>十一张图谱怎么配合</a>
+    <a href="#sources" data-jump-anchor>来源与口径</a>
+  </div>
+
+  <!-- ===== 五环节闭环 ===== -->
+  <section class="section" id="loop">
+    <div class="sec-head">
+      <span class="kicker">01 · 消费者视角</span>
+      <h2>五大环节：买家从看见你到替你推荐，只走这五步</h2>
+      <p>点圆环上的任意一个环节，右边会用人话告诉你：<b>它到底在干什么、一家小店是什么样、看什么指标、归哪个模块管</b>。五个环节不是排队走完就结束，而是一个首尾相接的圈。</p>
+    </div>
+
+    <div class="loop-wrap">
+      <div>
+        <div class="loop-stage" id="loopStage" role="tablist" aria-label="五大环节闭环图">
+          <svg class="ring-svg" viewBox="0 0 400 400" aria-hidden="true">
+            <g transform="rotate(-90 200 200)">
+              <circle class="ring-arc" data-arc="reach" cx="200" cy="200" r="150" stroke-dasharray="178 10.5" stroke-dashoffset="0"></circle>
+              <circle class="ring-arc" data-arc="convert" cx="200" cy="200" r="150" stroke-dasharray="178 10.5" stroke-dashoffset="-188.5"></circle>
+              <circle class="ring-arc" data-arc="deliver" cx="200" cy="200" r="150" stroke-dasharray="178 10.5" stroke-dashoffset="-377"></circle>
+              <circle class="ring-arc" data-arc="retain" cx="200" cy="200" r="150" stroke-dasharray="178 10.5" stroke-dashoffset="-565.5"></circle>
+              <circle class="ring-arc" data-arc="advocate" cx="200" cy="200" r="150" stroke-dasharray="178 10.5" stroke-dashoffset="-754"></circle>
+            </g>
+            <polygon class="ring-arrow" points="267,63 280,52 282,69"></polygon>
+            <polygon class="ring-arrow" points="338,138 351,149 333,152"></polygon>
+            <polygon class="ring-arrow" points="313,298 307,314 296,302"></polygon>
+            <polygon class="ring-arrow" points="104,302 87,298 98,286"></polygon>
+            <polygon class="ring-arrow" points="69,152 49,149 62,137"></polygon>
+          </svg>
+          <div class="loop-center" aria-live="polite">
+            <span class="lc-k" id="lcK">STAGE 01 / 05</span>
+            <div class="lc-title" id="lcTitle">触达</div>
+            <div class="lc-plain" id="lcPlain">先让对的人看见你</div>
+          </div>
+          <button type="button" class="loop-node node-1 is-active" data-stage="reach" role="tab" aria-selected="true"><span class="ln-no">01</span><span class="ln-name">触达</span><span class="ln-sub">被看见</span></button>
+          <button type="button" class="loop-node node-2" data-stage="convert" role="tab" aria-selected="false"><span class="ln-no">02</span><span class="ln-name">转化</span><span class="ln-sub">愿意买</span></button>
+          <button type="button" class="loop-node node-3" data-stage="deliver" role="tab" aria-selected="false"><span class="ln-no">03</span><span class="ln-name">交付</span><span class="ln-sub">收得到</span></button>
+          <button type="button" class="loop-node node-4" data-stage="retain" role="tab" aria-selected="false"><span class="ln-no">04</span><span class="ln-name">留存</span><span class="ln-sub">还会买</span></button>
+          <button type="button" class="loop-node node-5" data-stage="advocate" role="tab" aria-selected="false"><span class="ln-no">05</span><span class="ln-name">传播</span><span class="ln-sub">愿推荐</span></button>
+        </div>
+        <div class="loop-legend"><span><i></i>高亮段 = 当前环节</span><span>顺序：触达 → 转化 → 交付 → 留存 → 传播 → 再触达</span></div>
+      </div>
+
+      <div class="stage-detail">
+        <article class="stage-panel is-active" data-panel="reach">
+          <div class="sp-top"><span class="sp-no">STAGE 01 / 05</span><span class="tag orange">拉新入口</span></div>
+          <h3>触达</h3>
+          <p class="sp-plain">在买家逛的地方，让对的人先看见你、点进来。</p>
+          <div class="sp-block">
+            <span class="lbl">一家小店的样子</span>
+            <p class="sp-example">小区宝妈群里有人转发了你家的儿童雨鞋，另一位妈妈看到后点进了你的店铺。<a class="src" data-jump-anchor href="#s1">[1]</a><a class="src" data-jump-anchor href="#s4">[4]</a></p>
+          </div>
+          <div class="sp-block">
+            <span class="lbl">老板要盯的指标</span>
+            <div class="metric-chips"><span>曝光量</span><span>点击率 CTR</span><span>进店成本</span><span>收藏加购</span><span>自然流量占比</span></div>
+          </div>
+          <div class="sp-block">
+            <span class="lbl">归哪些模块管</span>
+            <div class="tag-row"><span class="tag teal">营销与流量转化</span><span class="tag gold">货源与商品管理</span><span class="tag blue">数据复盘</span></div>
+          </div>
+          <div class="sp-actions">
+            <button type="button" class="btn btn-sm btn-primary" data-open-module="mod-marketing">看营销模块</button>
+            <a class="btn btn-sm" href="../traffic/" target="_blank" rel="noopener noreferrer">流量转化图谱 54 法</a>
+            <a class="btn btn-sm" href="../middle/#product" target="_blank" rel="noopener noreferrer">商品资料怎么建</a>
+          </div>
+        </article>
+
+        <article class="stage-panel" data-panel="convert">
+          <div class="sp-top"><span class="sp-no">STAGE 02 / 05</span><span class="tag orange">下单决策</span></div>
+          <h3>转化</h3>
+          <p class="sp-plain">看见了，并且相信你，愿意下单付钱。</p>
+          <div class="sp-block">
+            <span class="lbl">一家小店的样子</span>
+            <p class="sp-example">买家看完主图、详情、评价和运费说明，把 89 元的雨鞋加购并付款；信息不清楚，她就在这一步走掉了。<a class="src" data-jump-anchor href="#s3">[3]</a></p>
+          </div>
+          <div class="sp-block">
+            <span class="lbl">老板要盯的指标</span>
+            <div class="metric-chips"><span>支付转化率</span><span>加购率</span><span>客单价 AOV</span><span>咨询转化率</span><span>退款前 GMV</span></div>
+          </div>
+          <div class="sp-block">
+            <span class="lbl">归哪些模块管</span>
+            <div class="tag-row"><span class="tag gold">货源与商品管理</span><span class="tag teal">营销与流量转化</span><span class="tag plum">数据复盘</span></div>
+          </div>
+          <div class="sp-actions">
+            <button type="button" class="btn btn-sm btn-primary" data-open-module="mod-supply">看商品模块</button>
+            <a class="btn btn-sm" href="../middle/#product" target="_blank" rel="noopener noreferrer">主图 / 标题 / 资质清单</a>
+            <a class="btn btn-sm" href="../../#finance" target="_blank" rel="noopener noreferrer">算清每单利润</a>
+          </div>
+        </article>
+
+        <article class="stage-panel" data-panel="deliver">
+          <div class="sp-top"><span class="sp-no">STAGE 03 / 05</span><span class="tag orange">履约体验</span></div>
+          <h3>交付</h3>
+          <p class="sp-plain">把对的货，用对的成本，在承诺的时间内送到买家手里。</p>
+          <div class="sp-block">
+            <span class="lbl">一家小店的样子</span>
+            <p class="sp-example">买家付款后，仓库当天审核打单，快递 3 天送到，买家签收。中间任何一步卡住，都会变成延迟发货投诉或退款。<a class="src" data-jump-anchor href="#s3">[3]</a><a class="src" data-jump-anchor href="#s10">[10]</a></p>
+          </div>
+          <div class="sp-block">
+            <span class="lbl">老板要盯的指标</span>
+            <div class="metric-chips"><span>发货及时率</span><span>揽收时效</span><span>缺货率</span><span>履约成本</span><span>破损 / 错发率</span></div>
+          </div>
+          <div class="sp-block">
+            <span class="lbl">归哪些模块管</span>
+            <div class="tag-row"><span class="tag rose">库存风控管理</span><span class="tag blue">订单交易管理</span><span class="tag teal">物流与履约管理</span></div>
+          </div>
+          <div class="sp-actions">
+            <button type="button" class="btn btn-sm btn-primary" data-open-module="mod-orders">看订单模块</button>
+            <button type="button" class="btn btn-sm" data-open-module="mod-inventory">看库存模块</button>
+            <a class="btn btn-sm" href="../logistics/" target="_blank" rel="noopener noreferrer">物流发货图谱 64 家</a>
+          </div>
+        </article>
+
+        <article class="stage-panel" data-panel="retain">
+          <div class="sp-top"><span class="sp-no">STAGE 04 / 05</span><span class="tag orange">长期利润</span></div>
+          <h3>留存</h3>
+          <p class="sp-plain">让买过的人记住你，下次还来你这买。</p>
+          <div class="sp-block">
+            <span class="lbl">一家小店的样子</span>
+            <p class="sp-example">30 天后，店铺按雨鞋的使用周期给妈妈发了一张回购券；孩子鞋子穿小了，她直接回来复购大一码。<a class="src" data-jump-anchor href="#s5">[5]</a><a class="src" data-jump-anchor href="#s16">[16]</a></p>
+          </div>
+          <div class="sp-block">
+            <span class="lbl">老板要盯的指标</span>
+            <div class="metric-chips"><span>复购率</span><span>30 / 60 / 90 天回访</span><span>会员数</span><span>LTV 客户终身价值</span><span>流失率</span></div>
+          </div>
+          <div class="sp-block">
+            <span class="lbl">归哪些模块管</span>
+            <div class="tag-row"><span class="tag plum">用户与私域运营</span><span class="tag teal">售后与合规风控</span><span class="tag gold">数据复盘</span></div>
+          </div>
+          <div class="sp-actions">
+            <button type="button" class="btn btn-sm btn-primary" data-open-module="mod-retention">看私域留存模块</button>
+            <a class="btn btn-sm" href="../middle/#retention" target="_blank" rel="noopener noreferrer">RFM 分层与 LTV 计算器</a>
+            <a class="btn btn-sm" href="../traffic/" target="_blank" rel="noopener noreferrer">老客复购玩法</a>
+          </div>
+        </article>
+
+        <article class="stage-panel" data-panel="advocate">
+          <div class="sp-top"><span class="sp-no">STAGE 05 / 05</span><span class="tag orange">免费增长</span></div>
+          <h3>传播</h3>
+          <p class="sp-plain">让满意的买家愿意晒、愿意推荐，替你带来新的人。</p>
+          <div class="sp-block">
+            <span class="lbl">一家小店的样子</span>
+            <p class="sp-example">妈妈在群里晒了孩子穿雨鞋的照片，并推荐给同学家长；店铺用合规的老带新券感谢双方，新客因为熟人推荐更敢下单。<a class="src" data-jump-anchor href="#s6">[6]</a><a class="src" data-jump-anchor href="#s11">[11]</a></p>
+          </div>
+          <div class="sp-block">
+            <span class="lbl">老板要盯的指标</span>
+            <div class="metric-chips"><span>好评率</span><span>晒图 / UGC 数</span><span>转介绍率</span><span>传播系数 K</span><span>自然流量占比</span></div>
+          </div>
+          <div class="sp-block">
+            <span class="lbl">归哪些模块管</span>
+            <div class="tag-row"><span class="tag rose">传播与裂变</span><span class="tag teal">售后与合规风控</span><span class="tag plum">用户与私域运营</span></div>
+          </div>
+          <div class="sp-actions">
+            <button type="button" class="btn btn-sm btn-primary" data-open-module="mod-after">看合规红线</button>
+            <a class="btn btn-sm" href="../middle/#advocacy" target="_blank" rel="noopener noreferrer">评价 / 老带新 / 分销合规</a>
+            <a class="btn btn-sm" href="../issues/" target="_blank" rel="noopener noreferrer">差评与售后怎么处理</a>
+          </div>
+        </article>
+
+        <div class="stage-nav">
+          <button type="button" class="btn btn-sm" id="stagePrev">上一环节</button>
+          <div class="stage-dots" id="stageDots" aria-label="切换环节">
+            <button type="button" class="is-active" data-stage="reach" aria-label="触达"></button>
+            <button type="button" data-stage="convert" aria-label="转化"></button>
+            <button type="button" data-stage="deliver" aria-label="交付"></button>
+            <button type="button" data-stage="retain" aria-label="留存"></button>
+            <button type="button" data-stage="advocate" aria-label="传播"></button>
+          </div>
+          <button type="button" class="btn btn-sm" id="stageNext">下一环节</button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== 八大模块 ===== -->
+  <section class="section" id="modules">
+    <div class="sec-head">
+      <span class="kicker">02 · 卖家视角</span>
+      <h2>八大业务模块：每个环节背后，到底是谁在干活？</h2>
+      <p>买家看到的是五个环节，卖家要搭的是八个模块。下面每张卡片都能点开：<b>一句话人话、先做什么、看什么指标、常见坑</b>，以及去哪张页面继续学。灰色状态标出「旧图谱已经覆盖」和「本次新图谱补齐」。</p>
+    </div>
+
+    <div class="module-toolbar">
+      <div class="filter-group" id="moduleFilters" role="group" aria-label="筛选模块">
+        <button type="button" class="filter-btn is-active" data-filter="all">全部 8 个</button>
+        <button type="button" class="filter-btn" data-filter="existing">已有图谱覆盖</button>
+        <button type="button" class="filter-btn" data-filter="new">本次新增深挖</button>
+      </div>
+      <span class="filter-count" id="filterCount">当前显示 8 个模块</span>
+    </div>
+
+    <div class="module-grid" id="moduleGrid">
+      <details class="module-card" id="mod-supply" data-status="existing new" open>
+        <summary>
+          <span class="m-no">M1</span>
+          <span class="m-main">
+            <span class="m-title"><h3>货源与商品管理</h3><span class="tag gold">部分已有 + 本次补齐</span></span>
+            <p class="m-plain">把货源、规格、成本、图片、标题和资质，整理成一套能反复上架到多个平台的标准资料。</p>
+          </span>
+          <span class="m-toggle"><span class="open-txt">展开</span><span class="close-txt">收起</span></span>
+        </summary>
+        <div class="module-body">
+          <div class="m-sec"><span class="m-label">旧图谱已经覆盖</span>
+            <ul class="plain"><li>选什么品：赛道图谱 48 个品类，看毛利、竞争度、退货率。</li><li>货从哪来：货源平台图谱 36 个批发 / 产业带 / 跨境货盘，区分零售与 B 端货源。</li></ul>
+          </div>
+          <div class="m-sec"><span class="m-label">本次新增补齐</span>
+            <ul class="plain"><li><b>SKU / SPU：</b>一件衣服的「黑色 L 码」就是一个 SKU；把每个 SKU 一行，记清成本、重量、尺寸、供应商和资质。</li><li><b>多平台上新：</b>同一套资料改编到不同平台，分别核对类目、必填属性和价格库存。</li><li><b>商品数据清洗：</b>去重、统一单位与币种、补齐必填属性、删掉极限词和未授权图片。</li><li><b>资质审核：</b>营业执照、品牌授权 / 进货凭证、特殊类目许可证、质检报告，以平台入驻页最新清单为准。</li></ul>
+          </div>
+          <div class="m-sec"><span class="m-label">小白先做这一件</span>
+            <p class="small">先建一张「商品资料表」：SKU 编码、品名规格、采购成本、包装重量尺寸、售价、供应商、资质文件、主图视频，一个 SKU 一行，后面上任何平台都从这张表出发。</p>
+          </div>
+          <div class="m-sec"><span class="m-label">常见坑</span>
+            <p class="small">主图与实物不一致、盗用别人图片、缺特殊类目资质、同一 SKU 在多平台价格库存不同步导致超卖。</p>
+          </div>
+          <div class="m-links">
+            <a class="btn btn-sm btn-primary" href="../middle/#product" target="_blank" rel="noopener noreferrer">去中台与增长图谱看商品清单</a>
+            <a class="btn btn-sm" href="../tracks/" target="_blank" rel="noopener noreferrer">赛道图谱</a>
+            <a class="btn btn-sm" href="../sourcing/" target="_blank" rel="noopener noreferrer">货源平台图谱</a>
+          </div>
+        </div>
+      </details>
+
+      <details class="module-card" id="mod-inventory" data-status="new">
+        <summary>
+          <span class="m-no">M2</span>
+          <span class="m-main">
+            <span class="m-title"><h3>库存风控管理</h3><span class="tag orange">本次新增深挖</span></span>
+            <p class="m-plain">管住「还能卖多少」和「什么时候补货」：太少会断货丢单，太多会把现金流压死在货架上。</p>
+          </span>
+          <span class="m-toggle"><span class="open-txt">展开</span><span class="close-txt">收起</span></span>
+        </summary>
+        <div class="module-body">
+          <div class="m-sec"><span class="m-label">这个模块具体管什么</span>
+            <ul class="plain"><li><b>实时库存同步：</b>多平台、多店铺共享一盘货，卖出就扣、退货回仓再加。</li><li><b>防超卖：</b>区分在仓、占用、残次、在途，按可用库存售卖并留缓冲。</li><li><b>安全库存与补货点：</b>用日均销量和采购提前期算清楚「剩多少必须下单」。</li><li><b>多仓调拨与低库存预警：</b>一边断货一边积压时，先把货调过去；低于阈值自动提醒。</li></ul>
+          </div>
+          <div class="m-sec"><span class="m-label">核心指标与公式</span>
+            <p class="small">安全库存 = Z × 日销量标准差 × 交期开方；补货点 = 日均销量 × 交期 + 安全库存；库存周转率 = 销货成本 ÷ 平均库存；动销率 = 有销售 SKU 数 ÷ 总 SKU 数。<a class="src" data-jump-anchor href="#s13">[13]</a><a class="src" data-jump-anchor href="#s14">[14]</a></p>
+          </div>
+          <div class="m-sec"><span class="m-label">小白先做这一件</span>
+            <p class="small">只给最主推的 5 个 SKU 先设安全库存和补货点；每天看一眼可用库存，而不是只看仓库里还剩多少件。</p>
+          </div>
+          <div class="m-sec"><span class="m-label">常见坑</span>
+            <p class="small">把在途和订单占用当成可卖库存；所有 SKU 用同一个拍脑袋的安全库存；大促前不预留直播 / 老客库存；滞销 90 天的货不清理。</p>
+          </div>
+          <div class="m-links">
+            <a class="btn btn-sm btn-primary" href="../middle/#inventory" target="_blank" rel="noopener noreferrer">安全库存与周转计算器</a>
+            <a class="btn btn-sm" href="../logistics/" target="_blank" rel="noopener noreferrer">物流与仓配图谱</a>
+          </div>
+        </div>
+      </details>
+
+      <details class="module-card" id="mod-orders" data-status="new">
+        <summary>
+          <span class="m-no">M3</span>
+          <span class="m-main">
+            <span class="m-title"><h3>订单交易管理</h3><span class="tag orange">本次新增深挖</span></span>
+            <p class="m-plain">把各个平台来的订单收进一个池子，审核、拆合、打单、发货、售后一条线走完。</p>
+          </span>
+          <span class="m-toggle"><span class="open-txt">展开</span><span class="close-txt">收起</span></span>
+        </summary>
+        <div class="module-body">
+          <div class="m-sec"><span class="m-label">这个模块具体管什么</span>
+            <ul class="plain"><li><b>多平台订单抓取：</b>把多个店铺的订单集中到一个后台或 ERP，避免漏单。</li><li><b>订单审核与异常拦截：</b>地址异常、风控审核中、缺货、改地址、重复订单先拦住。</li><li><b>拆单 / 合单：</b>不同仓、不同供应商、部分缺货要拆；同买家同地址同仓可合。</li><li><b>佣金与利润统计：</b>平台佣金、支付手续费、达人佣金、运费险、优惠券分摊都要算进每单利润。</li></ul>
+          </div>
+          <div class="m-sec"><span class="m-label">订单状态主线</span>
+            <p class="small">待付款 → 待发货（含风控审核）→ 打单备货 → 已发货 / 部分发货 → 签收 → 已完成；期间随时可能进入售后中或已关闭。平台显示「风控审核中」时不要提前发货。<a class="src" data-jump-anchor href="#s10">[10]</a></p>
+          </div>
+          <div class="m-sec"><span class="m-label">小白先做这一件</span>
+            <p class="small">先不要买一堆系统：平台后台 + 一张异常订单表就能起步；每天固定两个时间点集中审核订单，单量上来再考虑轻量 ERP。<a class="src" data-jump-anchor href="#s9">[9]</a></p>
+          </div>
+          <div class="m-sec"><span class="m-label">常见坑</span>
+            <p class="small">已付款订单随意取消或延迟发货导致赔付；风控订单提前发货造成资损；拆单后重复打单；多个店铺库存不同步导致超卖。</p>
+          </div>
+          <div class="m-links">
+            <a class="btn btn-sm btn-primary" href="../middle/#orders" target="_blank" rel="noopener noreferrer">订单状态图与拆合单规则</a>
+            <a class="btn btn-sm" href="../platforms/" target="_blank" rel="noopener noreferrer">平台规则与入驻图谱</a>
+          </div>
+        </div>
+      </details>
+
+      <details class="module-card" id="mod-logistics" data-status="existing">
+        <summary>
+          <span class="m-no">M4</span>
+          <span class="m-main">
+            <span class="m-title"><h3>物流与履约管理</h3><span class="tag teal">已有图谱覆盖</span></span>
+            <p class="m-plain">用合适的成本、在承诺的时间内，把包裹安全送到买家手里。</p>
+          </span>
+          <span class="m-toggle"><span class="open-txt">展开</span><span class="close-txt">收起</span></span>
+        </summary>
+        <div class="module-body">
+          <div class="m-sec"><span class="m-label">旧图谱已经覆盖</span>
+            <ul class="plain"><li>物流发货图谱 64 家：国内快递、大件快运、跨境专线、货代、海外仓，官网和计费页链接直接挂在卡片上。</li><li>学习台「物流发货 64」：按重量、目的地、时效和预算挑承运商。</li></ul>
+          </div>
+          <div class="m-sec"><span class="m-label">本次补充的衔接点</span>
+            <ul class="plain"><li>打单发货和订单状态回写：发货后把单号回传平台，别只填一个假单号。</li><li>体积重与抛比：轻抛货按体积算钱，包邮定价前先算体积重。</li><li>异常预警：超时未揽收、轨迹停滞、拒收退回，要有人每天看。</li></ul>
+          </div>
+          <div class="m-sec"><span class="m-label">小白先做这一件</span>
+            <p class="small">先选 2 家备选承运商，分别问清首重续重、偏远附加费、体积重除数和丢损赔付，再决定主发哪家。</p>
+          </div>
+          <div class="m-links">
+            <a class="btn btn-sm btn-primary" href="../logistics/" target="_blank" rel="noopener noreferrer">全球电商物流图谱 2026</a>
+            <a class="btn btn-sm" href="../middle/#orders" target="_blank" rel="noopener noreferrer">订单发货协同</a>
+          </div>
+        </div>
+      </details>
+
+      <details class="module-card" id="mod-marketing" data-status="existing">
+        <summary>
+          <span class="m-no">M5</span>
+          <span class="m-main">
+            <span class="m-title"><h3>营销与流量转化</h3><span class="tag teal">已有图谱覆盖</span></span>
+            <p class="m-plain">让人看见你、点进来、愿意下单，并且知道花了多少钱换来的。</p>
+          </span>
+          <span class="m-toggle"><span class="open-txt">展开</span><span class="close-txt">收起</span></span>
+        </summary>
+        <div class="module-body">
+          <div class="m-sec"><span class="m-label">旧图谱已经覆盖</span>
+            <ul class="plain"><li>流量转化图谱 54 种方法：按难度、预算、见效周期筛，先挑难度 1–2、几乎不花钱的动作练手。</li><li>学习台「怎么引流 54」：主图详情、价格促销、评价信任、平台广告、内容、客服承接、老客复购、站外投放。</li></ul>
+          </div>
+          <div class="m-sec"><span class="m-label">本次补充的衔接点</span>
+            <ul class="plain"><li><b>活动配置：</b>优惠券、满减、套装、赠品先算清单笔贡献毛利，别越卖越亏。</li><li><b>达人 / 分销：</b>用平台官方分销工具，按真实成交结算佣金。</li><li><b>保本 ROI：</b>投放前先算保本 ROAS，高于它才说明广告本身不亏钱。<a class="src" data-jump-anchor href="#s15">[15]</a></li></ul>
+          </div>
+          <div class="m-sec"><span class="m-label">常见坑</span>
+            <p class="small">只看 GMV 和 ROI 倍数，不看退款率与毛利率；用刷单、虚假宣传或极限词换流量；把老客当新客反复花钱买。</p>
+          </div>
+          <div class="m-links">
+            <a class="btn btn-sm btn-primary" href="../traffic/" target="_blank" rel="noopener noreferrer">全球电商流量转化图谱 2026</a>
+            <a class="btn btn-sm" href="../middle/#data" target="_blank" rel="noopener noreferrer">保本 ROI 计算器</a>
+          </div>
+        </div>
+      </details>
+
+      <details class="module-card" id="mod-retention" data-status="new">
+        <summary>
+          <span class="m-no">M6</span>
+          <span class="m-main">
+            <span class="m-title"><h3>用户与私域运营</h3><span class="tag orange">本次新增深挖</span></span>
+            <p class="m-plain">把买过一次的人留下来，让他愿意再买第二次、第三次，而不是每次生意都从零开始买流量。</p>
+          </span>
+          <span class="m-toggle"><span class="open-txt">展开</span><span class="close-txt">收起</span></span>
+        </summary>
+        <div class="module-body">
+          <div class="m-sec"><span class="m-label">这个模块具体管什么</span>
+            <ul class="plain"><li><b>成交沉淀：</b>通过售后入口、包裹卡、自愿入会，把一次买家变成能再联系的老客；先征得同意。</li><li><b>RFM 分层：</b>按最近一次购买 R、购买频次 F、消费金额 M 分成不同人群，给不同动作。<a class="src" data-jump-anchor href="#s17">[17]</a></li><li><b>会员体系与权益：</b>积分、等级、会员价、储值 / 券包，核心是让老客感到被区别对待。</li><li><b>复购召回：</b>按商品消耗周期提醒（如 30 天回购券），60 天未回购做一次召回。</li></ul>
+          </div>
+          <div class="m-sec"><span class="m-label">核心指标与公式</span>
+            <p class="small">复购率 = 复购客户数 ÷ 成交客户数；LTV（收入口径）≈ 客单价 × 年购买次数 × 留存年数；LTV:CAC 常见健康参考为 3:1 左右，但要用毛利口径看才准确。<a class="src" data-jump-anchor href="#s17">[17]</a></p>
+          </div>
+          <div class="m-sec"><span class="m-label">小白先做这一件</span>
+            <p class="small">先把客户按「最近一次购买」分成 3 组：30 天内、31–90 天、90 天以上；只给 90 天以上那组发一次真正有用的提醒或权益，别群发轰炸。</p>
+          </div>
+          <div class="m-sec"><span class="m-label">常见坑</span>
+            <p class="small">未经同意收集手机号或群发消息；只追求会员数量不看复购贡献；只发券不做服务；引导买家绕开平台私下交易。</p>
+          </div>
+          <div class="m-links">
+            <a class="btn btn-sm btn-primary" href="../middle/#retention" target="_blank" rel="noopener noreferrer">RFM 分层与 LTV 计算器</a>
+            <a class="btn btn-sm" href="../traffic/" target="_blank" rel="noopener noreferrer">老客复购玩法</a>
+          </div>
+        </div>
+      </details>
+
+      <details class="module-card" id="mod-after" data-status="existing">
+        <summary>
+          <span class="m-no">M7</span>
+          <span class="m-main">
+            <span class="m-title"><h3>售后与合规风控</h3><span class="tag teal">已有图谱覆盖</span></span>
+            <p class="m-plain">出问题有人管、按规则赔付，同时不碰平台规则和法律法规的红线。</p>
+          </span>
+          <span class="m-toggle"><span class="open-txt">展开</span><span class="close-txt">收起</span></span>
+        </summary>
+        <div class="module-body">
+          <div class="m-sec"><span class="m-label">旧图谱已经覆盖</span>
+            <ul class="plain"><li>问题与售后解决图谱：60 个高频问题、231 套按推荐度排好的解法、客服话术可复制。</li><li>学习台「出问题怎么办 60」：仅退款、差评、纠纷、违规、物流异常的分类处理。</li></ul>
+          </div>
+          <div class="m-sec"><span class="m-label">本次补充的合规底线</span>
+            <ul class="plain"><li><b>宣传红线：</b>不用「国家级」「最高级」「最佳」等绝对化用语；不虚构销量、评价、功效。<a class="src" data-jump-anchor href="#s12">[12]</a><a class="src" data-jump-anchor href="#s18">[18]</a></li><li><b>评价红线：</b>不刷单炒信、不虚构评价、不做好评返现。<a class="src" data-jump-anchor href="#s11">[11]</a><a class="src" data-jump-anchor href="#s12">[12]</a></li><li><b>分销红线：</b>不收入门费、不按拉人头计酬、不做多层级团队计酬。<a class="src" data-jump-anchor href="#s19">[19]</a></li><li><b>交易红线：</b>不引导买家绕开平台私下交易；个人信息收集遵循合法、正当、必要并征得同意。<a class="src" data-jump-anchor href="#s11">[11]</a></li></ul>
+          </div>
+          <div class="m-sec"><span class="m-label">小白先做这一件</span>
+            <p class="small">开店前把平台规则中心的违禁词、售后时效、发货时效读一遍；把售后第一责任留给自己：先解决买家问题，再凭证据向供应商或快递追责。</p>
+          </div>
+          <div class="m-links">
+            <a class="btn btn-sm btn-primary" href="../issues/" target="_blank" rel="noopener noreferrer">问题与售后解决图谱 2026</a>
+            <a class="btn btn-sm" href="../middle/#advocacy" target="_blank" rel="noopener noreferrer">传播与分销合规清单</a>
+          </div>
+        </div>
+      </details>
+
+      <details class="module-card" id="mod-data" data-status="existing new">
+        <summary>
+          <span class="m-no">M8</span>
+          <span class="m-main">
+            <span class="m-title"><h3>数据复盘与智能决策</h3><span class="tag gold">部分已有 + 本次补齐</span></span>
+            <p class="m-plain">用指标回答三个问题：钱从哪来、漏在哪、下个月只改哪一件事。</p>
+          </span>
+          <span class="m-toggle"><span class="open-txt">展开</span><span class="close-txt">收起</span></span>
+        </summary>
+        <div class="module-body">
+          <div class="m-sec"><span class="m-label">已有基础</span>
+            <ul class="plain"><li>学习台「算账与收款」：单笔利润与体积重计算器、跨境收款工具、38 个平台回款账期。</li></ul>
+          </div>
+          <div class="m-sec"><span class="m-label">本次新增补齐</span>
+            <ul class="plain"><li><b>经营指标树：</b>流量 → 转化 → 履约 → 回款 → 复购 → 传播，一层层找漏点。</li><li><b>保本 ROI：</b>毛利率扣掉运费、佣金、退款后，广告至少要带回多少实收才不亏。<a class="src" data-jump-anchor href="#s15">[15]</a></li><li><b>库存周转与动销率：</b>判断钱是不是压在卖不动的货上。</li><li><b>周报模板与经营诊断：</b>每周只盯 6 个数，写下周动作。</li><li><b>智能电商升级：</b>推荐算法、AI Agent、数字人直播、智能客服、智能库存预测到底帮你省哪一步。<a class="src" data-jump-anchor href="#s7">[7]</a><a class="src" data-jump-anchor href="#s8">[8]</a></li></ul>
+          </div>
+          <div class="m-sec"><span class="m-label">小白先做这一件</span>
+            <p class="small">每周固定 10 分钟记 6 个数：真实 GMV、毛利率、退款率、保本 ROAS、库存周转天数、复购率；每个异常只写一个原因和一个下周动作。</p>
+          </div>
+          <div class="m-links">
+            <a class="btn btn-sm btn-primary" href="../middle/#data" target="_blank" rel="noopener noreferrer">指标树与保本 ROI 计算器</a>
+            <a class="btn btn-sm" href="../middle/#ai" target="_blank" rel="noopener noreferrer">智能电商升级怎么用</a>
+            <a class="btn btn-sm" href="../../#finance" target="_blank" rel="noopener noreferrer">学习台算账与收款</a>
+          </div>
+        </div>
+      </details>
+    </div>
+
+    <div class="sub-head">
+      <h3>模块 × 环节 对照表：谁主责、谁配合</h3>
+      <span>橙色 = 主责模块；绿色 = 配合模块；点左侧模块名可以直接展开上面的说明</span>
+    </div>
+    <div class="matrix-wrap">
+      <table class="matrix">
+        <thead>
+          <tr><th>业务模块</th><th>触达</th><th>转化</th><th>交付</th><th>留存</th><th>传播</th></tr>
+        </thead>
+        <tbody>
+          <tr><td><button type="button" data-open-module="mod-supply">货源与商品管理</button></td><td><span class="role-help">配合</span></td><td><span class="role-main">主责</span></td><td><span class="role-help">配合</span></td><td><span class="role-help">配合</span></td><td><span class="role-none">—</span></td></tr>
+          <tr><td><button type="button" data-open-module="mod-inventory">库存风控管理</button></td><td><span class="role-none">—</span></td><td><span class="role-help">配合</span></td><td><span class="role-main">主责</span></td><td><span class="role-none">—</span></td><td><span class="role-none">—</span></td></tr>
+          <tr><td><button type="button" data-open-module="mod-orders">订单交易管理</button></td><td><span class="role-none">—</span></td><td><span class="role-help">配合</span></td><td><span class="role-main">主责</span></td><td><span class="role-none">—</span></td><td><span class="role-none">—</span></td></tr>
+          <tr><td><button type="button" data-open-module="mod-logistics">物流与履约管理</button></td><td><span class="role-none">—</span></td><td><span class="role-none">—</span></td><td><span class="role-main">主责</span></td><td><span class="role-help">配合</span></td><td><span class="role-none">—</span></td></tr>
+          <tr><td><button type="button" data-open-module="mod-marketing">营销与流量转化</button></td><td><span class="role-main">主责</span></td><td><span class="role-main">主责</span></td><td><span class="role-none">—</span></td><td><span class="role-help">配合</span></td><td><span class="role-help">配合</span></td></tr>
+          <tr><td><button type="button" data-open-module="mod-retention">用户与私域运营</button></td><td><span class="role-none">—</span></td><td><span class="role-none">—</span></td><td><span class="role-none">—</span></td><td><span class="role-main">主责</span></td><td><span class="role-help">配合</span></td></tr>
+          <tr><td><button type="button" data-open-module="mod-after">售后与合规风控</button></td><td><span class="role-none">—</span></td><td><span class="role-help">配合</span></td><td><span class="role-help">配合</span></td><td><span class="role-main">主责</span></td><td><span class="role-main">主责</span></td></tr>
+          <tr><td><button type="button" data-open-module="mod-data">数据复盘与智能决策</button></td><td><span class="role-help">配合</span></td><td><span class="role-help">配合</span></td><td><span class="role-help">配合</span></td><td><span class="role-main">主责</span></td><td><span class="role-help">配合</span></td></tr>
+        </tbody>
+      </table>
+    </div>
+    <div class="matrix-legend"><span>说明：这张表是教学用的简化分工，不是行业强制标准；小团队往往一个人兼任多个模块。</span></div>
+  </section>
+
+  <!-- ===== 两条路线 ===== -->
+  <section class="section" id="routes">
+    <div class="sec-head">
+      <span class="kicker">03 · 从哪起步</span>
+      <h2>有货源 vs 无货源：同一条五环节，难点完全不一样</h2>
+      <p>很多新手纠结「有货源还是无货源」。其实两条路都要走完五个环节，区别是<b>货在谁手上、钱先压在哪、风险谁承担</b>。先看清下面这张表，再决定你适合哪条。</p>
+    </div>
+
+    <div class="route-table-wrap">
+      <table class="route-table">
+        <thead>
+          <tr><th>对比项</th><th>有货源（自己备货 / 自己发货）</th><th>无货源（平台官方代发 / 轻库存）</th></tr>
+        </thead>
+        <tbody>
+          <tr><th>启动资金</th><td>要先垫货款、包装和少量库存，现金流压力大。</td><td>几乎不压货，主要是店铺保证金和少量周转资金。</td></tr>
+          <tr><th>库存风险</th><td>滞销、过季、跌价的风险自己扛。</td><td>库存归供应商，但缺货、超卖和发货慢的风险仍然落在你店铺。</td></tr>
+          <tr><th>毛利空间</th><td>通常更高，量起来后可以和工厂谈价、做自己的包装和品牌。</td><td>毛利较薄，靠选品差价、组合销售和运营效率赚钱。</td></tr>
+          <tr><th>发货时效</th><td>自己或云仓发货，时效和包裹体验可控。</td><td>供应商代发，必须挑 48 小时揽收率高、支持平台电子面单 / 密文面单的官方渠道。</td></tr>
+          <tr><th>售后责任</th><td>自己处理退换货，残次品可退回供应商分摊。</td><td>买家仍然先找你；你在平台处理售后，再按官方代发工单向供应商追责。</td></tr>
+          <tr><th>适合谁</th><td>有一点现金流、能测款、准备长期做一个品类的人。</td><td>想先低成本验证需求、做副业或冷启动的人。</td></tr>
+          <tr><th>最大风险</th><td>压货卖不动；库存和账目一团乱。</td><td>供应商断货 / 迟发；搬运盗图、跨平台拍单代发等违规操作。</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <div class="route-foot">
+      <div class="note orange"><b>无货源不是「随便搬图去卖」。</b>合规做法是平台官方允许的一件代发 / 分销推单 / 源头好货；搬运别人店铺图片、买家下单后再去别的零售平台拍单，属于平台明确打击的行为，会扣分、罚款甚至关店。本学习台所有“轻库存”均指官方合规代发。</div>
+      <div class="note teal"><b>五环节上的差异：</b>无货源在「转化」更依赖供应商给的主图和数据，在「交付」更依赖供应商发货时效，在「留存」和「传播」反而更要自己抓——因为货不是你的，服务和体验必须是你自己的。</div>
+    </div>
+  </section>
+
+  <!-- ===== 经营体检 ===== -->
+  <section class="section" id="health">
+    <div class="sec-head">
+      <span class="kicker">04 · 3 分钟自测</span>
+      <h2>经营体检：你现在最该先补哪一块？</h2>
+      <p>把已经做到的勾上（不用留手机号，只存在你自己的浏览器里）。右边会实时算出你缺的模块，并给出<b>最该先补的 3 件事</b>，点一下就能跳到对应模块说明。</p>
+    </div>
+
+    <div class="health-wrap">
+      <div class="health-list" id="healthList">
+        <label class="check-item"><input type="checkbox" data-health data-mod="mod-supply" data-label="商品资料与 SKU 成本卡"><span class="ci-text">我知道每个在卖 SKU 的采购成本、包装重量、售价和毛利率，并且有一张统一的商品资料表。<span class="ci-mod">对应：货源与商品管理</span></span></label>
+        <label class="check-item"><input type="checkbox" data-health data-mod="mod-supply" data-label="货源备份与合规上架"><span class="ci-text">每个主推款至少有 2 家备选供应商，上架前核对过类目资质、品牌授权和图片版权。<span class="ci-mod">对应：货源与商品管理 + 合规</span></span></label>
+        <label class="check-item"><input type="checkbox" data-health data-mod="mod-inventory" data-label="安全库存与防超卖"><span class="ci-text">主推 SKU 设了安全库存 / 补货点，多个平台共享库存，最近没有因为超卖或断货丢单。<span class="ci-mod">对应：库存风控管理</span></span></label>
+        <label class="check-item"><input type="checkbox" data-health data-mod="mod-orders" data-label="订单集中处理与异常拦截"><span class="ci-text">订单能集中审核，遇到风控审核中、地址异常、缺货或改地址的订单知道先拦住再处理。<span class="ci-mod">对应：订单交易管理</span></span></label>
+        <label class="check-item"><input type="checkbox" data-health data-mod="mod-logistics" data-label="物流成本与时效"><span class="ci-text">我算过体积重和运费，至少准备了 2 家承运商，承诺的发货和到达时效基本能兑现。<span class="ci-mod">对应：物流与履约管理</span></span></label>
+        <label class="check-item"><input type="checkbox" data-health data-mod="mod-marketing" data-label="获客方法与保本 ROI"><span class="ci-text">我至少会 2 种免费获客方法和 1 种付费方法，投广告前会先算保本 ROI 或保本 ROAS。<span class="ci-mod">对应：营销与流量转化</span></span></label>
+        <label class="check-item"><input type="checkbox" data-health data-mod="mod-retention" data-label="复购设计与客户分层"><span class="ci-text">我知道买过的人是谁，有自愿入会 / 会员 / 按使用周期的复购提醒，而不是只做一锤子买卖。<span class="ci-mod">对应：用户与私域运营</span></span></label>
+        <label class="check-item"><input type="checkbox" data-health data-mod="mod-after" data-label="评价引导与传播合规"><span class="ci-text">我会引导真实评价和晒图，但没有刷单、虚构评价、好评返现，也不做拉人头式多层级分销。<span class="ci-mod">对应：售后与合规风控 + 传播</span></span></label>
+        <label class="check-item"><input type="checkbox" data-health data-mod="mod-data" data-label="每月数据复盘"><span class="ci-text">我每月至少复盘一次流量、转化、退款、库存周转和真实利润，并写下一个下月要改的动作。<span class="ci-mod">对应：数据复盘与智能决策</span></span></label>
+        <label class="check-item"><input type="checkbox" data-health data-mod="mod-after" data-label="平台规则与广告法红线"><span class="ci-text">开店前我会核对平台最新规则、广告法禁用词、售后与发货时效，不凭旧经验想当然。<span class="ci-mod">对应：售后与合规风控</span></span></label>
+      </div>
+
+      <aside class="health-result" aria-live="polite">
+        <span class="hr-label">你的经营准备度</span>
+        <div class="hr-score"><span id="healthScore">0</span> <span>/ 10 项</span></div>
+        <div class="score-bar"><i id="healthBar"></i></div>
+        <div class="hr-tier" id="healthTier">还没开始？先补最基础的</div>
+        <p class="hr-desc" id="healthDesc">勾选左边你已做到的项，这里会实时告诉你现在处在什么阶段，以及下一步最该补什么。</p>
+        <div class="hr-missing">
+          <span class="lbl">建议优先补的 3 块</span>
+          <div id="healthMissing"><p class="small" style="color:rgba(243,238,228,.72);margin:0;">先勾选左侧清单，或直接点下面的按钮开始。</p></div>
+        </div>
+        <div class="hr-actions">
+          <button type="button" class="btn btn-ghost-dark" id="healthReset">清空重测</button>
+          <a class="btn btn-ghost-dark" href="../middle/" target="_blank" rel="noopener noreferrer">去中台与增长图谱补课</a>
+        </div>
+      </aside>
+    </div>
+  </section>
+
+  <!-- ===== 十一张图谱 ===== -->
+  <section class="section" id="atlasHub">
+    <div class="sec-head">
+      <span class="kicker">05 · 学习顺序</span>
+      <h2>十一张图谱怎么配合看：先全景，再算账风控，最后按问题查</h2>
+      <p>加上这张全链路闭环和中台与增长图谱，再补上经营账本、合规风控、选品测款三张新图谱，现在一共有十一张专题图谱。学习台是总入口；<b>先看 01–02 建立全局和基本功，再用 03–05 算清钱、查清红线、定好选品与商品页，遇到具体问题再查 06–11。</b></p>
+    </div>
+    <div class="atlas-grid">
+      <div class="atlas-item is-self">
+        <div class="ai-top"><span class="ai-no">01 · 全景</span><span class="tag orange">你正在看</span></div>
+        <h4>电商全链路经营闭环图谱 2026</h4>
+        <p>五环节闭环 + 八大模块 + 两条经营路线 + 经营体检，先弄懂整条链路。</p>
+        <div class="ai-links"><span class="small">当前页</span><a href="../../" target="_blank" rel="noopener noreferrer">回学习台</a></div>
+      </div>
+      <div class="atlas-item is-new">
+        <div class="ai-top"><span class="ai-no">02 · 基本功</span><span class="tag teal">本次新增</span></div>
+        <h4>电商中台与增长实操图谱 2026</h4>
+        <p>商品 SKU、库存风控、订单交易、私域留存、传播裂变、数据复盘、AI 升级，配 4 个计算器。</p>
+        <div class="ai-links"><a href="../middle/" target="_blank" rel="noopener noreferrer">打开在线页</a><a href="../middle/#inventory" target="_blank" rel="noopener noreferrer">安全库存计算器</a></div>
+      </div>
+      <div class="atlas-item is-new">
+        <div class="ai-top"><span class="ai-no">03 · 算账</span><span class="tag orange">本次新增</span></div>
+        <h4>电商经营账本与现金流图谱 2026</h4>
+        <p>月度损益表、保本销量与最低售价反推、6 个月现金流缺口计算器，先算清赚不赚、卖多少保本、现金会不会断。</p>
+        <div class="ai-links"><a href="../ledger/" target="_blank" rel="noopener noreferrer">打开在线页</a></div>
+      </div>
+      <div class="atlas-item is-new">
+        <div class="ai-top"><span class="ai-no">04 · 风控</span><span class="tag orange">本次新增</span></div>
+        <h4>电商合规与风险防控图谱 2026</h4>
+        <p>10 类目资质速查、广告极限词扫描、知识产权/消费者权益/发票跨境红线、12 项自查与申诉模板。</p>
+        <div class="ai-links"><a href="../compliance/" target="_blank" rel="noopener noreferrer">打开在线页</a></div>
+      </div>
+      <div class="atlas-item is-new">
+        <div class="ai-top"><span class="ai-no">05 · 选品</span><span class="tag orange">本次新增</span></div>
+        <h4>选品测款与商品页转化图谱 2026</h4>
+        <p>6 层选品漏斗、8 维评分卡、竞品拆解、小单测款预算、详情页/主图/短视频模板与 15 项上架前检查。</p>
+        <div class="ai-links"><a href="../selection/" target="_blank" rel="noopener noreferrer">打开在线页</a></div>
+      </div>
+      <div class="atlas-item">
+        <div class="ai-top"><span class="ai-no">06</span><span class="tag blue">已上线</span></div>
+        <h4>全球电商流量转化图谱 2026</h4>
+        <p>54 种免费和付费引流卖货方法，按难度、预算、见效周期筛。</p>
+        <div class="ai-links"><a href="../traffic/" target="_blank" rel="noopener noreferrer">打开在线页</a></div>
+      </div>
+      <div class="atlas-item">
+        <div class="ai-top"><span class="ai-no">07</span><span class="tag blue">已上线</span></div>
+        <h4>全球电商问题与售后解决图谱 2026</h4>
+        <p>60 个高频麻烦、231 套按推荐度排好的解法，客服话术可复制。</p>
+        <div class="ai-links"><a href="../issues/" target="_blank" rel="noopener noreferrer">打开在线页</a></div>
+      </div>
+      <div class="atlas-item">
+        <div class="ai-top"><span class="ai-no">08</span><span class="tag blue">已上线</span></div>
+        <h4>全球电商物流图谱 2026</h4>
+        <p>64 家快递、快运、货代、海外仓，官网和计费页链接直接挂卡片上。</p>
+        <div class="ai-links"><a href="../logistics/" target="_blank" rel="noopener noreferrer">打开在线页</a></div>
+      </div>
+      <div class="atlas-item">
+        <div class="ai-top"><span class="ai-no">09</span><span class="tag blue">已上线</span></div>
+        <h4>全球电商平台图谱 2026</h4>
+        <p>38 个平台要不要营业执照、保证金多少、能不能代发、多久回款。</p>
+        <div class="ai-links"><a href="../platforms/" target="_blank" rel="noopener noreferrer">打开在线页</a></div>
+      </div>
+      <div class="atlas-item">
+        <div class="ai-top"><span class="ai-no">10</span><span class="tag blue">已上线</span></div>
+        <h4>全球货源平台图谱 2026</h4>
+        <p>36 个 B2B 批发、产业带和跨境代发货源平台，进货专用。</p>
+        <div class="ai-links"><a href="../sourcing/" target="_blank" rel="noopener noreferrer">打开在线页</a></div>
+      </div>
+      <div class="atlas-item">
+        <div class="ai-top"><span class="ai-no">11</span><span class="tag blue">已上线</span></div>
+        <h4>全球电商赛道图谱 2026</h4>
+        <p>48 个细分品类的毛利、竞争度、退货率，先排除难做的。</p>
+        <div class="ai-links"><a href="../tracks/" target="_blank" rel="noopener noreferrer">打开在线页</a></div>
+      </div>
+    </div>
+    <div class="note teal" style="margin-top:14px;"><b>推荐顺序：</b>本页（30 分钟看懂全局）→ 中台与增长图谱（补基本功）→ 经营账本、合规风控、选品测款三张（开店前算清钱、守住红线、定好品和商品页）→ 学习台 30 天开店路线图与八步实操课（按步骤动手）→ 遇到具体问题再查流量、物流、平台、货源、赛道、售后六张图谱。</div>
+  </section>
+
+  <!-- ===== 来源 ===== -->
+  <section class="sources" id="sources">
+    <h2>来源与口径说明</h2>
+    <p class="src-lead">页面内容整理自公开行业资料、平台官方帮助 / 开放文档与法规文件，核验日期 2026-12-25。平台规则、费率、功能会调整，实操前请以你所在平台的最新官方页面为准；本页为教学整理，不构成收益承诺或法律意见。</p>
+    <ol class="src-list">
+      <li id="s1">搜狐号行业文章（用户提供）：电商全链路五大环节拆解。<a href="https://www.sohu.com/a/1035649210_122542634" target="_blank" rel="noopener noreferrer">www.sohu.com/a/1035649210_122542634</a></li>
+      <li id="s2">知乎专栏（用户提供）：全链路八大业务模块闭环场景。<a href="https://zhuanlan.zhihu.com/p/2042194134312736700" target="_blank" rel="noopener noreferrer">zhuanlan.zhihu.com/p/2042194134312736700</a></li>
+      <li id="s3">17TRACK Learning：电子商务价值链的关键阶段与购买后机会。<a href="https://www.17track.net/zh-cn/blog/ecommerce-value-chain-explained-key-stages-examples-and-post-purchase-opportunities" target="_blank" rel="noopener noreferrer">17track.net 电商价值链解析</a></li>
+      <li id="s4">Shopify：Ecommerce Digital Marketing Strategy 2026 Guide（吸引、转化、留存、优化）。<a href="https://www.shopify.com/enterprise/blog/ecommerce-digital-marketing-strategy" target="_blank" rel="noopener noreferrer">shopify.com/enterprise/blog/ecommerce-digital-marketing-strategy</a></li>
+      <li id="s5">淘宝天猫商家私域经营手册（LINK+：汇聚、连接、激活、复购）。<a href="https://ossgw.alicdn.com/tblearn/content/document/20231127/1701063853000/1701063853000-9557587948.pdf" target="_blank" rel="noopener noreferrer">淘宝天猫商家私域经营手册 PDF</a></li>
+      <li id="s6">艾瑞咨询：2025 年中国私域电商行业趋势白皮书。<a href="https://report.iresearch.cn/report_pdf.aspx?id=4752" target="_blank" rel="noopener noreferrer">report.iresearch.cn/report_pdf.aspx?id=4752</a></li>
+      <li id="s7">商务部电子商务和信息化司：《2025 年中国电子商务发展年度特征》（含 AI 智能体、即时零售、数字消费等趋势）。<a href="https://dzswgf.mofcom.gov.cn/news/5/2026/10/1791960526224.html" target="_blank" rel="noopener noreferrer">dzswgf.mofcom.gov.cn</a></li>
+      <li id="s8">上海市商务委员会：AI 赋能电商，人、货、场三要素与 AI Agent 入口趋势。<a href="https://sww.sh.gov.cn/swdt/20251114/92001b3c66e04d78b69de282078406b3.html" target="_blank" rel="noopener noreferrer">sww.sh.gov.cn</a></li>
+      <li id="s9">吉客云电商 ERP：OMS / WMS / CRM / BI 分工与多平台订单库存同步说明。<a href="https://m.jackyun.com/onlineERP.html#/" target="_blank" rel="noopener noreferrer">m.jackyun.com/onlineERP.html</a></li>
+      <li id="s10">抖音电商学习中心：订单状态有哪些（待支付、待发货、售后中、已完成、已关闭等）。<a href="https://school.jinritemai.com/doudian/web/knowledge/kJVAgEhL8iUq" target="_blank" rel="noopener noreferrer">school.jinritemai.com 订单状态</a></li>
+      <li id="s11">中国政府网：《网络交易监督管理办法》（个人信息、虚假宣传、虚构评价等条款）。<a href="https://www.gov.cn/gongbao/content/2021/content_5602020.htm" target="_blank" rel="noopener noreferrer">gov.cn 网络交易监督管理办法</a></li>
+      <li id="s12">商洛市市场监督管理局：电商经营合规提示（主体登记、绝对化用语、刷单炒信等）。<a href="https://www.shangluo.gov.cn/scjg/info/1017/12470.htm" target="_blank" rel="noopener noreferrer">shangluo.gov.cn 电商经营合规提示</a></li>
+      <li id="s13">Amazon Business：Safety stock 公式与服务水平 Z 值示例（95% 约 1.65）。<a href="https://business.amazon.com/en/blog/safety-stock" target="_blank" rel="noopener noreferrer">business.amazon.com/en/blog/safety-stock</a></li>
+      <li id="s14">Shopify：5 Common Inventory Management Formulas（库存周转率、周转天数、售罄率）。<a href="https://www.shopify.com/ca/blog/inventory-formulas" target="_blank" rel="noopener noreferrer">shopify.com/ca/blog/inventory-formulas</a></li>
+      <li id="s15">Shopify：Break-Even ROAS Calculator（保本 ROAS = 1 ÷ 毛利率）。<a href="https://www.shopify.com/hk-en/blog/break-even-roas-calculator" target="_blank" rel="noopener noreferrer">shopify.com/hk-en/blog/break-even-roas-calculator</a></li>
+      <li id="s16">腾讯营销微信小店 FAQ：按使用周期设置回购券 + 会员积分打通复购（单商家案例，非平台平均值）。<a href="https://e.qq.com/faq/wechat-store/growth/faq-zcjc-005/" target="_blank" rel="noopener noreferrer">e.qq.com 微信小店私域复购 FAQ</a></li>
+      <li id="s17">Shopify：RFM Analysis 定义、评分与分群示例。<a href="https://www.shopify.com/blog/rfm-analysis" target="_blank" rel="noopener noreferrer">shopify.com/blog/rfm-analysis</a></li>
+      <li id="s18">抖音电商学习中心：抖音电商创作者管理总则（虚假夸大、极限词、诱导私下交易等）。<a href="https://school.jinritemai.com/doudian/web/articlev0/102117" target="_blank" rel="noopener noreferrer">school.jinritemai.com 创作者管理总则</a></li>
+      <li id="s19">最高人民检察院：治理电商平台「团队计酬」式传销（入门费、拉人头、层级计酬边界）。<a href="https://www.spp.gov.cn/spp/llyj/202609/t20260911_736477.shtml" target="_blank" rel="noopener noreferrer">spp.gov.cn 团队计酬式传销治理</a></li>
+    </ol>
+  </section>
+</main>
+
+<footer class="foot">
+  <div class="shell">
+    <div class="foot-grid">
+      <div>
+        <b>电商全链路经营闭环图谱 2026</b><br>
+        五大环节 × 八大模块 · 小白全景版 · 整理日期 2026-12-25<br>
+        教学整理，不构成收益承诺或法律意见；平台规则以官方最新页面为准。
+      </div>
+      <div class="foot-links">
+        <a href="../../" target="_blank" rel="noopener noreferrer">回学习台</a>
+        <a href="../middle/" target="_blank" rel="noopener noreferrer">中台与增长实操图谱</a>
+        <a href="#top" data-jump-anchor>回到顶部</a>
+      </div>
+    </div>
+  </div>
+</footer>
+
+<script>
+/* ===== 电商全链路经营闭环图谱：五环节切换 + 模块筛选 + 体检 ===== */
+(function () {
+  "use strict";
+
+  /* ---------- 五环节闭环 ---------- */
+  var STAGE_ORDER = ["reach", "convert", "deliver", "retain", "advocate"];
+  var STAGE_INFO = {
+    reach: { no: "STAGE 01 / 05", title: "触达", plain: "先让对的人看见你" },
+    convert: { no: "STAGE 02 / 05", title: "转化", plain: "看见了，愿意下单付钱" },
+    deliver: { no: "STAGE 03 / 05", title: "交付", plain: "对的货，准时送到" },
+    retain: { no: "STAGE 04 / 05", title: "留存", plain: "买过的人还会再来" },
+    advocate: { no: "STAGE 05 / 05", title: "传播", plain: "满意的人替你带新客" }
+  };
+  var nodes = Array.prototype.slice.call(document.querySelectorAll(".loop-node"));
+  var arcs = Array.prototype.slice.call(document.querySelectorAll(".ring-arc"));
+  var panels = Array.prototype.slice.call(document.querySelectorAll(".stage-panel"));
+  var dots = Array.prototype.slice.call(document.querySelectorAll("#stageDots button"));
+  var lcK = document.getElementById("lcK");
+  var lcTitle = document.getElementById("lcTitle");
+  var lcPlain = document.getElementById("lcPlain");
+  var currentStage = "reach";
+
+  function setStage(stage) {
+    if (!STAGE_INFO[stage]) return;
+    currentStage = stage;
+    nodes.forEach(function (n) {
+      var on = n.getAttribute("data-stage") === stage;
+      n.classList.toggle("is-active", on);
+      n.setAttribute("aria-selected", on ? "true" : "false");
+    });
+    arcs.forEach(function (a) { a.classList.toggle("is-active", a.getAttribute("data-arc") === stage); });
+    panels.forEach(function (p) { p.classList.toggle("is-active", p.getAttribute("data-panel") === stage); });
+    dots.forEach(function (d) { d.classList.toggle("is-active", d.getAttribute("data-stage") === stage); });
+    var info = STAGE_INFO[stage];
+    if (lcK) lcK.textContent = info.no;
+    if (lcTitle) lcTitle.textContent = info.title;
+    if (lcPlain) lcPlain.textContent = info.plain;
+  }
+  nodes.forEach(function (n) {
+    n.addEventListener("click", function () { setStage(n.getAttribute("data-stage")); });
+  });
+  dots.forEach(function (d) {
+    d.addEventListener("click", function () { setStage(d.getAttribute("data-stage")); });
+  });
+  function stepStage(dir) {
+    var i = STAGE_ORDER.indexOf(currentStage);
+    var next = (i + dir + STAGE_ORDER.length) % STAGE_ORDER.length;
+    setStage(STAGE_ORDER[next]);
+  }
+  var prevBtn = document.getElementById("stagePrev");
+  var nextBtn = document.getElementById("stageNext");
+  if (prevBtn) prevBtn.addEventListener("click", function () { stepStage(-1); });
+  if (nextBtn) nextBtn.addEventListener("click", function () { stepStage(1); });
+
+  /* ---------- 八大模块筛选与展开 ---------- */
+  var filterBtns = Array.prototype.slice.call(document.querySelectorAll("#moduleFilters .filter-btn"));
+  var moduleCards = Array.prototype.slice.call(document.querySelectorAll(".module-card"));
+  var filterCount = document.getElementById("filterCount");
+  var currentFilter = "all";
+
+  function applyFilter(filter) {
+    currentFilter = filter || "all";
+    filterBtns.forEach(function (b) { b.classList.toggle("is-active", b.getAttribute("data-filter") === currentFilter); });
+    var shown = 0;
+    moduleCards.forEach(function (card) {
+      var st = (card.getAttribute("data-status") || "").split(/\s+/);
+      var show = currentFilter === "all" || st.indexOf(currentFilter) >= 0;
+      card.classList.toggle("is-hidden", !show);
+      if (show) shown += 1;
+    });
+    if (filterCount) filterCount.textContent = "当前显示 " + shown + " 个模块";
+  }
+  filterBtns.forEach(function (b) {
+    b.addEventListener("click", function () { applyFilter(b.getAttribute("data-filter")); });
+  });
+
+  function openModule(id) {
+    var card = document.getElementById(id);
+    if (!card) return;
+    if (card.classList.contains("is-hidden")) applyFilter("all");
+    card.open = true;
+    card.classList.remove("is-flash");
+    // 触发重排后再加高亮，保证动画生效
+    void card.offsetWidth;
+    card.classList.add("is-flash");
+    window.setTimeout(function () { card.classList.remove("is-flash"); }, 1500);
+    var top = card.getBoundingClientRect().top + window.scrollY - 24;
+    try { window.scrollTo({ top: top, behavior: "smooth" }); }
+    catch (e) { window.scrollTo(0, top); }
+  }
+  document.addEventListener("click", function (e) {
+    var trigger = e.target && e.target.closest ? e.target.closest("[data-open-module]") : null;
+    if (!trigger) return;
+    e.preventDefault();
+    openModule(trigger.getAttribute("data-open-module"));
+  });
+
+  /* ---------- 3 分钟经营体检 ---------- */
+  var checks = Array.prototype.slice.call(document.querySelectorAll("[data-health]"));
+  var scoreEl = document.getElementById("healthScore");
+  var barEl = document.getElementById("healthBar");
+  var tierEl = document.getElementById("healthTier");
+  var descEl = document.getElementById("healthDesc");
+  var missingEl = document.getElementById("healthMissing");
+  var resetBtn = document.getElementById("healthReset");
+  var STORE_KEY = "ecom-loop-health-v1";
+
+  function saveHealth() {
+    try {
+      var arr = [];
+      checks.forEach(function (c, i) { if (c.checked) arr.push(i); });
+      localStorage.setItem(STORE_KEY, JSON.stringify(arr));
+    } catch (e) {}
+  }
+  function loadHealth() {
+    try {
+      var raw = localStorage.getItem(STORE_KEY);
+      if (!raw) return;
+      var arr = JSON.parse(raw);
+      if (!Array.isArray(arr)) return;
+      checks.forEach(function (c, i) { c.checked = arr.indexOf(i) >= 0; });
+    } catch (e) {}
+  }
+  function healthResult(score) {
+    if (score <= 2) return {
+      tier: "刚起步：先把货和合规弄清楚",
+      desc: "现在别急着投广告。先把商品资料、供应商备份、平台规则和广告法红线补齐，至少知道自己在卖什么、能不能合规地卖。"
+    };
+    if (score <= 4) return {
+      tier: "有雏形：先补库存、订单、数据基本功",
+      desc: "已经能开卖了，但很容易因为缺货、发错货、算不清利润白忙。下一步优先把库存、订单处理和数据复盘补上。"
+    };
+    if (score <= 7) return {
+      tier: "能运转：把留存和算账补上",
+      desc: "链路基本转起来了。现在最值钱的是老客复购和投放算账：知道谁能再买、每个渠道到底赚不赚钱。"
+    };
+    if (score <= 9) return {
+      tier: "接近闭环：打磨复购与传播",
+      desc: "大部分模块都有基础了。重点把老客分层、复购提醒、真实评价和转介绍做成固定动作，减少对买流量的依赖。"
+    };
+    return {
+      tier: "闭环成型：保持复盘，别乱扩张",
+      desc: "十个基础项都做到了。接下来不是加更多平台，而是每周围绕 6 个核心指标复盘，把一件事做深做透。"
+    };
+  }
+  function updateHealth() {
+    var score = 0;
+    var unchecked = [];
+    var seenMod = {};
+    var priority = [];
+    checks.forEach(function (c, i) {
+      var item = c.closest(".check-item");
+      if (item) item.classList.toggle("is-done", c.checked);
+      if (c.checked) score += 1;
+      else {
+        var mod = c.getAttribute("data-mod");
+        var label = c.getAttribute("data-label") || "待补能力";
+        unchecked.push({ mod: mod, label: label });
+        if (!seenMod[mod]) {
+          seenMod[mod] = true;
+          priority.push({ mod: mod, label: label });
+        }
+      }
+    });
+    if (unchecked.length && priority.length < 3) {
+      unchecked.forEach(function (u) {
+        if (priority.length < 3 && !priority.some(function (p) { return p.label === u.label; })) priority.push(u);
+      });
+    }
+    if (scoreEl) scoreEl.textContent = String(score);
+    if (barEl) barEl.style.width = (score * 10) + "%";
+    var res = healthResult(score);
+    if (tierEl) tierEl.textContent = res.tier;
+    if (descEl) descEl.textContent = res.desc;
+    if (missingEl) {
+      if (!priority.length) {
+        missingEl.innerHTML = '<p class="small" style="color:rgba(243,238,228,.78);margin:0;">十项全部具备。下一步：挑一个最弱的模块，做一次月度数据复盘，找一个可量化的小改进。</p>';
+      } else {
+        missingEl.innerHTML = priority.slice(0, 3).map(function (p) {
+          var card = document.getElementById(p.mod);
+          var name = card ? (card.querySelector(".m-title h3") || {}).textContent : "对应模块";
+          return '<button type="button" data-open-module="' + p.mod + '"><span>' + name + '</span><span>去补</span></button>';
+        }).join("");
+      }
+    }
+    saveHealth();
+  }
+  checks.forEach(function (c) { c.addEventListener("change", updateHealth); });
+  if (resetBtn) resetBtn.addEventListener("click", function () {
+    checks.forEach(function (c) { c.checked = false; });
+    updateHealth();
+  });
+  loadHealth();
+  updateHealth();
+
+  // 调试与测试接口
+  window.__loopPage = {
+    setStage: setStage,
+    stepStage: stepStage,
+    getStage: function () { return currentStage; },
+    applyFilter: applyFilter,
+    openModule: openModule,
+    getScore: function () { return checks.filter(function (c) { return c.checked; }).length; }
+  };
+})();
+</script>
+<script>
+/* ===== 整屏吸附 + 半速视差景深（七页共用） =====
+   - 整屏：按视口高度切屏（学习台扣掉吸顶栏高度），不改页面内容分区，不插入占位；
+     每屏间隔一个视口，最后一屏落在页面底部。
+   - 松手吸附：滚轮一格一屏（方向感知、带缓动）；触屏 / 键盘翻页 / 锚点跳转松手后吸附最近一屏；
+     程序化滚动（筛选重绘、3D 沙盘、表格内部滚动）不拦截、不吸附。
+   - 半速视差：固定背景层（.depth-bg__tile）以滚动距离的 0.5 倍做 GPU 位移（1200px 无缝循环），
+     前景文字按正常速度滚动，形成景深；关闭开关后背景停止位移并隐藏。
+   - 手机可关闭：所有页面都有“整屏吸附：开 / 关”开关，状态存 localStorage；手机卡顿一键关闭。 */
+(function () {
+  "use strict";
+  if (window.__ecomImmersionLoaded) return;
+  window.__ecomImmersionLoaded = true;
+
+  var docEl = document.documentElement;
+  var body = document.body;
+  var isPlatform = !!document.getElementById("view-home");
+  var STORE_KEY = "ecom-immersion-v1";
+  var TILE = 1200;
+  var HALF = 0.5;
+
+  /* ---------- 背景景深层 ---------- */
+  var depth = document.querySelector(".depth-bg");
+  if (!depth) {
+    depth = document.createElement("div");
+    depth.className = "depth-bg";
+    depth.setAttribute("aria-hidden", "true");
+    depth.innerHTML = '<div class="depth-bg__tile"></div>';
+    body.insertBefore(depth, body.firstChild);
+  }
+  var tile = depth.querySelector(".depth-bg__tile");
+
+  /* ---------- 开关（学习台在顶栏模板里；六个图谱页自动在左下角生成） ---------- */
+  var btn = document.getElementById("immersionToggle");
+  if (!btn) {
+    btn = document.createElement("button");
+    btn.type = "button";
+    btn.id = "immersionToggle";
+    btn.className = "immersion-toggle";
+    btn.title = "整屏吸附与半速视差滚动开关：滚动松手后自动对齐最近一屏；手机卡顿时可关闭";
+    btn.innerHTML = '<span class="immersion-dot" aria-hidden="true"></span><span class="imm-long">整屏吸附</span><span class="imm-short">吸附</span>：<span class="immersion-state">开</span>';
+    body.appendChild(btn);
+  }
+  var stateEl = btn.querySelector(".immersion-state");
+
+  var enabled = true;
+  try {
+    if (localStorage.getItem(STORE_KEY) === "off") enabled = false;
+  } catch (err) {}
+
+  /* ---------- 状态 ---------- */
+  var anim = null;
+  var animSeq = 0;
+  var pxShift = 0;
+  var idleTimer = 0;
+  var idleSnapAllowedAt = 0;
+  var lastScrollAt = 0;
+  var gestureUntil = 0;
+  var touching = false;
+  var touchMoved = false;
+  var touchStartX = 0;
+  var touchStartY = 0;
+  var wheelActive = false;
+  var wheelTimer = 0;
+  var pxRaf = 0;
+  var exclCache = new WeakMap();
+
+  /* ---------- 工具 ---------- */
+  function clamp(v, a, b) { return v < a ? a : (v > b ? b : v); }
+  function now() { return Date.now(); }
+  function scrollY() { return window.scrollY || window.pageYOffset || docEl.scrollTop || 0; }
+  function maxScroll() {
+    return Math.max(0, Math.max(docEl.scrollHeight, body.scrollHeight) - window.innerHeight);
+  }
+  function topOffset() {
+    if (!isPlatform) return 0;
+    var tb = document.querySelector(".topbar");
+    if (!tb) return 0;
+    var r = tb.getBoundingClientRect();
+    return r.height > 0 ? Math.round(r.height) : 0;
+  }
+  function isEditable(t) {
+    if (!t || t.nodeType !== 1) return false;
+    var tag = t.tagName;
+    if (tag === "INPUT" || tag === "TEXTAREA" || tag === "SELECT" || tag === "OPTION") return true;
+    return !!t.isContentEditable;
+  }
+  function overlayOpen() {
+    if (body.classList.contains("drawer-open") || body.classList.contains("rx-lock")) return true;
+    return !!document.querySelector(".drawer.open, .drawer-mask.open, .detail-panel.open, .drawer-backdrop.open, .rx-backdrop.open, .rx-list-panel.open, .rx-panel.open");
+  }
+  function inExcludedArea(e) {
+    var t = e && e.target;
+    if (t && t.nodeType !== 1) t = t.parentElement;
+    if (!t || !t.closest) return false;
+    if (isEditable(t)) return true;
+    if (t.closest(".viewport-box, #sbViewportBox, .flow2d, .atlas-menu[open], [data-immersion-skip]")) return true;
+    var cached = exclCache.get(t);
+    if (cached !== undefined) return cached;
+    var res = false;
+    var el = t;
+    while (el && el !== body && el !== docEl) {
+      // 先读数值，绝大多数元素 scrollHeight == clientHeight，不必调用 getComputedStyle
+      if (el.scrollHeight > el.clientHeight + 4 && el.clientHeight > 40) {
+        var oy = window.getComputedStyle(el).overflowY;
+        if (oy === "auto" || oy === "scroll") { res = true; break; }
+      }
+      el = el.parentElement;
+    }
+    exclCache.set(t, res);
+    return res;
+  }
+  function resetExclCache() { exclCache = new WeakMap(); }
+
+  /* ---------- 整屏吸附点：纯按视口高度切屏，不改动页面内容分区 ----------
+     每屏 = 一个视口（学习台扣掉吸顶栏高度，对齐到顶栏下方）；
+     最后一屏落到页面底部；页尾残尾过短（< 35% 屏高）时并进上一屏，避免碎屏。
+     纯数学计算，不查询 DOM，每次手势只读一次 scrollHeight，性能零负担。 */
+  function getPoints() {
+    var vh = window.innerHeight || docEl.clientHeight || 900;
+    var off = topOffset();
+    var step = Math.max(320, vh - off);
+    var maxY = Math.round(maxScroll());
+    if (maxY <= 8) return [0, Math.max(0, maxY)];
+    var pts = [0];
+    var y = step;
+    while (y < maxY - step * 0.25) {
+      pts.push(Math.round(y));
+      y += step;
+    }
+    var last = pts[pts.length - 1];
+    var tail = maxY - last;
+    if (tail < step * 0.35 && pts.length > 1) {
+      // 残尾太短：丢弃最后一个整屏点，把上一屏直接延到页面底部（最多约 1.35 屏，平滑不突兀）
+      pts[pts.length - 1] = maxY;
+    } else {
+      pts.push(maxY);
+    }
+    // 去重，保证严格递增
+    var out = [pts[0]];
+    for (var i = 1; i < pts.length; i++) {
+      if (pts[i] - out[out.length - 1] >= 8) out.push(pts[i]);
+    }
+    return out;
+  }
+
+  /* ---------- 半速视差：rAF 合帧，一帧最多写一次 transform，空闲时零开销 ---------- */
+  function updateParallax() {
+    if (!enabled) return;
+    var shift = ((scrollY() * HALF) % TILE + TILE) % TILE;
+    pxShift = shift;
+    if (tile) tile.style.transform = "translate3d(0," + shift.toFixed(2) + "px,0)";
+  }
+  function scheduleParallax() {
+    if (!enabled || pxRaf) return;
+    pxRaf = requestAnimationFrame(function () {
+      pxRaf = 0;
+      updateParallax();
+    });
+  }
+  function cancelParallaxFrame() {
+    if (pxRaf) { cancelAnimationFrame(pxRaf); pxRaf = 0; }
+  }
+
+  /* ---------- 缓动滚动 ---------- */
+  function cancelAnim() {
+    animSeq += 1;
+    if (anim) {
+      anim = null;
+      docEl.classList.remove("immersion-animating");
+      docEl.style.removeProperty("scroll-behavior");
+    }
+  }
+  function stepAnim(ts, id) {
+    if (!anim || anim.id !== id) return;
+    var t = clamp((ts - anim.start) / anim.dur, 0, 1);
+    var e = t < 0.5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2;
+    var y = anim.from + (anim.to - anim.from) * e;
+    window.scrollTo({ top: y, left: 0, behavior: "instant" });
+    if (t < 1) {
+      requestAnimationFrame(function (ts2) { stepAnim(ts2, id); });
+      return;
+    }
+    var to = anim.to;
+    anim = null;
+    window.scrollTo({ top: to, left: 0, behavior: "instant" });
+    docEl.classList.remove("immersion-animating");
+    docEl.style.removeProperty("scroll-behavior");
+    idleSnapAllowedAt = now() + 90;
+  }
+  function animateTo(target, dur) {
+    target = clamp(Math.round(target), 0, maxScroll());
+    var from = scrollY();
+    if (Math.abs(target - from) < 1) return;
+    cancelAnim();
+    var id = ++animSeq;
+    anim = { id: id, from: from, to: target, dur: Math.max(180, dur || 520), start: 0 };
+    docEl.style.setProperty("scroll-behavior", "auto", "important");
+    docEl.classList.add("immersion-animating");
+    requestAnimationFrame(function (ts) {
+      if (!anim || anim.id !== id) return;
+      if (!anim.start) anim.start = ts;
+      stepAnim(ts, id);
+    });
+  }
+  function durationFor(dist, base, factor, min, max) {
+    return clamp(base + dist * factor, min, max);
+  }
+  function goStep(dir) {
+    if (anim) return;
+    var pts = getPoints();
+    if (!pts.length) return;
+    var y = scrollY();
+    var target;
+    var i;
+    if (dir > 0) {
+      target = pts[pts.length - 1];
+      for (i = 0; i < pts.length; i++) {
+        if (pts[i] > y + 2) { target = pts[i]; break; }
+      }
+    } else {
+      target = pts[0];
+      for (i = pts.length - 1; i >= 0; i--) {
+        if (pts[i] < y - 2) { target = pts[i]; break; }
+      }
+    }
+    if (Math.abs(target - y) < 1) return;
+    animateTo(target, durationFor(Math.abs(target - y), 360, 0.22, 420, 760));
+  }
+  function nearestPoint(pts, y) {
+    var best = pts[0];
+    var bd = Math.abs(best - y);
+    for (var i = 1; i < pts.length; i++) {
+      var d = Math.abs(pts[i] - y);
+      if (d < bd) { bd = d; best = pts[i]; }
+    }
+    return best;
+  }
+
+  /* ---------- 松手吸附 ---------- */
+  function onIdle() {
+    idleTimer = 0;
+    if (!enabled || anim || touching) return;
+    if (overlayOpen()) return;
+    if (now() < idleSnapAllowedAt) return;
+    if (now() - lastScrollAt < 100) {
+      idleTimer = setTimeout(onIdle, 110);
+      return;
+    }
+    var pts = getPoints();
+    if (!pts.length) return;
+    var y = scrollY();
+    var best = nearestPoint(pts, y);
+    var d = Math.abs(best - y);
+    if (d > 5) animateTo(best, durationFor(d, 220, 0.28, 260, 520));
+  }
+  function scheduleIdle(delay) {
+    clearTimeout(idleTimer);
+    idleTimer = setTimeout(onIdle, delay || 140);
+  }
+  function onScroll() {
+    lastScrollAt = now();
+    scheduleParallax();
+    if (!enabled || anim) return;
+    if (!(touching || now() < gestureUntil)) return;
+    scheduleIdle(140);
+  }
+
+  /* ---------- 滚轮：一格一屏 ---------- */
+  function resetWheelTimer() {
+    clearTimeout(wheelTimer);
+    wheelTimer = setTimeout(function () { wheelActive = false; resetExclCache(); }, 160);
+  }
+  function onWheel(e) {
+    if (!enabled) return;
+    if (e.ctrlKey || e.metaKey) return;
+    var dx = e.deltaX || 0;
+    var dy = e.deltaY || 0;
+    if (Math.abs(dy) < 1) return;
+    if (Math.abs(dx) > Math.abs(dy) * 1.2) return;
+    if (overlayOpen()) return;
+    // 3D 沙盘 / 流程画布：滚轮归画布自己（缩放、拖拽），不允许带动整页滚动
+    var et = e.target && e.target.nodeType === 1 ? e.target : (e.target && e.target.parentElement);
+    if (et && et.closest && et.closest(".viewport-box, #sbViewportBox, .flow2d")) {
+      if (e.cancelable) e.preventDefault();
+      return;
+    }
+    if (inExcludedArea(e)) return;
+    if (e.cancelable) e.preventDefault();
+    resetWheelTimer();
+    if (anim) { wheelActive = true; return; }
+    if (wheelActive) return;
+    wheelActive = true;
+    goStep(dy > 0 ? 1 : -1);
+  }
+
+  /* ---------- 触屏：手指离开、惯性停止后吸附 ---------- */
+  function onTouchStart(e) {
+    if (!enabled || !e.touches || e.touches.length !== 1) return;
+    if (overlayOpen()) return;
+    var tt = e.target && e.target.nodeType === 1 ? e.target : (e.target && e.target.parentElement);
+    if (tt && tt.closest && tt.closest(".viewport-box, #sbViewportBox, .flow2d")) return; // 画布手势留给 3D 沙盘
+    if (inExcludedArea(e)) return;
+    touchMoved = false;
+    touchStartX = e.touches[0].clientX;
+    touchStartY = e.touches[0].clientY;
+    cancelAnim();
+    touching = true;
+  }
+  function onTouchMove(e) {
+    if (!enabled || !touching || !e.touches || e.touches.length !== 1) return;
+    if (!touchMoved) {
+      var mx = Math.abs(e.touches[0].clientX - touchStartX);
+      var my = Math.abs(e.touches[0].clientY - touchStartY);
+      if (mx + my > 6) touchMoved = true;
+    }
+    if (touchMoved) gestureUntil = now() + 6000;
+  }
+  function onTouchEnd() {
+    if (!touching) return;
+    touching = false;
+    if (touchMoved) {
+      gestureUntil = now() + 4000;
+      if (enabled && !overlayOpen()) scheduleIdle(180);
+    }
+    touchMoved = false;
+  }
+
+  /* ---------- 键盘翻页：自己接管，避免页面全局 smooth 让翻页拖泥带水 ---------- */
+  function onKeyDown(e) {
+    if (!enabled || overlayOpen()) return;
+    var k = e.key;
+    var isSpace = k === " " || k === "Spacebar";
+    var isDown = k === "PageDown" || (isSpace && !e.shiftKey);
+    var isUp = k === "PageUp" || (isSpace && e.shiftKey);
+    if (!(isDown || isUp || k === "Home" || k === "End")) return;
+    if (e.ctrlKey || e.metaKey || e.altKey) return;
+    if (isEditable(e.target)) return;
+    var t = e.target;
+    if (isSpace && t && t.closest && t.closest("button, a, summary, input, label, [role='button']")) return;
+    if (e.cancelable) e.preventDefault();
+    if (e.repeat) return;
+    gestureUntil = now() + 2500;
+    clearTimeout(idleTimer);
+    idleTimer = 0;
+    cancelAnim();
+    if (k === "Home") { animateTo(0, 520); return; }
+    if (k === "End") { animateTo(maxScroll(), 620); return; }
+    goStep(isDown ? 1 : -1);
+  }
+
+  /* ---------- 页内锚点：原生平滑滚完后对齐到准确章节屏 ---------- */
+  function onDocClick(e) {
+    if (!enabled) return;
+    var t = e.target;
+    if (!t || !t.closest) return;
+    var a = t.closest('a[href^="#"]');
+    if (!a) return;
+    var href = a.getAttribute("href") || "";
+    if (href.length < 2) return;
+    if (a.hasAttribute("data-view") || a.hasAttribute("data-scroll") || a.hasAttribute("data-jump-anchor")) return;
+    // 学习台的页内快捷锚点（[data-scroll]）由站点自己的平滑滚动定位到卡片，不参与整屏吸附
+    cancelAnim();
+    gestureUntil = now() + 3200;
+    scheduleIdle(200);
+  }
+
+  /* ---------- 指针按下：兼容滚动条拖动（只认根元素空白处的按下） ---------- */
+  function onPointerDown(e) {
+    if (!enabled) return;
+    if (e.target === docEl || e.target === body) gestureUntil = now() + 2500;
+  }
+
+  /* ---------- 开关状态 ---------- */
+  function applyState(persist) {
+    docEl.classList.toggle("immersion-on", enabled);
+    docEl.classList.toggle("immersion-off", !enabled);
+    btn.classList.toggle("is-off", !enabled);
+    btn.setAttribute("aria-pressed", enabled ? "true" : "false");
+    if (stateEl) stateEl.textContent = enabled ? "开" : "关";
+    if (enabled) {
+      updateParallax();
+    } else {
+      cancelAnim();
+      cancelParallaxFrame();
+      clearTimeout(idleTimer);
+      idleTimer = 0;
+      wheelActive = false;
+      clearTimeout(wheelTimer);
+      touching = false;
+      resetExclCache();
+    }
+    if (persist !== false) {
+      try { localStorage.setItem(STORE_KEY, enabled ? "on" : "off"); } catch (err) {}
+    }
+  }
+  btn.addEventListener("click", function () {
+    enabled = !enabled;
+    applyState(true);
+  });
+
+  /* ---------- 路由切换（学习台 SPA）：停止旧动画，避免带到新视图 ---------- */
+  function onRouteChange() {
+    cancelAnim();
+    cancelParallaxFrame();
+    clearTimeout(idleTimer);
+    idleTimer = 0;
+    wheelActive = false;
+    clearTimeout(wheelTimer);
+    touching = false;
+    gestureUntil = 0;
+    resetExclCache();
+    updateParallax();
+  }
+
+  window.addEventListener("scroll", onScroll, { passive: true });
+  window.addEventListener("wheel", onWheel, { passive: false });
+  window.addEventListener("touchstart", onTouchStart, { passive: true });
+  window.addEventListener("touchmove", onTouchMove, { passive: true });
+  window.addEventListener("touchend", onTouchEnd, { passive: true });
+  window.addEventListener("touchcancel", onTouchEnd, { passive: true });
+  window.addEventListener("keydown", onKeyDown);
+  window.addEventListener("hashchange", onRouteChange);
+  window.addEventListener("resize", function () { resetExclCache(); updateParallax(); });
+  document.addEventListener("click", onDocClick, true);
+  window.addEventListener("pointerdown", onPointerDown, true);
+
+  applyState(false);
+
+  /* ---------- 调试 / 自动化测试接口 ---------- */
+  window.__immersion = {
+    isEnabled: function () { return enabled; },
+    setEnabled: function (v) { enabled = !!v; applyState(true); },
+    getPoints: getPoints,
+    goStep: goStep,
+    nearestPoint: nearestPoint,
+    getShift: function () { return pxShift; },
+    isAnimating: function () { return !!anim; },
+    topOffset: topOffset,
+    tile: function () { return tile; }
+  };
+})();
+</script>
+
+<!-- ===== 专题互跳导航（全站统一注入，可单独删除本段） ===== -->
+<div id="atlasNavRoot" data-current="loop">
+<style>
+#atlasNavRoot{position:fixed;right:16px;bottom:18px;z-index:2147483000;font-family:"Noto Sans SC","PingFang SC","Microsoft YaHei",system-ui,sans-serif;line-height:1.5;text-align:left;color:#2a241c}
+#atlasNavRoot *{box-sizing:border-box}
+#atlasNavFab{display:inline-flex;align-items:center;gap:8px;height:42px;padding:0 16px;border-radius:999px;border:1px solid rgba(255,255,255,.18);background:#2f2a22;color:#fbf7ef;font:600 13px/1 inherit;cursor:pointer;box-shadow:0 8px 24px rgba(32,24,12,.28);letter-spacing:.02em}
+#atlasNavFab:hover{background:#3b3428}
+#atlasNavFab .an-dot{width:8px;height:8px;border-radius:50%;background:#e26a3d;box-shadow:0 0 0 3px rgba(226,106,61,.25)}
+#atlasNavFab .an-caret{font-size:11px;opacity:.75;transition:transform .16s ease}
+#atlasNavRoot.an-open #atlasNavFab .an-caret{transform:rotate(180deg)}
+#atlasNavPanel{display:none;position:absolute;right:0;bottom:54px;width:min(378px,calc(100vw - 24px));max-height:min(72vh,640px);overflow:auto;background:#fbf7ef;border:1px solid #e4d8c2;border-radius:16px;box-shadow:0 18px 48px rgba(32,24,12,.26);padding:12px}
+#atlasNavRoot.an-open #atlasNavPanel{display:block}
+#atlasNavPanel .an-head{display:flex;align-items:flex-start;justify-content:space-between;gap:10px;padding:2px 2px 10px;border-bottom:1px dashed #e2d5be;margin-bottom:10px}
+#atlasNavPanel .an-head b{display:block;font-size:15px;color:#2a241c}
+#atlasNavPanel .an-head small{display:block;font-size:11.5px;color:#7a6f60;margin-top:2px;line-height:1.55}
+#atlasNavClose{flex:none;width:28px;height:28px;border-radius:50%;border:1px solid #dfd2bb;background:#fffdf8;color:#5b5042;font:700 15px/1 inherit;cursor:pointer}
+#atlasNavPanel .an-quick{display:flex;gap:6px;margin-bottom:10px}
+.an-quick-btn{flex:1;display:flex;align-items:center;justify-content:center;min-height:36px;padding:6px 8px;border-radius:9px;border:1px solid #d9cbb2;background:#fffdf8;color:#3a3228;font:600 12.5px/1.3 inherit;text-decoration:none;text-align:center}
+.an-quick-btn.sim{background:#df4e2c;border-color:#df4e2c;color:#fff}
+.an-quick-btn:hover{border-color:#df4e2c;color:#b53a18}
+.an-quick-btn.sim:hover{background:#c64222;color:#fff}
+.an-quick-btn.is-cur{background:#f1e8d8;color:#7a6f60;border-style:dashed}
+.an-item{display:flex;align-items:center;gap:10px;padding:8px 9px;border-radius:10px;text-decoration:none;color:#2a241c;transition:background .12s ease}
+a.an-item:hover{background:#f3eadb}
+.an-item.is-cur{background:#f6eee0;border:1px dashed #ddcdb1}
+.an-no{flex:none;width:24px;font:700 11px/1 ui-monospace,SFMono-Regular,Menlo,monospace;color:#b84925;letter-spacing:.02em}
+.an-tx{flex:1;min-width:0}
+.an-tx b{display:block;font-size:13px;font-weight:600;color:#2a241c;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.an-tx small{display:block;font-size:11px;color:#7a6f60;margin-top:1px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.an-go{flex:none;color:#a79a86;font-size:13px}
+.an-now{flex:none;font-size:10.5px;font-weight:700;color:#b84925;background:#fbe9df;border-radius:6px;padding:2px 6px}
+#atlasNavPanel .an-foot{margin-top:9px;padding-top:9px;border-top:1px dashed #e2d5be;font-size:11px;color:#8a7e6d;line-height:1.6}
+@media(max-width:520px){#atlasNavRoot{right:12px;bottom:14px}#atlasNavFab{height:40px;padding:0 14px;font-size:12.5px}#atlasNavPanel{bottom:50px;padding:10px;max-height:70vh}}
+</style>
+<button type="button" id="atlasNavFab" aria-expanded="false" aria-controls="atlasNavPanel" aria-label="打开专题互跳导航"><span class="an-dot"></span><span>专题导航</span><span class="an-caret">▲</span></button>
+<div id="atlasNavPanel" role="dialog" aria-label="专题互跳导航" aria-hidden="true">
+  <div class="an-head"><div><b>电商学习台 · 专题导航</b><small>11 张专题图谱 + 经营模拟器，随时互相跳转；点空白处或按 Esc 收起。</small></div><button type="button" id="atlasNavClose" aria-label="收起专题导航">×</button></div>
+  <div class="an-quick"><a class="an-quick-btn" href="../../" target="_blank" rel="noopener">返回学习台</a><a class="an-quick-btn sim" href="../../simulator/" target="_blank" rel="noopener">打开经营模拟器</a></div>
+  <a class="an-item" href="../issues/" target="_blank" rel="noopener"><span class="an-no">01</span><span class="an-tx"><b>电商全流程问题图谱</b><small>12 站全流程 · 72 个真实问题 · 售后急救</small></span><span class="an-go">→</span></a><a class="an-item" href="../platforms/" target="_blank" rel="noopener"><span class="an-no">02</span><span class="an-tx"><b>全球电商平台图谱</b><small>38 个国内/跨境零售平台</small></span><span class="an-go">→</span></a><a class="an-item" href="../sourcing/" target="_blank" rel="noopener"><span class="an-no">03</span><span class="an-tx"><b>全球货源平台图谱</b><small>36 个供应链与货源平台</small></span><span class="an-go">→</span></a><a class="an-item" href="../tracks/" target="_blank" rel="noopener"><span class="an-no">04</span><span class="an-tx"><b>全球电商赛道图谱</b><small>53 个赛道与需求判断</small></span><span class="an-go">→</span></a><a class="an-item" href="../logistics/" target="_blank" rel="noopener"><span class="an-no">05</span><span class="an-tx"><b>全球电商物流图谱</b><small>64 个物流平台与计费规则</small></span><span class="an-go">→</span></a><a class="an-item" href="../traffic/" target="_blank" rel="noopener"><span class="an-no">06</span><span class="an-tx"><b>全球流量转化图谱</b><small>54 种转化方式与难度</small></span><span class="an-go">→</span></a><div class="an-item is-cur" aria-current="page"><span class="an-no">07</span><span class="an-tx"><b>全链路经营闭环图谱</b><small>从选品到复购的闭环</small></span><span class="an-now">当前</span></div><a class="an-item" href="../middle/" target="_blank" rel="noopener"><span class="an-no">08</span><span class="an-tx"><b>电商中台与增长图谱</b><small>中台能力与增长实操</small></span><span class="an-go">→</span></a><a class="an-item" href="../ledger/" target="_blank" rel="noopener"><span class="an-no">09</span><span class="an-tx"><b>经营账本与现金流图谱</b><small>利润、账本与现金流</small></span><span class="an-go">→</span></a><a class="an-item" href="../compliance/" target="_blank" rel="noopener"><span class="an-no">10</span><span class="an-tx"><b>合规与风险防控图谱</b><small>平台规则与合规红线</small></span><span class="an-go">→</span></a><a class="an-item" href="../selection/" target="_blank" rel="noopener"><span class="an-no">11</span><span class="an-tx"><b>选品测款与商品页图谱</b><small>选品测款与详情页转化</small></span><span class="an-go">→</span></a>
+  <div class="an-foot">专题按「问题 → 平台/货源/赛道/物流/流量 → 经营闭环/中台/账本/合规/选品」排列。模拟器里有真实市场季节、竞争与存储卡行情，以及一键批量代发和 AI 买家试买。</div>
+</div>
+</div>
+<script>
+(function(){
+  var root=document.getElementById('atlasNavRoot'); if(!root||root.dataset.ready==='1') return; root.dataset.ready='1';
+  var btn=document.getElementById('atlasNavFab'), panel=document.getElementById('atlasNavPanel'), close=document.getElementById('atlasNavClose');
+  function setOpen(open){ root.classList.toggle('an-open',!!open); btn.setAttribute('aria-expanded',String(!!open)); panel.setAttribute('aria-hidden',String(!open)); }
+  btn.addEventListener('click',function(e){ e.stopPropagation(); setOpen(!root.classList.contains('an-open')); });
+  if(close) close.addEventListener('click',function(e){ e.stopPropagation(); setOpen(false); });
+  panel.addEventListener('click',function(e){ e.stopPropagation(); });
+  document.addEventListener('click',function(){ if(root.classList.contains('an-open')) setOpen(false); });
+  document.addEventListener('keydown',function(e){ if(e.key==='Escape'&&root.classList.contains('an-open')) setOpen(false); });
+})();
+</script>
+<!-- ===== /专题互跳导航 ===== -->
+
+</body>
+</html>
