@@ -3,11 +3,12 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23c2410c'/%3E%3Cpath d='M16 20h6l5 20h19l4-13H25' fill='none' stroke='%23fff7ed' stroke-width='4' stroke-linecap='round' stroke-linejoin='round'/%3E%3Ccircle cx='29' cy='47' r='3' fill='%23fff7ed'/%3E%3Ccircle cx='43' cy='47' r='3' fill='%23fff7ed'/%3E%3C/svg%3E">
 <title>全球电商平台图谱 2026</title>
 <meta name="description" content="38 个国内外消费零售电商平台的流量、增长与卖家推荐度双维图谱，数据截至 2026 年 12 月 24 日。">
 <link rel="preconnect" href="https://miaoda.feishu.cn">
 <link rel="stylesheet" href="https://miaoda.feishu.cn/fonts/css2?family=Noto+Sans+SC:wght@300;400;500;600;700;800&family=Noto+Serif+SC:wght@500;600;700;900&display=swap">
-<script src="https://fastly.jsdelivr.net/npm/echarts@5.5.1/dist/echarts.min.js"></script>
+<script src="https://fastly.jsdelivr.net/npm/echarts@5.5.1/dist/echarts.min.js" integrity="sha384-Mx5lkUEQPM1pOJCwFtUICyX45KNojXbkWdYhkKUKsbv391mavbfoAmONbzkgYPzR" crossorigin="anonymous"></script>
 <style>
 :root{
   --ink:#0d1b28;
@@ -18,12 +19,12 @@
   --paper-3:#e9e2d4;
   --line:rgba(13,27,40,.16);
   --line-strong:rgba(13,27,40,.34);
-  --muted:#65717c;
-  --muted-2:#8b949c;
-  --orange:#df4e2c;
-  --orange-dark:#b83a1e;
-  --teal:#16756e;
-  --gold:#b5852a;
+  --muted:#52606b;
+  --muted-2:#5b6672;
+  --orange:#b93c1c;
+  --orange-dark:#962c13;
+  --teal:#0f625c;
+  --gold:#7e5a12;
   --blue:#255f89;
   --plum:#744b95;
   --rose:#a54868;
@@ -126,13 +127,13 @@ button{color:inherit;}
 .mast-nav{display:flex;gap:26px;flex-wrap:wrap;}
 .mast-nav a{
   text-decoration:none;
-  color:rgba(243,238,228,.64);
+  color:rgba(243,238,228,.66);
   transition:color .2s;
 }
 .mast-nav a:hover{color:#fff;}
 .cutoff{
   font-family:var(--mono);
-  color:rgba(243,238,228,.58);
+  color:rgba(243,238,228,.66);
   white-space:nowrap;
 }
 .hero{
@@ -149,7 +150,7 @@ button{color:inherit;}
   font-family:var(--mono);
   font-size:11px;
   letter-spacing:.14em;
-  color:rgba(243,238,228,.54);
+  color:rgba(243,238,228,.66);
   text-transform:uppercase;
 }
 .hero h1{
@@ -191,7 +192,7 @@ button{color:inherit;}
   margin-top:32px;
   font-family:var(--mono);
   font-size:11px;
-  color:rgba(243,238,228,.5);
+  color:rgba(243,238,228,.66);
   letter-spacing:.06em;
 }
 .hero-meta span{display:inline-flex;align-items:center;gap:9px;}
@@ -217,7 +218,7 @@ button{color:inherit;}
   font-weight:900;
   font-size:170px;
   line-height:1;
-  color:rgba(243,238,228,.045);
+  color:rgba(243,238,228,.66);
   pointer-events:none;
 }
 .board-head{
@@ -226,7 +227,7 @@ button{color:inherit;}
   font-family:var(--mono);
   font-size:10px;
   letter-spacing:.14em;
-  color:rgba(243,238,228,.46);
+  color:rgba(243,238,228,.66);
 }
 .board-row{
   display:grid;
@@ -239,7 +240,7 @@ button{color:inherit;}
 .board-row:last-child{border-bottom:0;}
 .board-row span{
   font-size:12px;
-  color:rgba(243,238,228,.48);
+  color:rgba(243,238,228,.66);
 }
 .board-row strong{
   text-align:right;
@@ -254,7 +255,7 @@ button{color:inherit;}
   font-family:var(--mono);
   font-size:11px;
   font-weight:400;
-  color:rgba(243,238,228,.46);
+  color:rgba(243,238,228,.66);
   margin-left:5px;
 }
 
@@ -405,7 +406,7 @@ section{padding:88px 0 0;scroll-margin-top:76px;}
   font-family:var(--mono);
   font-size:10px;
   letter-spacing:.12em;
-  color:rgba(243,238,228,.46);
+  color:rgba(243,238,228,.66);
 }
 .studio-label h3{
   margin:7px 0 4px;
@@ -418,7 +419,7 @@ section{padding:88px 0 0;scroll-margin-top:76px;}
   margin:0;
   font-size:11.5px;
   line-height:1.6;
-  color:rgba(243,238,228,.56);
+  color:rgba(243,238,228,.66);
 }
 .preset-row{
   display:flex;
@@ -452,7 +453,7 @@ section{padding:88px 0 0;scroll-margin-top:76px;}
   gap:8px;
   align-items:baseline;
   font-size:11.5px;
-  color:rgba(243,238,228,.62);
+  color:rgba(243,238,228,.66);
   margin-bottom:6px;
 }
 .slider-item label b{
@@ -475,13 +476,13 @@ section{padding:88px 0 0;scroll-margin-top:76px;}
   margin-top:12px;
   font-family:var(--mono);
   font-size:10px;
-  color:rgba(243,238,228,.4);
+  color:rgba(243,238,228,.66);
 }
 .studio-foot button{
   background:none;
   border:0;
   padding:0;
-  color:rgba(243,238,228,.62);
+  color:rgba(243,238,228,.66);
   cursor:pointer;
   text-decoration:underline;
   text-underline-offset:3px;
@@ -756,9 +757,9 @@ section{padding:88px 0 0;scroll-margin-top:76px;}
   font-family:var(--mono);
   font-size:10px;
   letter-spacing:.08em;
-  color:rgba(243,238,228,.48);
+  color:rgba(243,238,228,.66);
 }
-.detail-index b{color:var(--orange);font-weight:600;}
+.detail-index b{color:#ff9a7d;font-weight:600;}
 .detail-close{
   display:none;
   border:1px solid rgba(255,255,255,.24);
@@ -780,7 +781,7 @@ section{padding:88px 0 0;scroll-margin-top:76px;}
   margin:0 0 14px;
   font-family:var(--mono);
   font-size:10.5px;
-  color:rgba(243,238,228,.44);
+  color:rgba(243,238,228,.66);
   letter-spacing:.04em;
 }
 .detail-position{
@@ -804,7 +805,7 @@ section{padding:88px 0 0;scroll-margin-top:76px;}
 .detail-stat span{
   display:block;
   font-size:10px;
-  color:rgba(243,238,228,.46);
+  color:rgba(243,238,228,.66);
   margin-bottom:4px;
 }
 .detail-stat b{
@@ -833,7 +834,7 @@ section{padding:88px 0 0;scroll-margin-top:76px;}
   font-size:10px;
   font-weight:500;
   letter-spacing:.1em;
-  color:rgba(243,238,228,.42);
+  color:rgba(243,238,228,.66);
   text-transform:uppercase;
 }
 .detail-kv{
@@ -843,13 +844,13 @@ section{padding:88px 0 0;scroll-margin-top:76px;}
   font-size:12px;
   line-height:1.65;
 }
-.detail-kv dt{color:rgba(243,238,228,.42);}
+.detail-kv dt{color:rgba(243,238,228,.66);}
 .detail-kv dd{margin:0;color:rgba(243,238,228,.78);}
 .detail-fit{
   margin:0;
   font-size:13px;
   line-height:1.75;
-  color:rgba(243,238,228,.8);
+  color:rgba(243,238,228,.80);
 }
 .detail-two{
   display:grid;
@@ -865,7 +866,7 @@ section{padding:88px 0 0;scroll-margin-top:76px;}
   font-size:10px;
   font-weight:500;
   letter-spacing:.1em;
-  color:rgba(243,238,228,.42);
+  color:rgba(243,238,228,.66);
 }
 .detail-two ul{
   margin:0;
@@ -922,12 +923,12 @@ section{padding:88px 0 0;scroll-margin-top:76px;}
 .detail-sources span{
   font-family:var(--mono);
   font-size:9.5px;
-  color:rgba(243,238,228,.38);
+  color:rgba(243,238,228,.66);
   letter-spacing:.08em;
 }
 .detail-sources a{
   font-size:11px;
-  color:rgba(243,238,228,.62);
+  color:rgba(243,238,228,.66);
   text-decoration:none;
   border-bottom:1px solid rgba(243,238,228,.2);
 }
@@ -935,7 +936,7 @@ section{padding:88px 0 0;scroll-margin-top:76px;}
 .detail-empty{
   padding:80px 24px;
   text-align:center;
-  color:rgba(243,238,228,.56);
+  color:rgba(243,238,228,.66);
 }
 .drawer-backdrop{
   display:none;
@@ -1002,7 +1003,7 @@ section{padding:88px 0 0;scroll-margin-top:76px;}
   font-family:var(--mono);
   font-size:10px;
   letter-spacing:.12em;
-  color:rgba(243,238,228,.42);
+  color:rgba(243,238,228,.66);
 }
 .matrix-aside h3{
   margin:10px 0 8px;
@@ -1015,7 +1016,7 @@ section{padding:88px 0 0;scroll-margin-top:76px;}
   margin:0 0 18px;
   font-size:12.5px;
   line-height:1.8;
-  color:rgba(243,238,228,.6);
+  color:rgba(243,238,228,.66);
 }
 .selected-mini{
   border:1px solid rgba(255,255,255,.16);
@@ -1027,7 +1028,7 @@ section{padding:88px 0 0;scroll-margin-top:76px;}
   font-family:var(--mono);
   font-size:9.5px;
   letter-spacing:.08em;
-  color:rgba(243,238,228,.38);
+  color:rgba(243,238,228,.66);
 }
 .selected-mini .sm-name{
   font-family:var(--display);
@@ -1037,7 +1038,7 @@ section{padding:88px 0 0;scroll-margin-top:76px;}
 }
 .selected-mini .sm-sub{
   font-size:11px;
-  color:rgba(243,238,228,.5);
+  color:rgba(243,238,228,.66);
 }
 .sm-metrics{
   display:flex;
@@ -1054,7 +1055,7 @@ section{padding:88px 0 0;scroll-margin-top:76px;}
 }
 .sm-metrics span{
   font-size:10px;
-  color:rgba(243,238,228,.42);
+  color:rgba(243,238,228,.66);
 }
 .sm-jump{
   margin-top:12px;
@@ -1070,7 +1071,7 @@ section{padding:88px 0 0;scroll-margin-top:76px;}
   font-family:var(--mono);
   font-size:10px;
   letter-spacing:.1em;
-  color:rgba(243,238,228,.4);
+  color:rgba(243,238,228,.66);
   margin:0 0 8px;
 }
 .aside-list{
@@ -1087,16 +1088,16 @@ section{padding:88px 0 0;scroll-margin-top:76px;}
   border-bottom:1px solid rgba(255,255,255,.08);
   font-size:12px;
 }
-.aside-item span{font-family:var(--mono);font-size:10px;color:rgba(243,238,228,.36);}
+.aside-item span{font-family:var(--mono);font-size:10px;color:rgba(243,238,228,.66);}
 .aside-item b{font-weight:500;color:rgba(243,238,228,.82);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;}
-.aside-item em{font-family:var(--mono);font-style:normal;font-size:11px;color:rgba(243,238,228,.56);}
+.aside-item em{font-family:var(--mono);font-style:normal;font-size:11px;color:rgba(243,238,228,.66);}
 .aside-foot{
   margin-top:auto;
   padding-top:12px;
   border-top:1px solid rgba(255,255,255,.1);
   font-size:10.5px;
   line-height:1.65;
-  color:rgba(243,238,228,.38);
+  color:rgba(243,238,228,.66);
 }
 
 /* ===== Regions ===== */
@@ -1268,7 +1269,7 @@ td.note{color:var(--muted);font-size:11px;white-space:nowrap;}
   font-weight:900;
   font-size:160px;
   line-height:1;
-  color:rgba(243,238,228,.035);
+  color:rgba(243,238,228,.66);
   letter-spacing:-.04em;
   pointer-events:none;
 }
@@ -1277,7 +1278,7 @@ td.note{color:var(--muted);font-size:11px;white-space:nowrap;}
   position:relative;
   z-index:2;
 }
-.method .section-desc{color:rgba(243,238,228,.5);}
+.method .section-desc{color:rgba(243,238,228,.66);}
 .method .section-no{color:#ff8a67;}
 .method-grid{
   position:relative;
@@ -1295,7 +1296,7 @@ td.note{color:var(--muted);font-size:11px;white-space:nowrap;}
 .method p, .method li{
   font-size:12.5px;
   line-height:1.85;
-  color:rgba(243,238,228,.64);
+  color:rgba(243,238,228,.66);
 }
 .method p{margin:0 0 14px;}
 .formula{
@@ -1346,7 +1347,7 @@ td.note{color:var(--muted);font-size:11px;white-space:nowrap;}
   font-family:var(--mono);
   font-style:normal;
   font-size:10px;
-  color:rgba(243,238,228,.34);
+  color:rgba(243,238,228,.66);
 }
 .source-list a{
   color:rgba(243,238,228,.82);
@@ -1358,7 +1359,7 @@ td.note{color:var(--muted);font-size:11px;white-space:nowrap;}
 .source-list span{
   font-family:var(--mono);
   font-size:9.5px;
-  color:rgba(243,238,228,.34);
+  color:rgba(243,238,228,.66);
   white-space:nowrap;
 }
 .boundary{
@@ -1368,7 +1369,7 @@ td.note{color:var(--muted);font-size:11px;white-space:nowrap;}
   background:rgba(181,133,42,.1);
   font-size:11.5px;
   line-height:1.8;
-  color:rgba(243,238,228,.62);
+  color:rgba(243,238,228,.66);
 }
 .boundary b{color:#f0cf91;}
 
@@ -1376,7 +1377,7 @@ td.note{color:var(--muted);font-size:11px;white-space:nowrap;}
 footer{
   background:var(--ink);
   border-top:1px solid rgba(255,255,255,.12);
-  color:rgba(243,238,228,.4);
+  color:rgba(243,238,228,.66);
   padding:20px 0 26px;
   font-family:var(--mono);
   font-size:10px;
@@ -1526,7 +1527,7 @@ footer{
 }
 .detail-site:hover{border-color:#ff8a67;background:rgba(255,255,255,.085);}
 .detail-site:focus-visible{outline:2px solid #ff8a67;outline-offset:2px;}
-.detail-site span{font-size:11px;color:rgba(243,238,228,.55);white-space:nowrap;}
+.detail-site span{font-size:11px;color:rgba(243,238,228,.66);white-space:nowrap;}
 .detail-site b{font-family:var(--mono);font-size:11px;font-weight:500;color:#fff;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;}
 .detail-site em{font-style:normal;font-size:11px;font-weight:600;color:#ffb49d;white-space:nowrap;}
 td.site{white-space:nowrap;}
@@ -1638,7 +1639,7 @@ html.immersion-off .depth-bg__tile { will-change: auto; }
 .immersion-top-btn .immersion-dot { width: 6px; height: 6px; margin-right: 0; background: var(--orange, #df4e2c); }
 .immersion-top-btn .imm-long { display: inline; }
 .immersion-top-btn .imm-short { display: none; }
-.immersion-top-btn.is-off { color: rgba(243, 238, 228, .55); border-color: rgba(243, 238, 228, .18); }
+.immersion-top-btn.is-off { color: rgba(243, 238, 228, .66); border-color: rgba(243, 238, 228, .66); }
 .immersion-top-btn.is-off .immersion-dot { background: rgba(243, 238, 228, .3); }
 .immersion-top-btn:hover .immersion-dot { background: #fff; }
 .immersion-top-btn.is-off:hover { color: #fff; border-color: rgba(223, 78, 44, .72); }
@@ -1654,6 +1655,11 @@ html.immersion-off .depth-bg__tile { will-change: auto; }
   .immersion-top-btn .imm-long { display: none; }
   .immersion-top-btn .imm-short { display: inline; }
 }
+</style>
+
+<style id="a11y-rank-open">
+.rank-open{all:unset;display:inline-flex;flex-wrap:wrap;align-items:baseline;gap:8px;font:inherit;color:inherit;cursor:pointer;text-align:left;border-radius:4px;}
+.rank-open:focus-visible{outline:2px solid var(--orange);outline-offset:2px;}
 </style>
 </head>
 <body>
@@ -1684,13 +1690,13 @@ html.immersion-off .depth-bg__tile { will-change: auto; }
           <span>5 维推荐模型</span>
         </div>
       </div>
-      <aside class="hero-board" aria-label="关键数据">
+      <div class="hero-board" aria-label="关键数据">
         <div class="board-head">DATA SNAPSHOT / 2026</div>
         <div class="board-row"><span>平台样本</span><strong id="kpiCount">38<small>个</small></strong></div>
         <div class="board-row"><span>覆盖区域</span><strong>7<small>个</small></strong></div>
         <div class="board-row"><span>流量第一</span><strong id="kpiTraffic">Amazon</strong></div>
         <div class="board-row"><span>当前推荐第一</span><strong id="kpiRec">淘宝天猫</strong></div>
-      </aside>
+      </div>
     </div>
   </div>
 </header>
@@ -1844,9 +1850,9 @@ html.immersion-off .depth-bg__tile { will-change: auto; }
           </div>
           <div class="rank-list" id="rankList"></div>
         </div>
-        <aside class="detail-panel" id="detailPanel" aria-live="polite">
+        <div class="detail-panel" id="detailPanel" aria-live="polite">
           <div class="detail-inner" id="detailInner"></div>
-        </aside>
+        </div>
       </div>
     </section>
 
@@ -1870,7 +1876,7 @@ html.immersion-off .depth-bg__tile { will-change: auto; }
           </div>
           <div id="scatterChart" role="img" aria-label="电商平台流量度与推荐度散点图"></div>
         </div>
-        <aside class="matrix-aside">
+        <div class="matrix-aside">
           <div class="k">READING THE MATRIX</div>
           <h3>先看象限，再决定要不要挤进去</h3>
           <p>右上角是流量与推荐度都高的平台，通常也意味着最激烈的竞争；左上角常有低门槛或高增长的小平台，适合作为补充渠道。</p>
@@ -1880,7 +1886,7 @@ html.immersion-off .depth-bg__tile { will-change: auto; }
           <p class="aside-list-title">CURRENT TOP 5 / TRAFFIC</p>
           <div class="aside-list" id="asideTraffic"></div>
           <div class="aside-foot">象限线和排序会随筛选与权重实时变化。气泡大小只作规模提示，不代表利润或投资价值。</div>
-        </aside>
+        </div>
       </div>
     </section>
 
@@ -2014,7 +2020,7 @@ const SOURCES = {
   xianyu:{label:"Dataintelo｜二手商品市场报告（闲鱼 MAU）", url:"https://dataintelo.com/report/second-hand-products-market"},
   salesina:{label:"新浪财经｜东南亚电商 2025 年 GMV 报告", url:"https://finance.sina.cn/2026-04-14/detail-inhunavz9108361.d.html"},
   globegraphy:{label:"Globegraphy｜各区域 Top 5 平台", url:"https://www.globegraphy.com/pl/reports/top5-platforms/"},
-  datareportal:{label:"DataReportal｜Digital 2025 October", url:"https://datareportal.com/reports/digital-2025-october-global-statshot"},
+  datareportal:{label:"DataReportal｜Digital 2026 Global Overview", url:"https://datareportal.com/reports/digital-2026-global-overview-report/"},
   kr36_sea:{label:"36氪｜TikTok Shop 东南亚独立 App", url:"https://eu.36kr.com/zh/p/4073508369716097"}
 };
 
@@ -2721,11 +2727,10 @@ function renderRanking(keepScroll=false){
   listEl.innerHTML = rows.map((p, idx)=>{
     const rec = recScore(p), ti = trafficIndex(p);
     const selected = p.id === state.selectedId;
-    return `<div class="rank-row${selected ? " selected" : ""}" data-id="${p.id}" role="button" tabindex="0" aria-pressed="${selected}">
+    return `<div class="rank-row${selected ? " selected" : ""}" data-id="${p.id}">
       <span class="rank-no">${String(idx+1).padStart(2,"0")}</span>
       <span class="rank-main">
-        <span class="rank-name"><span>${p.name}</span>
-          <span class="rank-en">${p.en}</span>
+        <span class="rank-name"><button type="button" class="rank-open" data-id="${p.id}" aria-pressed="${selected}" aria-label="查看 ${p.name} 详情"><span>${p.name}</span><span class="rank-en">${p.en}</span></button>
           <a class="platform-link" href="${p.url}" target="_blank" rel="noopener noreferrer" title="打开 ${p.name} 官网：${p.url}" aria-label="打开 ${p.name} 官网（新标签页）">官网</a>
         </span>
         <span class="rank-tags">
@@ -2809,7 +2814,7 @@ function renderRadar(p){
   const el = $("#radarChart");
   if (!el) return;
   if (!window.echarts){
-    el.innerHTML = `<div style="padding:40px 0;text-align:center;color:rgba(243,238,228,.45);font-size:12px">雷达图组件未加载</div>`;
+    el.innerHTML = `<div style="padding:40px 0;text-align:center;color:rgba(243,238,228,.66);font-size:12px">雷达图组件未加载</div>`;
     return;
   }
   if (!radarChart || radarChart.getDom() !== el){
@@ -2926,7 +2931,7 @@ function renderScatter(rows){
         const d = params.data;
         return `<div style="font-family:var(--sans);min-width:180px">
           <div style="font-weight:700;font-size:14px;margin-bottom:6px">${d.name}</div>
-          <div style="color:rgba(243,238,228,.62);font-size:11px;line-height:1.7">
+          <div style="color:rgba(243,238,228,.66);font-size:11px;line-height:1.7">
           推荐度 ${d.value[1].toFixed(1)} / 流量度 ${d.value[0].toFixed(1)}<br>
           原始流量 ${d.trafficText}<br>
           2025 GMV ${fmtGmv(d.gmv)} / 增速 ${d.growth}
@@ -3080,7 +3085,8 @@ function selectPlatform(id, openDrawer){
   $$("#rankList .rank-row").forEach(el=>{
     const on = el.dataset.id === id;
     el.classList.toggle("selected", on);
-    el.setAttribute("aria-pressed", on ? "true" : "false");
+    const openBtn = el.querySelector(".rank-open");
+    if (openBtn) openBtn.setAttribute("aria-pressed", on ? "true" : "false");
   });
   $$("#tableBody tr").forEach(el=>el.classList.toggle("selected", el.dataset.id === id));
   listEl.scrollTop = scrollTop;
@@ -3163,14 +3169,6 @@ function bindEvents(){
     if (e.target.closest("a")) return;
     const row = e.target.closest(".rank-row");
     if (row) selectPlatform(row.dataset.id, true);
-  });
-  $("#rankList").addEventListener("keydown", e=>{
-    if (e.key !== "Enter" && e.key !== " ") return;
-    if (e.target.closest("a")) return;
-    const row = e.target.closest(".rank-row");
-    if (!row) return;
-    e.preventDefault();
-    selectPlatform(row.dataset.id, true);
   });
   $("#tableBody").addEventListener("click", e=>{
     if (e.target.closest("a")) return;
@@ -3700,7 +3698,7 @@ a.an-item:hover{background:#f3eadb}
 <div id="atlasNavPanel" role="dialog" aria-label="专题互跳导航" aria-hidden="true">
   <div class="an-head"><div><b>电商学习台 · 专题导航</b><small>11 张专题图谱 + 经营模拟器，随时互相跳转；点空白处或按 Esc 收起。</small></div><button type="button" id="atlasNavClose" aria-label="收起专题导航">×</button></div>
   <div class="an-quick"><a class="an-quick-btn" href="../../" target="_blank" rel="noopener">返回学习台</a><a class="an-quick-btn sim" href="../../simulator/" target="_blank" rel="noopener">打开经营模拟器</a></div>
-  <a class="an-item" href="../issues/" target="_blank" rel="noopener"><span class="an-no">01</span><span class="an-tx"><b>电商全流程问题图谱</b><small>12 站全流程 · 72 个真实问题 · 售后急救</small></span><span class="an-go">→</span></a><div class="an-item is-cur" aria-current="page"><span class="an-no">02</span><span class="an-tx"><b>全球电商平台图谱</b><small>38 个国内/跨境零售平台</small></span><span class="an-now">当前</span></div><a class="an-item" href="../sourcing/" target="_blank" rel="noopener"><span class="an-no">03</span><span class="an-tx"><b>全球货源平台图谱</b><small>36 个供应链与货源平台</small></span><span class="an-go">→</span></a><a class="an-item" href="../tracks/" target="_blank" rel="noopener"><span class="an-no">04</span><span class="an-tx"><b>全球电商赛道图谱</b><small>53 个赛道与需求判断</small></span><span class="an-go">→</span></a><a class="an-item" href="../logistics/" target="_blank" rel="noopener"><span class="an-no">05</span><span class="an-tx"><b>全球电商物流图谱</b><small>64 个物流平台与计费规则</small></span><span class="an-go">→</span></a><a class="an-item" href="../traffic/" target="_blank" rel="noopener"><span class="an-no">06</span><span class="an-tx"><b>全球流量转化图谱</b><small>54 种转化方式与难度</small></span><span class="an-go">→</span></a><a class="an-item" href="../loop/" target="_blank" rel="noopener"><span class="an-no">07</span><span class="an-tx"><b>全链路经营闭环图谱</b><small>从选品到复购的闭环</small></span><span class="an-go">→</span></a><a class="an-item" href="../middle/" target="_blank" rel="noopener"><span class="an-no">08</span><span class="an-tx"><b>电商中台与增长图谱</b><small>中台能力与增长实操</small></span><span class="an-go">→</span></a><a class="an-item" href="../ledger/" target="_blank" rel="noopener"><span class="an-no">09</span><span class="an-tx"><b>经营账本与现金流图谱</b><small>利润、账本与现金流</small></span><span class="an-go">→</span></a><a class="an-item" href="../compliance/" target="_blank" rel="noopener"><span class="an-no">10</span><span class="an-tx"><b>合规与风险防控图谱</b><small>平台规则与合规红线</small></span><span class="an-go">→</span></a><a class="an-item" href="../selection/" target="_blank" rel="noopener"><span class="an-no">11</span><span class="an-tx"><b>选品测款与商品页图谱</b><small>选品测款与详情页转化</small></span><span class="an-go">→</span></a>
+  <a class="an-item" href="../issues/" target="_blank" rel="noopener"><span class="an-no">01</span><span class="an-tx"><b>电商全流程问题图谱</b><small>16 站全流程 · 94 个真实问题 · 售后急救</small></span><span class="an-go">→</span></a><div class="an-item is-cur" aria-current="page"><span class="an-no">02</span><span class="an-tx"><b>全球电商平台图谱</b><small>38 个国内/跨境零售平台</small></span><span class="an-now">当前</span></div><a class="an-item" href="../sourcing/" target="_blank" rel="noopener"><span class="an-no">03</span><span class="an-tx"><b>全球货源平台图谱</b><small>36 个供应链与货源平台</small></span><span class="an-go">→</span></a><a class="an-item" href="../tracks/" target="_blank" rel="noopener"><span class="an-no">04</span><span class="an-tx"><b>全球电商赛道图谱</b><small>53 个赛道与需求判断</small></span><span class="an-go">→</span></a><a class="an-item" href="../logistics/" target="_blank" rel="noopener"><span class="an-no">05</span><span class="an-tx"><b>全球电商物流图谱</b><small>64 个物流平台与计费规则</small></span><span class="an-go">→</span></a><a class="an-item" href="../traffic/" target="_blank" rel="noopener"><span class="an-no">06</span><span class="an-tx"><b>全球流量转化图谱</b><small>54 种转化方式与难度</small></span><span class="an-go">→</span></a><a class="an-item" href="../loop/" target="_blank" rel="noopener"><span class="an-no">07</span><span class="an-tx"><b>全链路经营闭环图谱</b><small>从选品到复购的闭环</small></span><span class="an-go">→</span></a><a class="an-item" href="../middle/" target="_blank" rel="noopener"><span class="an-no">08</span><span class="an-tx"><b>电商中台与增长图谱</b><small>中台能力与增长实操</small></span><span class="an-go">→</span></a><a class="an-item" href="../ledger/" target="_blank" rel="noopener"><span class="an-no">09</span><span class="an-tx"><b>经营账本与现金流图谱</b><small>利润、账本与现金流</small></span><span class="an-go">→</span></a><a class="an-item" href="../compliance/" target="_blank" rel="noopener"><span class="an-no">10</span><span class="an-tx"><b>合规与风险防控图谱</b><small>平台规则与合规红线</small></span><span class="an-go">→</span></a><a class="an-item" href="../selection/" target="_blank" rel="noopener"><span class="an-no">11</span><span class="an-tx"><b>选品测款与商品页图谱</b><small>选品测款与详情页转化</small></span><span class="an-go">→</span></a>
   <div class="an-foot">专题按「问题 → 平台/货源/赛道/物流/流量 → 经营闭环/中台/账本/合规/选品」排列。模拟器里有真实市场季节、竞争与存储卡行情，以及一键批量代发和 AI 买家试买。</div>
 </div>
 </div>

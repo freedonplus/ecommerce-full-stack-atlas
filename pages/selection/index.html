@@ -3,6 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23c2410c'/%3E%3Cpath d='M16 20h6l5 20h19l4-13H25' fill='none' stroke='%23fff7ed' stroke-width='4' stroke-linecap='round' stroke-linejoin='round'/%3E%3Ccircle cx='29' cy='47' r='3' fill='%23fff7ed'/%3E%3Ccircle cx='43' cy='47' r='3' fill='%23fff7ed'/%3E%3C/svg%3E">
 <title>选品测款与商品页转化图谱 2026</title>
 <meta name="description" content="面向零基础卖家的选品测款与商品页转化图谱：6 层选品漏斗、8 维选品评分卡、竞品拆解 6 宫格、小单测款预算计算器、标题/主图/详情页/短视频/直播模板和 15 项上架前检查清单。">
 <link rel="preconnect" href="https://miaoda.feishu.cn">
@@ -18,12 +19,12 @@
   --paper-3:#e9e2d4;
   --line:rgba(13,27,40,.16);
   --line-strong:rgba(13,27,40,.34);
-  --muted:#65717c;
-  --muted-2:#8b949c;
-  --orange:#df4e2c;
-  --orange-dark:#b83a1e;
-  --teal:#16756e;
-  --gold:#b5852a;
+  --muted:#52606b;
+  --muted-2:#5b6672;
+  --orange:#b93c1c;
+  --orange-dark:#962c13;
+  --teal:#0f625c;
+  --gold:#7e5a12;
   --blue:#255f89;
   --plum:#744b95;
   --rose:#a54868;
@@ -138,7 +139,7 @@ h1,h2,h3,h4{font-family:var(--display);line-height:1.28;margin:0;font-weight:700
   border-bottom:1px solid rgba(223,78,44,.6);
   padding-bottom:2px;
 }
-.cutoff{font-family:var(--mono);color:rgba(243,238,228,.62);white-space:nowrap;font-size:11px;letter-spacing:.06em;}
+.cutoff{font-family:var(--mono);color:rgba(243,238,228,.66);white-space:nowrap;font-size:11px;letter-spacing:.06em;}
 
 .hero{
   position:relative;
@@ -154,7 +155,7 @@ h1,h2,h3,h4{font-family:var(--display);line-height:1.28;margin:0;font-weight:700
   font-family:var(--mono);
   font-size:11px;
   letter-spacing:.16em;
-  color:rgba(243,238,228,.62);
+  color:rgba(243,238,228,.66);
   text-transform:uppercase;
 }
 .hero h1{
@@ -167,7 +168,7 @@ h1,h2,h3,h4{font-family:var(--display);line-height:1.28;margin:0;font-weight:700
 .hero-lead{
   margin:0;
   max-width:70ch;
-  color:rgba(243,238,228,.8);
+  color:rgba(243,238,228,.80);
   font-size:15.5px;
   line-height:1.85;
 }
@@ -194,7 +195,7 @@ h1,h2,h3,h4{font-family:var(--display);line-height:1.28;margin:0;font-weight:700
 .btn-primary:hover{background:var(--orange-dark);border-color:var(--orange-dark);color:#fff;}
 .btn-paper{background:var(--paper);border-color:var(--paper);color:var(--ink);}
 .btn-paper:hover{background:#fff;border-color:#fff;color:var(--ink);}
-.btn-ghost-dark{border-color:rgba(243,238,228,.32);color:var(--paper);}
+.btn-ghost-dark{border-color:rgba(243,238,228,.66);color:var(--paper);}
 .btn-ghost-dark:hover{border-color:var(--orange);color:#fff;}
 .btn-sm{padding:7px 11px;font-size:12px;}
 .hero-note{
@@ -226,7 +227,7 @@ h1,h2,h3,h4{font-family:var(--display);line-height:1.28;margin:0;font-weight:700
 .hero-kpi{padding:16px 18px 18px 0;}
 .hero-kpi + .hero-kpi{padding-left:18px;border-left:1px solid rgba(255,255,255,.12);}
 .hero-kpi b{display:block;font-family:var(--mono);font-size:24px;color:#fff;line-height:1.1;font-weight:600;}
-.hero-kpi span{display:block;margin-top:4px;font-size:12px;color:rgba(243,238,228,.62);}
+.hero-kpi span{display:block;margin-top:4px;font-size:12px;color:rgba(243,238,228,.66);}
 
 /* ===== 通用区块 ===== */
 main{padding-bottom:40px;}
@@ -390,7 +391,7 @@ ul.plain li b{font-weight:600;}
 .loop-node:hover{border-color:var(--orange);transform:translate(-50%,-50%) translateY(-2px);}
 .loop-node.is-active{background:var(--ink);border-color:var(--ink);color:var(--paper);box-shadow:0 10px 22px rgba(13,27,40,.24);}
 .loop-node.is-active .ln-no{color:var(--orange);}
-.loop-node.is-active .ln-sub{color:rgba(243,238,228,.7);}
+.loop-node.is-active .ln-sub{color:rgba(243,238,228,.70);}
 .loop-node:focus-visible{outline:2px solid var(--orange);outline-offset:3px;}
 .node-1{left:50%;top:8%;}
 .node-2{left:88%;top:38%;}
@@ -507,15 +508,15 @@ table.route-table tbody tr:last-child th,table.route-table tbody tr:last-child t
 .check-item.is-done .ci-text{color:var(--muted);}
 .health-result{background:var(--ink);color:var(--paper);border-radius:12px;padding:22px 22px 20px;position:relative;overflow:hidden;}
 .health-result::after{content:"";position:absolute;right:-60px;top:-60px;width:190px;height:190px;border-radius:50%;background:radial-gradient(circle, rgba(223,78,44,.28), transparent 68%);pointer-events:none;}
-.health-result .hr-label{font-family:var(--mono);font-size:10.5px;letter-spacing:.14em;color:rgba(243,238,228,.6);display:block;}
+.health-result .hr-label{font-family:var(--mono);font-size:10.5px;letter-spacing:.14em;color:rgba(243,238,228,.66);display:block;}
 .health-result .hr-score{font-family:var(--mono);font-size:44px;line-height:1.05;margin:8px 0 2px;color:#fff;}
-.health-result .hr-score span{font-size:16px;color:rgba(243,238,228,.6);}
+.health-result .hr-score span{font-size:16px;color:rgba(243,238,228,.66);}
 .score-bar{height:6px;background:rgba(255,255,255,.14);border-radius:3px;overflow:hidden;margin:12px 0 10px;position:relative;z-index:1;}
 .score-bar i{display:block;height:100%;width:0%;background:linear-gradient(90deg,var(--orange),var(--gold));transition:width .25s ease;}
 .health-result .hr-tier{font-family:var(--display);font-size:19px;margin:4px 0 6px;position:relative;z-index:1;}
 .health-result .hr-desc{font-size:13px;line-height:1.75;color:rgba(243,238,228,.78);margin:0;position:relative;z-index:1;}
 .health-result .hr-missing{margin-top:14px;border-top:1px solid rgba(255,255,255,.14);padding-top:12px;position:relative;z-index:1;}
-.health-result .hr-missing .lbl{font-family:var(--mono);font-size:10px;letter-spacing:.12em;color:rgba(243,238,228,.56);display:block;margin-bottom:6px;}
+.health-result .hr-missing .lbl{font-family:var(--mono);font-size:10px;letter-spacing:.12em;color:rgba(243,238,228,.66);display:block;margin-bottom:6px;}
 .health-result .hr-missing button{
   display:flex;align-items:center;justify-content:space-between;gap:8px;width:100%;text-align:left;
   background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.14);color:var(--paper);
@@ -637,7 +638,7 @@ table.tbl tr.is-highlight td{background:rgba(223,78,44,.06);}
 .kpi-box .kb-val small{font-size:11px;font-weight:400;color:var(--muted);font-family:var(--sans);}
 .kpi-box .kb-sub{display:block;font-size:11px;color:var(--muted);margin-top:2px;line-height:1.45;}
 .kpi-box.is-main{background:var(--ink);color:var(--paper);border-color:var(--ink);}
-.kpi-box.is-main .kb-lbl,.kpi-box.is-main .kb-sub{color:rgba(243,238,228,.65);}
+.kpi-box.is-main .kb-lbl,.kpi-box.is-main .kb-sub{color:rgba(243,238,228,.66);}
 .kpi-box.is-main .kb-val{color:#fff;}
 .kpi-box.is-ok{background:rgba(22,117,110,.08);border-color:rgba(22,117,110,.35);}
 .kpi-box.is-ok .kb-val{color:var(--teal);}
@@ -868,7 +869,7 @@ html.immersion-off .depth-bg__tile { will-change: auto; }
 .immersion-top-btn .immersion-dot { width: 6px; height: 6px; margin-right: 0; background: var(--orange, #df4e2c); }
 .immersion-top-btn .imm-long { display: inline; }
 .immersion-top-btn .imm-short { display: none; }
-.immersion-top-btn.is-off { color: rgba(243, 238, 228, .55); border-color: rgba(243, 238, 228, .18); }
+.immersion-top-btn.is-off { color: rgba(243, 238, 228, .66); border-color: rgba(243, 238, 228, .66); }
 .immersion-top-btn.is-off .immersion-dot { background: rgba(243, 238, 228, .3); }
 .immersion-top-btn:hover .immersion-dot { background: #fff; }
 .immersion-top-btn.is-off:hover { color: #fff; border-color: rgba(223, 78, 44, .72); }
@@ -928,7 +929,7 @@ html.immersion-off .depth-bg__tile { will-change: auto; }
 .cash-table tr.is-gap td{color:var(--orange-dark);font-weight:600;}
 .score-ring{display:flex;align-items:center;gap:18px;flex-wrap:wrap;}
 .score-big{font-family:var(--mono);font-size:46px;line-height:1;color:#fff;font-weight:600;}
-.score-big span{font-size:15px;color:rgba(243,238,228,.6);}
+.score-big span{font-size:15px;color:rgba(243,238,228,.66);}
 .score-verdict{font-family:var(--display);font-size:20px;color:#fff;margin:2px 0 4px;}
 .score-desc{font-size:13px;color:rgba(243,238,228,.78);line-height:1.7;margin:0;}
 .dim-list{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px 12px;margin-top:12px;}
@@ -1012,11 +1013,11 @@ html.immersion-off .depth-bg__tile { will-change: auto; }
           <a class="btn btn-ghost-dark" href="../ledger/" target="_blank" rel="noopener noreferrer">去账本图谱算保本销量</a>
         </div>
       </div>
-      <aside class="hero-note" aria-label="一句话记住选品">
+      <div class="hero-note" aria-label="一句话记住选品">
         <span class="note-label">先记住这一句</span>
         <p>好卖的商品 = <strong>有人要 × 你有得赚 × 你能交付 × 不踩红线</strong>。四样缺一样，都别急着备货。</p>
         <p class="small">评分卡是你的自检工具，不是市场预测；分数只帮你排除明显不合适的品，最终要靠真实点击、加购、成交和退货数据说话。</p>
-      </aside>
+      </div>
     </div>
     <div class="hero-kpis" aria-label="核心数字">
       <div class="hero-kpi"><b>6 层</b><span>选品漏斗</span></div>
@@ -1109,13 +1110,13 @@ html.immersion-off .depth-bg__tile { will-change: auto; }
             <span class="small">评分存本页，不上传；刷新后重新填</span>
           </div>
         </div>
-        <aside class="health-result" id="scorePanel">
+        <div class="health-result" id="scorePanel">
           <span class="hr-label">SELECTION SCORECARD</span>
           <div class="score-big"><span id="scoreVal">—</span><span>/100</span></div>
           <div class="score-verdict" id="scoreVerdict">—</div>
           <p class="score-desc" id="scoreDesc">选择 8 个维度后，这里给出分数和接下来该做什么。</p>
           <div class="score-bars" id="scoreBars"></div>
-        </aside>
+        </div>
       </div>
       <div class="calc-msg" id="scoreMsg"></div>
       <div class="calc-formula">总分 = Σ（各维度得分 ÷ 5 × 权重）；权重合计 100：毛利空间 20，需求/竞争各 15，物流/退货/合规/复购/季节各 10。<a class="src" data-jump-anchor href="#p1">[1]</a><a class="src" data-jump-anchor href="#p7">[7]</a></div>
@@ -1315,7 +1316,7 @@ html.immersion-off .depth-bg__tile { will-change: auto; }
         <label class="check-item"><input type="checkbox" class="sel-ck" data-sck="s14"><span class="ci-text">图片、字体、BGM 来源可商用，没用来源不明的素材<span class="ci-mod">版权</span></span></label>
         <label class="check-item"><input type="checkbox" class="sel-ck" data-sck="s15"><span class="ci-text">上架前我用合规图谱扫过标题和详情里的风险词<span class="ci-mod">合规</span></span></label>
       </div>
-      <aside class="health-result">
+      <div class="health-result">
         <span class="hr-label">PRE-LAUNCH CHECKLIST</span>
         <div class="hr-score"><span id="selScore">0</span><span>/15</span></div>
         <div class="hr-tier" id="selTier">先勾一遍</div>
@@ -1327,7 +1328,7 @@ html.immersion-off .depth-bg__tile { will-change: auto; }
         <div class="hr-actions">
           <button class="btn btn-paper" type="button" id="selReset">清空重来</button>
         </div>
-      </aside>
+      </div>
     </div>
   </section>
 
@@ -1339,15 +1340,15 @@ html.immersion-off .depth-bg__tile { will-change: auto; }
       <p>选品验证、商品页优化与 A/B 测试方法参考 Shopify 商家学习中心、Baymard 商品页研究与各平台规则中心；平台发布规范会更新，上架前请以对应平台类目规则为准。</p>
     </div>
     <ol class="src-list">
-      <li id="p1"><a href="https://www.shopify.com/blog/product-validation" target="_blank" rel="noopener noreferrer">Shopify：How to Validate a Product Idea Before You Launch</a></li>
+      <li id="p1"><a href="https://www.shopify.com/zh/blog/validate-product-ideas" target="_blank" rel="noopener noreferrer">Shopify：How to Validate a Product Idea Before You Launch</a></li>
       <li id="p2"><a href="https://www.shopify.com/blog/product-research" target="_blank" rel="noopener noreferrer">Shopify：Product Research — How to Find Winning Products</a></li>
-      <li id="p3"><a href="https://www.shopify.com/launch/product-launch-checklist" target="_blank" rel="noopener noreferrer">Shopify：Product Launch Checklist</a></li>
+      <li id="p3"><a href="https://www.shopify.com/zh/blog/product-launch-checklist" target="_blank" rel="noopener noreferrer">Shopify：Product Launch Checklist</a></li>
       <li id="p4"><a href="https://www.shopify.com/blog/product-description" target="_blank" rel="noopener noreferrer">Shopify：How to Write a Product Description That Sells</a></li>
       <li id="p5"><a href="https://www.shopify.com/blog/ab-testing" target="_blank" rel="noopener noreferrer">Shopify：A/B Testing — How to Test Your Way to a Better Store</a></li>
       <li id="p6"><a href="https://www.shopify.com/blog/product-photography" target="_blank" rel="noopener noreferrer">Shopify：Product Photography Tips and Ideas</a></li>
       <li id="p7"><a href="https://baymard.com/research/product-page" target="_blank" rel="noopener noreferrer">Baymard Institute：Product Page UX Research</a></li>
       <li id="p8"><a href="https://sellercentral.amazon.com/help/hub/reference/external/G1881?language=en_US&amp;locale=en-US" target="_blank" rel="noopener noreferrer">Amazon Seller Central：Product Image Requirements</a></li>
-      <li id="p9"><a href="https://sell.amazon.com/programs/a-content" target="_blank" rel="noopener noreferrer">Amazon：A+ Content — Enhanced Product Content</a></li>
+      <li id="p9"><a href="https://sell.amazon.com/tools/a-content" target="_blank" rel="noopener noreferrer">Amazon：A+ Content — Enhanced Product Content</a></li>
       <li id="p10"><a href="https://daxue.taobao.com/information/detail.jhtml?id=487" target="_blank" rel="noopener noreferrer">淘宝教育：商品发布与详情页规范说明</a></li>
       <li id="p11"><a href="https://qn.taobao.com/headline/news/10708497" target="_blank" rel="noopener noreferrer">淘宝规则中心：商品发布规范解读</a></li>
       <li id="p12"><a href="https://school.jinritemai.com/doudian/wap/articlev0/aJmEsVDp3qam" target="_blank" rel="noopener noreferrer">抖音电商学习中心：商品发布与违规处理规则</a></li>
@@ -1570,7 +1571,7 @@ html.immersion-off .depth-bg__tile { will-change: auto; }
           var txt = b.closest(".check-item").querySelector(".ci-text").childNodes[0].textContent.trim();
           return "· " + txt;
         });
-        missing.innerHTML = todo.map(function (x) { return esc(x); }).join("<br>") + (15 - n > 3 ? "<br><span style=\"color:rgba(243,238,228,.55);\">还有 " + (15 - n - 3) + " 项未完成</span>" : "");
+        missing.innerHTML = todo.map(function (x) { return esc(x); }).join("<br>") + (15 - n > 3 ? "<br><span style=\"color:rgba(243,238,228,.66);\">还有 " + (15 - n - 3) + " 项未完成</span>" : "");
       }
     }
   }
@@ -2103,7 +2104,7 @@ a.an-item:hover{background:#f3eadb}
 <div id="atlasNavPanel" role="dialog" aria-label="专题互跳导航" aria-hidden="true">
   <div class="an-head"><div><b>电商学习台 · 专题导航</b><small>11 张专题图谱 + 经营模拟器，随时互相跳转；点空白处或按 Esc 收起。</small></div><button type="button" id="atlasNavClose" aria-label="收起专题导航">×</button></div>
   <div class="an-quick"><a class="an-quick-btn" href="../../" target="_blank" rel="noopener">返回学习台</a><a class="an-quick-btn sim" href="../../simulator/" target="_blank" rel="noopener">打开经营模拟器</a></div>
-  <a class="an-item" href="../issues/" target="_blank" rel="noopener"><span class="an-no">01</span><span class="an-tx"><b>电商全流程问题图谱</b><small>12 站全流程 · 72 个真实问题 · 售后急救</small></span><span class="an-go">→</span></a><a class="an-item" href="../platforms/" target="_blank" rel="noopener"><span class="an-no">02</span><span class="an-tx"><b>全球电商平台图谱</b><small>38 个国内/跨境零售平台</small></span><span class="an-go">→</span></a><a class="an-item" href="../sourcing/" target="_blank" rel="noopener"><span class="an-no">03</span><span class="an-tx"><b>全球货源平台图谱</b><small>36 个供应链与货源平台</small></span><span class="an-go">→</span></a><a class="an-item" href="../tracks/" target="_blank" rel="noopener"><span class="an-no">04</span><span class="an-tx"><b>全球电商赛道图谱</b><small>53 个赛道与需求判断</small></span><span class="an-go">→</span></a><a class="an-item" href="../logistics/" target="_blank" rel="noopener"><span class="an-no">05</span><span class="an-tx"><b>全球电商物流图谱</b><small>64 个物流平台与计费规则</small></span><span class="an-go">→</span></a><a class="an-item" href="../traffic/" target="_blank" rel="noopener"><span class="an-no">06</span><span class="an-tx"><b>全球流量转化图谱</b><small>54 种转化方式与难度</small></span><span class="an-go">→</span></a><a class="an-item" href="../loop/" target="_blank" rel="noopener"><span class="an-no">07</span><span class="an-tx"><b>全链路经营闭环图谱</b><small>从选品到复购的闭环</small></span><span class="an-go">→</span></a><a class="an-item" href="../middle/" target="_blank" rel="noopener"><span class="an-no">08</span><span class="an-tx"><b>电商中台与增长图谱</b><small>中台能力与增长实操</small></span><span class="an-go">→</span></a><a class="an-item" href="../ledger/" target="_blank" rel="noopener"><span class="an-no">09</span><span class="an-tx"><b>经营账本与现金流图谱</b><small>利润、账本与现金流</small></span><span class="an-go">→</span></a><a class="an-item" href="../compliance/" target="_blank" rel="noopener"><span class="an-no">10</span><span class="an-tx"><b>合规与风险防控图谱</b><small>平台规则与合规红线</small></span><span class="an-go">→</span></a><div class="an-item is-cur" aria-current="page"><span class="an-no">11</span><span class="an-tx"><b>选品测款与商品页图谱</b><small>选品测款与详情页转化</small></span><span class="an-now">当前</span></div>
+  <a class="an-item" href="../issues/" target="_blank" rel="noopener"><span class="an-no">01</span><span class="an-tx"><b>电商全流程问题图谱</b><small>16 站全流程 · 94 个真实问题 · 售后急救</small></span><span class="an-go">→</span></a><a class="an-item" href="../platforms/" target="_blank" rel="noopener"><span class="an-no">02</span><span class="an-tx"><b>全球电商平台图谱</b><small>38 个国内/跨境零售平台</small></span><span class="an-go">→</span></a><a class="an-item" href="../sourcing/" target="_blank" rel="noopener"><span class="an-no">03</span><span class="an-tx"><b>全球货源平台图谱</b><small>36 个供应链与货源平台</small></span><span class="an-go">→</span></a><a class="an-item" href="../tracks/" target="_blank" rel="noopener"><span class="an-no">04</span><span class="an-tx"><b>全球电商赛道图谱</b><small>53 个赛道与需求判断</small></span><span class="an-go">→</span></a><a class="an-item" href="../logistics/" target="_blank" rel="noopener"><span class="an-no">05</span><span class="an-tx"><b>全球电商物流图谱</b><small>64 个物流平台与计费规则</small></span><span class="an-go">→</span></a><a class="an-item" href="../traffic/" target="_blank" rel="noopener"><span class="an-no">06</span><span class="an-tx"><b>全球流量转化图谱</b><small>54 种转化方式与难度</small></span><span class="an-go">→</span></a><a class="an-item" href="../loop/" target="_blank" rel="noopener"><span class="an-no">07</span><span class="an-tx"><b>全链路经营闭环图谱</b><small>从选品到复购的闭环</small></span><span class="an-go">→</span></a><a class="an-item" href="../middle/" target="_blank" rel="noopener"><span class="an-no">08</span><span class="an-tx"><b>电商中台与增长图谱</b><small>中台能力与增长实操</small></span><span class="an-go">→</span></a><a class="an-item" href="../ledger/" target="_blank" rel="noopener"><span class="an-no">09</span><span class="an-tx"><b>经营账本与现金流图谱</b><small>利润、账本与现金流</small></span><span class="an-go">→</span></a><a class="an-item" href="../compliance/" target="_blank" rel="noopener"><span class="an-no">10</span><span class="an-tx"><b>合规与风险防控图谱</b><small>平台规则与合规红线</small></span><span class="an-go">→</span></a><div class="an-item is-cur" aria-current="page"><span class="an-no">11</span><span class="an-tx"><b>选品测款与商品页图谱</b><small>选品测款与详情页转化</small></span><span class="an-now">当前</span></div>
   <div class="an-foot">专题按「问题 → 平台/货源/赛道/物流/流量 → 经营闭环/中台/账本/合规/选品」排列。模拟器里有真实市场季节、竞争与存储卡行情，以及一键批量代发和 AI 买家试买。</div>
 </div>
 </div>

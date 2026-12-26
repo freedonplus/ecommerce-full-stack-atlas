@@ -3,6 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23c2410c'/%3E%3Cpath d='M16 20h6l5 20h19l4-13H25' fill='none' stroke='%23fff7ed' stroke-width='4' stroke-linecap='round' stroke-linejoin='round'/%3E%3Ccircle cx='29' cy='47' r='3' fill='%23fff7ed'/%3E%3Ccircle cx='43' cy='47' r='3' fill='%23fff7ed'/%3E%3C/svg%3E">
 <title>电商中台与增长实操图谱 2026</title>
 <meta name="description" content="补齐电商八大模块里最容易漏掉的基本功：商品与 SKU、库存风控、订单交易、私域留存、传播裂变、数据复盘与 AI 升级，配 4 个可直接算的计算器。">
 <link rel="preconnect" href="https://miaoda.feishu.cn">
@@ -18,12 +19,12 @@
   --paper-3:#e9e2d4;
   --line:rgba(13,27,40,.16);
   --line-strong:rgba(13,27,40,.34);
-  --muted:#65717c;
-  --muted-2:#8b949c;
-  --orange:#df4e2c;
-  --orange-dark:#b83a1e;
-  --teal:#16756e;
-  --gold:#b5852a;
+  --muted:#52606b;
+  --muted-2:#5b6672;
+  --orange:#b93c1c;
+  --orange-dark:#962c13;
+  --teal:#0f625c;
+  --gold:#7e5a12;
   --blue:#255f89;
   --plum:#744b95;
   --rose:#a54868;
@@ -138,7 +139,7 @@ h1,h2,h3,h4{font-family:var(--display);line-height:1.28;margin:0;font-weight:700
   border-bottom:1px solid rgba(223,78,44,.6);
   padding-bottom:2px;
 }
-.cutoff{font-family:var(--mono);color:rgba(243,238,228,.62);white-space:nowrap;font-size:11px;letter-spacing:.06em;}
+.cutoff{font-family:var(--mono);color:rgba(243,238,228,.66);white-space:nowrap;font-size:11px;letter-spacing:.06em;}
 
 .hero{
   position:relative;
@@ -154,7 +155,7 @@ h1,h2,h3,h4{font-family:var(--display);line-height:1.28;margin:0;font-weight:700
   font-family:var(--mono);
   font-size:11px;
   letter-spacing:.16em;
-  color:rgba(243,238,228,.62);
+  color:rgba(243,238,228,.66);
   text-transform:uppercase;
 }
 .hero h1{
@@ -167,7 +168,7 @@ h1,h2,h3,h4{font-family:var(--display);line-height:1.28;margin:0;font-weight:700
 .hero-lead{
   margin:0;
   max-width:70ch;
-  color:rgba(243,238,228,.8);
+  color:rgba(243,238,228,.80);
   font-size:15.5px;
   line-height:1.85;
 }
@@ -194,7 +195,7 @@ h1,h2,h3,h4{font-family:var(--display);line-height:1.28;margin:0;font-weight:700
 .btn-primary:hover{background:var(--orange-dark);border-color:var(--orange-dark);color:#fff;}
 .btn-paper{background:var(--paper);border-color:var(--paper);color:var(--ink);}
 .btn-paper:hover{background:#fff;border-color:#fff;color:var(--ink);}
-.btn-ghost-dark{border-color:rgba(243,238,228,.32);color:var(--paper);}
+.btn-ghost-dark{border-color:rgba(243,238,228,.66);color:var(--paper);}
 .btn-ghost-dark:hover{border-color:var(--orange);color:#fff;}
 .btn-sm{padding:7px 11px;font-size:12px;}
 .hero-note{
@@ -226,7 +227,7 @@ h1,h2,h3,h4{font-family:var(--display);line-height:1.28;margin:0;font-weight:700
 .hero-kpi{padding:16px 18px 18px 0;}
 .hero-kpi + .hero-kpi{padding-left:18px;border-left:1px solid rgba(255,255,255,.12);}
 .hero-kpi b{display:block;font-family:var(--mono);font-size:24px;color:#fff;line-height:1.1;font-weight:600;}
-.hero-kpi span{display:block;margin-top:4px;font-size:12px;color:rgba(243,238,228,.62);}
+.hero-kpi span{display:block;margin-top:4px;font-size:12px;color:rgba(243,238,228,.66);}
 
 /* ===== 通用区块 ===== */
 main{padding-bottom:40px;}
@@ -390,7 +391,7 @@ ul.plain li b{font-weight:600;}
 .loop-node:hover{border-color:var(--orange);transform:translate(-50%,-50%) translateY(-2px);}
 .loop-node.is-active{background:var(--ink);border-color:var(--ink);color:var(--paper);box-shadow:0 10px 22px rgba(13,27,40,.24);}
 .loop-node.is-active .ln-no{color:var(--orange);}
-.loop-node.is-active .ln-sub{color:rgba(243,238,228,.7);}
+.loop-node.is-active .ln-sub{color:rgba(243,238,228,.70);}
 .loop-node:focus-visible{outline:2px solid var(--orange);outline-offset:3px;}
 .node-1{left:50%;top:8%;}
 .node-2{left:88%;top:38%;}
@@ -507,15 +508,15 @@ table.route-table tbody tr:last-child th,table.route-table tbody tr:last-child t
 .check-item.is-done .ci-text{color:var(--muted);}
 .health-result{background:var(--ink);color:var(--paper);border-radius:12px;padding:22px 22px 20px;position:relative;overflow:hidden;}
 .health-result::after{content:"";position:absolute;right:-60px;top:-60px;width:190px;height:190px;border-radius:50%;background:radial-gradient(circle, rgba(223,78,44,.28), transparent 68%);pointer-events:none;}
-.health-result .hr-label{font-family:var(--mono);font-size:10.5px;letter-spacing:.14em;color:rgba(243,238,228,.6);display:block;}
+.health-result .hr-label{font-family:var(--mono);font-size:10.5px;letter-spacing:.14em;color:rgba(243,238,228,.66);display:block;}
 .health-result .hr-score{font-family:var(--mono);font-size:44px;line-height:1.05;margin:8px 0 2px;color:#fff;}
-.health-result .hr-score span{font-size:16px;color:rgba(243,238,228,.6);}
+.health-result .hr-score span{font-size:16px;color:rgba(243,238,228,.66);}
 .score-bar{height:6px;background:rgba(255,255,255,.14);border-radius:3px;overflow:hidden;margin:12px 0 10px;position:relative;z-index:1;}
 .score-bar i{display:block;height:100%;width:0%;background:linear-gradient(90deg,var(--orange),var(--gold));transition:width .25s ease;}
 .health-result .hr-tier{font-family:var(--display);font-size:19px;margin:4px 0 6px;position:relative;z-index:1;}
 .health-result .hr-desc{font-size:13px;line-height:1.75;color:rgba(243,238,228,.78);margin:0;position:relative;z-index:1;}
 .health-result .hr-missing{margin-top:14px;border-top:1px solid rgba(255,255,255,.14);padding-top:12px;position:relative;z-index:1;}
-.health-result .hr-missing .lbl{font-family:var(--mono);font-size:10px;letter-spacing:.12em;color:rgba(243,238,228,.56);display:block;margin-bottom:6px;}
+.health-result .hr-missing .lbl{font-family:var(--mono);font-size:10px;letter-spacing:.12em;color:rgba(243,238,228,.66);display:block;margin-bottom:6px;}
 .health-result .hr-missing button{
   display:flex;align-items:center;justify-content:space-between;gap:8px;width:100%;text-align:left;
   background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.14);color:var(--paper);
@@ -637,7 +638,7 @@ table.tbl tr.is-highlight td{background:rgba(223,78,44,.06);}
 .kpi-box .kb-val small{font-size:11px;font-weight:400;color:var(--muted);font-family:var(--sans);}
 .kpi-box .kb-sub{display:block;font-size:11px;color:var(--muted);margin-top:2px;line-height:1.45;}
 .kpi-box.is-main{background:var(--ink);color:var(--paper);border-color:var(--ink);}
-.kpi-box.is-main .kb-lbl,.kpi-box.is-main .kb-sub{color:rgba(243,238,228,.65);}
+.kpi-box.is-main .kb-lbl,.kpi-box.is-main .kb-sub{color:rgba(243,238,228,.66);}
 .kpi-box.is-main .kb-val{color:#fff;}
 .kpi-box.is-ok{background:rgba(22,117,110,.08);border-color:rgba(22,117,110,.35);}
 .kpi-box.is-ok .kb-val{color:var(--teal);}
@@ -654,7 +655,7 @@ table.tbl tr.is-highlight td{background:rgba(223,78,44,.06);}
 .mini-grid-3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;}
 .ai-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;}
 .ai-card{background:var(--paper-2);border:1px solid var(--line);border-radius:10px;padding:16px 16px 14px;}
-.ai-card h4{font-family:var(--display);font-size:16.5px;margin-bottom:4px;}
+.ai-card h3{font-family:var(--display);font-size:16.5px;margin-bottom:4px;}
 .ai-card .ai-tag{font-family:var(--mono);font-size:10px;letter-spacing:.08em;color:var(--teal);display:block;margin-bottom:4px;}
 .ai-card p{margin:0;font-size:12.5px;line-height:1.7;}
 .ai-card p + p{margin-top:6px;}
@@ -868,7 +869,7 @@ html.immersion-off .depth-bg__tile { will-change: auto; }
 .immersion-top-btn .immersion-dot { width: 6px; height: 6px; margin-right: 0; background: var(--orange, #df4e2c); }
 .immersion-top-btn .imm-long { display: inline; }
 .immersion-top-btn .imm-short { display: none; }
-.immersion-top-btn.is-off { color: rgba(243, 238, 228, .55); border-color: rgba(243, 238, 228, .18); }
+.immersion-top-btn.is-off { color: rgba(243, 238, 228, .66); border-color: rgba(243, 238, 228, .66); }
 .immersion-top-btn.is-off .immersion-dot { background: rgba(243, 238, 228, .3); }
 .immersion-top-btn:hover .immersion-dot { background: #fff; }
 .immersion-top-btn.is-off:hover { color: #fff; border-color: rgba(223, 78, 44, .72); }
@@ -915,11 +916,11 @@ html.immersion-off .depth-bg__tile { will-change: auto; }
           <a class="btn btn-ghost-dark" href="../loop/" target="_blank" rel="noopener noreferrer">先看五环节全景</a>
         </div>
       </div>
-      <aside class="hero-note" aria-label="一句话记住中台">
+      <div class="hero-note" aria-label="一句话记住中台">
         <span class="note-label">先记住这一句</span>
         <p>中台不是大公司才需要的东西。对小白来说，它只干三件事：<strong>货不乱、单不漏、老客不丢</strong>。</p>
         <p class="small">单量小的时候，一张表 + 平台后台就能当中台；等每天几十单、多平台多店铺忙不过来，再考虑上 ERP / OMS。先有流程，再买工具。</p>
-      </aside>
+      </div>
     </div>
     <div class="hero-kpis" aria-label="核心数字">
       <div class="hero-kpi"><b>7</b><span>必补实操模块</span></div>
@@ -1433,12 +1434,12 @@ html.immersion-off .depth-bg__tile { will-change: auto; }
     </div>
 
     <div class="ai-grid">
-      <div class="ai-card"><span class="ai-tag">01 · 推荐算法</span><h4>从「人找货」到「货找人」</h4><p><b>解决什么：</b>平台根据用户浏览、购买、停留等行为，把更可能感兴趣的商品推到面前。</p><p><b>小白何时用：</b>先把商品标题、属性、主图和人群标签填准，比研究算法更重要。</p><p><b>常见误解：</b>以为买流量就能逆天改命；标签混乱会把货推给不对的人。</p></div>
-      <div class="ai-card"><span class="ai-tag">02 · AI Agent</span><h4>会自己拆步骤干活的 AI</h4><p><b>解决什么：</b>不只聊天，还能按目标调用工具完成多步任务，如查数、出周报、生成素材初稿。<a class="src" data-jump-anchor href="#b30">[30]</a></p><p><b>小白何时用：</b>有稳定流程和表格数据之后，让 Agent 帮你写初稿、做汇总，人复核再执行。</p><p><b>常见误解：</b>一上来让它自动调价、自动回复、自动打款，没有人工兜底。</p></div>
-      <div class="ai-card"><span class="ai-tag">03 · 数字人直播</span><h4>夜班和补时长的帮手</h4><p><b>解决什么：</b>低成本 7×24 小时开播、讲解标准话术；行业报道显示数字人成本可低至真人主播的一小部分，但效果因品类和脚本差异很大。<a class="src" data-jump-anchor href="#b31">[31]</a></p><p><b>小白何时用：</b>已有稳定货盘和真人直播脚本，想用数字人补夜间或长尾时段。</p><p><b>常见误解：</b>以为开个数字人就能自动卖爆；话术、货盘、优惠不给力，换谁播都没用。</p></div>
-      <div class="ai-card"><span class="ai-tag">04 · 智能客服</span><h4>先接常见问题，再转人工</h4><p><b>解决什么：</b>自动回答物流、尺码、退换货等高频问题，降低重复劳动；复杂售后仍要人工。<a class="src" data-jump-anchor href="#b31">[31]</a><a class="src" data-jump-anchor href="#b32">[32]</a></p><p><b>小白何时用：</b>每天重复回答超过 1 小时，先把 20 个高频问题和标准答案整理出来，再启用平台原生客服工具。</p><p><b>常见误解：</b>让 AI 随意承诺赔付、时效、功效；没有价格 / 库存 / 售后规则兜底。</p></div>
-      <div class="ai-card"><span class="ai-tag">05 · 智能库存预测</span><h4>用历史销量给补货建议</h4><p><b>解决什么：</b>根据历史销量、季节、活动预测需求，给出采购或补货建议，减少拍脑袋。<a class="src" data-jump-anchor href="#b14">[14]</a></p><p><b>小白何时用：</b>已经积累 3–6 个月干净的销量和退货数据，且 SKU 多于 20 个时。</p><p><b>常见误解：</b>数据本身乱七八糟就指望 AI 预测准；大促、新品冷启动仍需人工判断。</p></div>
-      <div class="ai-card"><span class="ai-tag">06 · AIGC 素材与经营助手</span><h4>主图、标题、短视频初稿</h4><p><b>解决什么：</b>快速生成主图背景、短视频脚本、标题卖点初稿、周报摘要；有平台称 AI 美工能明显降低素材成本、提升点击率。<a class="src" data-jump-anchor href="#b31">[31]</a></p><p><b>小白何时用：</b>先用来做 A/B 测试的多个版本，再人工挑图、改文案，确认与实物一致。</p><p><b>常见误解：</b>AI 生成的图与实物不一致、文案出现极限词或虚假功效，等于给自己埋售后和违规雷。</p></div>
+      <div class="ai-card"><span class="ai-tag">01 · 推荐算法</span><h3>从「人找货」到「货找人」</h3><p><b>解决什么：</b>平台根据用户浏览、购买、停留等行为，把更可能感兴趣的商品推到面前。</p><p><b>小白何时用：</b>先把商品标题、属性、主图和人群标签填准，比研究算法更重要。</p><p><b>常见误解：</b>以为买流量就能逆天改命；标签混乱会把货推给不对的人。</p></div>
+      <div class="ai-card"><span class="ai-tag">02 · AI Agent</span><h3>会自己拆步骤干活的 AI</h3><p><b>解决什么：</b>不只聊天，还能按目标调用工具完成多步任务，如查数、出周报、生成素材初稿。<a class="src" data-jump-anchor href="#b30">[30]</a></p><p><b>小白何时用：</b>有稳定流程和表格数据之后，让 Agent 帮你写初稿、做汇总，人复核再执行。</p><p><b>常见误解：</b>一上来让它自动调价、自动回复、自动打款，没有人工兜底。</p></div>
+      <div class="ai-card"><span class="ai-tag">03 · 数字人直播</span><h3>夜班和补时长的帮手</h3><p><b>解决什么：</b>低成本 7×24 小时开播、讲解标准话术；行业报道显示数字人成本可低至真人主播的一小部分，但效果因品类和脚本差异很大。<a class="src" data-jump-anchor href="#b31">[31]</a></p><p><b>小白何时用：</b>已有稳定货盘和真人直播脚本，想用数字人补夜间或长尾时段。</p><p><b>常见误解：</b>以为开个数字人就能自动卖爆；话术、货盘、优惠不给力，换谁播都没用。</p></div>
+      <div class="ai-card"><span class="ai-tag">04 · 智能客服</span><h3>先接常见问题，再转人工</h3><p><b>解决什么：</b>自动回答物流、尺码、退换货等高频问题，降低重复劳动；复杂售后仍要人工。<a class="src" data-jump-anchor href="#b31">[31]</a><a class="src" data-jump-anchor href="#b32">[32]</a></p><p><b>小白何时用：</b>每天重复回答超过 1 小时，先把 20 个高频问题和标准答案整理出来，再启用平台原生客服工具。</p><p><b>常见误解：</b>让 AI 随意承诺赔付、时效、功效；没有价格 / 库存 / 售后规则兜底。</p></div>
+      <div class="ai-card"><span class="ai-tag">05 · 智能库存预测</span><h3>用历史销量给补货建议</h3><p><b>解决什么：</b>根据历史销量、季节、活动预测需求，给出采购或补货建议，减少拍脑袋。<a class="src" data-jump-anchor href="#b14">[14]</a></p><p><b>小白何时用：</b>已经积累 3–6 个月干净的销量和退货数据，且 SKU 多于 20 个时。</p><p><b>常见误解：</b>数据本身乱七八糟就指望 AI 预测准；大促、新品冷启动仍需人工判断。</p></div>
+      <div class="ai-card"><span class="ai-tag">06 · AIGC 素材与经营助手</span><h3>主图、标题、短视频初稿</h3><p><b>解决什么：</b>快速生成主图背景、短视频脚本、标题卖点初稿、周报摘要；有平台称 AI 美工能明显降低素材成本、提升点击率。<a class="src" data-jump-anchor href="#b31">[31]</a></p><p><b>小白何时用：</b>先用来做 A/B 测试的多个版本，再人工挑图、改文案，确认与实物一致。</p><p><b>常见误解：</b>AI 生成的图与实物不一致、文案出现极限词或虚假功效，等于给自己埋售后和违规雷。</p></div>
     </div>
 
     <div class="sub-head"><h3>小白上 AI 的顺序：先零成本，再付费</h3></div>
@@ -2428,7 +2429,7 @@ a.an-item:hover{background:#f3eadb}
 <div id="atlasNavPanel" role="dialog" aria-label="专题互跳导航" aria-hidden="true">
   <div class="an-head"><div><b>电商学习台 · 专题导航</b><small>11 张专题图谱 + 经营模拟器，随时互相跳转；点空白处或按 Esc 收起。</small></div><button type="button" id="atlasNavClose" aria-label="收起专题导航">×</button></div>
   <div class="an-quick"><a class="an-quick-btn" href="../../" target="_blank" rel="noopener">返回学习台</a><a class="an-quick-btn sim" href="../../simulator/" target="_blank" rel="noopener">打开经营模拟器</a></div>
-  <a class="an-item" href="../issues/" target="_blank" rel="noopener"><span class="an-no">01</span><span class="an-tx"><b>电商全流程问题图谱</b><small>12 站全流程 · 72 个真实问题 · 售后急救</small></span><span class="an-go">→</span></a><a class="an-item" href="../platforms/" target="_blank" rel="noopener"><span class="an-no">02</span><span class="an-tx"><b>全球电商平台图谱</b><small>38 个国内/跨境零售平台</small></span><span class="an-go">→</span></a><a class="an-item" href="../sourcing/" target="_blank" rel="noopener"><span class="an-no">03</span><span class="an-tx"><b>全球货源平台图谱</b><small>36 个供应链与货源平台</small></span><span class="an-go">→</span></a><a class="an-item" href="../tracks/" target="_blank" rel="noopener"><span class="an-no">04</span><span class="an-tx"><b>全球电商赛道图谱</b><small>53 个赛道与需求判断</small></span><span class="an-go">→</span></a><a class="an-item" href="../logistics/" target="_blank" rel="noopener"><span class="an-no">05</span><span class="an-tx"><b>全球电商物流图谱</b><small>64 个物流平台与计费规则</small></span><span class="an-go">→</span></a><a class="an-item" href="../traffic/" target="_blank" rel="noopener"><span class="an-no">06</span><span class="an-tx"><b>全球流量转化图谱</b><small>54 种转化方式与难度</small></span><span class="an-go">→</span></a><a class="an-item" href="../loop/" target="_blank" rel="noopener"><span class="an-no">07</span><span class="an-tx"><b>全链路经营闭环图谱</b><small>从选品到复购的闭环</small></span><span class="an-go">→</span></a><div class="an-item is-cur" aria-current="page"><span class="an-no">08</span><span class="an-tx"><b>电商中台与增长图谱</b><small>中台能力与增长实操</small></span><span class="an-now">当前</span></div><a class="an-item" href="../ledger/" target="_blank" rel="noopener"><span class="an-no">09</span><span class="an-tx"><b>经营账本与现金流图谱</b><small>利润、账本与现金流</small></span><span class="an-go">→</span></a><a class="an-item" href="../compliance/" target="_blank" rel="noopener"><span class="an-no">10</span><span class="an-tx"><b>合规与风险防控图谱</b><small>平台规则与合规红线</small></span><span class="an-go">→</span></a><a class="an-item" href="../selection/" target="_blank" rel="noopener"><span class="an-no">11</span><span class="an-tx"><b>选品测款与商品页图谱</b><small>选品测款与详情页转化</small></span><span class="an-go">→</span></a>
+  <a class="an-item" href="../issues/" target="_blank" rel="noopener"><span class="an-no">01</span><span class="an-tx"><b>电商全流程问题图谱</b><small>16 站全流程 · 94 个真实问题 · 售后急救</small></span><span class="an-go">→</span></a><a class="an-item" href="../platforms/" target="_blank" rel="noopener"><span class="an-no">02</span><span class="an-tx"><b>全球电商平台图谱</b><small>38 个国内/跨境零售平台</small></span><span class="an-go">→</span></a><a class="an-item" href="../sourcing/" target="_blank" rel="noopener"><span class="an-no">03</span><span class="an-tx"><b>全球货源平台图谱</b><small>36 个供应链与货源平台</small></span><span class="an-go">→</span></a><a class="an-item" href="../tracks/" target="_blank" rel="noopener"><span class="an-no">04</span><span class="an-tx"><b>全球电商赛道图谱</b><small>53 个赛道与需求判断</small></span><span class="an-go">→</span></a><a class="an-item" href="../logistics/" target="_blank" rel="noopener"><span class="an-no">05</span><span class="an-tx"><b>全球电商物流图谱</b><small>64 个物流平台与计费规则</small></span><span class="an-go">→</span></a><a class="an-item" href="../traffic/" target="_blank" rel="noopener"><span class="an-no">06</span><span class="an-tx"><b>全球流量转化图谱</b><small>54 种转化方式与难度</small></span><span class="an-go">→</span></a><a class="an-item" href="../loop/" target="_blank" rel="noopener"><span class="an-no">07</span><span class="an-tx"><b>全链路经营闭环图谱</b><small>从选品到复购的闭环</small></span><span class="an-go">→</span></a><div class="an-item is-cur" aria-current="page"><span class="an-no">08</span><span class="an-tx"><b>电商中台与增长图谱</b><small>中台能力与增长实操</small></span><span class="an-now">当前</span></div><a class="an-item" href="../ledger/" target="_blank" rel="noopener"><span class="an-no">09</span><span class="an-tx"><b>经营账本与现金流图谱</b><small>利润、账本与现金流</small></span><span class="an-go">→</span></a><a class="an-item" href="../compliance/" target="_blank" rel="noopener"><span class="an-no">10</span><span class="an-tx"><b>合规与风险防控图谱</b><small>平台规则与合规红线</small></span><span class="an-go">→</span></a><a class="an-item" href="../selection/" target="_blank" rel="noopener"><span class="an-no">11</span><span class="an-tx"><b>选品测款与商品页图谱</b><small>选品测款与详情页转化</small></span><span class="an-go">→</span></a>
   <div class="an-foot">专题按「问题 → 平台/货源/赛道/物流/流量 → 经营闭环/中台/账本/合规/选品」排列。模拟器里有真实市场季节、竞争与存储卡行情，以及一键批量代发和 AI 买家试买。</div>
 </div>
 </div>

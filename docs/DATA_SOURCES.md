@@ -6,9 +6,9 @@
 - 模拟器中的商品售价、供应商报价、销量、竞争与受众折算属于教学估算或公开数据归一化，不是实时报价，也不代表真实收益承诺。
 - 页面中的外部链接指向公开信息来源；若来源页面调整或失效，欢迎提交 Issue 补充更新。
 
-## 一、电商全流程问题与解法图谱来源（58 条）
+## 一、电商全流程问题与解法图谱来源（69 条）
 
-### 法律法规（12 条）
+### 法律法规（16 条）
 
 - [国家法律法规数据库](https://flk.npc.gov.cn/)：消费者权益保护法、电子商务法、广告法、产品质量法、价格法、民法典原文
 - [消费者权益保护法（市场监管总局）](https://www.samr.gov.cn/zfjcj/tzgg/art/2023/art_615af9ed6bcd4974bf853dd2e02bc663.html)：第 24 条质量退换、第 25 条七日无理由及例外
@@ -23,7 +23,12 @@
 - [国家税务总局](https://www.chinatax.gov.cn/)：发票管理、电子商务税收与纳税信用
 - [国家互联网信息办公室](https://www.cac.gov.cn/)：个人信息保护、数据安全与网络交易数据合规
 
-### 国内平台规则（10 条）
+- [网络交易平台规则监督管理办法（市场监管总局 2026）](https://www.samr.gov.cn/wljys/gzzd/art/2026/art_74b094e2fda240cbada023e223bc25bb.html)：2026-02-01 施行；平台不得强制商家承担退款不退货、强制开通非必需服务或强制促销，不得收取不合理费用
+- [直播电商监督管理办法（中国政府网公报 2026）](https://www.gov.cn/gongbao/2026/issue_12666/202604/content_7065114.html)：2025-12-18 公布、2026-02-01 施行；明确直播电商平台、直播间运营者、主播与 MCN 的责任边界
+- [网络交易监督管理办法（市场监管总局 PDF）](https://www.samr.gov.cn/cms_files/filemanager/1647978232/attach/20253/4cf5d392ec5e46db815ddc51a242be1f.pdf)：禁止虚构交易、编造评价、误导展示；未经消费者同意不得发送商业性信息
+- [市场监管总局：构建互利共赢的平台治理机制（2026-01）](https://www.samr.gov.cn/xw/mtjj/art/2026/art_2760b4ed6e14466fbde7f64bc3a9dea7.html)：治理滥用仅退款、强制运费险、全网最低价等损害商家权益的问题
+
+### 国内平台规则（11 条）
 
 - [淘宝规则中心](https://rulechannel.taobao.com/)：争议处理、发货规范、评价与市场管理规则
 - [天猫规则](https://rule.tmall.com/)：天猫商家售后、赔付、价保与违规规则
@@ -36,6 +41,8 @@
 - [快手电商学习中心](https://school.kuaishou.com/)：售后规则、违规管理与商家课程
 - [小红书商家学习中心](https://school.xiaohongshu.com/)：商家规则、售后协商与店铺分
 
+- [抖音电商学习中心：售后争议处理总则](https://school.jinritemai.com/doudian/web/articlev0/101834)：2026-11-30 版；运费按谁过错谁承担，价保、试用等承诺有歧义时按有利于消费者解释
+
 ### 海外平台规则（8 条）
 
 - [Amazon Seller Central: A-to-z Guarantee](https://sellercentral.amazon.com/help/hub/reference/G200379860)：买家保障索赔的适用情形与卖家举证要求
@@ -45,7 +52,7 @@
 - [Shopee Help Center](https://help.shopee.com/)：退货退款、运输损坏与卖家保护政策
 - [TikTok Shop Seller Center](https://seller-us.tiktok.com/)：履约时效、退货退款与违规管理
 - [AliExpress Seller Center](https://sell.aliexpress.com/)：跨境卖家发货、纠纷与售后规则
-- [美国 FTC 邮购与电话订购规则](https://www.ftc.gov/business-guidance/resources/business-guide-ftcs-mail-internet-or-telephone-order-merchandise-rule)：跨境美国站延迟发货必须通知买家并提供取消选项
+- [美国 FTC 邮购与电话订购规则](https://www.ecfr.gov/current/title-16/chapter-I/subchapter-D/part-435)：跨境美国站延迟发货必须通知买家并提供取消选项
 
 ### 物流理赔（11 条）
 
@@ -60,6 +67,16 @@
 - [DHL Express](https://www.dhl.com/cn-en/home/express.html)：国际快递理赔、关税与附加费说明
 - [FedEx](https://www.fedex.com/zh-cn/home.html)：索赔时限、申报价值与清关资料
 - [UPS](https://www.ups.com/cn/zh/Home.page)：申报价值、理赔与跨境清关规则
+
+
+### 财税与海关（6 条）
+
+- [互联网平台企业涉税信息报送规定（国务院令第 810 号）](https://www.gov.cn/zhengce/content/202506/content_7029052.htm)：平台按规定向税务机关报送平台内经营者和从业人员的身份信息、收入信息
+- [国家税务总局：互联网平台企业报送涉税信息有关事项公告](https://fgk.chinatax.gov.cn/zcfgk/c100012/c5241477/content.html)：平台按季度报送经营者身份与收入信息，2025 年 10 月首次报送，逾期或错误需更正
+- [国家税务总局：税务提示网店主播防涉税风险（2026-08）](https://www.chinatax.gov.cn/chinatax/n810219/n810780/c5251847/content.html)：建议商家导出全部平台收入明细与全部收款账户流水核对，收入申报不足的依法更正
+- [海关总署：跨境电商出口模式与备案问答（2026-12）](http://www.customs.gov.cn/customs/2026-12/04/article_2026120414082126832.html)：9610 直发、9710 B2B、9810 海外仓、1210 保税出口的适用条件与三单匹配要求
+- [中山跨境电商公共服务平台：跨境电商业务指引（2026 年版）](https://www.zhongshaneport.com/uploads/1/file/ueditor/202601/1767595296526009800.pdf)：9610 无票免税、综试区企业所得税核定征收、9810 海外仓退税等政策梳理
+- [上海企业出海综合服务平台：跨境电商低值订单履约合规研究（2026-12）](https://desk.sh.gov.cn/zxfw/yjbg/fxbg/20261211/1d17be90967946668d18a72bff9e4cb5/f1a864b3bec54666817800aaf31ed541.pdf)：美国暂停 800 美元以下 de minimis 免税；欧盟 2026-07-01 起按每项商品征 3 欧元临时关税，2026-11-01 起加收 2 欧元处理费
 
 ### 市场与经营调研（17 条）
 
@@ -111,7 +128,7 @@
 - [Dataintelo｜二手商品市场报告（闲鱼 MAU）](https://dataintelo.com/report/second-hand-products-market)
 - [新浪财经｜东南亚电商 2025 年 GMV 报告](https://finance.sina.cn/2026-04-14/detail-inhunavz9108361.d.html)
 - [Globegraphy｜各区域 Top 5 平台](https://www.globegraphy.com/pl/reports/top5-platforms/)
-- [DataReportal｜Digital 2025 October](https://datareportal.com/reports/digital-2025-october-global-statshot)
+- [DataReportal｜Digital 2026 Global Overview](https://datareportal.com/reports/digital-2026-global-overview-report/)
 - [36氪｜TikTok Shop 东南亚独立 App](https://eu.36kr.com/zh/p/4073508369716097)
 
 ## 三、货源平台图谱来源（66 条）

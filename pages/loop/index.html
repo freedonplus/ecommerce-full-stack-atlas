@@ -3,6 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23c2410c'/%3E%3Cpath d='M16 20h6l5 20h19l4-13H25' fill='none' stroke='%23fff7ed' stroke-width='4' stroke-linecap='round' stroke-linejoin='round'/%3E%3Ccircle cx='29' cy='47' r='3' fill='%23fff7ed'/%3E%3Ccircle cx='43' cy='47' r='3' fill='%23fff7ed'/%3E%3C/svg%3E">
 <title>电商全链路经营闭环图谱 2026</title>
 <meta name="description" content="用一张闭环图看懂电商全链路五大环节与八大业务模块：触达、转化、交付、留存、传播，每个概念配人话解释、小店例子和关键指标。">
 <link rel="preconnect" href="https://miaoda.feishu.cn">
@@ -18,12 +19,12 @@
   --paper-3:#e9e2d4;
   --line:rgba(13,27,40,.16);
   --line-strong:rgba(13,27,40,.34);
-  --muted:#65717c;
-  --muted-2:#8b949c;
-  --orange:#df4e2c;
-  --orange-dark:#b83a1e;
-  --teal:#16756e;
-  --gold:#b5852a;
+  --muted:#52606b;
+  --muted-2:#5b6672;
+  --orange:#b93c1c;
+  --orange-dark:#962c13;
+  --teal:#0f625c;
+  --gold:#7e5a12;
   --blue:#255f89;
   --plum:#744b95;
   --rose:#a54868;
@@ -138,7 +139,7 @@ h1,h2,h3,h4{font-family:var(--display);line-height:1.28;margin:0;font-weight:700
   border-bottom:1px solid rgba(223,78,44,.6);
   padding-bottom:2px;
 }
-.cutoff{font-family:var(--mono);color:rgba(243,238,228,.62);white-space:nowrap;font-size:11px;letter-spacing:.06em;}
+.cutoff{font-family:var(--mono);color:rgba(243,238,228,.66);white-space:nowrap;font-size:11px;letter-spacing:.06em;}
 
 .hero{
   position:relative;
@@ -154,7 +155,7 @@ h1,h2,h3,h4{font-family:var(--display);line-height:1.28;margin:0;font-weight:700
   font-family:var(--mono);
   font-size:11px;
   letter-spacing:.16em;
-  color:rgba(243,238,228,.62);
+  color:rgba(243,238,228,.66);
   text-transform:uppercase;
 }
 .hero h1{
@@ -167,7 +168,7 @@ h1,h2,h3,h4{font-family:var(--display);line-height:1.28;margin:0;font-weight:700
 .hero-lead{
   margin:0;
   max-width:70ch;
-  color:rgba(243,238,228,.8);
+  color:rgba(243,238,228,.80);
   font-size:15.5px;
   line-height:1.85;
 }
@@ -194,7 +195,7 @@ h1,h2,h3,h4{font-family:var(--display);line-height:1.28;margin:0;font-weight:700
 .btn-primary:hover{background:var(--orange-dark);border-color:var(--orange-dark);color:#fff;}
 .btn-paper{background:var(--paper);border-color:var(--paper);color:var(--ink);}
 .btn-paper:hover{background:#fff;border-color:#fff;color:var(--ink);}
-.btn-ghost-dark{border-color:rgba(243,238,228,.32);color:var(--paper);}
+.btn-ghost-dark{border-color:rgba(243,238,228,.66);color:var(--paper);}
 .btn-ghost-dark:hover{border-color:var(--orange);color:#fff;}
 .btn-sm{padding:7px 11px;font-size:12px;}
 .hero-note{
@@ -226,7 +227,7 @@ h1,h2,h3,h4{font-family:var(--display);line-height:1.28;margin:0;font-weight:700
 .hero-kpi{padding:16px 18px 18px 0;}
 .hero-kpi + .hero-kpi{padding-left:18px;border-left:1px solid rgba(255,255,255,.12);}
 .hero-kpi b{display:block;font-family:var(--mono);font-size:24px;color:#fff;line-height:1.1;font-weight:600;}
-.hero-kpi span{display:block;margin-top:4px;font-size:12px;color:rgba(243,238,228,.62);}
+.hero-kpi span{display:block;margin-top:4px;font-size:12px;color:rgba(243,238,228,.66);}
 
 /* ===== 通用区块 ===== */
 main{padding-bottom:40px;}
@@ -389,8 +390,8 @@ ul.plain li b{font-weight:600;}
 .loop-node .ln-sub{font-size:10px;color:var(--muted);line-height:1.2;white-space:nowrap;}
 .loop-node:hover{border-color:var(--orange);transform:translate(-50%,-50%) translateY(-2px);}
 .loop-node.is-active{background:var(--ink);border-color:var(--ink);color:var(--paper);box-shadow:0 10px 22px rgba(13,27,40,.24);}
-.loop-node.is-active .ln-no{color:var(--orange);}
-.loop-node.is-active .ln-sub{color:rgba(243,238,228,.7);}
+.loop-node.is-active .ln-no{color:#ff9a7d;}
+.loop-node.is-active .ln-sub{color:rgba(243,238,228,.70);}
 .loop-node:focus-visible{outline:2px solid var(--orange);outline-offset:3px;}
 .node-1{left:50%;top:8%;}
 .node-2{left:88%;top:38%;}
@@ -507,15 +508,15 @@ table.route-table tbody tr:last-child th,table.route-table tbody tr:last-child t
 .check-item.is-done .ci-text{color:var(--muted);}
 .health-result{background:var(--ink);color:var(--paper);border-radius:12px;padding:22px 22px 20px;position:relative;overflow:hidden;}
 .health-result::after{content:"";position:absolute;right:-60px;top:-60px;width:190px;height:190px;border-radius:50%;background:radial-gradient(circle, rgba(223,78,44,.28), transparent 68%);pointer-events:none;}
-.health-result .hr-label{font-family:var(--mono);font-size:10.5px;letter-spacing:.14em;color:rgba(243,238,228,.6);display:block;}
+.health-result .hr-label{font-family:var(--mono);font-size:10.5px;letter-spacing:.14em;color:rgba(243,238,228,.66);display:block;}
 .health-result .hr-score{font-family:var(--mono);font-size:44px;line-height:1.05;margin:8px 0 2px;color:#fff;}
-.health-result .hr-score span{font-size:16px;color:rgba(243,238,228,.6);}
+.health-result .hr-score span{font-size:16px;color:rgba(243,238,228,.66);}
 .score-bar{height:6px;background:rgba(255,255,255,.14);border-radius:3px;overflow:hidden;margin:12px 0 10px;position:relative;z-index:1;}
 .score-bar i{display:block;height:100%;width:0%;background:linear-gradient(90deg,var(--orange),var(--gold));transition:width .25s ease;}
 .health-result .hr-tier{font-family:var(--display);font-size:19px;margin:4px 0 6px;position:relative;z-index:1;}
 .health-result .hr-desc{font-size:13px;line-height:1.75;color:rgba(243,238,228,.78);margin:0;position:relative;z-index:1;}
 .health-result .hr-missing{margin-top:14px;border-top:1px solid rgba(255,255,255,.14);padding-top:12px;position:relative;z-index:1;}
-.health-result .hr-missing .lbl{font-family:var(--mono);font-size:10px;letter-spacing:.12em;color:rgba(243,238,228,.56);display:block;margin-bottom:6px;}
+.health-result .hr-missing .lbl{font-family:var(--mono);font-size:10px;letter-spacing:.12em;color:rgba(243,238,228,.66);display:block;margin-bottom:6px;}
 .health-result .hr-missing button{
   display:flex;align-items:center;justify-content:space-between;gap:8px;width:100%;text-align:left;
   background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.14);color:var(--paper);
@@ -531,7 +532,7 @@ table.route-table tbody tr:last-child th,table.route-table tbody tr:last-child t
 .atlas-item{background:var(--paper-2);border:1px solid var(--line);border-radius:10px;padding:15px 15px 14px;display:flex;flex-direction:column;gap:5px;}
 .atlas-item .ai-top{display:flex;justify-content:space-between;align-items:center;gap:6px;}
 .atlas-item .ai-no{font-family:var(--mono);font-size:10.5px;color:var(--orange-dark);letter-spacing:.08em;}
-.atlas-item h4{font-family:var(--display);font-size:15.5px;line-height:1.35;}
+.atlas-item h3{font-family:var(--display);font-size:15.5px;line-height:1.35;}
 .atlas-item p{margin:0;font-size:12px;color:var(--muted);line-height:1.65;flex:1;}
 .atlas-item .ai-links{display:flex;gap:8px;flex-wrap:wrap;margin-top:6px;font-size:12px;}
 .atlas-item .ai-links a{color:var(--orange-dark);text-decoration:none;border-bottom:1px solid rgba(223,78,44,.35);}
@@ -637,7 +638,7 @@ table.tbl tr.is-highlight td{background:rgba(223,78,44,.06);}
 .kpi-box .kb-val small{font-size:11px;font-weight:400;color:var(--muted);font-family:var(--sans);}
 .kpi-box .kb-sub{display:block;font-size:11px;color:var(--muted);margin-top:2px;line-height:1.45;}
 .kpi-box.is-main{background:var(--ink);color:var(--paper);border-color:var(--ink);}
-.kpi-box.is-main .kb-lbl,.kpi-box.is-main .kb-sub{color:rgba(243,238,228,.65);}
+.kpi-box.is-main .kb-lbl,.kpi-box.is-main .kb-sub{color:rgba(243,238,228,.66);}
 .kpi-box.is-main .kb-val{color:#fff;}
 .kpi-box.is-ok{background:rgba(22,117,110,.08);border-color:rgba(22,117,110,.35);}
 .kpi-box.is-ok .kb-val{color:var(--teal);}
@@ -868,7 +869,7 @@ html.immersion-off .depth-bg__tile { will-change: auto; }
 .immersion-top-btn .immersion-dot { width: 6px; height: 6px; margin-right: 0; background: var(--orange, #df4e2c); }
 .immersion-top-btn .imm-long { display: inline; }
 .immersion-top-btn .imm-short { display: none; }
-.immersion-top-btn.is-off { color: rgba(243, 238, 228, .55); border-color: rgba(243, 238, 228, .18); }
+.immersion-top-btn.is-off { color: rgba(243, 238, 228, .66); border-color: rgba(243, 238, 228, .66); }
 .immersion-top-btn.is-off .immersion-dot { background: rgba(243, 238, 228, .3); }
 .immersion-top-btn:hover .immersion-dot { background: #fff; }
 .immersion-top-btn.is-off:hover { color: #fff; border-color: rgba(223, 78, 44, .72); }
@@ -913,11 +914,11 @@ html.immersion-off .depth-bg__tile { will-change: auto; }
           <a class="btn btn-ghost-dark" href="../middle/" target="_blank" rel="noopener noreferrer">去中台与增长实操图谱</a>
         </div>
       </div>
-      <aside class="hero-note" aria-label="一句话记住全链路">
+      <div class="hero-note" aria-label="一句话记住全链路">
         <span class="note-label">先记住这一句</span>
         <p>电商不是「上架就能卖」，而是把<strong>被看见、愿意买、收得到、还会买、愿意推荐</strong>串成一个圈。</p>
         <p class="small">圈里任何一处漏水，利润都会从这里漏出去：流量贵漏在触达，图片差漏在转化，缺货漏在交付，没人维护漏在留存，差评不处理漏在传播。</p>
-      </aside>
+      </div>
     </div>
     <div class="hero-kpis" aria-label="核心数字">
       <div class="hero-kpi"><b>5</b><span>消费者链路环节</span></div>
@@ -949,7 +950,7 @@ html.immersion-off .depth-bg__tile { will-change: auto; }
 
     <div class="loop-wrap">
       <div>
-        <div class="loop-stage" id="loopStage" role="tablist" aria-label="五大环节闭环图">
+        <div class="loop-stage" id="loopStage" role="group" aria-label="五大环节闭环图">
           <svg class="ring-svg" viewBox="0 0 400 400" aria-hidden="true">
             <g transform="rotate(-90 200 200)">
               <circle class="ring-arc" data-arc="reach" cx="200" cy="200" r="150" stroke-dasharray="178 10.5" stroke-dashoffset="0"></circle>
@@ -969,11 +970,11 @@ html.immersion-off .depth-bg__tile { will-change: auto; }
             <div class="lc-title" id="lcTitle">触达</div>
             <div class="lc-plain" id="lcPlain">先让对的人看见你</div>
           </div>
-          <button type="button" class="loop-node node-1 is-active" data-stage="reach" role="tab" aria-selected="true"><span class="ln-no">01</span><span class="ln-name">触达</span><span class="ln-sub">被看见</span></button>
-          <button type="button" class="loop-node node-2" data-stage="convert" role="tab" aria-selected="false"><span class="ln-no">02</span><span class="ln-name">转化</span><span class="ln-sub">愿意买</span></button>
-          <button type="button" class="loop-node node-3" data-stage="deliver" role="tab" aria-selected="false"><span class="ln-no">03</span><span class="ln-name">交付</span><span class="ln-sub">收得到</span></button>
-          <button type="button" class="loop-node node-4" data-stage="retain" role="tab" aria-selected="false"><span class="ln-no">04</span><span class="ln-name">留存</span><span class="ln-sub">还会买</span></button>
-          <button type="button" class="loop-node node-5" data-stage="advocate" role="tab" aria-selected="false"><span class="ln-no">05</span><span class="ln-name">传播</span><span class="ln-sub">愿推荐</span></button>
+          <button type="button" class="loop-node node-1 is-active" data-stage="reach" aria-pressed="true"><span class="ln-no">01</span><span class="ln-name">触达</span><span class="ln-sub">被看见</span></button>
+          <button type="button" class="loop-node node-2" data-stage="convert" aria-pressed="false"><span class="ln-no">02</span><span class="ln-name">转化</span><span class="ln-sub">愿意买</span></button>
+          <button type="button" class="loop-node node-3" data-stage="deliver" aria-pressed="false"><span class="ln-no">03</span><span class="ln-name">交付</span><span class="ln-sub">收得到</span></button>
+          <button type="button" class="loop-node node-4" data-stage="retain" aria-pressed="false"><span class="ln-no">04</span><span class="ln-name">留存</span><span class="ln-sub">还会买</span></button>
+          <button type="button" class="loop-node node-5" data-stage="advocate" aria-pressed="false"><span class="ln-no">05</span><span class="ln-name">传播</span><span class="ln-sub">愿推荐</span></button>
         </div>
         <div class="loop-legend"><span><i></i>高亮段 = 当前环节</span><span>顺序：触达 → 转化 → 交付 → 留存 → 传播 → 再触达</span></div>
       </div>
@@ -1307,7 +1308,7 @@ html.immersion-off .depth-bg__tile { will-change: auto; }
         </summary>
         <div class="module-body">
           <div class="m-sec"><span class="m-label">旧图谱已经覆盖</span>
-            <ul class="plain"><li>问题与售后解决图谱：60 个高频问题、231 套按推荐度排好的解法、客服话术可复制。</li><li>学习台「出问题怎么办 60」：仅退款、差评、纠纷、违规、物流异常的分类处理。</li></ul>
+            <ul class="plain"><li>问题与售后解决图谱：16 站 94 个全流程高频问题、333 套按推荐度排好的解法、客服话术可复制。</li><li>学习台「出问题怎么办 60」：仅退款、差评、纠纷、违规、物流异常的分类处理。</li></ul>
           </div>
           <div class="m-sec"><span class="m-label">本次补充的合规底线</span>
             <ul class="plain"><li><b>宣传红线：</b>不用「国家级」「最高级」「最佳」等绝对化用语；不虚构销量、评价、功效。<a class="src" data-jump-anchor href="#s12">[12]</a><a class="src" data-jump-anchor href="#s18">[18]</a></li><li><b>评价红线：</b>不刷单炒信、不虚构评价、不做好评返现。<a class="src" data-jump-anchor href="#s11">[11]</a><a class="src" data-jump-anchor href="#s12">[12]</a></li><li><b>分销红线：</b>不收入门费、不按拉人头计酬、不做多层级团队计酬。<a class="src" data-jump-anchor href="#s19">[19]</a></li><li><b>交易红线：</b>不引导买家绕开平台私下交易；个人信息收集遵循合法、正当、必要并征得同意。<a class="src" data-jump-anchor href="#s11">[11]</a></li></ul>
@@ -1426,7 +1427,7 @@ html.immersion-off .depth-bg__tile { will-change: auto; }
         <label class="check-item"><input type="checkbox" data-health data-mod="mod-after" data-label="平台规则与广告法红线"><span class="ci-text">开店前我会核对平台最新规则、广告法禁用词、售后与发货时效，不凭旧经验想当然。<span class="ci-mod">对应：售后与合规风控</span></span></label>
       </div>
 
-      <aside class="health-result" aria-live="polite">
+      <div class="health-result" aria-live="polite">
         <span class="hr-label">你的经营准备度</span>
         <div class="hr-score"><span id="healthScore">0</span> <span>/ 10 项</span></div>
         <div class="score-bar"><i id="healthBar"></i></div>
@@ -1440,7 +1441,7 @@ html.immersion-off .depth-bg__tile { will-change: auto; }
           <button type="button" class="btn btn-ghost-dark" id="healthReset">清空重测</button>
           <a class="btn btn-ghost-dark" href="../middle/" target="_blank" rel="noopener noreferrer">去中台与增长图谱补课</a>
         </div>
-      </aside>
+      </div>
     </div>
   </section>
 
@@ -1454,67 +1455,67 @@ html.immersion-off .depth-bg__tile { will-change: auto; }
     <div class="atlas-grid">
       <div class="atlas-item is-self">
         <div class="ai-top"><span class="ai-no">01 · 全景</span><span class="tag orange">你正在看</span></div>
-        <h4>电商全链路经营闭环图谱 2026</h4>
+        <h3>电商全链路经营闭环图谱 2026</h3>
         <p>五环节闭环 + 八大模块 + 两条经营路线 + 经营体检，先弄懂整条链路。</p>
         <div class="ai-links"><span class="small">当前页</span><a href="../../" target="_blank" rel="noopener noreferrer">回学习台</a></div>
       </div>
       <div class="atlas-item is-new">
         <div class="ai-top"><span class="ai-no">02 · 基本功</span><span class="tag teal">本次新增</span></div>
-        <h4>电商中台与增长实操图谱 2026</h4>
+        <h3>电商中台与增长实操图谱 2026</h3>
         <p>商品 SKU、库存风控、订单交易、私域留存、传播裂变、数据复盘、AI 升级，配 4 个计算器。</p>
         <div class="ai-links"><a href="../middle/" target="_blank" rel="noopener noreferrer">打开在线页</a><a href="../middle/#inventory" target="_blank" rel="noopener noreferrer">安全库存计算器</a></div>
       </div>
       <div class="atlas-item is-new">
         <div class="ai-top"><span class="ai-no">03 · 算账</span><span class="tag orange">本次新增</span></div>
-        <h4>电商经营账本与现金流图谱 2026</h4>
+        <h3>电商经营账本与现金流图谱 2026</h3>
         <p>月度损益表、保本销量与最低售价反推、6 个月现金流缺口计算器，先算清赚不赚、卖多少保本、现金会不会断。</p>
         <div class="ai-links"><a href="../ledger/" target="_blank" rel="noopener noreferrer">打开在线页</a></div>
       </div>
       <div class="atlas-item is-new">
         <div class="ai-top"><span class="ai-no">04 · 风控</span><span class="tag orange">本次新增</span></div>
-        <h4>电商合规与风险防控图谱 2026</h4>
+        <h3>电商合规与风险防控图谱 2026</h3>
         <p>10 类目资质速查、广告极限词扫描、知识产权/消费者权益/发票跨境红线、12 项自查与申诉模板。</p>
         <div class="ai-links"><a href="../compliance/" target="_blank" rel="noopener noreferrer">打开在线页</a></div>
       </div>
       <div class="atlas-item is-new">
         <div class="ai-top"><span class="ai-no">05 · 选品</span><span class="tag orange">本次新增</span></div>
-        <h4>选品测款与商品页转化图谱 2026</h4>
+        <h3>选品测款与商品页转化图谱 2026</h3>
         <p>6 层选品漏斗、8 维评分卡、竞品拆解、小单测款预算、详情页/主图/短视频模板与 15 项上架前检查。</p>
         <div class="ai-links"><a href="../selection/" target="_blank" rel="noopener noreferrer">打开在线页</a></div>
       </div>
       <div class="atlas-item">
         <div class="ai-top"><span class="ai-no">06</span><span class="tag blue">已上线</span></div>
-        <h4>全球电商流量转化图谱 2026</h4>
+        <h3>全球电商流量转化图谱 2026</h3>
         <p>54 种免费和付费引流卖货方法，按难度、预算、见效周期筛。</p>
         <div class="ai-links"><a href="../traffic/" target="_blank" rel="noopener noreferrer">打开在线页</a></div>
       </div>
       <div class="atlas-item">
         <div class="ai-top"><span class="ai-no">07</span><span class="tag blue">已上线</span></div>
-        <h4>全球电商问题与售后解决图谱 2026</h4>
-        <p>60 个高频麻烦、231 套按推荐度排好的解法，客服话术可复制。</p>
+        <h3>全球电商问题与售后解决图谱 2026</h3>
+        <p>94 个全流程高频麻烦、333 套按推荐度排好的解法，客服话术可复制。</p>
         <div class="ai-links"><a href="../issues/" target="_blank" rel="noopener noreferrer">打开在线页</a></div>
       </div>
       <div class="atlas-item">
         <div class="ai-top"><span class="ai-no">08</span><span class="tag blue">已上线</span></div>
-        <h4>全球电商物流图谱 2026</h4>
+        <h3>全球电商物流图谱 2026</h3>
         <p>64 家快递、快运、货代、海外仓，官网和计费页链接直接挂卡片上。</p>
         <div class="ai-links"><a href="../logistics/" target="_blank" rel="noopener noreferrer">打开在线页</a></div>
       </div>
       <div class="atlas-item">
         <div class="ai-top"><span class="ai-no">09</span><span class="tag blue">已上线</span></div>
-        <h4>全球电商平台图谱 2026</h4>
+        <h3>全球电商平台图谱 2026</h3>
         <p>38 个平台要不要营业执照、保证金多少、能不能代发、多久回款。</p>
         <div class="ai-links"><a href="../platforms/" target="_blank" rel="noopener noreferrer">打开在线页</a></div>
       </div>
       <div class="atlas-item">
         <div class="ai-top"><span class="ai-no">10</span><span class="tag blue">已上线</span></div>
-        <h4>全球货源平台图谱 2026</h4>
+        <h3>全球货源平台图谱 2026</h3>
         <p>36 个 B2B 批发、产业带和跨境代发货源平台，进货专用。</p>
         <div class="ai-links"><a href="../sourcing/" target="_blank" rel="noopener noreferrer">打开在线页</a></div>
       </div>
       <div class="atlas-item">
         <div class="ai-top"><span class="ai-no">11</span><span class="tag blue">已上线</span></div>
-        <h4>全球电商赛道图谱 2026</h4>
+        <h3>全球电商赛道图谱 2026</h3>
         <p>48 个细分品类的毛利、竞争度、退货率，先排除难做的。</p>
         <div class="ai-links"><a href="../tracks/" target="_blank" rel="noopener noreferrer">打开在线页</a></div>
       </div>
@@ -1596,7 +1597,7 @@ html.immersion-off .depth-bg__tile { will-change: auto; }
     nodes.forEach(function (n) {
       var on = n.getAttribute("data-stage") === stage;
       n.classList.toggle("is-active", on);
-      n.setAttribute("aria-selected", on ? "true" : "false");
+      n.setAttribute("aria-pressed", on ? "true" : "false");
     });
     arcs.forEach(function (a) { a.classList.toggle("is-active", a.getAttribute("data-arc") === stage); });
     panels.forEach(function (p) { p.classList.toggle("is-active", p.getAttribute("data-panel") === stage); });
@@ -2256,7 +2257,7 @@ a.an-item:hover{background:#f3eadb}
 <div id="atlasNavPanel" role="dialog" aria-label="专题互跳导航" aria-hidden="true">
   <div class="an-head"><div><b>电商学习台 · 专题导航</b><small>11 张专题图谱 + 经营模拟器，随时互相跳转；点空白处或按 Esc 收起。</small></div><button type="button" id="atlasNavClose" aria-label="收起专题导航">×</button></div>
   <div class="an-quick"><a class="an-quick-btn" href="../../" target="_blank" rel="noopener">返回学习台</a><a class="an-quick-btn sim" href="../../simulator/" target="_blank" rel="noopener">打开经营模拟器</a></div>
-  <a class="an-item" href="../issues/" target="_blank" rel="noopener"><span class="an-no">01</span><span class="an-tx"><b>电商全流程问题图谱</b><small>12 站全流程 · 72 个真实问题 · 售后急救</small></span><span class="an-go">→</span></a><a class="an-item" href="../platforms/" target="_blank" rel="noopener"><span class="an-no">02</span><span class="an-tx"><b>全球电商平台图谱</b><small>38 个国内/跨境零售平台</small></span><span class="an-go">→</span></a><a class="an-item" href="../sourcing/" target="_blank" rel="noopener"><span class="an-no">03</span><span class="an-tx"><b>全球货源平台图谱</b><small>36 个供应链与货源平台</small></span><span class="an-go">→</span></a><a class="an-item" href="../tracks/" target="_blank" rel="noopener"><span class="an-no">04</span><span class="an-tx"><b>全球电商赛道图谱</b><small>53 个赛道与需求判断</small></span><span class="an-go">→</span></a><a class="an-item" href="../logistics/" target="_blank" rel="noopener"><span class="an-no">05</span><span class="an-tx"><b>全球电商物流图谱</b><small>64 个物流平台与计费规则</small></span><span class="an-go">→</span></a><a class="an-item" href="../traffic/" target="_blank" rel="noopener"><span class="an-no">06</span><span class="an-tx"><b>全球流量转化图谱</b><small>54 种转化方式与难度</small></span><span class="an-go">→</span></a><div class="an-item is-cur" aria-current="page"><span class="an-no">07</span><span class="an-tx"><b>全链路经营闭环图谱</b><small>从选品到复购的闭环</small></span><span class="an-now">当前</span></div><a class="an-item" href="../middle/" target="_blank" rel="noopener"><span class="an-no">08</span><span class="an-tx"><b>电商中台与增长图谱</b><small>中台能力与增长实操</small></span><span class="an-go">→</span></a><a class="an-item" href="../ledger/" target="_blank" rel="noopener"><span class="an-no">09</span><span class="an-tx"><b>经营账本与现金流图谱</b><small>利润、账本与现金流</small></span><span class="an-go">→</span></a><a class="an-item" href="../compliance/" target="_blank" rel="noopener"><span class="an-no">10</span><span class="an-tx"><b>合规与风险防控图谱</b><small>平台规则与合规红线</small></span><span class="an-go">→</span></a><a class="an-item" href="../selection/" target="_blank" rel="noopener"><span class="an-no">11</span><span class="an-tx"><b>选品测款与商品页图谱</b><small>选品测款与详情页转化</small></span><span class="an-go">→</span></a>
+  <a class="an-item" href="../issues/" target="_blank" rel="noopener"><span class="an-no">01</span><span class="an-tx"><b>电商全流程问题图谱</b><small>16 站全流程 · 94 个真实问题 · 售后急救</small></span><span class="an-go">→</span></a><a class="an-item" href="../platforms/" target="_blank" rel="noopener"><span class="an-no">02</span><span class="an-tx"><b>全球电商平台图谱</b><small>38 个国内/跨境零售平台</small></span><span class="an-go">→</span></a><a class="an-item" href="../sourcing/" target="_blank" rel="noopener"><span class="an-no">03</span><span class="an-tx"><b>全球货源平台图谱</b><small>36 个供应链与货源平台</small></span><span class="an-go">→</span></a><a class="an-item" href="../tracks/" target="_blank" rel="noopener"><span class="an-no">04</span><span class="an-tx"><b>全球电商赛道图谱</b><small>53 个赛道与需求判断</small></span><span class="an-go">→</span></a><a class="an-item" href="../logistics/" target="_blank" rel="noopener"><span class="an-no">05</span><span class="an-tx"><b>全球电商物流图谱</b><small>64 个物流平台与计费规则</small></span><span class="an-go">→</span></a><a class="an-item" href="../traffic/" target="_blank" rel="noopener"><span class="an-no">06</span><span class="an-tx"><b>全球流量转化图谱</b><small>54 种转化方式与难度</small></span><span class="an-go">→</span></a><div class="an-item is-cur" aria-current="page"><span class="an-no">07</span><span class="an-tx"><b>全链路经营闭环图谱</b><small>从选品到复购的闭环</small></span><span class="an-now">当前</span></div><a class="an-item" href="../middle/" target="_blank" rel="noopener"><span class="an-no">08</span><span class="an-tx"><b>电商中台与增长图谱</b><small>中台能力与增长实操</small></span><span class="an-go">→</span></a><a class="an-item" href="../ledger/" target="_blank" rel="noopener"><span class="an-no">09</span><span class="an-tx"><b>经营账本与现金流图谱</b><small>利润、账本与现金流</small></span><span class="an-go">→</span></a><a class="an-item" href="../compliance/" target="_blank" rel="noopener"><span class="an-no">10</span><span class="an-tx"><b>合规与风险防控图谱</b><small>平台规则与合规红线</small></span><span class="an-go">→</span></a><a class="an-item" href="../selection/" target="_blank" rel="noopener"><span class="an-no">11</span><span class="an-tx"><b>选品测款与商品页图谱</b><small>选品测款与详情页转化</small></span><span class="an-go">→</span></a>
   <div class="an-foot">专题按「问题 → 平台/货源/赛道/物流/流量 → 经营闭环/中台/账本/合规/选品」排列。模拟器里有真实市场季节、竞争与存储卡行情，以及一键批量代发和 AI 买家试买。</div>
 </div>
 </div>

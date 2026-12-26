@@ -3,8 +3,9 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>电商全流程问题与解法图谱 2026 · 72 个真实问题</title>
-<meta name="description" content="覆盖选品、季节受众、存储卡行情、上架、定价、流量、客服、发货、物流、售后、纠纷、评价、AI 合规、利润 12 个环节的 72 个电商问题与 267 套推荐解法，含售后急救四步、8 大场景、三问判责器、售后成本计算器、10 条话术与发货前 10 问。核对至 2026 年 12 月 24 日。">
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23c2410c'/%3E%3Cpath d='M16 20h6l5 20h19l4-13H25' fill='none' stroke='%23fff7ed' stroke-width='4' stroke-linecap='round' stroke-linejoin='round'/%3E%3Ccircle cx='29' cy='47' r='3' fill='%23fff7ed'/%3E%3Ccircle cx='43' cy='47' r='3' fill='%23fff7ed'/%3E%3C/svg%3E">
+<title>电商全流程问题与解法图谱 2026 · 94 个真实问题</title>
+<meta name="description" content="覆盖开店入驻、选品货源、库存仓储、上架定价、流量推广、订单物流、售后纠纷、评价合规、资金税务和数据复盘 16 个环节的 94 个电商高频问题与 333 套推荐解法，含 69 条公开依据来源、8 大售后急救场景、三问判责器、售后成本计算器、10 条话术与发货前 10 问。核对至 2026 年 12 月 25 日。">
 <link rel="preconnect" href="https://miaoda.feishu.cn">
 <link rel="stylesheet" href="https://miaoda.feishu.cn/fonts/css2?family=Noto+Sans+SC:wght@300;400;500;600;700;800&family=Noto+Serif+SC:wght@500;600;700;900&display=swap">
 <style>
@@ -17,14 +18,14 @@
   --paper-3:#e9e2d4;
   --line:rgba(13,27,40,.15);
   --line-strong:rgba(13,27,40,.32);
-  --muted:#64707b;
-  --muted-2:#8d969d;
-  --orange:#d94f2b;
-  --orange-dark:#b53b1c;
-  --red:#b83227;
+  --muted:#52606b;
+  --muted-2:#5b6672;
+  --orange:#b93c1c;
+  --orange-dark:#962c13;
+  --red:#a52a20;
   --red-soft:#f3d9d3;
-  --teal:#16756e;
-  --gold:#a97922;
+  --teal:#0f625c;
+  --gold:#7a5510;
   --blue:#245f89;
   --plum:#704894;
   --white:#fffdf8;
@@ -133,7 +134,7 @@ button{color:inherit;}
 .mast-nav a:hover{color:#fff;}
 .cutoff{
   font-family:var(--mono);
-  color:rgba(243,238,228,.58);
+  color:rgba(243,238,228,.66);
   white-space:nowrap;
   font-size:11px;
 }
@@ -151,7 +152,7 @@ button{color:inherit;}
   font-family:var(--mono);
   font-size:11px;
   letter-spacing:.14em;
-  color:rgba(243,238,228,.56);
+  color:rgba(243,238,228,.66);
   text-transform:uppercase;
 }
 .hero h1{
@@ -193,7 +194,7 @@ button{color:inherit;}
   margin-top:26px;
   font-family:var(--mono);
   font-size:11px;
-  color:rgba(243,238,228,.56);
+  color:rgba(243,238,228,.66);
   letter-spacing:.04em;
 }
 .hero-meta span{display:inline-flex;align-items:center;gap:8px;}
@@ -225,7 +226,7 @@ button{color:inherit;}
   font-weight:900;
   font-size:170px;
   line-height:1;
-  color:rgba(243,238,228,.045);
+  color:rgba(243,238,228,.66);
   pointer-events:none;
 }
 .board-head{
@@ -234,7 +235,7 @@ button{color:inherit;}
   font-family:var(--mono);
   font-size:10px;
   letter-spacing:.14em;
-  color:rgba(243,238,228,.48);
+  color:rgba(243,238,228,.66);
 }
 .board-row{
   display:grid;
@@ -245,7 +246,7 @@ button{color:inherit;}
   border-bottom:1px solid rgba(255,255,255,.1);
 }
 .board-row:last-child{border-bottom:0;}
-.board-row span{font-size:12px;color:rgba(243,238,228,.58);letter-spacing:.04em;}
+.board-row span{font-size:12px;color:rgba(243,238,228,.66);letter-spacing:.04em;}
 .board-row strong{
   font-family:var(--display);
   font-size:26px;
@@ -254,7 +255,7 @@ button{color:inherit;}
   line-height:1.2;
   color:var(--paper);
 }
-.board-row strong small{font-family:var(--sans);font-size:11px;font-weight:400;color:rgba(243,238,228,.5);margin-left:4px;}
+.board-row strong small{font-family:var(--sans);font-size:11px;font-weight:400;color:rgba(243,238,228,.66);margin-left:4px;}
 .board-row strong.alert{color:var(--orange);}
 
 /* ===== Sections ===== */
@@ -426,26 +427,26 @@ section + section{border-top:1px solid var(--line);margin-top:34px;}
 .tri-opt small{display:block;font-size:10.5px;color:var(--muted);margin-top:1px;}
 .tri-opt:hover{border-color:var(--ink);}
 .tri-opt.active{background:var(--ink);color:var(--paper);border-color:var(--ink);}
-.tri-opt.active small{color:rgba(243,238,228,.62);}
+.tri-opt.active small{color:rgba(243,238,228,.66);}
 .triage-result{
   position:sticky;top:14px;
   background:var(--ink);color:var(--paper);padding:24px;
   border-top:4px solid var(--orange);
 }
 .tri-res-top{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-bottom:12px;}
-.tri-kicker{font-family:var(--mono);font-size:10px;letter-spacing:.14em;color:rgba(243,238,228,.5);}
+.tri-kicker{font-family:var(--mono);font-size:10px;letter-spacing:.14em;color:rgba(243,238,228,.66);}
 .tri-owner{font-size:11.5px;font-weight:700;padding:4px 10px;background:var(--orange);color:#fff;white-space:nowrap;}
 .tri-res-title{margin:0 0 10px;font-family:var(--display);font-size:25px;line-height:1.35;color:var(--paper);}
 .tri-fields{display:grid;grid-template-columns:1fr;gap:10px;margin:14px 0;}
 .tri-field{border-top:1px solid rgba(255,255,255,.12);padding-top:9px;}
-.tri-field span{display:block;font-family:var(--mono);font-size:10px;letter-spacing:.08em;color:rgba(243,238,228,.48);margin-bottom:3px;}
+.tri-field span{display:block;font-family:var(--mono);font-size:10px;letter-spacing:.08em;color:rgba(243,238,228,.66);margin-bottom:3px;}
 .tri-field b{display:block;font-size:13.5px;font-weight:500;line-height:1.7;color:rgba(243,238,228,.92);}
 .tri-first{margin:8px 0 12px;padding-left:20px;font-size:13px;line-height:1.75;color:rgba(243,238,228,.86);}
 .tri-first li{margin-bottom:4px;}
 .tri-script-box{background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.14);padding:12px 14px;margin:12px 0;}
-.tri-script-label{display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:6px;font-family:var(--mono);font-size:10px;letter-spacing:.08em;color:rgba(243,238,228,.5);}
+.tri-script-label{display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:6px;font-family:var(--mono);font-size:10px;letter-spacing:.08em;color:rgba(243,238,228,.66);}
 .tri-script{margin:0;font-size:13px;line-height:1.8;color:rgba(243,238,228,.92);}
-.tri-demand{margin:10px 0 14px;font-size:12px;line-height:1.7;color:rgba(243,238,228,.62);border-left:2px solid var(--gold);padding-left:10px;}
+.tri-demand{margin:10px 0 14px;font-size:12px;line-height:1.7;color:rgba(243,238,228,.66);border-left:2px solid var(--gold);padding-left:10px;}
 .tri-issue-btn{
   width:100%;background:var(--orange);color:#fff;border:0;padding:11px 14px;font-size:13.5px;font-weight:700;cursor:pointer;
   display:flex;justify-content:center;align-items:center;gap:8px;transition:background .2s;
@@ -480,21 +481,21 @@ section + section{border-top:1px solid var(--line);margin-top:34px;}
   position:sticky;top:14px;
   background:var(--ink);color:var(--paper);padding:24px;border-top:4px solid var(--orange);
 }
-.calc-kicker{font-family:var(--mono);font-size:10px;letter-spacing:.14em;color:rgba(243,238,228,.5);}
+.calc-kicker{font-family:var(--mono);font-size:10px;letter-spacing:.14em;color:rgba(243,238,228,.66);}
 .calc-extra{display:flex;align-items:baseline;gap:6px;margin:6px 0 2px;}
 .calc-extra b{font-family:var(--display);font-size:58px;line-height:1.05;color:var(--orange);font-weight:900;}
-.calc-extra span{font-size:14px;color:rgba(243,238,228,.7);}
-.calc-sub{margin:0 0 14px;font-size:12.5px;color:rgba(243,238,228,.62);line-height:1.7;}
+.calc-extra span{font-size:14px;color:rgba(243,238,228,.70);}
+.calc-sub{margin:0 0 14px;font-size:12.5px;color:rgba(243,238,228,.66);line-height:1.7;}
 .calc-stats{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:14px;}
 .calc-stat{border:1px solid rgba(255,255,255,.14);padding:10px 12px;}
-.calc-stat span{display:block;font-size:10.5px;color:rgba(243,238,228,.5);margin-bottom:2px;}
+.calc-stat span{display:block;font-size:10.5px;color:rgba(243,238,228,.66);margin-bottom:2px;}
 .calc-stat b{font-family:var(--display);font-size:22px;line-height:1.2;color:var(--paper);}
 .calc-stat b.warn{color:var(--orange);}
 .calc-breakdown{margin:0;padding:0;list-style:none;border-top:1px solid rgba(255,255,255,.12);}
 .calc-breakdown li{display:flex;justify-content:space-between;gap:14px;padding:8px 0;border-bottom:1px solid rgba(255,255,255,.08);font-size:12.5px;line-height:1.6;}
 .calc-breakdown li span{color:rgba(243,238,228,.68);}
 .calc-breakdown li b{font-family:var(--mono);color:var(--paper);white-space:nowrap;}
-.calc-warn{margin:12px 0 0;font-size:11.5px;line-height:1.7;color:rgba(243,238,228,.5);}
+.calc-warn{margin:12px 0 0;font-size:11.5px;line-height:1.7;color:rgba(243,238,228,.66);}
 
 /* ===== 05 Route map ===== */
 .route-top{display:flex;justify-content:space-between;align-items:center;gap:14px;flex-wrap:wrap;margin-bottom:16px;}
@@ -511,8 +512,8 @@ section + section{border-top:1px solid var(--line);margin-top:34px;}
 }
 .station:hover{transform:translateY(-2px);box-shadow:0 14px 30px rgba(10,25,38,.1);border-color:var(--line-strong);}
 .station.active{background:var(--ink);color:var(--paper);border-color:var(--ink);}
-.station.active .station-en,.station.active .station-count,.station.active .station-go{color:rgba(243,238,228,.62);}
-.station.active .station-no{color:var(--orange);}
+.station.active .station-en,.station.active .station-count,.station.active .station-go{color:rgba(243,238,228,.66);}
+.station.active .station-no{color:#ffb09a;}
 .station.active .station-top{color:rgba(243,238,228,.78);}
 .station-top{display:flex;justify-content:space-between;align-items:center;gap:8px;}
 .station-no{font-family:var(--mono);font-size:11px;font-weight:700;color:var(--gc,var(--orange-dark));letter-spacing:.06em;}
@@ -543,7 +544,7 @@ section + section{border-top:1px solid var(--line);margin-top:34px;}
 .weight-bar i{display:block;height:100%;background:var(--ink);}
 .weight-row:first-of-type .weight-bar i{background:var(--orange);}
 .formula-box{margin:12px 0;padding:13px 14px;background:var(--ink);color:var(--paper);font-size:13px;line-height:1.75;font-family:var(--mono);}
-.formula-box b{color:var(--orange);font-weight:600;}
+.formula-box b{color:#ff9a7d;font-weight:600;}
 .weights-legend{display:flex;flex-wrap:wrap;gap:6px;margin-top:10px;}
 .weights-legend span{font-size:11px;border:1px solid var(--line);padding:2px 7px;color:var(--muted);}
 .caveat-list{margin:0;padding-left:18px;font-size:12.5px;line-height:1.8;color:var(--muted);}
@@ -569,8 +570,8 @@ section + section{border-top:1px solid var(--line);margin-top:34px;}
 .site-foot{background:var(--ink);color:var(--paper);margin-top:48px;padding:40px 0 30px;}
 .site-foot .shell{display:flex;justify-content:space-between;gap:30px;flex-wrap:wrap;align-items:flex-end;}
 .site-foot h3{margin:0 0 6px;font-family:var(--display);font-size:30px;line-height:1.2;}
-.site-foot p{margin:0;max-width:720px;font-size:12.5px;line-height:1.8;color:rgba(243,238,228,.58);}
-.foot-meta{font-family:var(--mono);font-size:11px;color:rgba(243,238,228,.5);text-align:right;line-height:1.9;white-space:nowrap;}
+.site-foot p{margin:0;max-width:720px;font-size:12.5px;line-height:1.8;color:rgba(243,238,228,.66);}
+.foot-meta{font-family:var(--mono);font-size:11px;color:rgba(243,238,228,.66);text-align:right;line-height:1.9;white-space:nowrap;}
 
 @media (max-width:1180px){
   .aid-grid{grid-template-columns:repeat(2,minmax(0,1fr));}
@@ -654,12 +655,12 @@ section + section{border-top:1px solid var(--line);margin-top:34px;}
 .rx-item:hover{background:var(--paper);}
 .rx-item.active{background:var(--ink);color:var(--paper);}
 .rx-item-no{font-family:var(--mono);font-size:10.5px;line-height:1.9;color:var(--muted-2);}
-.rx-item.active .rx-item-no{color:var(--orange);}
+.rx-item.active .rx-item-no{color:#ff9a7d;}
 .rx-item-name{display:block;font-size:13px;font-weight:600;line-height:1.45;}
 .rx-item-meta{display:flex;flex-wrap:wrap;gap:5px;align-items:center;margin-top:4px;font-size:10.5px;color:var(--muted);}
-.rx-item.active .rx-item-meta{color:rgba(243,238,228,.62);}
+.rx-item.active .rx-item-meta{color:rgba(243,238,228,.66);}
 .rx-item-count{font-family:var(--mono);font-size:10.5px;color:var(--muted-2);line-height:1.9;white-space:nowrap;}
-.rx-item.active .rx-item-count{color:rgba(243,238,228,.62);}
+.rx-item.active .rx-item-count{color:rgba(243,238,228,.66);}
 .rx-empty{padding:24px 10px;font-size:12.5px;line-height:1.8;color:var(--muted);text-align:center;}
 
 .sev{
@@ -775,7 +776,7 @@ section + section{border-top:1px solid var(--line);margin-top:34px;}
   background:var(--ink);color:var(--paper);padding:11px 13px;margin:10px 0;
 }
 .sol-script-top{display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:6px;}
-.sol-script-top span{font-family:var(--mono);font-size:9.5px;letter-spacing:.1em;color:rgba(243,238,228,.5);}
+.sol-script-top span{font-family:var(--mono);font-size:9.5px;letter-spacing:.1em;color:rgba(243,238,228,.66);}
 .sol-script p{margin:0;font-size:12.5px;line-height:1.8;color:rgba(243,238,228,.92);}
 .sol-foot{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:10px;}
 .sol-note{border:1px solid var(--line);background:var(--paper);padding:8px 10px;min-width:0;}
@@ -816,12 +817,12 @@ section + section{border-top:1px solid var(--line);margin-top:34px;}
   position:sticky;top:12px;background:var(--ink);color:var(--paper);padding:22px 20px;border-top:4px solid var(--orange);
 }
 .check-head{display:flex;justify-content:space-between;align-items:flex-end;gap:10px;margin-bottom:8px;}
-.check-kicker{font-family:var(--mono);font-size:10px;letter-spacing:.12em;color:rgba(243,238,228,.5);}
+.check-kicker{font-family:var(--mono);font-size:10px;letter-spacing:.12em;color:rgba(243,238,228,.66);}
 .check-head h3{margin:2px 0 0;font-family:var(--display);font-size:23px;line-height:1.25;}
 .check-count{font-family:var(--mono);font-size:13px;color:var(--orange);white-space:nowrap;}
 .check-bar{height:6px;background:rgba(255,255,255,.14);margin-bottom:10px;}
 .check-bar i{display:block;height:100%;width:0;background:var(--orange);transition:width .2s;}
-.check-intro{margin:0 0 10px;font-size:12px;line-height:1.7;color:rgba(243,238,228,.62);}
+.check-intro{margin:0 0 10px;font-size:12px;line-height:1.7;color:rgba(243,238,228,.66);}
 .check-list{display:flex;flex-direction:column;}
 .check-item{
   display:grid;grid-template-columns:18px minmax(0,1fr);gap:9px;align-items:start;
@@ -831,10 +832,10 @@ section + section{border-top:1px solid var(--line);margin-top:34px;}
 .check-item input{
   width:16px;height:16px;margin:2px 0 0;accent-color:var(--orange);cursor:pointer;
 }
-.check-q{display:block;font-size:12.5px;line-height:1.55;color:rgba(243,238,228,.9);}
-.check-hint{display:block;font-size:10.5px;line-height:1.55;color:rgba(243,238,228,.48);margin-top:2px;}
-.check-item.done .check-q{color:rgba(243,238,228,.45);text-decoration:line-through;}
-.check-item.done .check-hint{color:rgba(243,238,228,.3);}
+.check-q{display:block;font-size:12.5px;line-height:1.55;color:rgba(243,238,228,.90);}
+.check-hint{display:block;font-size:10.5px;line-height:1.55;color:rgba(243,238,228,.66);margin-top:2px;}
+.check-item.done .check-q{color:rgba(243,238,228,.66);text-decoration:line-through;}
+.check-item.done .check-hint{color:rgba(243,238,228,.66);}
 .check-foot{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-top:12px;}
 .check-done{font-size:12px;font-weight:700;color:#7ed6c8;opacity:0;transition:opacity .2s;}
 .check-done.show{opacity:1;}
@@ -991,7 +992,7 @@ html.immersion-off .depth-bg__tile { will-change: auto; }
 .immersion-top-btn .immersion-dot { width: 6px; height: 6px; margin-right: 0; background: var(--orange, #df4e2c); }
 .immersion-top-btn .imm-long { display: inline; }
 .immersion-top-btn .imm-short { display: none; }
-.immersion-top-btn.is-off { color: rgba(243, 238, 228, .55); border-color: rgba(243, 238, 228, .18); }
+.immersion-top-btn.is-off { color: rgba(243, 238, 228, .66); border-color: rgba(243, 238, 228, .66); }
 .immersion-top-btn.is-off .immersion-dot { background: rgba(243, 238, 228, .3); }
 .immersion-top-btn:hover .immersion-dot { background: #fff; }
 .immersion-top-btn.is-off:hover { color: #fff; border-color: rgba(223, 78, 44, .72); }
@@ -1017,6 +1018,11 @@ main > .shell{display:flex;flex-direction:column}
 main > .shell > section{margin-top:44px}
 #map{margin-top:10px}
 </style>
+
+<style id="contrast-overrides">
+.aid-rule b,.aid-rule strong,#checkCount,.calc-kicker b,.calc-box strong{color:#ff9a7d;}
+.b-red{color:#9c2d22;}
+</style>
 </head>
 <body>
 
@@ -1040,27 +1046,27 @@ main > .shell > section{margin-top:44px}
       <div>
         <p class="eyebrow">Global e-commerce full-lifecycle problem &amp; solution atlas / 2026</p>
         <h1>电商全流程问题与<br><em>解法</em>图谱 2026</h1>
-        <p class="dek">不是只有售后才叫问题。从<strong>选品备货、上架定价、投流获客、发货物流，到售后纠纷和利润</strong>，本页把 12 个经营环节的 <strong>72 个真实高频问题</strong>拆成 <strong>267 套能直接照做的解法</strong>；售后急救放在后半程，出问题时可以一键直达。新增季节受众、存储卡行情、流量成本、AI 比价购前压力测试等真实市场问题。</p>
+        <p class="dek">不是只有售后才叫问题。从<strong>开店入驻、选品备货、库存仓储、上架定价、投流获客、发货物流，到售后纠纷、资金税务和利润复盘</strong>，本页把 16 个经营环节的 <strong>94 个真实高频问题</strong>拆成 <strong>333 套能直接照做的解法</strong>；售后急救放在后半程，出问题时可以一键直达。既覆盖季节受众、存储卡行情、流量成本、AI 比价购前压力测试等真实市场问题，也补齐了主体资质、库存、财税与经营复盘这些新手最容易漏掉的环节。</p>
         <div class="hero-meta">
-          <span>72 个真实问题</span>
-          <span>12 个经营环节</span>
-          <span>267 套可执行解法</span>
+          <span>94 个真实问题</span>
+          <span>16 个经营环节</span>
+          <span>333 套可执行解法</span>
           <span>8 个售后急救场景</span>
           <span>5 维推荐度</span>
         </div>
         <div class="hero-cta">
-          <a class="primary" href="#map">先看 12 站全流程问题地图</a>
-          <a href="#library">打开 72 问题处方库</a>
+          <a class="primary" href="#map">先看 16 站全流程问题地图</a>
+          <a href="#library">打开 94 问题处方库</a>
           <a href="#firstaid">售后急救四步</a>
         </div>
       </div>
-      <aside class="hero-board" aria-label="关键数据">
+      <div class="hero-board" aria-label="关键数据">
         <div class="board-head">DATA SNAPSHOT / 2026</div>
-        <div class="board-row"><span>问题样本</span><strong id="kpiIssues">72<small>个</small></strong></div>
-        <div class="board-row"><span>覆盖环节</span><strong id="kpiGroups">12<small>站</small></strong></div>
-        <div class="board-row"><span>可执行解法</span><strong id="kpiSolutions" class="alert">267<small>套</small></strong></div>
+        <div class="board-row"><span>问题样本</span><strong id="kpiIssues">94<small>个</small></strong></div>
+        <div class="board-row"><span>覆盖环节</span><strong id="kpiGroups">16<small>站</small></strong></div>
+        <div class="board-row"><span>可执行解法</span><strong id="kpiSolutions" class="alert">333<small>套</small></strong></div>
         <div class="board-row"><span>售后急救场景</span><strong id="kpiScenarios">8<small>类</small></strong></div>
-      </aside>
+      </div>
     </div>
   </div>
 </header>
@@ -1123,7 +1129,7 @@ main > .shell > section{margin-top:44px}
             <div class="tri-options" id="triDemand"></div>
           </div>
         </div>
-        <aside class="triage-result" aria-live="polite">
+        <div class="triage-result" aria-live="polite">
           <div class="tri-res-top">
             <span class="tri-kicker">RECOMMENDED HANDLING / 判责结果</span>
             <span class="tri-owner" id="triageOwner">卖家责任</span>
@@ -1140,7 +1146,7 @@ main > .shell > section{margin-top:44px}
           </div>
           <p class="tri-demand" id="triageDemandNote">—</p>
           <button type="button" class="tri-issue-btn" id="triageIssueBtn">打开对应问题与完整解法</button>
-        </aside>
+        </div>
       </div>
     </section>
 
@@ -1193,7 +1199,7 @@ main > .shell > section{margin-top:44px}
           </div>
           <p class="calc-note">残值率举例：退回后能当新品再卖，残值率可填 100%；有轻微瑕疵要折价，填 50%–80%；只能报废就填 0%。</p>
         </div>
-        <aside class="calc-result" aria-live="polite">
+        <div class="calc-result" aria-live="polite">
           <div class="calc-kicker">EXTRA COST ESTIMATE / 本单额外支出估算</div>
           <div class="calc-extra"><b id="calcExtra">18.8</b><span>元</span></div>
           <p class="calc-sub" id="calcSub">—</p>
@@ -1203,18 +1209,18 @@ main > .shell > section{margin-top:44px}
           </div>
           <ul class="calc-breakdown" id="calcBreakdown"></ul>
           <p class="calc-warn">口径说明：这里只算“因为处理这次售后而多掏的钱”，不含应退给买家的货款，也不含平台罚款、客服人工和推广费。它不是会计利润表，只帮你比较处理方式。</p>
-        </aside>
+        </div>
       </div>
     </section>
 
-    <!-- ===== 05 12 站问题全景线路图 ===== -->
+    <!-- ===== 05 16 站问题全景线路图 ===== -->
     <section id="map">
       <div class="section-head">
         <div class="section-title-wrap">
           <span class="section-no">01 / PROBLEM ROUTE</span>
-          <h2>12 站问题全景：从选品到利润</h2>
+          <h2>16 站问题全景：从开店入驻到利润复盘</h2>
         </div>
-        <p class="section-desc">电商不是只有售后。按经营顺序走完 12 站，每一站 5–7 个问题；圆点代表严重度，颜色越深越急。点任意一站，直接筛选下方处方库。</p>
+        <p class="section-desc">电商不是只有售后。按经营顺序走完 16 站，每站 5–7 个问题；圆点代表严重度，颜色越深越急。点任意一站，直接筛选下方处方库。</p>
       </div>
       <div class="route-top">
         <div class="route-summary" id="mapSummary"></div>
@@ -1228,24 +1234,24 @@ main > .shell > section{margin-top:44px}
       <div class="route-grid" id="routeGrid"></div>
     </section>
 
-    <!-- ===== 06 60 问题与推荐解法库 ===== -->
+    <!-- ===== 06 94 个问题与推荐解法库 ===== -->
     <section id="library">
       <div class="section-head">
         <div class="section-title-wrap">
           <span class="section-no">02 / SOLUTION LIBRARY</span>
-          <h2>72 个全流程问题与推荐解法库</h2>
+          <h2>94 个全流程问题与推荐解法库</h2>
         </div>
         <p class="section-desc">先选问题，再看处方。每套解法都写清成本、耗时、难度、三步操作、可复制话术、风险和适用时机；点开解法卡片展开细节，同一问题内按推荐度从高到低排。</p>
       </div>
       <div class="rx-mobile-top">
         <span id="rxMobileHint">当前：—</span>
-        <button type="button" id="rxDrawerToggle">打开 72 个问题列表</button>
+        <button type="button" id="rxDrawerToggle">打开 94 个问题列表</button>
       </div>
       <div class="rx-layout">
-        <aside class="rx-list-panel" id="rxListPanel" aria-label="问题列表">
+        <div class="rx-list-panel" id="rxListPanel" aria-label="问题列表">
           <div class="rx-panel-head">
             <b>问题列表</b>
-            <span>72 题 / 12 站</span>
+            <span>94 题 / 16 站</span>
             <button type="button" class="rx-list-close" id="rxListClose">关闭</button>
           </div>
           <div class="rx-controls">
@@ -1261,9 +1267,9 @@ main > .shell > section{margin-top:44px}
               </select>
             </div>
           </div>
-          <div class="rx-count-row"><span>当前 <b id="rxCount">72</b> 个问题</span><button type="button" class="rx-reset" id="rxReset">清空筛选</button></div>
+          <div class="rx-count-row"><span>当前 <b id="rxCount">94</b> 个问题</span><button type="button" class="rx-reset" id="rxReset">清空筛选</button></div>
           <div class="rx-list" id="rxList" role="listbox" aria-label="问题"></div>
-        </aside>
+        </div>
         <article class="rx-detail" id="rxDetail" aria-live="polite"></article>
       </div>
       <div class="rx-backdrop" id="rxBackdrop"></div>
@@ -1280,7 +1286,7 @@ main > .shell > section{margin-top:44px}
       </div>
       <div class="tools-layout">
         <div class="script-grid" id="scriptGrid"></div>
-        <aside class="check-panel" id="checklist" aria-label="发货前 10 问">
+        <div class="check-panel" id="checklist" aria-label="发货前 10 问">
           <div class="check-head">
             <div>
               <div class="check-kicker">PRE-SHIP CHECK / 出库前核对</div>
@@ -1295,7 +1301,7 @@ main > .shell > section{margin-top:44px}
             <span class="check-done" id="checkDone">10 项全部核对，可以出库</span>
             <button type="button" class="check-reset" id="checkReset">重置清单</button>
           </div>
-        </aside>
+        </div>
       </div>
     </section>
 
@@ -1356,7 +1362,7 @@ main > .shell > section{margin-top:44px}
   <div class="shell">
     <div>
       <h3>先救火，再补墙。</h3>
-      <p>全球电商问题与售后解决图谱 2026：12 个经营环节、72 个高频问题、267 套推荐解法、8 个售后急救场景、1 个判责器和 1 个成本计算器。先看选品、季节受众、价格行情、流量与竞争，再看发货、售后和利润；每次售后都变成流程改良的入口。</p>
+      <p>全球电商问题与售后解决图谱 2026：16 个经营环节、94 个高频问题、333 套推荐解法、69 条公开来源、8 个售后急救场景、1 个判责器和 1 个成本计算器。先看选品、季节受众、价格行情、流量与竞争，再看发货、售后和利润；每次售后都变成流程改良的入口。</p>
     </div>
     <div class="foot-meta">FULL-FLOW / ATLAS 2026<br>核对截止 2026.12.25<br>单文件离线可用 · 无外部追踪</div>
   </div>
@@ -1366,7 +1372,7 @@ main > .shell > section{margin-top:44px}
 /* 全球电商问题与售后解决图谱 2026 —— 基础模型、场景、话术、判责选项与来源 */
 const PROB_META = {
   title: "全球电商问题与售后解决图谱 2026",
-  cutoff: "2026-12-24",
+  cutoff: "2026-12-25",
   formula: "推荐度 = 成功率×35% + 成本友好×20% + 速度×15% + 合规安全×15% + 体验复购×15%",
   weights: [
     { key: "success", label: "成功率", pct: 35, hint: "按这套做法，问题一次解决、不反弹的概率" },
@@ -1381,18 +1387,136 @@ const PROB_META = {
 const ISSUES = [];
 
 const GROUPS = [
-  { id: "select", name: "选品与货源", en: "Sourcing", short: "选品", color: "#b5852a", note: "源头选错，后面每一步都在替它还债。" },
-  { id: "listing", name: "上架与内容", en: "Listing & Content", short: "上架", color: "#255f89", note: "标题、主图、详情页，决定买家信不信、点不点。" },
-  { id: "pricing", name: "定价与促销", en: "Pricing & Promo", short: "定价", color: "#b27a1f", note: "卖出去不等于赚到，价格设置一错就真金白银地亏。" },
-  { id: "traffic", name: "流量与推广", en: "Traffic & Ads", short: "流量", color: "#df4e2c", note: "没流量发愁，乱买流量更发愁。先接得住，再放大。" },
-  { id: "presale", name: "售前与客服", en: "Pre-sale & CS", short: "售前", color: "#16756e", note: "买家开口的那一刻，成交和纠纷同时开始。" },
-  { id: "order", name: "订单与发货", en: "Order & Fulfillment", short: "发货", color: "#5b6b7a", note: "仓库里的小错，到了买家手里就是售后大事。" },
-  { id: "logistics", name: "物流与跨境", en: "Logistics", short: "物流", color: "#2f7b76", note: "运费、破损、丢件、清关，是低客单利润的隐形黑洞。" },
-  { id: "after", name: "售后与退换", en: "After-sales", short: "售后", color: "#c0392b", note: "急救核心区：先稳住、再取证、定责任、留痕闭环。", core: true },
-  { id: "dispute", name: "纠纷与平台介入", en: "Disputes", short: "纠纷", color: "#744b95", note: "平台只看证据和规则，不看谁更委屈。", core: true },
-  { id: "review", name: "评价与口碑", en: "Reviews", short: "评价", color: "#a54868", note: "一条置顶差评，能抵掉一周的推广费。" },
-  { id: "compliance", name: "合规与店铺安全", en: "Compliance", short: "合规", color: "#a33322", note: "不踩红线，才有资格谈长期经营。" },
-  { id: "profit", name: "复购与利润", en: "Retention & Profit", short: "利润", color: "#4f6b3a", note: "最后一公里：把一次成交变成算得清的长期生意。" }
+  {
+    "id": "setup",
+    "name": "开店入驻与主体",
+    "en": "Store Setup & Entity",
+    "short": "开店",
+    "color": "#7b5a36",
+    "note": "主体、资质、类目、账户先办对，后面才不会被驳回或冻结。"
+  },
+  {
+    "id": "select",
+    "name": "选品与货源",
+    "en": "Sourcing",
+    "short": "选品",
+    "color": "#7e5a12",
+    "note": "源头选错，后面每一步都在替它还债。"
+  },
+  {
+    "id": "inventory",
+    "name": "库存与仓储",
+    "en": "Inventory & Warehouse",
+    "short": "库存",
+    "color": "#3f6320",
+    "note": "库存是现金的另一种形态：账实不符、断货、滞销都在这里发生。"
+  },
+  {
+    "id": "listing",
+    "name": "上架与内容",
+    "en": "Listing & Content",
+    "short": "上架",
+    "color": "#255f89",
+    "note": "标题、主图、详情页，决定买家信不信、点不点。"
+  },
+  {
+    "id": "pricing",
+    "name": "定价与促销",
+    "en": "Pricing & Promo",
+    "short": "定价",
+    "color": "#805a0c",
+    "note": "卖出去不等于赚到，价格设置一错就真金白银地亏。"
+  },
+  {
+    "id": "traffic",
+    "name": "流量与推广",
+    "en": "Traffic & Ads",
+    "short": "流量",
+    "color": "#b93c1c",
+    "note": "没流量发愁，乱买流量更发愁。先接得住，再放大。"
+  },
+  {
+    "id": "presale",
+    "name": "售前与客服",
+    "en": "Pre-sale & CS",
+    "short": "售前",
+    "color": "#16756e",
+    "note": "买家开口的那一刻，成交和纠纷同时开始。"
+  },
+  {
+    "id": "order",
+    "name": "订单与发货",
+    "en": "Order & Fulfillment",
+    "short": "发货",
+    "color": "#5b6b7a",
+    "note": "仓库里的小错，到了买家手里就是售后大事。"
+  },
+  {
+    "id": "logistics",
+    "name": "物流与跨境",
+    "en": "Logistics",
+    "short": "物流",
+    "color": "#2f7b76",
+    "note": "运费、破损、丢件、清关，是低客单利润的隐形黑洞。"
+  },
+  {
+    "id": "after",
+    "name": "售后与退换",
+    "en": "After-sales",
+    "short": "售后",
+    "color": "#c0392b",
+    "note": "急救核心区：先稳住、再取证、定责任、留痕闭环。",
+    "core": true
+  },
+  {
+    "id": "dispute",
+    "name": "纠纷与平台介入",
+    "en": "Disputes",
+    "short": "纠纷",
+    "color": "#744b95",
+    "note": "平台只看证据和规则，不看谁更委屈。",
+    "core": true
+  },
+  {
+    "id": "review",
+    "name": "评价与口碑",
+    "en": "Reviews",
+    "short": "评价",
+    "color": "#a54868",
+    "note": "一条置顶差评，能抵掉一周的推广费。"
+  },
+  {
+    "id": "compliance",
+    "name": "合规与店铺安全",
+    "en": "Compliance",
+    "short": "合规",
+    "color": "#a33322",
+    "note": "不踩红线，才有资格谈长期经营。"
+  },
+  {
+    "id": "finance",
+    "name": "资金结算与税务",
+    "en": "Cash, Settlement & Tax",
+    "short": "资金",
+    "color": "#3d6f7d",
+    "note": "销售额不是利润，到账才是现金；平台账期、对账和报税都不能漏。"
+  },
+  {
+    "id": "data",
+    "name": "数据与经营复盘",
+    "en": "Data & Review",
+    "short": "复盘",
+    "color": "#7a5b8a",
+    "note": "不复盘，同样的坑每季度踩一次；只看 GMV 会把亏损当成增长。"
+  },
+  {
+    "id": "profit",
+    "name": "复购与利润",
+    "en": "Retention & Profit",
+    "short": "利润",
+    "color": "#4f6b3a",
+    "note": "最后一公里：把一次成交变成算得清的长期生意。"
+  }
 ];
 const GROUP_MAP = Object.fromEntries(GROUPS.map(g => [g.id, g]));
 
@@ -1575,7 +1699,7 @@ const SOURCES = [
   { g: "海外平台规则", name: "Shopee Help Center", url: "https://help.shopee.com/", note: "退货退款、运输损坏与卖家保护政策" },
   { g: "海外平台规则", name: "TikTok Shop Seller Center", url: "https://seller-us.tiktok.com/", note: "履约时效、退货退款与违规管理" },
   { g: "海外平台规则", name: "AliExpress Seller Center", url: "https://sell.aliexpress.com/", note: "跨境卖家发货、纠纷与售后规则" },
-  { g: "海外平台规则", name: "美国 FTC 邮购与电话订购规则", url: "https://www.ftc.gov/business-guidance/resources/business-guide-ftcs-mail-internet-or-telephone-order-merchandise-rule", note: "跨境美国站延迟发货必须通知买家并提供取消选项" },
+  { g: "海外平台规则", name: "美国 FTC 邮购与电话订购规则（eCFR 16 CFR Part 435）", url: "https://www.ecfr.gov/current/title-16/chapter-I/subchapter-D/part-435", note: "跨境美国站延迟发货必须通知买家并提供取消选项" },
   { g: "物流理赔", name: "顺丰速运", url: "https://www.sf-express.com/chn/sc", note: "保价、理赔流程与运单条款" },
   { g: "物流理赔", name: "京东物流", url: "https://www.jdl.com/", note: "时效承诺、保价与破损丢失理赔" },
   { g: "物流理赔", name: "中通快递", url: "https://www.zto.com/", note: "运单条款与客服申诉入口" },
@@ -1605,6 +1729,74 @@ const SOURCES = [
   { g: "市场与经营调研", name: "Ipsos：走向 Agentic Commerce", url: "https://www.ipsos.com/sites/default/files/ct/publication/documents/2026-11/%E8%B5%B0%E5%90%91Agentic%20Commerce_1022.pdf", note: "AI 引荐流量转化率比普通搜索高近 50%、客单价高 14%，但商品信息需可被 AI 读懂。" },
   { g: "市场与经营调研", name: "国务院公报：《网络交易平台规则监督管理办法》", url: "https://www.gov.cn/gongbao/2026/issue_12666/202604/content_7065115.html", note: "2026-02-01 施行：不得强制商家承担退款不退货、强制促销、收取不合理费用。" },
   { g: "市场与经营调研", name: "国家互联网信息办公室（AI 内容标识等规定）", url: "https://www.cac.gov.cn/", note: "《人工智能生成合成内容标识办法》自 2025-09-01 施行，AI 生成合成内容需按规定添加标识。" }
+,
+  
+  {
+    "g": "法律法规",
+    "name": "网络交易平台规则监督管理办法（市场监管总局 2026）",
+    "url": "https://www.samr.gov.cn/wljys/gzzd/art/2026/art_74b094e2fda240cbada023e223bc25bb.html",
+    "note": "2026-02-01 施行：平台不得强制商家承担退款不退货、强制开通非必需服务或强制促销，不得收取不合理费用。"
+  },
+  {
+    "g": "法律法规",
+    "name": "直播电商监督管理办法（中国政府网公报 2026）",
+    "url": "https://www.gov.cn/gongbao/2026/issue_12666/202604/content_7065114.html",
+    "note": "2025-12-18 公布、2026-02-01 施行，明确直播电商平台、直播间运营者、主播与 MCN 的责任边界。"
+  },
+  {
+    "g": "法律法规",
+    "name": "网络交易监督管理办法（市场监管总局）",
+    "url": "https://www.samr.gov.cn/cms_files/filemanager/1647978232/attach/20253/4cf5d392ec5e46db815ddc51a242be1f.pdf",
+    "note": "禁止虚构交易、编造评价、误导展示；未经消费者同意不得发送商业性信息。"
+  },
+  {
+    "g": "法律法规",
+    "name": "市场监管总局：构建互利共赢的平台治理机制（2026-01）",
+    "url": "https://www.samr.gov.cn/xw/mtjj/art/2026/art_2760b4ed6e14466fbde7f64bc3a9dea7.html",
+    "note": "解读治理滥用仅退款、强制运费险、全网最低价等损害商家权益的问题。"
+  },
+  {
+    "g": "财税与海关",
+    "name": "互联网平台企业涉税信息报送规定（国务院令第 810 号）",
+    "url": "https://www.gov.cn/zhengce/content/202506/content_7029052.htm",
+    "note": "平台按规定向税务机关报送平台内经营者和从业人员的身份信息、收入信息。"
+  },
+  {
+    "g": "财税与海关",
+    "name": "国家税务总局：互联网平台企业报送涉税信息有关事项公告",
+    "url": "https://fgk.chinatax.gov.cn/zcfgk/c100012/c5241477/content.html",
+    "note": "平台按季度报送经营者身份与收入信息，2025 年 10 月首次报送，逾期/错误需更正。"
+  },
+  {
+    "g": "财税与海关",
+    "name": "国家税务总局：税务提示网店主播防涉税风险（2026-08）",
+    "url": "https://www.chinatax.gov.cn/chinatax/n810219/n810780/c5251847/content.html",
+    "note": "建议商家导出全部平台收入明细与全部收款账户流水核对，收入申报不足的依法更正。"
+  },
+  {
+    "g": "财税与海关",
+    "name": "海关总署：跨境电商出口模式与备案问答（2026-12）",
+    "url": "http://www.customs.gov.cn/customs/2026-12/04/article_2026120414082126832.html",
+    "note": "9610 直发、9710 B2B、9810 海外仓、1210 保税出口的适用条件与三单匹配要求。"
+  },
+  {
+    "g": "财税与海关",
+    "name": "中山跨境电商公共服务平台：跨境电商业务指引（2026 年版）",
+    "url": "https://www.zhongshaneport.com/uploads/1/file/ueditor/202601/1767595296526009800.pdf",
+    "note": "9610 无票免税、综试区企业所得税核定征收、9810 海外仓退税等政策梳理。"
+  },
+  {
+    "g": "财税与海关",
+    "name": "上海企业出海综合服务平台：跨境电商低值订单履约合规研究（2026-12）",
+    "url": "https://desk.sh.gov.cn/zxfw/yjbg/fxbg/20261211/1d17be90967946668d18a72bff9e4cb5/f1a864b3bec54666817800aaf31ed541.pdf",
+    "note": "美国暂停 800 美元以下 de minimis 免税；欧盟 2026-07-01 起按每项商品征 3 欧元临时关税，2026-11-01 起加收 2 欧元处理费。"
+  },
+  {
+    "g": "国内平台规则",
+    "name": "抖音电商学习中心：售后争议处理总则",
+    "url": "https://school.jinritemai.com/doudian/web/articlev0/101834",
+    "note": "2026-11-30 版：运费按谁过错谁承担；价保、试用等承诺有歧义时按有利于消费者解释。"
+  }
 ];
 /* 第 1–15 题：选品与货源 / 上架与内容 / 定价与促销 */
 ISSUES.push(
@@ -3681,6 +3873,564 @@ P("p60", "资金周转紧、账期和压货压得喘不过气", "profit", 3, 3,
   ]),
 // __MORE__
 );
+
+/* 第 73–92 题：补齐开店入驻、库存仓储、资金税务、数据复盘 4 个环节 */
+ISSUES.push(
+P("p73", "主体类型选错，入驻被驳回或类目开不了", "setup", 3, 4,
+  "我拿个人身份证去开微信小店，审核直接说不支持；换个体户又发现部分类目还是受限。",
+  "没先查平台支持的主体、店型与类目范围就办执照或买店铺，结果审核驳回、类目不全、对公账户也对不上。",
+  "耽误开业 1–4 周；重复注册可能占用经营者身份；品牌店、跨境店和对公结算都会受影响。",
+  ["在目标平台官方招商页逐项核对个人、个体户、企业分别能开什么店型与类目。", "把平台要求的证件、账户、品牌资料清单截图保存，对照现有条件勾选。", "缺什么补什么；不符合就换店型或换平台，不用买来的店铺硬做。"],
+  ["不要买他人店铺、借身份证或找代办包装虚假地址。", "不要先交保证金再回头查自己能不能经营该类目。"],
+  "电子商务法第 10、15 条要求市场主体登记与亮照经营；各平台招商页对个人/个体户/企业店型的开放范围不同（如微信小店开店须个体工商户或企业，个人只能做带货者）。具体以目标平台当期招商页为准。",
+  ["开店前做一张“平台 × 店型 × 类目 × 主体”对照表，只查官方招商页。", "把执照经营范围、对公账户、品牌授权按目标店型提前备齐。"],
+  [
+    S("先查官方招商页再选主体", "把目标平台的店型、类目、主体要求拉成清单，选门槛最低且能长期用的组合。", "零成本", "1–2 小时", "易",
+      "主体选错是返工成本最高的一步，先查清楚比事后换店省得多。",
+      "打开 2–3 个目标平台的官方招商/入驻页|记录个人、个体户、企业分别支持的店型与类目|按预算和长期计划选定首选+备选平台",
+      "内部开店对比表：平台____｜店型____｜主体要求____｜目标类目____｜保证金____｜佣金____｜结论：可选/不可选。",
+      "官方页面更新频繁，以提交入驻时的后台提示为准。", "还没办执照或还没提交入驻前", "54554"),
+    S("按经营范围办个体户或公司", "通过当地政务服务网或市场监管窗口办理，经营范围覆盖互联网销售、销售、咨询等实际业务。", "低", "3–7 个工作日", "中",
+      "个体户成本低、适合起步；需要品牌店、对公户或跨境时公司更稳。",
+      "在当地政务网查名称与经营范围规范表述|准备经营者/法人身份证和经营场所材料在线申请|领取电子营业执照后刻章、开对公户并做税务登记",
+      "您好，我想办理个体工商户/有限责任公司，主营互联网销售，经营范围想包含：互联网销售、日用百货销售、咨询策划服务，请帮我看是否规范。",
+      "注册地址异常或长期不报税会进经营异常名录，影响入驻。", "目标平台要求执照或需要开对公账户时", "45444"),
+    S("按平台清单补资料重新提交", "针对审核驳回原因逐项补齐证件、实名和账户信息，再通过官方入口重新提交。", "低", "1–5 个工作日", "易",
+      "多数驳回是资料缺失或不一致，补对资料比反复换平台更快。",
+      "截图保存驳回原因和缺件清单|核对证件有效期、姓名、证照编号与平台填写完全一致|补齐后从官方入驻/申诉入口重提并记录工单号",
+      "平台审核专员您好，我的入驻申请被驳回，原因是____；现已补充____（证件/授权/账户信息），申请复核，谢谢。",
+      "不要重复用同一套被拒资料硬撞，也不要提交 PS 修改过的证件。", "入驻被驳回或资料补充通知后", "45454")
+  ]),
+P("p74", "保证金和类目资质没备齐，商品上不了架", "setup", 3, 4,
+  "店开好了才发现食品要许可证，保证金还要按类目补交，商品一直卡在审核。",
+  "只看营业执照就急着上架，忽略类目许可证、检测报告、品牌授权、保证金和保证险规则，商品被扣或无法发布。",
+  "新品错过档期，链接被下架或扣分，严重时影响店铺权重和活动报名。",
+  ["在商家后台的发布商品页查看目标类目的资质、保证金与保证险要求。", "把现有证照按“已有/缺/不适用”三栏列清单，缺证的类目先停发。", "低门槛自营类目先上架，特殊类目补证通过后再发。"],
+  ["不要用假证、借来的许可证或过期检测报告。", "不要把禁售/限售商品换个标题继续发布。"],
+  "电子商务法第 12 条要求依法取得行政许可；食品安全法、化妆品监督管理条例等对特殊类目有许可证、备案和检测要求；平台入驻规则要求按类目缴纳保证金并上传资质。",
+  ["建立“类目资质台账”，记录许可证/检测/授权/保证金/到期日。", "每月检查一次证照有效期与平台类目规则变化。"],
+  [
+    S("先查类目准入清单再定首发款", "只把资料齐全、无需特殊许可的类目作为首批上架款。", "零成本", "1–2 小时", "易",
+      "先让店铺跑起来，比一上来卡在许可证上更现实。",
+      "在后台搜索目标类目的准入要求|核对许可证、检测报告、品牌授权是否齐全|把缺证类目列进“待补证”，先发合规款",
+      "内部类目准入表：类目____｜所需资质____｜我方是否具备____｜保证金____｜结论：先上/补证后再上。",
+      "平台类目资质要求可能调整，上架前以后台发布页提示为准。", "开店后准备首批上架时", "55454"),
+    S("通过官方渠道补证或检测", "向市场监管部门/认证机构申请许可证、检测报告，或向下游合规供应商换货。", "中", "1–4 周", "中",
+      "特殊类目的门槛就是竞争壁垒，补齐后能卖更久。",
+      "向当地主管部门或官方政务网查办理流程和材料|提交产品资料并安排送检/现场核查|把电子证照和检测报告归档到平台后台",
+      "您好，我计划在电商平台销售____类产品，想咨询需要办理哪些许可证/备案及检测项目，请提供官方办事指南。",
+      "不要相信“包过”的第三方办证，先查发证机关官网名单。", "确定要做食品、美妆、母婴等特殊类目时", "34445"),
+    S("用保证险/保证金规则降低占用", "对比现金保证金与保证险/履约险，选择占用资金更少的合规方式。", "低", "1 天", "易",
+      "把现金留在周转上，避免保证金把现金流锁死。",
+      "查平台当前保证金与保证险规则|确认保证险是否被该店型/类目支持及理赔条件|选择后截图保存缴费凭证和有效期",
+      "内部资金表：店铺____｜类目____｜现金保证金____元｜保证险年费____元｜到期日____｜选择：现金/保证险。",
+      "保证险不是“免缴保证金”，违规赔付和类目变动仍可能产生追缴。", "多个类目需要保证金、现金紧张时", "45354")
+  ]),
+P("p75", "品牌授权和商标链路不全，被下架或判侵权", "setup", 4, 3,
+  "我是正规进货，但拿不出品牌授权书，链接被投诉侵权直接下架。",
+  "卖品牌货、同款或开旗舰/专营店时，商标注册证、逐级授权书、进货发票、采购合同链路不完整或授权已过期。",
+  "链接下架、扣分、保证金赔付，严重时封店并面临品牌方索赔。",
+  ["先下架涉诉链接并保存平台通知、投诉编号和举证截止时间。", "向供应商索要商标注册证、逐级授权书、正规发票和采购合同。", "按平台知识产权申诉入口提交完整证据链；证据不足就先沟通整改。"],
+  ["不要伪造授权书、PS 商标或拿工厂口头许可当授权。", "不要用“原单、尾单、工厂同款”规避品牌授权。"],
+  "商标法、电子商务法第 12 条；平台知识产权保护规则要求品牌商品提供商标注册证或有效授权链；广告法禁止虚假宣传和混淆。",
+  ["上架前归档“品牌授权四件套”：商标证、授权书、进货发票、采购合同。", "设授权到期日提醒，品牌名/图与商品信息逐项核对。"],
+  [
+    S("品牌货先验授权四件套再上架", "不带齐商标证、有效授权、进货发票、采购合同，就不上品牌链接。", "零成本", "1–2 天", "易",
+      "平台只看证据链，拿不出授权就是高风险链接。",
+      "向供应商要商标注册证和授权书原件扫描件|核对授权主体、授权期限、授权商品范围|把发票、合同和授权书按品牌建文件夹存档",
+      "您好，请提供该品牌商标注册证、给贵司的授权书、供货发票和采购合同，授权范围需覆盖我方线上销售，谢谢。",
+      "授权书写“仅供线下”或已过期都不算有效授权。", "准备上架品牌商品或开品牌店型前", "54554"),
+    S("无授权就改自有品牌或白牌", "去掉品牌标识，使用自己注册的商标或合规白牌包装，不蹭品牌名与同款词。", "中", "1–2 周", "中",
+      "把不确定的侵权风险换成可控的自有品牌，长期更稳。",
+      "确认商品可去除品牌标识且不涉及专利外观侵权|申请自有商标或找到合规白牌供应商|重新拍图写标题，删除品牌名和极限词",
+      "内部改款表：原款____｜风险点____｜新品牌/白牌____｜新标题____｜图片重拍日期____。",
+      "去掉品牌标不代表自动合法，外观专利、卡通形象仍可能侵权。", "拿不到品牌授权但供应链有同类白牌时", "44444"),
+    S("被投诉后按规则举证申诉", "在举证期内提交完整授权链、发票与页面一致证据，不情绪化对抗。", "低", "1–3 个工作日", "中",
+      "平台按证据判定，完整链路有机会恢复链接和消除扣分。",
+      "读平台通知确认投诉类型、举证截止时间|按“商标证—授权—发票—合同—页面截图”顺序整理|在官方申诉入口提交并保留工单号，失败则按规则复核",
+      "平台审核专员您好，针对投诉单____，我方销售的商品有合法授权与进货凭证，现提交商标证、授权书、采购合同和发票，请核验。",
+      "伪造证据会从普通违规升级为严重违规，直接封店。", "收到品牌方/平台侵权投诉后", "44454")
+  ]),
+P("p76", "店铺基础配置没做好，首单就出运费、退货或收款问题", "setup", 3, 4,
+  "运费模板默认全国包邮，第一单新疆就亏了 18；退货地址还是老家，退货寄丢了。",
+  "没设偏远/超区运费、退货地址、电子面单、隐私面单、客服自动回复与结算账户就急着上架。",
+  "首单即亏运费；退货无人收或收不到；买家收不到回复；货款结算失败。",
+  ["按清单逐项检查：运费模板、退货地址、电子面单、隐私面单、自动回复、结算账户、发货时限。", "用测试订单/小号真实走一遍“下单—打单—发货—退款—提现”。", "发现缺项当天补齐，未补齐前先下架高风险地区或高运费商品。"],
+  ["不要用默认全国包邮模板直接套所有商品。", "不要填虚假退货地址或把退货地址写成供应商不确认的地址。"],
+  "电子商务法第 20 条要求按承诺完整交付；平台规则对发货时效、运费明示、隐私面单和退货地址有要求；消费者权益保护法保障知情权。",
+  ["做一张“开店 10 项基础配置自检表”，上架前必须打钩。", "每次新增类目/地区/渠道时复核运费模板与售后地址。"],
+  [
+    S("开店 10 项基础配置清单", "把运费模板、退货地址、面单、隐私号、自动回复、结算账户逐项配置并截图留档。", "零成本", "1–2 小时", "易",
+      "首单前 1 小时配置，能避免后面几十单的运费和退货扯皮。",
+      "按后台顺序设置运费模板（偏远/超区/包邮门槛）|填真实退货地址与收件人电话，开通电子面单和隐私面单|设置客服自动回复、发货时效说明与结算账户",
+      "内部自检：运费模板____｜偏远加价____｜退货地址____｜电子面单已开____｜隐私面单已开____｜自动回复已设____｜结算账户已验____。",
+      "平台页面会更新，按当前后台字段逐项确认。", "新店上架前或新增类目前", "55454"),
+    S("用小额测试单跑通全流程", "用真实地址下一笔小额测试单，完整走完打单、揽收、签收、退款和提现。", "低", "1–3 天", "易",
+      "系统字段配置对不对，真实走一遍最容易发现漏洞。",
+      "下一笔低价/小样订单并记录各节点时间|检查面单是否出单、快递是否揽收、隐私号是否生效|申请一次退款/退货，确认退货地址与退回入库流程",
+      "内部测试记录：订单号____｜打单时间____｜揽收时间____｜签收时间____｜退款到账时间____｜发现的问题____。",
+      "测试单也要按真实交易规则处理，别用虚假单号扰乱经营数据。", "新店配置完成后、正式推广前", "45454"),
+    S("单独设置偏远地区与超区规则", "对新疆、西藏、内蒙偏远、港澳台及跨境分区单独设运费/限购/不发货。", "低", "30 分钟", "易",
+      "低客单包邮最容易被偏远运费吃掉整单利润。",
+      "在平台运费模板查偏远/超区地区列表|按实际报价设加价、限购或不支持配送|主图和详情写清偏远运费说明，减少售后争议",
+      "您好，您所在地区属于偏远/超区范围，运费需补差____元；如不方便补差可以申请退款，我们马上处理。",
+      "平台对“不发货地区”有限制，不能随意对全国大部分地区拒发。", "商品低客单、包邮或体积较大时", "54454")
+  ]),
+P("p77", "入驻规则和费率没算清，开了店才发现不赚钱", "setup", 3, 4,
+  "平台扣点、保证金、运费险和活动服务费加起来，卖 39 元根本没利润。",
+  "只看别人卖得便宜就开店，没算平台佣金、保证金、支付费、推广费、运费险、退货成本，开业即亏。",
+  "卖越多亏越多；保证金占用现金流；参加活动后利润被费用吃光。",
+  ["查清目标平台和类目的佣金、保证金、支付/提现费、运费险与活动收费规则。", "用保本售价公式重算主推款：保本价 =（拿货+运费+包装+售后损耗）÷（1−佣金率−退款率−目标净利率）。", "砍掉负毛利 SKU 和不赚钱的活动渠道。"],
+  ["不要把保证金当“花掉的钱”，也不要把销售额当利润。", "不要为了报名活动接受平台未公示的额外收费。"],
+  "价格法、明码标价和禁止价格欺诈规定；网络交易平台规则监督管理办法（2026）第 28 条禁止平台收取不合理费用；商家应真实核算并明码标价。",
+  ["开店前做“平台固定成本表”，把一次性投入和可退保证金分开记。", "首月拿真实结算单核对扣款，偏差超过 1% 就找平台客服问清。"],
+  [
+    S("平台费率表 + 单件保本公式", "把佣金、支付费、运费、包装、退货损耗、目标利润放进公式，算出最低售价。", "零成本", "1 小时", "易",
+      "先算清楚再定价，比卖爆后才发现亏损强。",
+      "列平台费率、进货价、头程/快递、包材、预计退货率|套公式算单件毛利与保本售价|把低于保本价的 SKU 下架或改组合装",
+      "内部定价表：售价____元｜拿货____元｜运费____元｜包装____元｜佣金率____%｜退款率____%｜单件净利____元｜结论：可卖/提价/下架。",
+      "费率以平台当期公示和类目后台为准，别用旧截图。", "开店前或每次切换类目/渠道时", "55454"),
+    S("保证金和固定费用单列记账", "可退保证金记“押金/其他应收”，不可退服务费记“费用”，避免现金流误判。", "零成本", "30 分钟", "易",
+      "把押金当费用会少算利润，把费用当押金会高估可用现金。",
+      "列每个店铺保证金金额、缴纳方式与退还条件|把加盟/软件/运费险/活动服务费按一次性或周期性登记|每周更新可用现金表，剔除不可动用的保证金",
+      "内部资金台账：店铺____｜保证金____元｜可退/不可退____｜活动服务费____元｜到期/退还条件____。",
+      "违规扣款会从保证金里划走，违规成本也要计入风险准备。", "开店缴费后或准备多平台开店时", "45354"),
+    S("先用小成本首店跑真实账单", "只开 1 个店、选 1–2 个低门槛类目，拿首月真实结算单校准模型后再扩。", "低", "1 个月", "易",
+      "平台真实扣费和规则比任何攻略都准，小步试错成本最低。",
+      "首月只备少量货/少量测试预算|月底下载结算单，把真实费用填入测算表|对比开店前的预估，修正佣金/退款/运费假设",
+      "内部复盘：首月 GMV____元｜实收____元｜总费用____元｜净利____元｜最大偏差项____｜下月调整____。",
+      "首月样本小，别因为几单波动就推翻整体模型。", "新店第一个月结束或准备扩平台前", "44454")
+  ]),
+P("p78", "库存账实不符：系统有货仓库没货，盘点对不上", "inventory", 4, 4,
+  "后台显示还有 40 件，仓库一数只剩 12 件，订单来了发不出只能取消。",
+  "手工改库存、退货未及时入库、赠品/样品未扣减、多平台各自记数，导致系统库存与实物不一致。",
+  "超卖被取消、延迟发货判罚、库存资金占压，盘点耗时且找不到差异原因。",
+  ["立即冻结问题 SKU 的可售库存，防止继续超卖。", "拉近 30 天订单、入库、退货、盘点和调拨流水逐笔核对。", "按实盘数调整并标注差异原因，给每个差异指定责任人。"],
+  ["不要为了迎接活动先虚增库存。", "不要让销售、客服、仓库各维护一张互不相连的库存表。"],
+  "电子商务法第 20 条要求按约定完整交付；平台发货规则对缺货/超卖取消有处罚；企业内控要求存货账实相符。",
+  ["统一 SKU 编码，入库/出库/退货/盘点四类流水当日入账。", "A 类畅销 SKU 每周循环盘点，全仓每月盘点一次。"],
+  [
+    S("统一库存台账，四类流水当日入账", "所有渠道共用一个 SKU 主档，入库、出库、退货、盘点当天登记。", "零成本", "1–2 天搭建", "中",
+      "账实不符几乎都是流水漏记造成的，先把入口管住。",
+      "按“品类-款号-颜色-尺码”统一 SKU 编码|建一张总表：期初+入库−出库−退货+调整=结存|规定仓库每日下班前更新并签字确认",
+      "内部库存表：日期____｜SKU____｜期初____｜入库____｜出库____｜退货入库____｜报损____｜结存____｜经手人____。",
+      "手工表容易覆盖，建议用在线表格设置修改记录或上轻量 ERP。", "发现账实不符或库存开始变多时", "54454"),
+    S("冻结可售库存，按订单溯源盘点", "先停止问题 SKU 销售，再按订单/入库批次逐笔倒查差异。", "低", "半天–1 天", "易",
+      "边卖边盘只会越盘越乱，冻结后才能把差异找出来。",
+      "后台把问题 SKU 可售库存改为 0|按最近一次准确盘点日的入库、订单、退货单逐笔核对|找出差异点后调账并写清原因和防再犯动作",
+      "内部差异单：SKU____｜系统数____｜实盘数____｜差异____｜原因____｜责任人____｜纠正措施____。",
+      "调账后如果不改流程，下个月还会出现同样差异。", "系统显示有货但仓库发不出、或盘点差异大时", "45444"),
+    S("多平台共享库存池 + 安全库存阈值", "用 ERP/库存工具同步各平台库存，并预留安全库存应对同步延迟。", "中", "1–3 天", "中",
+      "多平台各自扣库存会有时间差，安全库存是防超卖的缓冲带。",
+      "选支持目标平台对接的库存工具，设置主库存池|各平台可售数=总库存−安全库存−未同步订单|每天早晚对一次异常负数/零库存预警",
+      "内部规则：SKU____｜总库存____｜安全库存____｜各平台已占未发____｜可同步库存____。",
+      "工具接口也会延迟或失败，大促期间需人工复核关键 SKU。", "同时经营 2 个以上平台或日单量超过 50 单时", "35454")
+  ]),
+P("p79", "补货点和安全库存没设，爆款断货、慢销压仓", "inventory", 3, 4,
+  "卖得最好的款断货半个月，卖不动的款堆了一仓库。",
+  "补货靠拍脑袋，没算日均销量×采购提前期+安全库存；旺季断货、淡季压货。",
+  "断货掉排名、老客流失；慢销库存占现金和仓储费。",
+  ["拉近 30 天日均销量和供应商交期，先算 Top20 SKU 的补货点。", "断货款评估预售/补货时效，无法按时交付就先下架或告知买家。", "超量库存立即停采，进入清仓/组合销售流程。"],
+  ["不要所有 SKU 用同一个安全库存。", "不要等库存见底才下采购单，也不要因一次爆单就翻倍囤货。"],
+  "电子商务法第 20 条按承诺交付；平台发货时效规则；库存管理通用公式：补货点 = 日均销量 × 采购提前期 + 安全库存。",
+  ["按 ABC 分类设不同安全库存，A 类高频复核。", "每周更新销量和交期，和供应商约定返单周期。"],
+  [
+    S("补货点公式：日均销量×提前期+安全库存", "给每个 SKU 算一个明确的再下单触发线，不靠感觉补货。", "零成本", "1 小时", "易",
+      "把补货从“拍脑袋”变成算术题，断货和压货会同时下降。",
+      "算近 30 天日均销量（剔除异常大单）|填入供应商采购提前期和安全库存天数|补货点 = 日均销量 × 提前期 + 安全库存；低于补货点即下单",
+      "内部补货表：SKU____｜日均销量____件｜提前期____天｜安全库存____件｜补货点____件｜当前可售____件｜建议采购____件。",
+      "新品或大促期间销量波动大，先用保守值并缩短复核周期。", "库存开始占现金、爆款频繁断货时", "54443"),
+    S("ABC 分档管理库存", "按销售额/毛利贡献把 SKU 分 A/B/C，A 类重点保供，C 类少备或清退。", "零成本", "半天", "中",
+      "80% 的销售额常来自少数 SKU，把现金压在 C 类最不划算。",
+      "导出近 90 天 SKU 销售额和毛利，按贡献排序|A 类占 70–80% 贡献，设更高安全库存和每周复盘|C 类只保留少量或改预售/代发，连续滞销就清退",
+      "内部 ABC 表：SKU____｜90 天销售额____元｜累计占比____%｜分级____｜策略：保供/正常/清退。",
+      "分类不要只看销量，低销量高毛利的款也可能是 A 类。", "SKU 超过 20 个或库存资金占用偏高时", "45443"),
+    S("多频小单返单 + 备用供应商", "把大单拆成小批多频，找 2 家供应商，旺季前锁一部分产能。", "低", "1–2 周", "中",
+      "小单快返降低压货，备用供应商防止主力断供。",
+      "和主力供应商谈最小起订量与返单天数|把预测销量按周拆单，设置安全库存触发返单|备用供应商先下小单试品质和时效",
+      "您好，我们计划把季度大单拆成每周小批返单，希望能锁定____天交期和____件起订；如果交期或品质不达标，我们有备用供应商，请确认能否支持。",
+      "小单单价可能略高，需要和压货/断货损失一起比较。", "供应商交期长、爆款断货损失大时", "44444")
+  ]),
+P("p80", "滞销、过季、长期仓储费吃掉利润", "inventory", 3, 4,
+  "换季一过，仓库里 300 件衣服只能三折清，算上仓储费还倒亏。",
+  "季节品/潮流品备货过多，没设库龄预警；长期仓储费、仓租、资金占用每月照扣。",
+  "现金被压死，仓储费可能超过货值，最后弃置/销毁还要付费。",
+  ["拉库龄和近 14 天动销，把库存分“能卖/打折卖/清不掉”三档。", "能卖的做组合装/捆绑，清不掉的立刻定清仓底价并停采。", "超过 90 天且仓储费高于残值的，按平台/仓库规则移除或弃置。"],
+  ["不要等到季末才清仓，也不要把滞销库存按原价挂在账上当资产。", "不要用虚构原价/先涨后降做清仓促销。"],
+  "价格法、明码标价和禁止价格欺诈规定要求促销标示真实；平台价保规则；长期仓储/库存处置规则由平台或仓储合同约定。",
+  ["设库龄红线（如 60 天黄灯、90 天红灯），每周查一次。", "季前小单测款、季中按周补货，避免一次性押注。"],
+  [
+    S("库龄 60/90 天预警 + 三档处置", "每周按库龄和动销分级，早发现早处理，别等到季末一次性割肉。", "零成本", "1 小时/周", "易",
+      "滞销越早处理越值钱，拖到换季只剩废品价。",
+      "导出库存库龄和近 14 天销量|60 天以上标黄、90 天以上标红，按动销分三档|黄档做搭配推荐，红档设清仓底价并停采",
+      "内部库龄表：SKU____｜库龄____天｜库存____件｜近 14 天销量____｜档位____｜处置方式____｜底价____元。",
+      "清仓价要守住“售价≥可变现成本”，别为了清库存亏掉现金。", "服装、鞋包、节日品、3C 配件等有季节/潮流属性的商品", "54443"),
+    S("组合套装/老客专场清仓", "用搭配提高客单，或在老客渠道做明码特价，避免全店打折伤价格体系。", "低", "3–7 天", "易",
+      "组合销售能带走滞销品，老客专场比公开大幅降价更保护品牌。",
+      "把滞销款和畅销款搭配成套装，算清整套仍有毛利|面向已购老客发专属优惠（遵守营销同意规则）|明码标示活动价和期限，不虚构原价",
+      "老客回馈：您之前买过____，这次我们给老客准备了____套装，活动价____元，仅限____天，需要的话直接回复我帮您留货。",
+      "频繁打折会让老客习惯等降价，促销要做期限和库存上限。", "库龄红灯但商品仍有使用价值时", "44453"),
+    S("季前小单测款、季中按周补货", "首单只备 2–3 周销量，卖得动再按周追单，降低过季风险。", "低", "按季节提前 1–2 个月", "中",
+      "季节品的核心是节奏，小单测款能显著减少季末库存。",
+      "参考去年同季/同类目销量，首单控制在 2–3 周预估销量|每周看售罄率和动销，决定追单/停采|季末提前 4 周启动清仓，不再补货",
+      "内部季节表：品类____｜旺季____月｜首单____件｜周销目标____件｜追单触发____件｜清仓启动____月____日。",
+      "旺季供应链交期可能变长，追单要留缓冲天数。", "季节性明显或生命周期短的品类", "45443")
+  ]),
+P("p81", "第三方云仓或代发仓交接扯皮，库存不透明、账单对不上", "inventory", 3, 3,
+  "云仓说发了，平台没揽收；月底账单多出一堆操作费，库存还对不上。",
+  "云仓/代发仓入库无质检回执、出库无称重照片、库存接口不同步、操作费/超重费/退货费不透明。",
+  "延迟发货被罚、丢件错发扯皮、仓储账单吃掉利润，库存和销售互相不信任。",
+  ["暂停问题批次发货，要求云仓提供入库单、出库扫描记录、称重照片和当月账单明细。", "按合同/SLA 逐项核对入库数、出库数、退回数和计费项。", "要求 24 小时内反馈异常，差异未解决前不结算争议部分。"],
+  ["不要只听云仓口头说“已经发了”，要求系统截图或扫描记录。", "不要把所有 SKU 交给一家没有 SLA 和赔付条款的仓。"],
+  "民法典合同编关于仓储/委托合同的规定；平台发货时效规则；服务商合同应约定入库/出库时效、丢损赔付、盘点与对账周期。",
+  ["签书面 SLA：入库/出库时效、库存准确率、差异赔付、账单对账周期。", "核心 SKU 双仓备份或自管一部分，每月与云仓对账一次。"],
+  [
+    S("签 SLA 与服务商合同", "把时效、库存准确率、丢损赔付、对账周期和退出条款写进合同。", "零成本", "1–3 天", "中",
+      "没有 SLA 就没有追责依据，出了事只能吃哑巴亏。",
+      "列关键指标：入库时效、出库时效、库存准确率、错发率、丢件赔付|和云仓确认报价包含项目与超重/退货/耗材附加费|写进合同并保存盖章版和对接人清单",
+      "云仓合同补充条款：入库时效____小时内完成质检上架；出库时效____小时内扫描；库存准确率≥____%；错发/丢件按货值+运费赔付，月结前双方对账。",
+      "只签低价报价单不签 SLA，后续加价和扯皮没有约束。", "首次合作云仓/代发仓前", "44444"),
+    S("入库/出库拍照称重、异常 24 小时反馈", "要求云仓每批入库质检、出库称重拍照，异常单在 24 小时内书面反馈。", "低", "上线 1 周", "易",
+      "照片和重量是最便宜的证据链，能解决大部分错发/少件扯皮。",
+      "约定入库开箱抽检与拍照要求|出库包裹逐单称重记录，异常重量自动拦截|建异常群/表格，24 小时内给处理方案",
+      "请提供该订单的拣货扫描记录、出库称重和打包照片；如 24 小时内无法提供，请先按丢件/错发流程赔付并查明原因。",
+      "拍照增加操作时间，需和云仓确认是否另收费。", "出现错发、少件、丢件或揽收延迟时", "45453"),
+    S("月度对账 + 双仓备份", "每月核对库存与账单，核心 SKU 分仓或自管，防止单点瘫痪。", "中", "1–2 天/月", "中",
+      "有备份和月度对账，云仓出问题时不至于全店停摆。",
+      "每月导出云仓库存、出入库流水与账单逐项核对|A 类 SKU 分 20–30% 到备用仓或自管|异常费用书面申诉，确认后再结算",
+      "内部对账表：月份____｜系统库存____｜云仓库存____｜差异____｜账单金额____元｜争议项____元｜处理结果____。",
+      "双仓会增加调拨和库存同步成本，先按核心 SKU 试点。", "日单量稳定或大促前", "34444")
+  ]),
+P("p82", "临期、批次和效期管理混乱，过期只能报废", "inventory", 4, 3,
+  "仓库角落翻出 2 箱还有 1 个月到期的面膜，平台不给卖只能扔。",
+  "食品、美妆、母婴等有保质期商品未按批次记录，未先进先出；临期品无预警。",
+  "过期报废、客诉和监管风险；临期品混入正常库存发货引发投诉。",
+  ["盘出所有带效期 SKU 的批次、数量和到期日，临期品立即下架隔离。", "按平台规则设临期禁售/拦截，过期品单独存放并做报废登记。", "把在库批次按到期日排序，先到期先出。"],
+  ["不要涂改生产日期、拆标重贴或把临期品混进正常库存。", "不要把过期品当赠品/试用品送给买家。"],
+  "食品安全法、化妆品监督管理条例、产品质量法；平台对临期/保质期有明确限制；消费者权益保护法保障知情权与安全权。",
+  ["入库按批次建卡，记录生产日期、到期日、供应商和质检结果。", "FEFO 先到期先出，设保质期 1/2、3/4、临期三级预警。"],
+  [
+    S("批次+效期入库，FEFO 先到期先出", "同一 SKU 不同批次分开记录，出库优先选最早到期批次。", "低", "入库时 5 分钟/批", "易",
+      "先进先出是最低成本的降损办法。",
+      "入库时登记批次号、生产日期、到期日和数量|库位按到期日先后摆放并贴醒目标签|拣货单按 FEFO 规则优先分配最早到期批次",
+      "入库记录：SKU____｜批次____｜生产日期____｜到期日____｜数量____｜质检结果____｜库位____。",
+      "只记总数量不记批次，出了问题无法召回和追溯。", "食品、美妆、母婴、保健品等有保质期商品", "54443"),
+    S("临期分级预警与合规促销", "按剩余保质期比例设黄/红预警，临期品在合规渠道明示促销或下架。", "低", "1 周上线", "易",
+      "提前 2–3 个月处理临期品，比过期报废多收回不少现金。",
+      "设预警线：剩余保质期≤1/2 黄色，≤1/4 红色|黄色做组合/专区并明确标注到期日，红色下架或按平台规则处理|促销遵守明码标价，不隐瞒临期信息",
+      "温馨提醒：本品为临期特惠，生产日期____，到期日____，请在保质期内使用；介意日期请勿拍，感谢理解。",
+      "食品/美妆临期销售有平台规则限制，先查类目是否允许。", "批次剩余保质期进入后 1/2 或 1/4 时", "44443"),
+    S("过期品隔离报废与原因复盘", "过期品单独区域上锁，按环保/监管要求报废，并追溯采购过多原因。", "低", "1 天", "易",
+      "及时隔离能防止误发，复盘能减少下一批采购浪费。",
+      "把过期品从可售区移出并贴“禁止销售”标识|按公司/当地规定做报废登记和合规处置|复盘采购量、动销和预警执行，修正下次采购计划",
+      "报废登记：SKU____｜批次____｜数量____｜到期日____｜报废原因____｜处置方式____｜审批人____。",
+      "过期食品/化妆品不能随意丢进普通垃圾桶，按当地规定处理。", "发现过期或平台拦截临期不可售时", "34443")
+  ]),
+P("p83", "平台账期、预留金和提现慢，货款没到账周转断", "finance", 4, 4,
+  "后台看着有 8 万货款，真正能提现的只有 1 万，供应商款下周就到期。",
+  "把后台销售额/待结算当可用现金，忽略确认收货、售后期、预留金和提现审核周期，盲目备货和投流。",
+  "现金流断裂，借高息贷款，欠供应商导致断供，最后店铺停摆。",
+  ["导出平台结算页，分清待发货、在途、待结算、可提现、冻结五类金额。", "列未来 4 周必须支付的采购、工资、房租、推广款。", "立刻暂停非必要采购和投放，和供应商沟通分批付款/账期。"],
+  ["不要用信用卡、网贷或借呗去补长期货款缺口。", "不要把未到账的销售额当利润分红或拿去开新店。"],
+  "电子商务法第 53 条按约定或平台规则结算；平台规则对账期、预留金和提现有明确说明；经营者应保持真实完整账簿。",
+  ["做 13 周滚动现金流表，每周更新。", "按平台账期安排采购节奏，保留 3–6 个月固定支出安全现金。"],
+  [
+    S("13 周滚动现金流表", "按周列出预计回款、采购、工资、房租、推广、税费，提前发现缺口周。", "零成本", "1 小时搭建，每周 15 分钟更新", "易",
+      "现金流断档往往提前几周就能看出来，关键是有人算。",
+      "列每周期初现金+预计可提现回款|减采购、工资、房租、推广、税费、还款|把最低现金余额标红，提前 2–3 周安排融资/延期/停投",
+      "内部现金流表：周____｜期初现金____元｜预计可提现回款____元｜采购____元｜推广____元｜固定支出____元｜税费____元｜期末现金____元。",
+      "回款预测要按平台账期保守估计，别把“待结算”全算成下周可用。", "每月底、备货前或大促前", "54444"),
+    S("平台可提现/待结算/冻结三栏对账", "每周把平台五类资金余额抄进一张表，核对可提现金额和到账银行卡流水。", "零成本", "每周 20 分钟", "易",
+      "看清钱卡在哪一段，才能决定要不要停投、催结算或谈账期。",
+      "打开各平台资金/结算页，抄下五类余额|核对已提现记录与银行卡到账金额/手续费|对差异找平台客服并记录工单号",
+      "资金核对：平台____｜待发货____元｜在途____元｜待结算____元｜可提现____元｜冻结/预留____元｜本周到账____元。",
+      "平台字段名称各不同，以实际页面含义为准并截图留档。", "每周固定对账日或大促前后", "45444"),
+    S("谈供应商账期/分批结算，留安全垫", "和主力供应商谈 15–30 天账期或分批付款，同时预留 3–6 个月固定支出。", "低", "1–2 周", "中",
+      "账期和现金垫是抵抗平台回款慢的两道缓冲。",
+      "算清月采购额和回款周期缺口|和供应商谈账期、分批结算或以稳定单量换条件|把 3–6 个月固定支出存到单独账户不动",
+      "您好，我们计划长期稳定合作，月采购约____元；想申请____天账期或每周分批结算，我们可以提供采购计划和按时付款记录。",
+      "账期到期必须付款，不要拿账期款去扩大库存或投流。", "现金流紧、采购占款大或平台账期变长时", "44444")
+  ]),
+P("p84", "提现失败、账户冻结或户名不一致", "finance", 4, 3,
+  "急着提现发工资，系统提示收款账户与开店主体不一致，钱卡在账户里。",
+  "绑定个人卡、他人账户或未实名对公户；身份/证件过期、风控冻结、银行限额、平台核验不通过。",
+  "工资和货款无法支付，逾期违约；解冻周期长，影响店铺正常结算。",
+  ["先看平台具体失败原因和需补材料，截图保存提示。", "核对开户名、证件有效期、银行预留手机号、对公账户是否一致。", "按官方风控/客服入口提交订单、物流、发票等真实交易证明，申请复核。"],
+  ["不要频繁换绑他人银行卡或使用非本人账户。", "不要找“代解冻/代提现”中介，防止被骗或触发更大风控。"],
+  "反洗钱法、人民币银行结算账户管理办法；平台店铺主体与收款账户一致要求；税务实名和账户实名制。",
+  ["开店主体、对公户、法人实名保持一致，证件到期前 30 天更新。", "大额提现提前 3–5 个工作日申请，保留结算与发票凭证。"],
+  [
+    S("主体/账户/证件三一致清单", "逐项核对店铺主体、收款账户名、法人/经营者证件和预留手机号。", "零成本", "30 分钟", "易",
+      "大部分提现失败不是平台没钱，而是账户信息不一致。",
+      "对照营业执照、店铺后台、银行开户信息逐字核对名称|检查证件和银行预留手机号是否过期|在平台重新验证并先提一笔小额测试",
+      "内部核对表：店铺主体____｜收款户名____｜法人/经营者____｜证件有效期____｜银行预留手机号____｜一致性：是/否。",
+      "个体工商户对公/个人结算规则各平台不同，以平台页面为准。", "新店绑定收款账户或提现失败时", "54444"),
+    S("按平台风控要求提交交易证据申诉", "用真实订单、物流、聊天、发票和采购凭证证明交易真实性，通过官方入口复核。", "零成本", "1–5 个工作日", "中",
+      "风控冻结不是没收，材料完整通常能解。",
+      "读清冻结提示和提交入口/截止时间|按订单号整理：订单截图、物流签收、发货凭证、售后记录|提交后记录工单号，按客服要求补材料，不重复轰炸",
+      "平台客服您好，我的店铺____在____日提现提示____；现提交相关订单、物流签收、售后及采购凭证，请协助复核，工单号____。",
+      "伪造交易/物流材料会被认定严重违规，直接封店。", "收到风控核验、提现失败或账户限制通知时", "44444"),
+    S("经营户、纳税户、生活户分账户管理", "经营收支走对公/经营账户，生活消费用私人卡，避免公私混同触发风控。", "低", "1 天", "易",
+      "公私混同既让账算不清，也容易被银行反洗钱模型盯上。",
+      "开立/指定一个经营专用账户收平台货款和付采购|生活支出不再从经营账户走，固定给自己发工资|每月把经营账户流水与平台账单对一遍",
+      "内部账户规则：平台回款→____经营户；采购/工资/税费→____经营户；个人生活→____私人户；不得混用。",
+      "一人公司/个体户仍要区分经营与个人，避免税务和风控问题。", "准备开第二家店、提现频繁或流水变大时", "45444")
+  ]),
+P("p85", "平台账单对不上：佣金、退款、推广费越算越乱", "finance", 3, 4,
+  "平台结算单里扣了什么完全看不懂，月底一算利润对不上银行卡余额。",
+  "没下载平台账单、只看出账净额；佣金、支付费、推广充值、退款、赔付混在一起，多店多平台手工拼表易错。",
+  "算不出真实毛利，不知道哪款赚钱；重复扣费或漏退发现不了；申报数据与流水不一致。",
+  ["下载近 3 个月平台账单/结算明细和推广消耗，按订单号/流水号匹配银行与支付宝流水。", "标出认不出的扣款和负毛利 SKU，先问平台客服再下结论。", "用同一口径重算上月净利，修正定价和投放预算。"],
+  ["不要用“销售额−进货成本”直接当利润。", "不要把平台钱包余额当银行已到账现金。"],
+  "会计法、税收征管法要求真实完整记账；平台应提供收费/结算明细；经营者应依法核算收入、成本和费用。",
+  ["固定每周对账日、每月结账日；收入按订单全额、平台扣费单列。", "科目固定：货款、佣金、支付费、推广、退款、赔付、运费、包材、税费。"],
+  [
+    S("三单对账：订单、平台账单、银行流水", "用订单号/流水号把订单明细、平台结算单、银行卡到账串起来。", "零成本", "每周 1 小时，月结 2–3 小时", "中",
+      "三单能对上，才知道每一笔钱是不是真的到了、扣了什么。",
+      "导出平台订单明细与结算账单|导出支付宝/微信/银行流水|按订单号/流水号匹配，单独列出未匹配和差异项",
+      "对账表：订单号____｜商品实付____元｜退款____元｜佣金____元｜推广____元｜运费____元｜平台净结____元｜银行到账____元｜差异____元。",
+      "平台账单字段多，先确认“下单/支付/结算”时间口径一致。", "每月结账或怀疑扣费异常时", "54444"),
+    S("固定科目月结，算清单品净利", "用固定模板把 GMV、退款、净成交、成本、运费、扣点、推广、售后、税费拆开。", "零成本", "半天", "易",
+      "只有分科目才能知道利润是被退款、广告还是运费吃掉的。",
+      "下载月账单，按科目分类汇总|把成本/运费/包材按订单或销量分摊|计算毛利和净利，列出亏损前 5 的 SKU/渠道",
+      "月度损益：GMV____元｜退款____元｜净成交____元｜采购成本____元｜运费包材____元｜平台佣金____元｜推广____元｜售后退款/赔付____元｜税费____元｜净利____元。",
+      "不要把个人消费或与经营无关的支出混入经营账。", "每月 1–5 日复盘上月经营时", "45444"),
+    S("用 ERP/表格自动导入并设差异阈值", "用工具自动拉账单/订单，设置“超过 50 元或 0.5% 差异”自动标红。", "低–中", "1–3 天配置", "中",
+      "手工 Excel 容易漏行，自动对账能把精力留给异常项。",
+      "选择支持目标平台账单导入的 ERP/表格模板|设定统一科目和匹配键（订单号/流水号）|设差异阈值和每周固定复核人",
+      "内部对账规则：平台____｜匹配键订单号/流水号｜差异阈值____元｜复核人____｜异常处理时限____天。",
+      "工具也会有接口延迟/字段变更，月末要人工抽检。", "月订单超 500 单或多平台/多店铺经营时", "35443")
+  ]),
+P("p86", "平台已报送涉税信息，申报收入与流水不一致或进项票缺失", "finance", 4, 4,
+  "收到税务提醒，平台报的收入和我申报的对不上，采购又没票，不知道怎么补。",
+  "用个人卡收经营款、多平台收入漏报、只按净到账申报、采购无发票，收到税务提醒后不会自查。",
+  "补税、滞纳金、罚款、信用降级，严重的进入稽查；无法证明成本导致税负偏高。",
+  ["导出所有开展经营平台的收入明细与全部收款账户流水（对公、个人、微信、支付宝）。", "按主体和期间逐笔核对差异，标记已开票/未开票、退款、平台服务费。", "按主管税务机关指引更正申报；缺票成本向供应商补票，无法补票的如实说明。"],
+  ["不要销毁流水、私人卡转移收入或买虚开发票。", "不要相信“包过”“两套账”的税筹中介。"],
+  "《互联网平台企业涉税信息报送规定》（国务院令第 810 号）及税务总局公告：平台按季度报送平台内经营者身份与收入信息；税收征管法要求如实申报；电子商务法要求依法纳税。",
+  ["经营收款与个人生活账户分离，订单全额确认收入、费用凭票入账。", "每月留存平台账单/结算单/采购发票；每年做一次税务自查。"],
+  [
+    S("平台收入明细+全部账户流水对账", "把所有平台收入明细和所有收款账户流水拉到一张表，先找出少报/漏报差额。", "零成本", "1–2 天", "中",
+      "税务提醒的核心是“平台数据和申报对不上”，先自查把账说清楚。",
+      "导出各平台近 12 个月订单/结算/退款明细|导出对公、个人卡、微信、支付宝全部流水|按平台+月份汇总，对比申报收入，列出差异原因",
+      "税务自查表：平台____｜期间____｜平台收入____元｜退款____元｜已申报收入____元｜流水收款____元｜差异____元｜原因____。",
+      "自查要如实完整；拿不准的及时咨询主管税务机关或专业会计。", "收到税务风险提醒、或准备年度汇算/申报前", "54443"),
+    S("合规主体+规范账套，收入全额申报", "用营业执照主体经营，订单全额确认收入，平台佣金/采购/物流凭合法凭证入账。", "中", "长期", "中",
+      "平台已按季度报送数据，合规做账是成本最低的长期方案。",
+      "确定个体户或公司主体并做税务登记/核定|开对公或经营专户收平台货款，生活账户分开|每月按订单全额记收入，采购/推广/运费取得合规发票",
+      "内部记账规则：收入按订单实付全额确认；平台佣金/推广费凭平台发票入账；采购凭增值税发票/合规凭证入账；退款冲减当期收入。",
+      "小规模/个体户有税收优惠，但免税不等于不申报，仍要按期申报。", "刚开店或收入开始稳定增长时", "45444"),
+    S("收到提醒后更正申报/说明情况", "对照自查结果，收入少报的更正申报补税，申报无误的提交交易与流水佐证说明。", "低", "1–2 周", "中",
+      "主动纠正通常比拖到稽查处理轻，滞纳金和罚款风险更可控。",
+      "整理差异说明和证据（平台账单、退款、流水、发票）|通过电子税务局更正申报或向主管税务机关提交说明|保存补税/沟通凭证，设置后续每季度自查提醒",
+      "情况说明：我单位____年度平台收入明细与申报差异____元，主要原因为____（退款未冲减/漏报/跨期）；现提交平台账单、银行流水等资料，申请更正申报。",
+      "各地口径和处罚裁量不同，金额大时建议找正规税务师/会计协助。", "收到税务机关风险提示或自查发现少报时", "44443")
+  ]),
+P("p87", "跨境收款、结汇与汇损：到账比预期少一截", "finance", 3, 3,
+  "亚马逊回款 1 万美元，结汇到账少了 600 多，再加拒付，利润全没了。",
+  "没算收款服务商费率、汇率点差、中间行费、提现固定费；多币种多平台收款分散；拒付和预留金没预留。",
+  "实际毛利低于预期；现金流预测失真；账户主体不一致可能被冻结。",
+  ["导出一笔真实回款的全链路水单，算“到账人民币÷订单外币”的真实到手率。", "核对收款账户户名与开店主体一致，查清各项费率与汇率点差。", "按最坏情况预留拒付/退款和预留金，再决定下一批备货。"],
+  ["不要用个人卡收公司货款，也不要找地下钱庄/无牌代收。", "不要只看“提现费率 0.3%”宣传，忽略汇率点差和中间行费。"],
+  "外汇管理条例、反洗钱法；跨境支付机构应持牌经营；平台要求收款账户与开店主体一致；跨境平台有预留金/拒付规则。",
+  ["按“售价−采购−头程−关税−平台佣金−收款费−汇损−退货”算净利。", "优先平台官方或持牌收款机构，多币种余额分批结汇，留拒付风险金。"],
+  [
+    S("用真实水单算“到手净利”", "拿一笔已完成回款算清每一层费用，不用宣传费率做预算。", "零成本", "30 分钟", "易",
+      "到手净利才是真利润，水单能告诉你钱在哪一步变少。",
+      "下载平台结算单和收款机构提现水单|记录订单外币、平台扣费、收款费、汇兑汇率、到账人民币|反推到手净利率，和售价对比调整定价",
+      "内部回款表：订单号____｜售价____美元｜平台佣金/配送____美元｜收款费____美元｜结汇汇率____｜到账人民币____元｜到手净利率____%。",
+      "汇率每天变，模型要留 1–3% 波动缓冲。", "首次回款或每月复盘跨境利润时", "55444"),
+    S("选平台官方或持牌收款机构，账户主体一致", "优先平台官方收款/持牌服务商，核对开户主体与店铺主体一致，别为低费率冒险。", "低", "1–3 天", "中",
+      "资金安全和顺利提现比省 0.2% 费率更重要。",
+      "对比 2–3 家平台官方/持牌机构的费率、币种和提现时效|确认账户类型（企业/个体户/个人）与店铺主体匹配|先小额提现测试到账与费用",
+      "内部收款对比：机构____｜是否持牌/官方____｜费率____｜汇损____｜到账时效____｜支持币种____｜主体要求____。",
+      "不少收款机构支持个人开户，但平台未必允许个人开店，两边规则要分开看。", "准备开通跨境收款或更换收款商时", "44444"),
+    S("多币种余额+分批结汇，预留拒付风险金", "不把所有回款一次结汇，按用款节奏分批换；按退款率/拒付率留一笔风险金。", "零成本", "长期执行", "中",
+      "分批结汇平滑汇率波动，风险金避免拒付时现金断档。",
+      "在收款账户保留部分美元用于付海外广告/仓储|按每周/每月用款需求分批结汇|按近 3 个月拒付/退货率预留风险金，不挪去备货",
+      "内部规则：回款到账后____%留外币付海外费用，____%分批结汇；按退款率____%预留风险金____元。",
+      "汇率方向无法预测，分批只是降低单点波动，不是稳赚。", "月回款稳定、汇率波动大或有拒付历史时", "44444")
+  ]),
+P("p88", "数据口径不统一：多平台报表对不上，只看 GMV 误判增长", "data", 3, 4,
+  "三个平台都说自己卖了 10 万，加起来对不上银行卡，利润更算不出来。",
+  "GMV、成交额、支付额、实收、净成交混用；退款、运费、优惠券、平台扣点口径不同，多店铺手工汇总重复计算。",
+  "决策误判：把亏损当增长，广告加码后现金流更紧；团队对同一件事报出不同数字。",
+  ["先定义 5 个核心口径：GMV、退款、净成交、实收货款、净利，写清时间字段（下单/支付/结算）。", "按同一时间范围重拉每个平台数据，按订单号去重汇总。", "用重算结果和上月实际对账，差异超过 1% 就查原因。"],
+  ["不要用不同时间口径的报表互相对比。", "不要把 GMV 当收入报税或给股东分红。"],
+  "会计法、企业会计准则关于收入确认的要求；平台账单与订单明细是原始凭证；数据展示应真实、可追溯、口径一致。",
+  ["建指标字典：口径、公式、数据来源、更新时间、负责人。", "周会看净利与现金，月会看趋势；GMV 只做过程指标。"],
+  [
+    S("建立指标字典：口径/公式/来源/更新时间", "把常用指标写成统一说明，所有人按同一公式取数。", "零成本", "半天", "易",
+      "口径先统一，后面的分析才有意义。",
+      "列常用指标：GMV、退款率、净成交、客单价、毛利、净利、ROI、复购率|每个指标写公式、数据来源、统计周期、负责人|发到团队群并在报表顶部标注口径版本/更新时间",
+      "指标字典示例：净成交额 = 订单实付金额 − 退款金额（按下单时间，含运费，不含优惠券平台补贴）。",
+      "平台字段定义可能和自定义口径不同，报表注明“内部管理口径”。", "多平台经营、团队对数字争论时", "55443"),
+    S("统一净成交口径，按订单号去重汇总", "所有平台导出订单级明细，按订单号唯一键合并，退款单独列示而不是直接删单。", "零成本", "2–4 小时", "中",
+      "订单号去重能避免多店铺重复计算和退款处理不一致。",
+      "各平台导出订单明细，保留订单号、支付时间、实付、退款、状态|合并到总表，用订单号去重，标记重复/取消|计算净成交、退款率、客单价并与平台后台核对",
+      "内部总表字段：平台｜店铺｜订单号｜下单时间｜支付时间｜实付____元｜退款____元｜净成交____元｜状态｜渠道。",
+      "不同平台订单号可能重复，用“平台+店铺+订单号”组合键。", "准备做月度经营报表或发现平台合计对不上时", "45443"),
+    S("周看现金、月看净利，GMV 只做过程指标", "把复盘节奏固定：周跟踪现金和投流，月核算净利与库存周转。", "零成本", "每周 30 分钟", "易",
+      "利润和现金才是经营结果，GMV 只能说明规模。",
+      "周会看 4 个数：可用现金、净回款、广告 ROI、库存可售天数|月会看净利、退款率、毛利率、复购率、人效|每次会议记录改进项、负责人和截止日",
+      "周经营看板：可用现金____元｜本周净回款____元｜广告花费____元/成交____元｜库存可售____天｜异常事项____。",
+      "别用过程指标的短期波动频繁改战略，至少观察 2–4 周。", "每周/每月固定经营例会", "44443")
+  ]),
+P("p89", "大促或活动复盘只写“感觉”，下次照样踩坑", "data", 2, 4,
+  "双 11 忙完只记得很累，具体哪款赚钱、哪个渠道亏钱完全说不清。",
+  "活动前没设目标和基线，活动中没记录投放/库存/客服数据，活动后只开庆功会，不沉淀复盘文档。",
+  "同样的库存、投放、定价错误反复发生；团队经验留不下来，人员一走就归零。",
+  ["拉活动期与活动前的销量、毛利、投放消耗、退款率、缺货率对比。", "列“做对/做错/下次改”三栏，找出影响利润的前三个原因。", "把改进项写成负责人+截止日，放进下月计划跟踪。"],
+  ["不要只看总销售额或只记得“爆单了”。", "不要把亏损归咎于“流量贵”而不查具体渠道/时段/素材。"],
+  "平台活动与价保规则、明码标价规定；经营复盘属于企业内控与持续改进要求。",
+  ["活动前写一页作战表：目标、预算、底线毛利、库存上限、客服排班。", "活动后 72 小时内复盘，改进项必须有人负责和验收。"],
+  [
+    S("活动一页作战表：目标/预算/底线毛利/库存", "大促前把关键假设写下来，活动结束才能对照找偏差。", "零成本", "1–2 小时", "易",
+      "没有事前基线，事后就无法判断哪里做对了。",
+      "写清活动目标（GMV/净利/新客）和预算|为每个主推款设底线毛利和库存上限|提前锁客服班次、发货能力和投流上限",
+      "活动作战表：活动____｜目标 GMV____｜目标净利____｜投流预算____｜主推款____｜底线毛利____%｜库存上限____件｜负责人____。",
+      "目标要贴合历史数据，拍脑袋定高目标会导致乱投流。", "报名平台活动或自建大促前 1–2 周", "55443"),
+    S("72 小时复盘会：做对/做错/下次改", "活动结束 3 天内拉数据开会，只讨论事实和改进，不追责个人。", "零成本", "1 小时", "易",
+      "趁记忆热的时候复盘，才能把经验变成下次的动作。",
+      "对比活动期 vs 基线：销量、毛利、投放、退款、缺货、客服响应|每个人写“做对/做错/下次改”各 1–2 条|合并成 3 条最重要的改进项",
+      "复盘记录：活动____｜目标完成率____%｜最大增量来源____｜最大亏损项____｜做对____｜做错____｜下次改____｜负责人____｜截止日____。",
+      "复盘不要变成批斗会，否则没人愿意说真话。", "大促/活动结束后 72 小时内", "44453"),
+    S("改进项写成负责人+截止日的清单", "复盘结论进入下月计划表，到期验收，避免“开完会就忘”。", "零成本", "10 分钟", "易",
+      "只有进入计划并有人验收，复盘才产生价值。",
+      "把改进项录入月度任务表|每项写清验收标准和截止日期|下月同一天检查完成情况并更新状态",
+      "改进项：事项____｜负责人____｜截止日____｜验收标准____｜状态：未开始/进行中/已完成。",
+      "一次不要列超过 5 项，贪多会全部落空。", "每次活动复盘结束后", "45443")
+  ]),
+P("p90", "上新或投流不做对照测试，不知道加码还是停", "data", 3, 4,
+  "新链接一上来就猛投广告，花了 2 万不知道是款不行还是素材不行。",
+  "同时改标题、主图、价格、人群和预算，没有基线和对照组；样本量太小就下结论；只看点击不看成交退款。",
+  "钱烧在错误变量上，错过真正有潜力的款，团队争论全凭感觉。",
+  ["先定单变量假设（例如只换主图），保留原版做对照，预算和人群固定。", "至少积累百次点击/若干转化后再看结果，按点击→加购→成交→退款漏斗定位。", "胜出的版本小步加预算，失败版本及时停，不频繁来回改。"],
+  ["不要一天看几次数据就改价/换图。", "不要同一时间改五个变量，否则不知道哪个起作用。"],
+  "广告法要求广告数据真实，不得虚构点击/交易；平台推广工具规则；抽样与实验的基本要求是控制变量与足够样本。",
+  ["做测试记录表：假设、变量、样本量、观察指标、结论。", "新品先测点击→加购→成交→退款四层漏斗，达到阈值再放量。"],
+  [
+    S("单变量 A/B 测试表", "一次只改一个变量，保留对照组，提前定观察期和样本量。", "零成本", "3–7 天/轮", "中",
+      "控制变量才能知道到底哪张图/哪个标题带来的变化。",
+      "写假设：例如“场景图主图比白底图点击率高”|只改主图，价格/人群/预算保持一致|跑够样本后对比点击率/加购率，记录结论",
+      "测试表：日期____｜假设____｜变量____｜样本/曝光____｜点击率____%｜加购率____%｜成交____单｜结论：保留/淘汰。",
+      "样本太小会被偶然波动误导，至少看百次点击或完整一周。", "新品测款、换主图/标题或调整价格前", "54443"),
+    S("先测点击，再测转化，按漏斗放量", "用低预算测主图/标题点击，点击过关再测详情/价格转化，最后才放量。", "低", "1–2 周", "中",
+      "每一层漏斗分开测，能把预算花在真正卡住的环节。",
+      "小预算投点击，对比 3–5 个素材|点击率高但加购低 → 改详情/评价/价格|加购高但成交低 → 查运费/时效/信任；成交后退款高 → 查质量和预期",
+      "漏斗诊断：曝光____｜点击率____%｜加购率____%｜成交转化____%｜退款率____%｜当前最大漏斗问题____｜下一步测试____。",
+      "平台流量有波动，至少观察 3 天同时段数据。", "新链接 0–1 阶段或老链接突然下滑时", "45443"),
+    S("设止损线和观察期，别频繁改", "开始前写清最大亏损/最长观察期，到点按数据决定加码/停/改。", "零成本", "测试前 10 分钟", "易",
+      "止损线能防止情绪化追投，观察期能避免乱改。",
+      "按测试预算定止损线（如消耗 300 元无加购就停）|设 3–7 天观察期，期间不随意改价改图|到期按结论动作：加码/换变量/停掉",
+      "测试规则：单轮预算____元｜止损线____元或____次点击无加购｜观察期____天｜到期动作：加码/换变量/停。",
+      "止损不等于立刻放弃，有时是素材问题而非产品问题，要区分。", "每次投放/测款开始前", "44444")
+  ]),
+P("p91", "没有经营预警：差评、体验分、库存、广告烧超都是出事才发现", "data", 3, 4,
+  "体验分掉到 4.2 才发现，活动报不上；广告日预算烧超 3 倍也没人提醒。",
+  "没有每日/每周盯核心指标，没有阈值和责任人；异常靠平台通知或买家投诉才知道。",
+  "流量下滑、活动资格丢失、广告超支、断货/差评集中爆发，等发现时已损失一周。",
+  ["今天列出 6 个红线指标：体验分/纠纷率、差评率、库存可售天数、广告 ROI/日消耗、发货超时率、现金安全天数。", "给每个指标设阈值、查看频率和责任人。", "把平台消息/短信/邮件提醒全部打开，异常当天处理并记录。"],
+  ["不要等平台处罚或买家投诉才处理。", "不要把数据堆在群里没人看，也不要用“最近还行”代替数字。"],
+  "平台体验分/服务考核与推广规则；广告预算应可控；经营者应建立基本经营内控与风险预警机制。",
+  ["建一页每日 5 分钟看板，只留红黄绿灯。", "每周复盘异常原因和闭环动作，连续两周异常升级给负责人。"],
+  [
+    S("6 个红线指标 + 阈值 + 责任人", "只看会直接影响流量、利润和现金的少数指标，超出阈值就处理。", "零成本", "30 分钟", "易",
+      "预警不需要复杂系统，先把最要命的 6 个数盯住。",
+      "选 6 个指标并写清阈值（如体验分<4.6、库存<7 天、广告日耗>预算 120%）|每个指标指定查看人和处理人|把阈值写在共享看板顶部",
+      "每日看板：体验分____｜差评/纠纷____｜库存可售____天｜广告日耗____元/预算____元｜发货超时____单｜可用现金____天。",
+      "不同平台体验分名称不同，按平台实际指标调整阈值。", "刚开始做日报或频繁踩坑时", "54443"),
+    S("每日 5 分钟看板，异常当天处理", "固定时间看 6 个数，红项当天写原因和处理动作，不积压到周末。", "零成本", "5 分钟/天", "易",
+      "当天处理成本最低，拖到下周可能已变成差评/断货/处罚。",
+      "每天早/晚固定时间打开平台后台抄 6 个数|低于阈值标红并写一行原因|当天安排处理并第二天复查是否恢复",
+      "异常记录：日期____｜指标____｜当前值____｜阈值____｜原因____｜处理动作____｜责任人____｜复查结果____。",
+      "避免变成形式化打卡，只记录红项和动作。", "日常经营每天", "45443"),
+    S("平台消息/短信/邮件提醒全部打开", "把处罚、售后、库存、广告余额、活动报名的平台通知打开，指定人接收。", "零成本", "15 分钟", "易",
+      "平台通常会先通知再处罚，及时看到能争取申诉/补救时间。",
+      "检查商家后台消息中心、手机短信、邮箱是否可收通知|绑定负责人和备用人的手机号/邮箱|每天固定查看一次商家后台“通知/体检中心”",
+      "内部通知清单：平台____｜消息中心账号____｜短信接收人____｜邮箱____｜每日查看人____。",
+      "别把所有通知都设免打扰，否则最关键的处罚/售后也会漏掉。", "新店开业或换负责人时", "45444")
+  ]),
+P("p92", "客户数据散落、不做留存：每次都花新钱买新客", "data", 3, 4,
+  "客户名单在客服微信、平台后台和表格里各一份，做活动找不到人。",
+  "没建客户分层（新客/复购/高价值/流失）；订单和聊天数据不沉淀；私域加微后不运营；不遵守个人信息保护和营销打扰规则。",
+  "复购低、拉新成本高，活动触达像骚扰被拉黑，客户数据泄露风险。",
+  ["从近 90 天订单导出 RFM 分层（最近购买、购买次数、金额）。", "把订单、售后、会员标签放进一张表，先只做高价值老客回访。", "检查客户信息收集是否有同意记录，营销消息是否提供退订/拒绝方式。"],
+  ["不要未经同意频繁群发营销信息或买卖客户名单。", "不要把买家手机号、地址、聊天记录发到无关群或给第三方。"],
+  "个人信息保护法、数据安全法；网络交易监督管理办法第 16 条：未经消费者同意或请求，不得发送商业性信息；电子商务法要求保护消费者个人信息。",
+  ["建客户标签与分层，只收集经营必需信息并最小化保存。", "记录同意/退订，每月看复购率、客单价、回头客占比；私域先提供价值再触达。"],
+  [
+    S("RFM 客户分层表（近购/频次/金额）", "把近 90 天订单按最近购买、购买次数、消费金额分 4–6 类，找高价值和快流失客户。", "零成本", "1–2 小时", "易",
+      "先分清谁值得维护，才不会把预算平均撒给所有人。",
+      "导出近 90 天订单：客户标识、最后购买日、次数、金额|按最近购买（R）、次数（F）、金额（M）各分高低|得到重要价值/重要保持/一般发展/流失预警等分层",
+      "客户分层：客户____｜最近购买____天｜购买次数____｜累计金额____元｜分层____｜下一步动作：回访/权益/沉睡唤醒/不打扰。",
+      "平台订单导出可能不含手机号，以平台允许的方式和授权范围使用。", "开始做复购/老客运营前", "54443"),
+    S("订单+客服+私域标签打通，只做许可触达", "用一张客户表串起订单、售后和私域标签，记录每次触达和退订。", "低", "1 周", "中",
+      "客户信息不打通，服务会重复问、营销会重复发，体验很差。",
+      "选一个客户主表（ERP/表格），用平台会员ID或授权手机号做主键|记录购买偏好、尺码/需求、售后问题、营销同意/退订|每次触达前先查同意状态，退订立即停发并记录",
+      "客户触达前确认：您之前同意我们通过____渠道发送新品/售后提醒；如不想再收到可回复“退订”，我们会立即停止。",
+      "个人信息保存要防泄露，不要用个人网盘/微信文件乱传客户名单。", "私域加微、做会员或客服交接时", "44443"),
+    S("老客专属权益/复购提醒，按同意和退订管理", "给高价值老客提供真实有用的权益、补货提醒或售后回访，而不是无差别群发广告。", "低", "每周 1–2 小时", "易",
+      "老客复购成本通常低于拉新，但骚扰会反噬品牌。",
+      "挑高价值/高频客户做 1 对 1 回访或专属权益|按商品使用周期设补货/复购提醒，先提供内容价值|每条营销内容写明退订方式，记录打开/回复/退订",
+      "您好，您上次买的____应该快用完了，老客复购可以领____（有效至____）；不需要的话回复“不用”，以后不打扰您。",
+      "频率过高会被拉黑/投诉，建议先测试每 2–4 周 1 次。", "有稳定老客基础或复购率低时", "44443")
+  ])
+);
+
+/* 第 93–94 题：直播电商与达人合作 */
+ISSUES.push(
+P("p93", "直播口播或短视频夸大功效，被投诉或封号", "compliance", 4, 3,
+  "主播一句“全网最低、三天见效”，切片被到处转发，第二天就收到违规通知。",
+  "直播口播、短视频字幕、达人切片里出现极限词、虚假功效、未标明广告或未经授权使用他人肖像/音乐。",
+  "商品下架、扣分罚款、账号限流封禁；严重的被消费者投诉或监管处罚。",
+  ["立即下架问题回放/切片，保存直播脚本、商品资质、剪辑和发布记录。", "逐条核对违规词、功效依据和授权范围，先整改再申诉。", "通知主播/MCN 停止扩散未授权切片，统一替换合规版本。"],
+  ["不要删改回放、聊天记录或商品页面来逃避检查。", "不要把食品/保健品/化妆品说成能治病，或用“个人体验”替代功效依据。"],
+  "广告法第 9、17、28 条；《直播电商监督管理办法》（2026-02-01 施行）明确平台、直播间运营者、主播与 MCN 对宣传真实性承担相应责任；反不正当竞争法禁止虚假宣传。",
+  ["建直播违禁词和功效话术清单，开播前审脚本、播中盯口播、播后审切片。", "主播培训留档，商品资质和功效依据放在直播台本里随用随查。"],
+  [
+    S("直播脚本三级审核+违禁词清单", "开播前审台本、播中有人盯口播、播后审切片，发现违规词立刻切走并记录。", "零成本", "30 分钟/场", "易",
+      "直播是实时口播，靠主播临场记词最容易翻车，流程比提醒更可靠。",
+      "按类目整理极限词、医疗功效、绝对化承诺禁用清单|开播前运营逐个审台本和手卡，标注替换说法|播中设监播人记录时间点，播后审切片再发布",
+      "监播记录：时间____｜主播原话____｜风险点____｜处理动作（切走/更正/删切片）____｜复核人____。",
+      "不同平台词库和类目规则不同，以平台最新规则和广告法为准。", "每次自播、达播或发布短视频前", "54444"),
+    S("把功效宣传改成有依据的事实描述", "把“根治/三天见效/全网最低”改成成分、规格、检测数据或使用场景，并保留依据。", "低", "1–2 天", "中",
+      "不夸大也能讲清楚卖点，还能降低被投诉和平台处罚的概率。",
+      "列出现有宣传话术，逐条标出没有依据的词|查产品检测报告/执行标准/成分，改写成可验证描述|把检测报告和依据存档，供客服和申诉复用",
+      "合规改写：原话“____”缺少依据；现改为“本品规格/成分/检测结果为____”，依据见检测报告编号____。",
+      "不能伪造检测数据或把普通商品宣传成医疗器械/药品。", "美妆、保健食品、小家电、母婴等功效敏感类目", "44443"),
+    S("被处罚后先下架整改再申诉", "先停止传播违规内容、完成整改，再按平台期限提交整改说明和证据。", "低", "1–3 个工作日", "中",
+      "整改到位能减少损失，隐瞒或继续发布只会升级处罚。",
+      "下架回放、切片和涉事商品，保存原始记录|按通知逐条写整改措施、责任人和完成时间|在官方申诉入口提交整改报告、资质和后续审核流程",
+      "整改说明：针对____问题，我方已于____日下架相关内容，对主播/运营重新培训并上线三级审核，附培训签到、审核表与资质文件，申请复核。",
+      "删除记录或重复违规可能从扣分升级为封禁。", "收到平台违规通知或消费者投诉后", "44344")
+  ]),
+P("p94", "达人/主播合作扯皮：坑位费、佣金、样品和刷单", "traffic", 3, 4,
+  "付了 5000 坑位费，主播只卖出 3 单还退货 2 单；达人拿走样品不寄回，佣金还多结。",
+  "合作前没签书面协议，坑位费、佣金、保量、退款结算、寄样和切片授权都不清；达人刷单冲 GMV 后大量退款。",
+  "推广费打水漂、佣金和退款纠缠、店铺被异常订单影响，素材和肖像还可能侵权。",
+  ["拉齐聊天记录、合同、寄样物流、直播成交和退款明细，先核对事实。", "按约定核算有效成交（扣退款/异常单）与未结佣金，暂停后续合作。", "要求退回未使用样品、下架未授权切片；被刷单立即向平台举报并留存证据。"],
+  ["不要只凭微信口头“保量”就把坑位费全款打过去。", "不要参与刷单，也不要暗示达人刷单冲销量。"],
+  "民法典合同编；电子商务法；反不正当竞争法禁止虚假交易和刷单炒信；《直播电商监督管理办法》要求 MCN、主播依法开展营销并承担相应责任；广告法关于代言和广告标识的要求。",
+  ["合作前签一页协议：坑位费、佣金基数、退款/异常单处理、样品、切片授权和违约责任。", "先纯佣/小场测试再放量，留存寄样物流和结算对账单。"],
+  [
+    S("合作前签一页协议", "把费用、佣金结算基数、退款处理、样品归属、切片授权、数据真实性和违约责任写清。", "零成本", "1–2 小时", "易",
+      "扯皮几乎都是因为只谈了“卖爆给多少”，没谈退货和素材归属。",
+      "明确坑位费金额、支付节点和是否可退|佣金按扣除退款/异常单后的实收结算，写清结算周期|约定样品寄送/归还、切片授权范围/期限和刷单违约责任",
+      "达人合作协议要点：坑位费____元；佣金按确认收货且过售后期实收____%结算；异常退款单不计佣；样品寄样后____天内归还或按价结算；切片授权仅限____渠道____个月。",
+      "模板协议不替代法律意见，高额合作建议走平台官方合同/担保。", "与达人、主播、MCN 或代运营首次合作前", "54444"),
+    S("先纯佣/小场测试再放量", "先用纯佣或小额坑位测试 2–3 个达人的真实带货与退款数据，再决定是否付大额坑位费。", "低", "1–2 周", "中",
+      "历史销量和粉丝量不等于你的品类能卖动，小场测试最便宜。",
+      "选 2–3 个垂类、近期互动真实的达人，先寄小样/纯佣合作|记录每场曝光、点击、成交、退款和净成交|只有净成交和 ROI 达标的达人，才进入付费坑位谈判并设费用上限",
+      "达人测试表：达人____｜粉丝____｜合作方式____｜曝光____｜成交____单｜退款____单｜净成交____元｜ROI____｜结论：复投/停止。",
+      "小心刷出来的粉丝和互动，要看近 30 天真实评论和带货口碑。", "首次找达人带货、预算有限时", "45443"),
+    S("按过售后期实收结算并留证", "佣金等过售后期按净成交结算，按订单/退款明细对账，异常单和未授权切片一次性处理。", "零成本", "1 周", "中",
+      "把结算和退款绑定，能避免“刷单冲佣、退款留给你”的亏。",
+      "拉直播成交/退款/签收明细，剔除异常单和已退款单|按协议算应付佣金，与达人/MCN 对账并书面确认|要求下架超期/未授权切片，未结佣金在确认后支付",
+      "对账说明：本场订单____单，退款/异常单____单，有效实收____元，按____%应付佣金____元；请先下架非授权切片并确认对账，3 个工作日内结算。",
+      "拒绝按协议结算或扣留全部佣金可能构成违约，按合同和证据协商。", "直播场次结束、佣金结算或退款集中出现时", "44444")
+  ])
+);
 ISSUES.sort((a,b)=>parseInt(a.id.slice(1),10)-parseInt(b.id.slice(1),10));
 /* 全球电商问题与售后解决图谱 2026 —— 交互 */
 (function () {
@@ -4119,11 +4869,11 @@ ISSUES.sort((a,b)=>parseInt(a.id.slice(1),10)-parseInt(b.id.slice(1),10));
     renderCalc();
   }
 
-  /* ===== 05 12 站问题全景 ===== */
+  /* ===== 05 16 站问题全景 ===== */
   function renderMap() {
     const core = ISSUES.filter(p => ["after", "dispute", "review"].includes(p.g)).length;
     $("#mapSummary").innerHTML =
-      `<span><b>${GROUPS.length}</b> 站</span><span><b>${ISSUES.length}</b> 个问题</span><span><b>${core}</b> 个售后、纠纷与评价重点</span><span>每站 <b>5–7</b> 题</span>`;
+      `<span><b>${GROUPS.length}</b> 站</span><span><b>${ISSUES.length}</b> 个问题</span><span><b>${core}</b> 个售后、纠纷与评价重点</span><span>每站 <b>${Math.min(...GROUPS.map(g=>ISSUES.filter(i=>i.g===g.id).length))}–${Math.max(...GROUPS.map(g=>ISSUES.filter(i=>i.g===g.id).length))}</b> 题</span>`;
     $("#routeGrid").innerHTML = GROUPS.map((g, gi) => {
       const list = ISSUES.filter(p => p.g === g.id);
       const sorted = list.slice().sort((a, b) => b.severity - a.severity);
@@ -4348,7 +5098,7 @@ ISSUES.sort((a,b)=>parseInt(a.id.slice(1),10)-parseInt(b.id.slice(1),10));
 
   function initLibrary() {
     const groupSel = $("#rxGroup");
-    groupSel.innerHTML = `<option value="all">全部 12 个环节</option>` +
+    groupSel.innerHTML = `<option value="all">全部 ${GROUPS.length} 个环节</option>` +
       GROUPS.map(g => `<option value="${g.id}">${esc(g.name)}</option>`).join("");
 
     const hash = window.location.hash || "";
@@ -4481,7 +5231,7 @@ ISSUES.sort((a,b)=>parseInt(a.id.slice(1),10)-parseInt(b.id.slice(1),10));
   }
 
   function renderSources() {
-    const order = ["法律法规", "国内平台规则", "海外平台规则", "物流理赔", "市场与经营调研"];
+    const order = ["法律法规", "国内平台规则", "海外平台规则", "物流理赔", "财税与海关", "市场与经营调研"];
     const groups = order.map(g => ({ g, list: SOURCES.filter(s => s.g === g) })).filter(x => x.list.length);
     $("#sourceCount").textContent = SOURCES.length + " 条公开来源 · " + groups.length + " 组";
     $("#sourceList").innerHTML = groups.map(grp => `
@@ -5062,7 +5812,7 @@ a.an-item:hover{background:#f3eadb}
 <div id="atlasNavPanel" role="dialog" aria-label="专题互跳导航" aria-hidden="true">
   <div class="an-head"><div><b>电商学习台 · 专题导航</b><small>11 张专题图谱 + 经营模拟器，随时互相跳转；点空白处或按 Esc 收起。</small></div><button type="button" id="atlasNavClose" aria-label="收起专题导航">×</button></div>
   <div class="an-quick"><a class="an-quick-btn" href="../../" target="_blank" rel="noopener">返回学习台</a><a class="an-quick-btn sim" href="../../simulator/" target="_blank" rel="noopener">打开经营模拟器</a></div>
-  <div class="an-item is-cur" aria-current="page"><span class="an-no">01</span><span class="an-tx"><b>电商全流程问题图谱</b><small>12 站全流程 · 72 个真实问题 · 售后急救</small></span><span class="an-now">当前</span></div><a class="an-item" href="../platforms/" target="_blank" rel="noopener"><span class="an-no">02</span><span class="an-tx"><b>全球电商平台图谱</b><small>38 个国内/跨境零售平台</small></span><span class="an-go">→</span></a><a class="an-item" href="../sourcing/" target="_blank" rel="noopener"><span class="an-no">03</span><span class="an-tx"><b>全球货源平台图谱</b><small>36 个供应链与货源平台</small></span><span class="an-go">→</span></a><a class="an-item" href="../tracks/" target="_blank" rel="noopener"><span class="an-no">04</span><span class="an-tx"><b>全球电商赛道图谱</b><small>53 个赛道与需求判断</small></span><span class="an-go">→</span></a><a class="an-item" href="../logistics/" target="_blank" rel="noopener"><span class="an-no">05</span><span class="an-tx"><b>全球电商物流图谱</b><small>64 个物流平台与计费规则</small></span><span class="an-go">→</span></a><a class="an-item" href="../traffic/" target="_blank" rel="noopener"><span class="an-no">06</span><span class="an-tx"><b>全球流量转化图谱</b><small>54 种转化方式与难度</small></span><span class="an-go">→</span></a><a class="an-item" href="../loop/" target="_blank" rel="noopener"><span class="an-no">07</span><span class="an-tx"><b>全链路经营闭环图谱</b><small>从选品到复购的闭环</small></span><span class="an-go">→</span></a><a class="an-item" href="../middle/" target="_blank" rel="noopener"><span class="an-no">08</span><span class="an-tx"><b>电商中台与增长图谱</b><small>中台能力与增长实操</small></span><span class="an-go">→</span></a><a class="an-item" href="../ledger/" target="_blank" rel="noopener"><span class="an-no">09</span><span class="an-tx"><b>经营账本与现金流图谱</b><small>利润、账本与现金流</small></span><span class="an-go">→</span></a><a class="an-item" href="../compliance/" target="_blank" rel="noopener"><span class="an-no">10</span><span class="an-tx"><b>合规与风险防控图谱</b><small>平台规则与合规红线</small></span><span class="an-go">→</span></a><a class="an-item" href="../selection/" target="_blank" rel="noopener"><span class="an-no">11</span><span class="an-tx"><b>选品测款与商品页图谱</b><small>选品测款与详情页转化</small></span><span class="an-go">→</span></a>
+  <div class="an-item is-cur" aria-current="page"><span class="an-no">01</span><span class="an-tx"><b>电商全流程问题图谱</b><small>16 站全流程 · 94 个真实问题 · 售后急救</small></span><span class="an-now">当前</span></div><a class="an-item" href="../platforms/" target="_blank" rel="noopener"><span class="an-no">02</span><span class="an-tx"><b>全球电商平台图谱</b><small>38 个国内/跨境零售平台</small></span><span class="an-go">→</span></a><a class="an-item" href="../sourcing/" target="_blank" rel="noopener"><span class="an-no">03</span><span class="an-tx"><b>全球货源平台图谱</b><small>36 个供应链与货源平台</small></span><span class="an-go">→</span></a><a class="an-item" href="../tracks/" target="_blank" rel="noopener"><span class="an-no">04</span><span class="an-tx"><b>全球电商赛道图谱</b><small>53 个赛道与需求判断</small></span><span class="an-go">→</span></a><a class="an-item" href="../logistics/" target="_blank" rel="noopener"><span class="an-no">05</span><span class="an-tx"><b>全球电商物流图谱</b><small>64 个物流平台与计费规则</small></span><span class="an-go">→</span></a><a class="an-item" href="../traffic/" target="_blank" rel="noopener"><span class="an-no">06</span><span class="an-tx"><b>全球流量转化图谱</b><small>54 种转化方式与难度</small></span><span class="an-go">→</span></a><a class="an-item" href="../loop/" target="_blank" rel="noopener"><span class="an-no">07</span><span class="an-tx"><b>全链路经营闭环图谱</b><small>从选品到复购的闭环</small></span><span class="an-go">→</span></a><a class="an-item" href="../middle/" target="_blank" rel="noopener"><span class="an-no">08</span><span class="an-tx"><b>电商中台与增长图谱</b><small>中台能力与增长实操</small></span><span class="an-go">→</span></a><a class="an-item" href="../ledger/" target="_blank" rel="noopener"><span class="an-no">09</span><span class="an-tx"><b>经营账本与现金流图谱</b><small>利润、账本与现金流</small></span><span class="an-go">→</span></a><a class="an-item" href="../compliance/" target="_blank" rel="noopener"><span class="an-no">10</span><span class="an-tx"><b>合规与风险防控图谱</b><small>平台规则与合规红线</small></span><span class="an-go">→</span></a><a class="an-item" href="../selection/" target="_blank" rel="noopener"><span class="an-no">11</span><span class="an-tx"><b>选品测款与商品页图谱</b><small>选品测款与详情页转化</small></span><span class="an-go">→</span></a>
   <div class="an-foot">专题按「问题 → 平台/货源/赛道/物流/流量 → 经营闭环/中台/账本/合规/选品」排列。模拟器里有真实市场季节、竞争与存储卡行情，以及一键批量代发和 AI 买家试买。</div>
 </div>
 </div>

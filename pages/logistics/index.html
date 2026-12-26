@@ -3,11 +3,12 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23c2410c'/%3E%3Cpath d='M16 20h6l5 20h19l4-13H25' fill='none' stroke='%23fff7ed' stroke-width='4' stroke-linecap='round' stroke-linejoin='round'/%3E%3Ccircle cx='29' cy='47' r='3' fill='%23fff7ed'/%3E%3Ccircle cx='43' cy='47' r='3' fill='%23fff7ed'/%3E%3C/svg%3E">
 <title>全球电商物流图谱 2026</title>
 <meta name="description" content="以内地为主、覆盖海内外 64 个物流平台的时效、便捷度、计费规则与推荐度可视化图谱，含 1kg 参考费用与计费模拟器，核对至 2026 年 12 月 24 日。">
 <link rel="preconnect" href="https://miaoda.feishu.cn">
 <link rel="stylesheet" href="https://miaoda.feishu.cn/fonts/css2?family=Noto+Sans+SC:wght@300;400;500;600;700;800&family=Noto+Serif+SC:wght@500;600;700;900&display=swap">
-<script src="https://fastly.jsdelivr.net/npm/echarts@5.5.1/dist/echarts.min.js"></script>
+<script src="https://fastly.jsdelivr.net/npm/echarts@5.5.1/dist/echarts.min.js" integrity="sha384-Mx5lkUEQPM1pOJCwFtUICyX45KNojXbkWdYhkKUKsbv391mavbfoAmONbzkgYPzR" crossorigin="anonymous"></script>
 <style>
 
 :root{
@@ -19,12 +20,12 @@
   --paper-3:#e9e2d4;
   --line:rgba(13,27,40,.16);
   --line-strong:rgba(13,27,40,.34);
-  --muted:#65717c;
-  --muted-2:#8b949c;
-  --orange:#df4e2c;
-  --orange-dark:#b83a1e;
-  --teal:#16756e;
-  --gold:#b5852a;
+  --muted:#52606b;
+  --muted-2:#5b6672;
+  --orange:#b93c1c;
+  --orange-dark:#962c13;
+  --teal:#0f625c;
+  --gold:#7e5a12;
   --blue:#255f89;
   --plum:#744b95;
   --rose:#a54868;
@@ -127,13 +128,13 @@ button{color:inherit;}
 .mast-nav{display:flex;gap:26px;flex-wrap:wrap;}
 .mast-nav a{
   text-decoration:none;
-  color:rgba(243,238,228,.64);
+  color:rgba(243,238,228,.66);
   transition:color .2s;
 }
 .mast-nav a:hover{color:#fff;}
 .cutoff{
   font-family:var(--mono);
-  color:rgba(243,238,228,.58);
+  color:rgba(243,238,228,.66);
   white-space:nowrap;
 }
 .hero{
@@ -150,7 +151,7 @@ button{color:inherit;}
   font-family:var(--mono);
   font-size:11px;
   letter-spacing:.14em;
-  color:rgba(243,238,228,.54);
+  color:rgba(243,238,228,.66);
   text-transform:uppercase;
 }
 .hero h1{
@@ -192,7 +193,7 @@ button{color:inherit;}
   margin-top:32px;
   font-family:var(--mono);
   font-size:11px;
-  color:rgba(243,238,228,.5);
+  color:rgba(243,238,228,.66);
   letter-spacing:.06em;
 }
 .hero-meta span{display:inline-flex;align-items:center;gap:9px;}
@@ -218,7 +219,7 @@ button{color:inherit;}
   font-weight:900;
   font-size:170px;
   line-height:1;
-  color:rgba(243,238,228,.045);
+  color:rgba(243,238,228,.66);
   pointer-events:none;
 }
 .board-head{
@@ -227,7 +228,7 @@ button{color:inherit;}
   font-family:var(--mono);
   font-size:10px;
   letter-spacing:.14em;
-  color:rgba(243,238,228,.46);
+  color:rgba(243,238,228,.66);
 }
 .board-row{
   display:grid;
@@ -240,7 +241,7 @@ button{color:inherit;}
 .board-row:last-child{border-bottom:0;}
 .board-row span{
   font-size:12px;
-  color:rgba(243,238,228,.48);
+  color:rgba(243,238,228,.66);
 }
 .board-row strong{
   text-align:right;
@@ -255,7 +256,7 @@ button{color:inherit;}
   font-family:var(--mono);
   font-size:11px;
   font-weight:400;
-  color:rgba(243,238,228,.46);
+  color:rgba(243,238,228,.66);
   margin-left:5px;
 }
 
@@ -406,7 +407,7 @@ section{padding:88px 0 0;scroll-margin-top:76px;}
   font-family:var(--mono);
   font-size:10px;
   letter-spacing:.12em;
-  color:rgba(243,238,228,.46);
+  color:rgba(243,238,228,.66);
 }
 .studio-label h3{
   margin:7px 0 4px;
@@ -419,7 +420,7 @@ section{padding:88px 0 0;scroll-margin-top:76px;}
   margin:0;
   font-size:11.5px;
   line-height:1.6;
-  color:rgba(243,238,228,.56);
+  color:rgba(243,238,228,.66);
 }
 .preset-row{
   display:flex;
@@ -453,7 +454,7 @@ section{padding:88px 0 0;scroll-margin-top:76px;}
   gap:8px;
   align-items:baseline;
   font-size:11.5px;
-  color:rgba(243,238,228,.62);
+  color:rgba(243,238,228,.66);
   margin-bottom:6px;
 }
 .slider-item label b{
@@ -476,13 +477,13 @@ section{padding:88px 0 0;scroll-margin-top:76px;}
   margin-top:12px;
   font-family:var(--mono);
   font-size:10px;
-  color:rgba(243,238,228,.4);
+  color:rgba(243,238,228,.66);
 }
 .studio-foot button{
   background:none;
   border:0;
   padding:0;
-  color:rgba(243,238,228,.62);
+  color:rgba(243,238,228,.66);
   cursor:pointer;
   text-decoration:underline;
   text-underline-offset:3px;
@@ -757,9 +758,9 @@ section{padding:88px 0 0;scroll-margin-top:76px;}
   font-family:var(--mono);
   font-size:10px;
   letter-spacing:.08em;
-  color:rgba(243,238,228,.48);
+  color:rgba(243,238,228,.66);
 }
-.detail-index b{color:var(--orange);font-weight:600;}
+.detail-index b{color:#ff9a7d;font-weight:600;}
 .detail-close{
   display:none;
   border:1px solid rgba(255,255,255,.24);
@@ -781,7 +782,7 @@ section{padding:88px 0 0;scroll-margin-top:76px;}
   margin:0 0 14px;
   font-family:var(--mono);
   font-size:10.5px;
-  color:rgba(243,238,228,.44);
+  color:rgba(243,238,228,.66);
   letter-spacing:.04em;
 }
 .detail-position{
@@ -805,7 +806,7 @@ section{padding:88px 0 0;scroll-margin-top:76px;}
 .detail-stat span{
   display:block;
   font-size:10px;
-  color:rgba(243,238,228,.46);
+  color:rgba(243,238,228,.66);
   margin-bottom:4px;
 }
 .detail-stat b{
@@ -834,7 +835,7 @@ section{padding:88px 0 0;scroll-margin-top:76px;}
   font-size:10px;
   font-weight:500;
   letter-spacing:.1em;
-  color:rgba(243,238,228,.42);
+  color:rgba(243,238,228,.66);
   text-transform:uppercase;
 }
 .detail-kv{
@@ -844,13 +845,13 @@ section{padding:88px 0 0;scroll-margin-top:76px;}
   font-size:12px;
   line-height:1.65;
 }
-.detail-kv dt{color:rgba(243,238,228,.42);}
+.detail-kv dt{color:rgba(243,238,228,.66);}
 .detail-kv dd{margin:0;color:rgba(243,238,228,.78);}
 .detail-fit{
   margin:0;
   font-size:13px;
   line-height:1.75;
-  color:rgba(243,238,228,.8);
+  color:rgba(243,238,228,.80);
 }
 .detail-two{
   display:grid;
@@ -866,7 +867,7 @@ section{padding:88px 0 0;scroll-margin-top:76px;}
   font-size:10px;
   font-weight:500;
   letter-spacing:.1em;
-  color:rgba(243,238,228,.42);
+  color:rgba(243,238,228,.66);
 }
 .detail-two ul{
   margin:0;
@@ -923,12 +924,12 @@ section{padding:88px 0 0;scroll-margin-top:76px;}
 .detail-sources span{
   font-family:var(--mono);
   font-size:9.5px;
-  color:rgba(243,238,228,.38);
+  color:rgba(243,238,228,.66);
   letter-spacing:.08em;
 }
 .detail-sources a{
   font-size:11px;
-  color:rgba(243,238,228,.62);
+  color:rgba(243,238,228,.66);
   text-decoration:none;
   border-bottom:1px solid rgba(243,238,228,.2);
 }
@@ -936,7 +937,7 @@ section{padding:88px 0 0;scroll-margin-top:76px;}
 .detail-empty{
   padding:80px 24px;
   text-align:center;
-  color:rgba(243,238,228,.56);
+  color:rgba(243,238,228,.66);
 }
 .drawer-backdrop{
   display:none;
@@ -1003,7 +1004,7 @@ section{padding:88px 0 0;scroll-margin-top:76px;}
   font-family:var(--mono);
   font-size:10px;
   letter-spacing:.12em;
-  color:rgba(243,238,228,.42);
+  color:rgba(243,238,228,.66);
 }
 .matrix-aside h3{
   margin:10px 0 8px;
@@ -1016,7 +1017,7 @@ section{padding:88px 0 0;scroll-margin-top:76px;}
   margin:0 0 18px;
   font-size:12.5px;
   line-height:1.8;
-  color:rgba(243,238,228,.6);
+  color:rgba(243,238,228,.66);
 }
 .selected-mini{
   border:1px solid rgba(255,255,255,.16);
@@ -1028,7 +1029,7 @@ section{padding:88px 0 0;scroll-margin-top:76px;}
   font-family:var(--mono);
   font-size:9.5px;
   letter-spacing:.08em;
-  color:rgba(243,238,228,.38);
+  color:rgba(243,238,228,.66);
 }
 .selected-mini .sm-name{
   font-family:var(--display);
@@ -1038,7 +1039,7 @@ section{padding:88px 0 0;scroll-margin-top:76px;}
 }
 .selected-mini .sm-sub{
   font-size:11px;
-  color:rgba(243,238,228,.5);
+  color:rgba(243,238,228,.66);
 }
 .sm-metrics{
   display:flex;
@@ -1055,7 +1056,7 @@ section{padding:88px 0 0;scroll-margin-top:76px;}
 }
 .sm-metrics span{
   font-size:10px;
-  color:rgba(243,238,228,.42);
+  color:rgba(243,238,228,.66);
 }
 .sm-jump{
   margin-top:12px;
@@ -1071,7 +1072,7 @@ section{padding:88px 0 0;scroll-margin-top:76px;}
   font-family:var(--mono);
   font-size:10px;
   letter-spacing:.1em;
-  color:rgba(243,238,228,.4);
+  color:rgba(243,238,228,.66);
   margin:0 0 8px;
 }
 .aside-list{
@@ -1088,16 +1089,16 @@ section{padding:88px 0 0;scroll-margin-top:76px;}
   border-bottom:1px solid rgba(255,255,255,.08);
   font-size:12px;
 }
-.aside-item span{font-family:var(--mono);font-size:10px;color:rgba(243,238,228,.36);}
+.aside-item span{font-family:var(--mono);font-size:10px;color:rgba(243,238,228,.66);}
 .aside-item b{font-weight:500;color:rgba(243,238,228,.82);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;}
-.aside-item em{font-family:var(--mono);font-style:normal;font-size:11px;color:rgba(243,238,228,.56);}
+.aside-item em{font-family:var(--mono);font-style:normal;font-size:11px;color:rgba(243,238,228,.66);}
 .aside-foot{
   margin-top:auto;
   padding-top:12px;
   border-top:1px solid rgba(255,255,255,.1);
   font-size:10.5px;
   line-height:1.65;
-  color:rgba(243,238,228,.38);
+  color:rgba(243,238,228,.66);
 }
 
 /* ===== Regions ===== */
@@ -1269,7 +1270,7 @@ td.note{color:var(--muted);font-size:11px;white-space:nowrap;}
   font-weight:900;
   font-size:160px;
   line-height:1;
-  color:rgba(243,238,228,.035);
+  color:rgba(243,238,228,.66);
   letter-spacing:-.04em;
   pointer-events:none;
 }
@@ -1278,7 +1279,7 @@ td.note{color:var(--muted);font-size:11px;white-space:nowrap;}
   position:relative;
   z-index:2;
 }
-.method .section-desc{color:rgba(243,238,228,.5);}
+.method .section-desc{color:rgba(243,238,228,.66);}
 .method .section-no{color:#ff8a67;}
 .method-grid{
   position:relative;
@@ -1296,7 +1297,7 @@ td.note{color:var(--muted);font-size:11px;white-space:nowrap;}
 .method p, .method li{
   font-size:12.5px;
   line-height:1.85;
-  color:rgba(243,238,228,.64);
+  color:rgba(243,238,228,.66);
 }
 .method p{margin:0 0 14px;}
 .formula{
@@ -1347,7 +1348,7 @@ td.note{color:var(--muted);font-size:11px;white-space:nowrap;}
   font-family:var(--mono);
   font-style:normal;
   font-size:10px;
-  color:rgba(243,238,228,.34);
+  color:rgba(243,238,228,.66);
 }
 .source-list a{
   color:rgba(243,238,228,.82);
@@ -1359,7 +1360,7 @@ td.note{color:var(--muted);font-size:11px;white-space:nowrap;}
 .source-list span{
   font-family:var(--mono);
   font-size:9.5px;
-  color:rgba(243,238,228,.34);
+  color:rgba(243,238,228,.66);
   white-space:nowrap;
 }
 .boundary{
@@ -1369,7 +1370,7 @@ td.note{color:var(--muted);font-size:11px;white-space:nowrap;}
   background:rgba(181,133,42,.1);
   font-size:11.5px;
   line-height:1.8;
-  color:rgba(243,238,228,.62);
+  color:rgba(243,238,228,.66);
 }
 .boundary b{color:#f0cf91;}
 
@@ -1377,7 +1378,7 @@ td.note{color:var(--muted);font-size:11px;white-space:nowrap;}
 footer{
   background:var(--ink);
   border-top:1px solid rgba(255,255,255,.12);
-  color:rgba(243,238,228,.4);
+  color:rgba(243,238,228,.66);
   padding:20px 0 26px;
   font-family:var(--mono);
   font-size:10px;
@@ -1527,7 +1528,7 @@ footer{
 }
 .detail-site:hover{border-color:#ff8a67;background:rgba(255,255,255,.085);}
 .detail-site:focus-visible{outline:2px solid #ff8a67;outline-offset:2px;}
-.detail-site span{font-size:11px;color:rgba(243,238,228,.55);white-space:nowrap;}
+.detail-site span{font-size:11px;color:rgba(243,238,228,.66);white-space:nowrap;}
 .detail-site b{font-family:var(--mono);font-size:11px;font-weight:500;color:#fff;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;}
 .detail-site em{font-style:normal;font-size:11px;font-weight:600;color:#ffb49d;white-space:nowrap;}
 td.site{white-space:nowrap;}
@@ -1552,12 +1553,12 @@ td.site{white-space:nowrap;}
 .rank-link:hover{background:var(--orange);border-color:var(--orange);color:#fff}
 .rank-link.ghost{border-color:var(--line-strong);background:transparent;color:var(--muted)}
 .rank-link.ghost:hover{border-color:var(--ink);background:rgba(13,27,40,.05);color:var(--ink)}
-.rank-link-host{font-family:var(--mono);font-size:9px;opacity:.72}
+.rank-link-host{font-family:var(--mono);font-size:9px;opacity:1;color:inherit}
 .metric-cell.crowd .metric-bar i{background:var(--orange)}
 .metric-cell.crowd.low .metric-bar i{background:var(--teal)}
 .metric-cell .metric-head small{display:block;font-size:8.5px;line-height:1.35;color:var(--muted-2)}
 .detail-tags{display:flex;flex-wrap:wrap;gap:6px;margin:12px 0 0}
-.detail-tag{font-size:10px;line-height:1.25;padding:5px 7px;border:1px solid rgba(255,255,255,.2);color:rgba(243,238,228,.7);background:rgba(255,255,255,.04)}
+.detail-tag{font-size:10px;line-height:1.25;padding:5px 7px;border:1px solid rgba(255,255,255,.2);color:rgba(243,238,228,.70);background:rgba(255,255,255,.04)}
 .detail-tag.hot{border-color:rgba(255,164,137,.5);color:#ffb49d}
 .detail-radar{height:224px}
 .detail-links{display:flex;flex-wrap:wrap;gap:8px;margin:12px 0 2px}
@@ -1567,16 +1568,16 @@ td.site{white-space:nowrap;}
 .ext-link.ghost:hover{border-color:rgba(255,255,255,.55);background:rgba(255,255,255,.06)}
 .detail-stats .detail-stat b{font-size:16px;line-height:1.25;word-break:break-word}
 .detail-kv{margin:0}
-.detail-kv dt{font-size:10.5px;letter-spacing:.04em;color:rgba(243,238,228,.46)}
+.detail-kv dt{font-size:10.5px;letter-spacing:.04em;color:rgba(243,238,228,.66)}
 .detail-kv dd{margin:0;font-size:12px;line-height:1.65;color:rgba(243,238,228,.86)}
 .bill-summary{font-size:12px;line-height:1.75;color:rgba(243,238,228,.82);margin:0}
 .bill-rows{display:grid;gap:8px;margin-top:10px}
 .bill-row{display:grid;grid-template-columns:74px 1fr;gap:8px;font-size:11px;line-height:1.6}
-.bill-row span{color:rgba(243,238,228,.45)}
+.bill-row span{color:rgba(243,238,228,.66)}
 .bill-row b{font-weight:500;color:rgba(243,238,228,.88)}
 .fee-tags{display:flex;flex-wrap:wrap;gap:6px;margin-top:10px}
 .fee-tag{font-size:10px;line-height:1.35;padding:4px 6px;background:rgba(240,199,120,.12);border:1px solid rgba(240,199,120,.25);color:#f0c778}
-.detail-note{margin:6px 0 0;font-size:11px;line-height:1.7;color:rgba(243,238,228,.48)}
+.detail-note{margin:6px 0 0;font-size:11px;line-height:1.7;color:rgba(243,238,228,.66)}
 .split-grid{display:grid;grid-template-columns:1fr 1fr;gap:18px;margin-top:18px}
 .bar-card{background:var(--white);border:1px solid var(--line);padding:24px 26px;min-width:0}
 .bar-card-head h3{margin:0;font-family:var(--display);font-size:20px;color:var(--ink)}
@@ -1627,7 +1628,7 @@ td.site{white-space:nowrap;}
 .sim-panel.dark{background:var(--ink);color:var(--paper);border-color:rgba(255,255,255,.12);box-shadow:var(--shadow)}
 .sim-panel h3{margin:0 0 6px;font-family:var(--display);font-size:20px;line-height:1.3}
 .sim-panel .sim-sub{margin:0 0 18px;font-size:12px;line-height:1.7;color:var(--muted)}
-.sim-panel.dark .sim-sub{color:rgba(243,238,228,.5)}
+.sim-panel.dark .sim-sub{color:rgba(243,238,228,.66)}
 .sim-tabs{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:16px}
 .sim-tab{border:1px solid var(--line);background:var(--white);padding:7px 11px;font-size:11.5px;cursor:pointer}
 .sim-tab.active{background:var(--ink);color:var(--paper);border-color:var(--ink)}
@@ -1645,14 +1646,14 @@ td.site{white-space:nowrap;}
 .sim-link.ghost{color:rgba(243,238,228,.78);border-color:rgba(255,255,255,.22)}
 .sim-link.ghost:hover{border-color:rgba(255,255,255,.55);background:rgba(255,255,255,.06)}
 .sim-big{font-family:var(--display);font-size:42px;line-height:1.05;color:#ffb49d;font-weight:700;font-variant-numeric:tabular-nums}
-.sim-big small{font-family:var(--sans);font-size:12px;font-weight:400;color:rgba(243,238,228,.5);margin-left:8px}
+.sim-big small{font-family:var(--sans);font-size:12px;font-weight:400;color:rgba(243,238,228,.66);margin-left:8px}
 .sim-steps{display:grid;gap:0;margin-top:18px;border-top:1px solid rgba(255,255,255,.14)}
 .sim-step{display:grid;grid-template-columns:24px 1fr auto;gap:10px;padding:10px 0;border-bottom:1px solid rgba(255,255,255,.1);font-size:12px;align-items:baseline}
-.sim-step i{font-family:var(--mono);font-size:10px;font-style:normal;color:rgba(243,238,228,.38)}
-.sim-step span{color:rgba(243,238,228,.7);line-height:1.6}
+.sim-step i{font-family:var(--mono);font-size:10px;font-style:normal;color:rgba(243,238,228,.66)}
+.sim-step span{color:rgba(243,238,228,.70);line-height:1.6}
 .sim-step b{font-family:var(--mono);color:#fff;font-weight:600;font-variant-numeric:tabular-nums;white-space:nowrap}
-.sim-empty{padding:44px 0;text-align:center;color:rgba(243,238,228,.45);font-size:12px;line-height:1.8}
-.sim-disclaimer{margin-top:14px;padding-top:10px;border-top:1px solid rgba(255,255,255,.14);font-size:10.5px;line-height:1.7;color:rgba(243,238,228,.42)}
+.sim-empty{padding:44px 0;text-align:center;color:rgba(243,238,228,.66);font-size:12px;line-height:1.8}
+.sim-disclaimer{margin-top:14px;padding-top:10px;border-top:1px solid rgba(255,255,255,.14);font-size:10.5px;line-height:1.7;color:rgba(243,238,228,.66)}
 .case-tabs{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:16px}
 .case-tab{border:1px solid var(--line);background:var(--white);padding:7px 11px;font-size:11.5px;cursor:pointer}
 .case-tab.active{background:var(--ink);color:var(--paper);border-color:var(--ink)}
@@ -1669,7 +1670,7 @@ button.aside-item:hover b,button.aside-item:hover em{color:#ffb49d}
 .billing-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;margin-top:18px}
 .billing-card{background:var(--paper-2);border:1px solid var(--line);padding:18px 18px 16px}
 .billing-card .bk{font-family:var(--mono);font-size:9.5px;letter-spacing:.08em;color:var(--orange);margin-bottom:6px}
-.billing-card h4{margin:0 0 6px;font-family:var(--display);font-size:17px;color:var(--ink)}
+.billing-card h3{margin:0 0 6px;font-family:var(--display);font-size:17px;color:var(--ink)}
 .billing-card p{margin:0;font-size:11.5px;line-height:1.75;color:var(--muted)}
 .billing-card .trap{display:block;margin-top:8px;padding-top:7px;border-top:1px dashed var(--line);font-size:11px;color:var(--ink-2)}
 .table-scroll table{min-width:1860px}
@@ -1685,7 +1686,7 @@ button.aside-item:hover b,button.aside-item:hover em{color:#ffb49d}
 .table-scroll table td a:hover{color:var(--orange)}
 .legend-dot{width:7px;height:7px;display:inline-block}
 .legend-item{font-size:10.5px;color:var(--muted);white-space:nowrap}
-.formula small{display:block;font-size:10px;line-height:1.7;color:rgba(243,238,228,.5);margin-top:6px}
+.formula small{display:block;font-size:10px;line-height:1.7;color:rgba(243,238,228,.66);margin-top:6px}
 .weight-legend li b{font-variant-numeric:tabular-nums}
 .hero-board .board-row strong{white-space:nowrap}
 .hero-board .board-row strong#kpiRec{white-space:normal;overflow-wrap:anywhere;font-size:clamp(17px,1.9vw,23px);line-height:1.25}
@@ -1835,7 +1836,7 @@ html.immersion-off .depth-bg__tile { will-change: auto; }
 .immersion-top-btn .immersion-dot { width: 6px; height: 6px; margin-right: 0; background: var(--orange, #df4e2c); }
 .immersion-top-btn .imm-long { display: inline; }
 .immersion-top-btn .imm-short { display: none; }
-.immersion-top-btn.is-off { color: rgba(243, 238, 228, .55); border-color: rgba(243, 238, 228, .18); }
+.immersion-top-btn.is-off { color: rgba(243, 238, 228, .66); border-color: rgba(243, 238, 228, .66); }
 .immersion-top-btn.is-off .immersion-dot { background: rgba(243, 238, 228, .3); }
 .immersion-top-btn:hover .immersion-dot { background: #fff; }
 .immersion-top-btn.is-off:hover { color: #fff; border-color: rgba(223, 78, 44, .72); }
@@ -1851,6 +1852,11 @@ html.immersion-off .depth-bg__tile { will-change: auto; }
   .immersion-top-btn .imm-long { display: none; }
   .immersion-top-btn .imm-short { display: inline; }
 }
+</style>
+
+<style id="a11y-rank-open">
+.rank-open{all:unset;display:inline-flex;flex-wrap:wrap;align-items:baseline;gap:8px;font:inherit;color:inherit;cursor:pointer;text-align:left;border-radius:4px;}
+.rank-open:focus-visible{outline:2px solid var(--orange);outline-offset:2px;}
 </style>
 </head>
 <body>
@@ -1885,13 +1891,13 @@ html.immersion-off .depth-bg__tile { will-change: auto; }
           <span>计费模拟器</span>
         </div>
       </div>
-      <aside class="hero-board" aria-label="关键数据">
+      <div class="hero-board" aria-label="关键数据">
         <div class="board-head">DATA SNAPSHOT / 2026</div>
         <div class="board-row"><span>平台样本</span><strong id="kpiCount">64<small>个</small></strong></div>
         <div class="board-row"><span>内地平台</span><strong>32<small>个</small></strong></div>
         <div class="board-row"><span>当前推荐第一</span><strong id="kpiRec">—</strong></div>
         <div class="board-row"><span>计费口径</span><strong>参考<small>非报价</small></strong></div>
-      </aside>
+      </div>
     </div>
   </div>
 </header>
@@ -2026,9 +2032,9 @@ html.immersion-off .depth-bg__tile { will-change: auto; }
           </div>
           <div class="rank-list" id="rankList"></div>
         </div>
-        <aside class="detail-panel" id="detailPanel" aria-live="polite">
+        <div class="detail-panel" id="detailPanel" aria-live="polite">
           <div class="detail-inner" id="detailInner"></div>
-        </aside>
+        </div>
       </div>
     </section>
 
@@ -2099,7 +2105,7 @@ html.immersion-off .depth-bg__tile { will-change: auto; }
           </div>
           <div id="scatterChart" role="img" aria-label="物流平台速度与价格友好度散点图"></div>
         </div>
-        <aside class="matrix-aside">
+        <div class="matrix-aside">
           <div class="k">READING THE MATRIX</div>
           <h3>先确定件型，再谈快和便宜</h3>
           <p>小件看首重与续重，大件看阶梯公斤价和上楼费，跨境看每公斤与挂号费，海外仓看仓租、操作费和尾程。没有一种平台在所有件型上都最优。</p>
@@ -2109,7 +2115,7 @@ html.immersion-off .depth-bg__tile { will-change: auto; }
           <p class="aside-list-title">CURRENT TOP 5 / PRICE FRIENDLY</p>
           <div class="aside-list" id="asidePrice"></div>
           <div class="aside-foot">象限线与排序随筛选与权重实时变化。气泡大小按覆盖能力评分映射，仅用于相对比较；价格为公开参考区间，不代表实时报价。</div>
-        </aside>
+        </div>
       </div>
       <div class="split-grid">
         <div class="bar-card">
@@ -2145,12 +2151,12 @@ html.immersion-off .depth-bg__tile { will-change: auto; }
         <p class="section-desc">先弄明白平台按什么单位收钱，再看单价。以下规则为常见结构整理，具体数值以各平台官网计费页和合同为准。</p>
       </div>
       <div class="billing-grid">
-        <article class="billing-card"><div class="bk">01 / FIRST + CONTINUED</div><h4>首重续重</h4><p>1kg 以内收首重价，超出部分按 0.5kg 或 1kg 步长收续重价；不足一个步长通常向上进位。快递与部分专线最常见。</p><span class="trap">常见坑：续重按 0.5kg 还是 1kg 进位，差一个步长就是几元。</span></article>
-        <article class="billing-card"><div class="bk">02 / VOLUMETRIC WEIGHT</div><h4>体积重（抛重）</h4><p>体积重等于长乘宽乘高除以抛比，计费重量取实重与体积重较大者。常见抛比 5000、6000、8000、12000，轻抛货会按体积重收费。</p><span class="trap">常见坑：纸箱留空、气泡膜过多，实重 2kg 可能按 6kg 计费。</span></article>
-        <article class="billing-card"><div class="bk">03 / WEIGHT TIERS</div><h4>阶梯报价</h4><p>快运与跨境专线按重量段递减单价，如 10–60kg、60–300kg 或 0.5、1、5、10kg 段，越重每公斤单价越低。</p><span class="trap">常见坑：跨段重量的报价非线性，加 1kg 可能反而更便宜。</span></article>
-        <article class="billing-card"><div class="bk">04 / DISTANCE + WEIGHT</div><h4>里程计价</h4><p>同城急送与同城货运按起步里程、超公里数、超重和时段溢价计价，夜间、恶劣天气、预约和等候会加价。</p><span class="trap">常见坑：高速费、停车费、搬运上楼费通常不含在起步价内。</span></article>
-        <article class="billing-card"><div class="bk">05 / MONTHLY + PER ORDER</div><h4>月费 + 操作费</h4><p>仓配与海外仓按月收仓租或库位费，再按订单收入库、拣货、打包、贴标和退件费；低单量时固定仓储成本难摊薄。</p><span class="trap">常见坑：最低消费、超期仓储费、旺季加价和退货处理费。</span></article>
-        <article class="billing-card"><div class="bk">06 / PER UNIT + STORAGE</div><h4>仓储 + 履约费</h4><p>FBA、WFS 等平台官方履约按件收配送费，按体积和季节收月度仓储费，另有入库配置、移除和退货处理费。</p><span class="trap">常见坑：按尺寸分档，纸箱超 1 厘米就可能跳档，费用明显上涨。</span></article>
+        <article class="billing-card"><div class="bk">01 / FIRST + CONTINUED</div><h3>首重续重</h3><p>1kg 以内收首重价，超出部分按 0.5kg 或 1kg 步长收续重价；不足一个步长通常向上进位。快递与部分专线最常见。</p><span class="trap">常见坑：续重按 0.5kg 还是 1kg 进位，差一个步长就是几元。</span></article>
+        <article class="billing-card"><div class="bk">02 / VOLUMETRIC WEIGHT</div><h3>体积重（抛重）</h3><p>体积重等于长乘宽乘高除以抛比，计费重量取实重与体积重较大者。常见抛比 5000、6000、8000、12000，轻抛货会按体积重收费。</p><span class="trap">常见坑：纸箱留空、气泡膜过多，实重 2kg 可能按 6kg 计费。</span></article>
+        <article class="billing-card"><div class="bk">03 / WEIGHT TIERS</div><h3>阶梯报价</h3><p>快运与跨境专线按重量段递减单价，如 10–60kg、60–300kg 或 0.5、1、5、10kg 段，越重每公斤单价越低。</p><span class="trap">常见坑：跨段重量的报价非线性，加 1kg 可能反而更便宜。</span></article>
+        <article class="billing-card"><div class="bk">04 / DISTANCE + WEIGHT</div><h3>里程计价</h3><p>同城急送与同城货运按起步里程、超公里数、超重和时段溢价计价，夜间、恶劣天气、预约和等候会加价。</p><span class="trap">常见坑：高速费、停车费、搬运上楼费通常不含在起步价内。</span></article>
+        <article class="billing-card"><div class="bk">05 / MONTHLY + PER ORDER</div><h3>月费 + 操作费</h3><p>仓配与海外仓按月收仓租或库位费，再按订单收入库、拣货、打包、贴标和退件费；低单量时固定仓储成本难摊薄。</p><span class="trap">常见坑：最低消费、超期仓储费、旺季加价和退货处理费。</span></article>
+        <article class="billing-card"><div class="bk">06 / PER UNIT + STORAGE</div><h3>仓储 + 履约费</h3><p>FBA、WFS 等平台官方履约按件收配送费，按体积和季节收月度仓储费，另有入库配置、移除和退货处理费。</p><span class="trap">常见坑：按尺寸分档，纸箱超 1 厘米就可能跳档，费用明显上涨。</span></article>
       </div>
       <div class="rule-note" style="margin-top:18px">
         <span>附加费清单</span>
@@ -2287,7 +2293,7 @@ const PRESETS = [
 ];
 // c: 计费配置。d=首重续重 [type,div,firstLo,firstHi,contLo,contHi,stepKg,firstKg]；k=按公斤 [type,div,kgLo,kgHi,minKg]；q=询价
 const RAW = [
-  {id:"sf",name:"顺丰速运",en:"SF Express",g:"exp",sc:"cn",desc:"时效与服务标杆，散单和月结均可，适合高客单、时效敏感的自有品牌产品。",site:"https://www.sf-express.com/chn/sc",priceSite:"https://www.sf-express.com/chn/sc/product-services",time:"同城/省内次日达，跨省 1–2 天，偏远 2–4 天",conv:"上门揽收、小程序/APP、电子面单、API、保价与签回单齐全",mode:"首重续重 + 体积重",div:12000,price:"跨省散单首重约 18–23 元/1kg，续重约 2.5–3.5 元/0.5kg；月结另议",note:"首重 1kg，续重以 0.5kg 或 1kg 为步长向上进位；计费重量取实重与体积重较大者，常见抛比 12000，特快/即日等产品另计。",fees:["偏远地区附加费","超长超重附加费","保价费与签回单费"],d:[2.1,4.9,4.9,4.9,4.2,4.9],pros:["时效与理赔体系最稳，适合高客单和急件","上门揽收、保价、签回单等增值服务完整"],cons:["散单价格明显高于通达系与极兔","轻抛货按体积重后费用可能翻倍"],c:["d",12000,18,23,2.5,3.5,0.5,1],caseD:[18,23],caseX:[65,110]},
+  {id:"sf",name:"顺丰速运",en:"SF Express",g:"exp",sc:"cn",desc:"时效与服务标杆，散单和月结均可，适合高客单、时效敏感的自有品牌产品。",site:"https://www.sf-express.com/chn/sc",priceSite:"https://www.sf-express.com/chn/sc/express/delivery-company/speedy",time:"同城/省内次日达，跨省 1–2 天，偏远 2–4 天",conv:"上门揽收、小程序/APP、电子面单、API、保价与签回单齐全",mode:"首重续重 + 体积重",div:12000,price:"跨省散单首重约 18–23 元/1kg，续重约 2.5–3.5 元/0.5kg；月结另议",note:"首重 1kg，续重以 0.5kg 或 1kg 为步长向上进位；计费重量取实重与体积重较大者，常见抛比 12000，特快/即日等产品另计。",fees:["偏远地区附加费","超长超重附加费","保价费与签回单费"],d:[2.1,4.9,4.9,4.9,4.2,4.9],pros:["时效与理赔体系最稳，适合高客单和急件","上门揽收、保价、签回单等增值服务完整"],cons:["散单价格明显高于通达系与极兔","轻抛货按体积重后费用可能翻倍"],c:["d",12000,18,23,2.5,3.5,0.5,1],caseD:[18,23],caseX:[65,110]},
   {id:"jd",name:"京东物流",en:"JD Logistics",g:"exp",sc:"cn",desc:"自营仓配与快递一体，送装、售后和商家 API 成熟，适合计划做品牌履约的卖家。",site:"https://www.jdl.com/",priceSite:"https://www.jdl.com/express",time:"同城/省内次日达，跨省 1–2 天，偏远 2–4 天",conv:"上门取件、京东物流小程序、电子面单、开放平台 API、保价",mode:"首重续重 + 体积重",div:6000,price:"跨省散单首重约 12–18 元/1kg，续重约 2–3 元/0.5kg；商家月结另议",note:"标准快递按首重续重计费，计费重量取实重与体积重较大者，常见抛比 6000；大件与冷链另按产品规则。",fees:["偏远附加费","超长超重费","保价费、上楼费"],d:[2.7,4.8,4.8,4.7,4.3,4.9],pros:["仓配一体，入仓后订单履约和售后体验稳定","商家 API、电子面单、退换货能力成熟"],cons:["散单价格高于通达系","仓配资源更偏向入仓和品牌商家，小卖家议价空间有限"],c:["d",6000,12,18,2,3,0.5,1],caseD:[12,18],caseX:null},
   {id:"ems",name:"中国邮政速递物流（EMS）",en:"China Post EMS",g:"exp",sc:"cn",desc:"覆盖最广的国有快递，偏远乡镇、政务与跨境文件场景优势明显。",site:"https://www.ems.com.cn/",priceSite:"https://www.ems.com.cn/queryList",time:"同城/省内 1–2 天，跨省 2–3 天，偏远 3–5 天",conv:"11183 上门、邮政 APP/小程序、身份证收寄、政务与跨境网点",mode:"首重续重 + 分区",div:6000,price:"跨省首重约 10–15 元/1kg，续重约 2–3 元/0.5kg；偏远按分区加价",note:"按寄达省市分区定价，首重 1kg 后按续重计费；计费重量取实重与体积重较大者，偏远地区可加收。",fees:["偏远地区分区加价","保价费","包装与上门取件费"],d:[3.5,4.3,4.4,5.0,4.5,4.7],pros:["全国及偏远乡镇覆盖最强，政务/文件类认可度高","公开资费与分区规则相对清晰"],cons:["部分线路时效与客服体验不如顺丰、京东","散单价格和分区规则复杂，淡旺季波动较明显"],c:["d",6000,10,15,2,3,0.5,1],caseD:[10,15],caseX:[55,95]},
   {id:"zto",name:"中通快递",en:"ZTO Express",g:"exp",sc:"cn",desc:"电商件体量领先，通达系中时效与成本平衡好，适合日单量稳定的标品。",site:"https://www.zto.com/",priceSite:"https://www.zto.com/introduce/service/express",time:"同城/省内次日，跨省 1–3 天，偏远 3–5 天",conv:"上门揽收、中通 APP/小程序、电子面单、开放平台、网点自寄",mode:"首重续重 + 体积重",div:8000,price:"跨省散单首重约 8–12 元/1kg，续重约 1–2 元/0.5kg；电商月结可低至 3.5–6 元/单",note:"散单按首重续重，电商客户按重量段和发件量阶梯报价；轻抛货按体积重，常见抛比 8000，具体以网点为准。",fees:["偏远附加费","超区派送费","保价与包装费"],d:[4.5,4.2,4.4,4.8,4.0,4.2],pros:["电商件规模大、价格竞争力强，适合稳定走量","网点与电子面单/ERP 对接成熟"],cons:["对不同客户报价差异大，需确认抛比和偏远加价","高峰期时效波动和末端服务依赖当地网点"],c:["d",8000,8,12,1,2,0.5,1],caseD:[8,12],caseX:null},
@@ -2317,7 +2323,7 @@ const RAW = [
   {id:"foryou",name:"福佑卡车",en:"ForU Trucking",g:"agg",sc:"cn",desc:"专注整车数字货运，面向企业货主提供标准报价、税票和履约保障。",site:"https://www.foryou56.com/",priceSite:"https://www.foryou56.com/",time:"跨省整车 1–3 天，按线路与车型",conv:"企业开户、标准报价、司机管理、在途可视、电子回单、增值税专票",mode:"整车报价 + 平台服务",div:null,price:"按线路、车型、吨位和时效一票一议，平台标准化报价；适合月度稳定发货的企业",note:"整车按线路和车型报价，含平台服务与合规税票；装卸、压车、等候和回单费用按合同另计。",fees:["装卸/压车费","等候费","保险与回单费"],d:[4.0,3.9,4.3,4.4,3.8,4.2],pros:["企业级整车履约规范，税票与回单完整","报价比临时找车更标准，适合长期合同"],cons:["小单和零担不适用，起运门槛高","需要企业认证与月度结算，个人卖家不便"],c:["q"],caseD:null,caseX:null},
   {id:"jd_cloud",name:"京东云仓",en:"JD Cloud Warehouse",g:"wh",sc:"cn",desc:"京东物流生态的云仓与仓配服务，商家把库存放仓，按单履约发货。",site:"https://www.jdl.com/",priceSite:"https://www.jdl.com/",time:"入仓后同城/省内次日，跨省 1–2 天",conv:"京东物流系统、库存同步、订单自动下发、拣打包、退货入库、大促保障",mode:"仓储 + 操作 + 配送",div:null,price:"按库容/存储体积、入库上架、拣货打包、快递配送分项计费；一仓一价，需按 SKU 与单量询价",note:"费用=入库费+仓储费（按体积/托盘/库位）+订单操作费（按件/按单）+配送费+增值服务费；长期仓储与大促资源需另谈。",fees:["入库上架费","超期/长期仓储费","退件处理与增值服务费"],d:[3.2,4.3,4.4,4.5,3.3,4.6],pros:["京东体系履约体验和库存系统成熟","大促、退货和售后链路完整"],cons:["有最低单量或库容要求，小卖家门槛高","分项费用多，需按 SKU 测算总履约成本"],c:["q"],caseD:null,caseX:null},
   {id:"cainiao_wh",name:"菜鸟仓",en:"Cainiao Warehouse",g:"wh",sc:"cn",desc:"菜鸟供应链仓配网络，适合淘系、天猫和全渠道商家的入仓发货。",site:"https://www.cainiao.com/",priceSite:"https://www.cainiao.com/index.html",time:"入仓后同城/省内次日，跨省 1–2 天",conv:"菜鸟商家后台、库存与订单同步、拣打包、赠品/组合装、退货仓、大促保障",mode:"仓储 + 操作 + 配送",div:null,price:"按仓租（体积/库位）+入库费+订单操作费+配送费分项报价，不同仓和品类差异大，需询价",note:"仓储按占用体积或库位计，操作按件/单计，配送按菜鸟快递价结算；入仓前需确认最低库存、周转天数和超期费。",fees:["入库质检费","超期仓储费","退件与贴标换标费"],d:[3.4,4.2,4.3,4.4,3.2,4.5],pros:["与淘系订单、退货和菜鸟配送衔接紧","全国分仓多，适合大促和全渠道发货"],cons:["规则偏平台化，非淘系商家不一定适配","小批量入仓成本高，分项费用复杂"],c:["q"],caseD:null,caseX:null},
-  {id:"sf_wh",name:"顺丰云仓",en:"SF Cloud Warehouse",g:"wh",sc:"cn",desc:"顺丰体系仓配，适合高客单、时效敏感品牌，发货可衔接顺丰快递。",site:"https://www.sf-express.com/chn/sc",priceSite:"https://www.sf-express.com/chn/sc/product-services",time:"入仓后同城/省内次日，跨省 1–2 天",conv:"顺丰系统、库存管理、拣打包、顺丰快递直发、保价、逆向退货",mode:"仓储 + 操作 + 配送",div:null,price:"按仓储体积/库位、操作件数、耗材和顺丰配送分项报价；按月单量可谈阶梯",note:"费用=仓租+入库+拣打包+包材+顺丰配送；适合 SKU 较少、客单高、对时效和破损要求严格的品牌。",fees:["入库与质检费","包材耗材费","退件与保价费"],d:[2.8,4.6,4.4,4.5,3.3,4.8],pros:["顺丰配送和保价理赔体验好，适合高客单","仓配一体，系统与退货流程规范"],cons:["整体成本高于通达系云仓","小单量难拿到好价格，灵活度较低"],c:["q"],caseD:null,caseX:null},
+  {id:"sf_wh",name:"顺丰云仓",en:"SF Cloud Warehouse",g:"wh",sc:"cn",desc:"顺丰体系仓配，适合高客单、时效敏感品牌，发货可衔接顺丰快递。",site:"https://www.sf-express.com/chn/sc",priceSite:"https://www.sf-express.com/chn/sc/express/delivery-company/speedy",time:"入仓后同城/省内次日，跨省 1–2 天",conv:"顺丰系统、库存管理、拣打包、顺丰快递直发、保价、逆向退货",mode:"仓储 + 操作 + 配送",div:null,price:"按仓储体积/库位、操作件数、耗材和顺丰配送分项报价；按月单量可谈阶梯",note:"费用=仓租+入库+拣打包+包材+顺丰配送；适合 SKU 较少、客单高、对时效和破损要求严格的品牌。",fees:["入库与质检费","包材耗材费","退件与保价费"],d:[2.8,4.6,4.4,4.5,3.3,4.8],pros:["顺丰配送和保价理赔体验好，适合高客单","仓配一体，系统与退货流程规范"],cons:["整体成本高于通达系云仓","小单量难拿到好价格，灵活度较低"],c:["q"],caseD:null,caseX:null},
   {id:"fineex",name:"发网物流",en:"FineEx",g:"wh",sc:"cn",desc:"第三方电商仓配服务商，提供全国分仓、一件代发和大促仓配。",site:"https://www.fineex.com/",priceSite:"https://www.fineex.com/",time:"入仓后同城/省内次日，跨省 2–3 天",conv:"WMS/OMS 系统、全国仓网、拣打包、组合装、退货处理、大促临时仓",mode:"仓储 + 操作 + 配送",div:null,price:"按仓储面积/体积、订单操作费、耗材和快递费分项报价；不同仓与品类一仓一价",note:"仓储按库位/体积月租，操作按单或按件，配送可走发网协议快递价；适合 SKU 多、需要分仓的电商卖家。",fees:["入库上架费","超期仓储费","退件与贴标费"],d:[3.6,4.0,4.1,4.3,3.5,4.2],pros:["第三方仓配灵活，可按品类和区域选仓","系统对接和一件代发成熟，起量门槛低于平台仓"],cons:["不同仓库服务标准不一，需实地考察","合同与报价复杂，小卖家需仔细核算最低消费"],c:["q"],caseD:null,caseX:null}
 ];
 const RAW2 = [
@@ -2326,7 +2332,7 @@ const RAW2 = [
   {id:"yunexpress",name:"云途物流",en:"YunExpress",g:"xb",sc:"cb",desc:"跨境 B2C 专线头部服务商，重量段递减报价、不无条件进位，适合平台直发小包。",site:"https://www.yunexpress.cn/",priceSite:"https://www.yunexpress.cn/",time:"欧美专线 5–12 天，重点国家 7–10 天",conv:"官网开户、客户经理报价、API/ERP、全国多仓揽收、平台运费模板、轨迹",mode:"按公斤阶梯 + 挂号费",div:8000,price:"运费=计费重×重量段每公斤单价+挂号费；1kg 发美国参考约 50–85 元，按目的国与重量段递减",note:"按重量段递减报价，重量多少算多少、不无条件进位；基本公式为运费+挂号费；轻泡货按体积重取大，抛比以渠道为准。",fees:["挂号费","燃油/偏远附加费","特殊品类与退件费"],d:[4.2,3.9,4.3,4.7,3.9,4.1],pros:["欧美专线时效和价格均衡，平台认可度高","报价按重量段递减，1kg 以上单价下降明显"],cons:["需开户和客户经理报价，个人散单不便","不同渠道的抛比、挂号费和附加费需逐条确认"],c:["k",8000,50,85,0.1],caseD:null,caseX:[50,85]},
   {id:"goodcang",name:"谷仓海外仓",en:"GoodCang",g:"xb",sc:"cb",desc:"纵腾集团旗下海外仓，全球仓网大，按仓租+操作+尾程分项计费，适合品牌备货。",site:"https://www.goodcang.com/",priceSite:"https://www.goodcang.com/service/warehouse",time:"入仓后本地派送 1–5 天，头程海运 20–35 天/空运 7–12 天",conv:"谷仓系统、头程+海外仓+一件代发、API/ERP、退货换标、大件与卡派",mode:"仓储 + 操作 + 尾程",div:null,price:"头程运费+入库上架费+仓租（按托盘/体积，美国托盘月费约 20–60 美元）+订单操作费+尾程派送+增值服务",note:"海外仓总成本=头程+入库+仓储+拣包+尾程+增值；仓租按托盘或体积月计，有最低消费和旺季加价；大件尾程按件重/体积或托盘计。",fees:["超期与旺季仓储费","退件换标/质检费","尾程偏远与超尺寸费"],d:[3.0,4.1,4.2,4.5,3.5,4.3],pros:["全球仓网和17年运营经验，品牌卖家案例多","头程+仓+尾程一站，适合备货型卖家"],cons:["分项费用多，低单量难摊薄仓租和操作费","报价需按 SKU 和仓库逐一核算，不适合纯试单"],c:["q"],caseD:null,caseX:null},
   {id:"winit",name:"万邑通",en:"WINIT",g:"xb",sc:"cb",desc:"跨境海外仓与全美一口价尾程服务商，适合想简化美国尾程成本核算的卖家。",site:"https://www.winit.com.cn/",priceSite:"https://www.winit.com.cn/",time:"美国仓本地派送 1–5 天，头程 7–35 天",conv:"万邑联系统、海外仓一件代发、全美一口价、API、退货质检换标",mode:"仓储 + 操作 + 尾程",div:null,price:"WF 全美一口价=运费+续件费，宣称免出入库操作费、燃油费、住宅派送费；计费重≤50 lb，按经济/标准/快捷分档",note:"海外仓费用由头程、仓储、操作和尾程构成；WF 一口价把尾程简化为运费+续件费，但仓储、特殊处理与退货费用另计，以官网价卡为准。",fees:["仓储费","退货/换标/质检费","超重超尺寸费"],d:[3.0,4.0,4.0,4.4,3.5,4.1],pros:["全美一口价减少住宅、燃油等附加费不确定性","海外仓+尾程履约经验成熟，适合美国市场"],cons:["一口价有重量和尺寸上限（≤50 lb）","仓储和增值服务另计，整体门槛高于直发小包"],c:["q"],caseD:null,caseX:null},
-  {id:"sf_intl",name:"顺丰国际",en:"SF International",g:"xb",sc:"cb",desc:"顺丰国际快递与跨境专线，时效稳定、理赔规范，适合高客单和 B2B 跨境急件。",site:"https://www.sf-international.com/",priceSite:"https://www.sf-express.com/chn/sc/product-services",time:"亚洲 1–3 天，欧美 3–7 天",conv:"上门揽收、国际线路查询、清关协助、保价、全程轨迹、API",mode:"首重续重 + 体积重",div:5000,price:"国际快递按分区首重续重，1kg 发美国参考约 80–150 元；国际电商专线/小包另按公斤报价",note:"国际标快按首重续重与分区计价，体积重取实重/体积重较大者，抛比常见 5000；燃油、偏远、关税与清关费用另计。",fees:["燃油附加费","偏远附加费","清关与关税代垫费"],d:[3.1,4.6,4.4,4.8,3.7,4.6],pros:["时效和理赔接近国际商业快递，但价格略低","中文客服和清关协助对内地卖家友好"],cons:["整体价格仍高于跨境专线和小包","燃油、偏远和清关附加费需另核"],c:["d",5000,80,150,20,35,0.5,1],caseD:null,caseX:[80,150]},
+  {id:"sf_intl",name:"顺丰国际",en:"SF International",g:"xb",sc:"cb",desc:"顺丰国际快递与跨境专线，时效稳定、理赔规范，适合高客单和 B2B 跨境急件。",site:"https://www.sf-international.com/",priceSite:"https://www.sf-express.com/chn/sc/express/delivery-company/speedy",time:"亚洲 1–3 天，欧美 3–7 天",conv:"上门揽收、国际线路查询、清关协助、保价、全程轨迹、API",mode:"首重续重 + 体积重",div:5000,price:"国际快递按分区首重续重，1kg 发美国参考约 80–150 元；国际电商专线/小包另按公斤报价",note:"国际标快按首重续重与分区计价，体积重取实重/体积重较大者，抛比常见 5000；燃油、偏远、关税与清关费用另计。",fees:["燃油附加费","偏远附加费","清关与关税代垫费"],d:[3.1,4.6,4.4,4.8,3.7,4.6],pros:["时效和理赔接近国际商业快递，但价格略低","中文客服和清关协助对内地卖家友好"],cons:["整体价格仍高于跨境专线和小包","燃油、偏远和清关附加费需另核"],c:["d",5000,80,150,20,35,0.5,1],caseD:null,caseX:[80,150]},
   {id:"cainiao_global",name:"菜鸟国际",en:"Cainiao Global",g:"xb",sc:"cb",desc:"菜鸟全球跨境物流网络，提供优先/标准/经济多档产品，重点国家一周至三周达。",site:"https://global.cainiao.com/",priceSite:"https://www.cainiao.com/index.html",time:"优先重点国家约一周，标准约两周，经济约三周",conv:"菜鸟商家后台、无忧物流、海外仓、API、全程轨迹、平台订单自动同步",mode:"按公斤/克 + 产品分档",div:6000,price:"优先/标准/经济三档按国家与重量段计价，1kg 发美国参考约 45–80 元；商家按平台单量与线路协议结算",note:"按产品档位、目的国和重量段计价，轻抛货取实重/体积重较大者；不同线路的抛比、挂号、燃油和偏远规则不同，以商家后台报价为准。",fees:["挂号费","偏远与住宅附加费","海外仓仓储与退件费"],d:[4.3,4.0,4.4,4.8,3.8,4.4],pros:["产品分档清晰，商家可按预算选时效","与阿里系平台和海外仓衔接紧密，覆盖国家多"],cons:["外部商家需开户和平台对接，散单不友好","不同线路计费规则差异大，需逐条核价"],c:["k",6000,45,80,0.5],caseD:null,caseX:[45,80]},
   {id:"jd_intl",name:"京东国际物流",en:"JD Logistics International",g:"xb",sc:"cb",desc:"京东物流国际业务，提供跨境专线、海外仓与端到端履约，适合品牌出海。",site:"https://www.jdl.com/",priceSite:"https://www.jdl.com/",time:"欧美专线 7–15 天，海外仓本地派送 1–3 天",conv:"京东物流系统、跨境专线、海外仓、API/ERP、清关与尾程、退货处理",mode:"专线按公斤 + 仓储履约",div:6000,price:"跨境专线按国家与重量段报价，1kg 发美国参考约 55–95 元；海外仓按仓储+操作+尾程分项",note:"专线按重量段/体积重计价；海外仓按仓租、操作和尾程分项；头程和清关可打包报价，具体以客户经理方案为准。",fees:["燃油/偏远附加费","海外仓仓储与操作费","退件与清关费"],d:[3.6,4.1,4.1,4.5,3.5,4.4],pros:["京东品牌与仓配能力背书，适合品牌卖家","海外仓+专线组合可覆盖备货和直发"],cons:["公开价格少，需要客户经理报价","国际网络覆盖和线路丰富度不及菜鸟、4PX"],c:["k",6000,55,95,0.5],caseD:null,caseX:[55,95]},
   {id:"jt_intl",name:"极兔国际",en:"J&T International",g:"xb",sc:"cb",desc:"极兔海外网络延伸，覆盖东南亚、中东、拉美等新兴市场，适合平台卖家直发。",site:"https://www.jtexpress.com/",priceSite:"https://www.jtexpress.com/",time:"东南亚 3–8 天，欧美 7–15 天",conv:"J&T 系统、跨境小包/专线、海外仓、API、轨迹查询、本地派送网络",mode:"按公斤 + 分区",div:6000,price:"按目的国与重量段计价，1kg 发美国参考约 45–80 元；东南亚线路更具价格优势",note:"按分区和重量段报价，轻抛货取体积重；不同国家清关、税费和偏远附加费另计，具体以开户报价为准。",fees:["偏远与燃油附加费","清关与税费","海外仓仓储/退件费"],d:[4.3,3.8,4.0,4.5,3.4,4.0],pros:["东南亚、中东等新兴市场网络强，价格有竞争力","适合 Shopee、TikTok Shop 等平台卖家"],cons:["欧美线路丰富度和时效不及老牌专线","公开价目少，依赖客户经理报价"],c:["k",6000,45,80,0.5],caseD:null,caseX:[45,80]},
@@ -2334,9 +2340,9 @@ const RAW2 = [
   {id:"huamao",name:"华贸物流",en:"CTS International Logistics",g:"xb",sc:"cb",desc:"国际货代与跨境电商物流服务商，空运、海运、海外仓和跨境专线能力完整。",site:"https://www.ctsfreight.com/",priceSite:"https://www.ctsfreight.com/",time:"空运 5–10 天，海运 20–40 天，按线路",conv:"客户经理、订舱与报关、空海运、跨境电商物流、海外仓、保险",mode:"询价制",div:null,price:"按航线、柜型/计费重、旺季和附加费一票一议；跨境电商物流按产品线报价",note:"费用构成与货代一致：基础运价+燃油/安保/旺季附加费+起运港/目的港杂费+清关派送；需确认是否含税和目的港费用。",fees:["燃油与安保附加费","目的港杂费","报关与派送费"],d:[3.4,3.6,3.9,4.6,3.4,4.4],pros:["央企背景、空运货代实力强，合规和保险完善","可承接大货和跨境电商头程"],cons:["小单议价空间小，线上化程度一般","报价与附加费需逐项确认"],c:["q"],caseD:null,caseX:null},
   {id:"exou",name:"出口易",en:"Exou",g:"xb",sc:"cb",desc:"跨境电商物流与海外仓服务商，专线、小包、海外仓和 FBA 头程覆盖欧美澳。",site:"https://www.exoux.com/",priceSite:"https://www.exoux.com/",time:"专线 5–12 天，海外仓本地 1–5 天，头程 7–35 天",conv:"开户、系统下单、API、上门揽收、海外仓一件代发、FBA 头程、退件",mode:"按公斤 + 仓储履约",div:6000,price:"专线按国家与重量段报价，1kg 发美国参考约 50–85 元；海外仓按仓储+操作+尾程分项，需开户询价",note:"专线按公斤和分区报价，轻抛货计体积重；海外仓费用=头程+入库+仓租+操作+尾程+增值，具体以价卡为准。",fees:["偏远/住宅附加费","海外仓仓储与操作费","退件换标费"],d:[4.1,3.8,4.0,4.4,3.5,3.9],pros:["专线+海外仓+FBA 头程齐全，适合多平台卖家","欧美澳线路成熟，中文服务方便"],cons:["价格与时效需按渠道和仓库逐一确认","品牌与网络规模略逊于头部跨境物流"],c:["k",6000,50,85,0.5],caseD:null,caseX:[50,85]},
   {id:"fba",name:"Amazon FBA",en:"Fulfillment by Amazon",g:"plat",sc:"cb",desc:"亚马逊官方仓配：卖家备货到亚马逊仓，平台按件收配送费并按体积收仓储费。",site:"https://sell.amazon.com/",priceSite:"https://sell.amazon.com/pricing#fulfillment-fees",time:"入仓后本地派送 1–3 天，Prime 次日/两日达",conv:"卖家后台自动同步订单、拣打包、客服、退货、Prime 标识、全球开店支持",mode:"按件履约费 + 月度仓储费",div:5000,price:"美国站小标准件（≤1 磅）约 3.22 美元/件，1–2 磅标准件约 4.75–5.40 美元/件；仓储费约 0.75 美元/立方英尺/月起，旺季上调",note:"FBA 配送费按尺寸层级和计费重量（实重与体积重取大，体积重=长×宽×高÷5000）计；月度仓储费按体积和季节计，长期仓储、入库配置、移除和退货处理另收。",fees:["月度/长期仓储费","入库配置服务费（如适用）","移除、弃置与退货处理费"],d:[2.5,4.5,4.8,4.8,3.8,4.8],pros:["Prime 流量和转化优势明显，售后由平台兜底","计费表和计算器公开，可逐 SKU 测算"],cons:["小件配送费不低，旺季和大件仓储费高","规则复杂，库容、入库配置和长期仓储容易超预算"],c:["q"],caseD:null,caseX:null},
-  {id:"agl",name:"Amazon AGL",en:"Amazon Global Logistics",g:"plat",sc:"cb",desc:"亚马逊官方头程物流，帮卖家把货从工厂/国内仓运到 FBA 仓，海运/空运/铁路可选。",site:"https://sell.amazon.com/tools/amazon-global-logistics",priceSite:"https://sell.amazon.com/tools/amazon-global-logistics",time:"海运 20–40 天，空运 7–12 天，按始发港与仓库",conv:"卖家后台下单、锁仓、完税交付（DDP）、入仓预约、全程追踪、与 FBA 入库衔接",mode:"询价制（头程）",div:null,price:"按始发港、目的国 FBA 仓、运输方式、柜型/计费重和旺季一票一议；DDP 含关税可简化核算",note:"AGL 报价通常含起运港费用、海/空运费、目的港清关与关税（DDP）及入仓运输；仓储、查验、超期和特殊处理另计。",fees:["旺季附加费","查验/仓储费","超重超长与特殊处理费"],d:[3.0,3.8,4.4,4.6,3.6,4.5],pros:["与 FBA 入库衔接顺，锁仓和入仓预约方便","DDP 含税报价便于预算，减少多头对接"],cons:["价格与舱位需按批次申请，旺季可能涨价","仅服务亚马逊入仓，不适合其他渠道"],c:["q"],caseD:null,caseX:null},
+  {id:"agl",name:"Amazon AGL",en:"Amazon Global Logistics",g:"plat",sc:"cb",desc:"亚马逊官方头程物流，帮卖家把货从工厂/国内仓运到 FBA 仓，海运/空运/铁路可选。",site:"https://sell.amazon.com/programs/amazon-global-logistics",priceSite:"https://sell.amazon.com/programs/amazon-global-logistics",time:"海运 20–40 天，空运 7–12 天，按始发港与仓库",conv:"卖家后台下单、锁仓、完税交付（DDP）、入仓预约、全程追踪、与 FBA 入库衔接",mode:"询价制（头程）",div:null,price:"按始发港、目的国 FBA 仓、运输方式、柜型/计费重和旺季一票一议；DDP 含关税可简化核算",note:"AGL 报价通常含起运港费用、海/空运费、目的港清关与关税（DDP）及入仓运输；仓储、查验、超期和特殊处理另计。",fees:["旺季附加费","查验/仓储费","超重超长与特殊处理费"],d:[3.0,3.8,4.4,4.6,3.6,4.5],pros:["与 FBA 入库衔接顺，锁仓和入仓预约方便","DDP 含税报价便于预算，减少多头对接"],cons:["价格与舱位需按批次申请，旺季可能涨价","仅服务亚马逊入仓，不适合其他渠道"],c:["q"],caseD:null,caseX:null},
   {id:"wfs",name:"Walmart WFS",en:"Walmart Fulfillment Services",g:"plat",sc:"cb",desc:"沃尔玛官方履约服务，卖家备货到 WFS 仓，由沃尔玛按件拣配和配送。",site:"https://marketplace.walmart.com/",priceSite:"https://marketplacelearn.walmart.com/guides/Walmart+Fulfillment+Services+(WFS)/WFS+basics/WFS-fees",time:"入仓后本地派送 2–4 天，部分区域两日达",conv:"卖家后台自动同步订单、仓储管理、配送、退货、客服、WFS 标识",mode:"按件履约费 + 月度仓储费",div:null,price:"美国站标准件基础履约费：≤1 磅 3.45 美元/件，2 磅 4.95 美元，3 磅 5.45 美元，4–20 磅 5.75 美元+超出 4 磅每磅 0.40 美元；仓储费约 0.75 美元/立方英尺/月起",note:"WFS 费用=单件履约费（按运输重量和尺寸）+月度仓储费+特殊处理/退货/移除等；运输重量按实重或体积重取大并向上取整到磅，危险品和低价商品可能加收。",fees:["月度仓储费（旺季上调）","退货、换标与移除费","危险品/低价商品附加费"],d:[3.1,4.3,4.4,4.4,3.9,4.5],pros:["履约费公开透明，计费器可直接算单件成本","沃尔玛平台流量和 WFS 标识有助于转化"],cons:["仅服务沃尔玛订单，生态不如 FBA 成熟","仓储、退货和入库规则需逐项核对"],c:["q"],caseD:null,caseX:null},
-  {id:"flexport",name:"Flexport",en:"Flexport",g:"plat",sc:"cb",desc:"数字化国际货代，专注海运整柜/拼箱与空运，提供在线追踪、报关和供应链金融。",site:"https://www.flexport.com/",priceSite:"https://www.flexport.com/pricing/",time:"海运 20–40 天，空运 5–10 天，按航线",conv:"在线平台报价、订舱、报关、货运保险、供应链金融、物流可视化",mode:"询价制（海空运）",div:null,price:"按航线、柜型/体积重、季节和附加费在线或客户经理报价；海运整柜/拼箱与空运分别计价",note:"货代费用=基础运价+燃油/旺季/安保等附加费+起运港和目的港杂费+关税与派送；需确认报价是否含目的港费用（DDP/DDU）。",fees:["旺季/燃油附加费","目的港杂费","报关、关税与派送费"],d:[3.2,3.8,4.5,4.6,4.0,4.3],pros:["数字化体验好，报价与轨迹透明","适合有稳定海运/空运需求的成长型品牌"],cons:["起运门槛和最低收费较高，小卖家不友好","跨境贸易条款复杂，需有专人对接"],c:["q"],caseD:null,caseX:null},
+  {id:"flexport",name:"Flexport",en:"Flexport",g:"plat",sc:"cb",desc:"数字化国际货代，专注海运整柜/拼箱与空运，提供在线追踪、报关和供应链金融。",site:"https://www.flexport.com/",priceSite:"https://www.flexport.com/products/flexport-platform/",time:"海运 20–40 天，空运 5–10 天，按航线",conv:"在线平台报价、订舱、报关、货运保险、供应链金融、物流可视化",mode:"询价制（海空运）",div:null,price:"按航线、柜型/体积重、季节和附加费在线或客户经理报价；海运整柜/拼箱与空运分别计价",note:"货代费用=基础运价+燃油/旺季/安保等附加费+起运港和目的港杂费+关税与派送；需确认报价是否含目的港费用（DDP/DDU）。",fees:["旺季/燃油附加费","目的港杂费","报关、关税与派送费"],d:[3.2,3.8,4.5,4.6,4.0,4.3],pros:["数字化体验好，报价与轨迹透明","适合有稳定海运/空运需求的成长型品牌"],cons:["起运门槛和最低收费较高，小卖家不友好","跨境贸易条款复杂，需有专人对接"],c:["q"],caseD:null,caseX:null},
   {id:"freightos",name:"Freightos",en:"Freightos",g:"plat",sc:"cb",desc:"国际货运在线比价与订舱平台，可比海运/空运报价并对接货代。",site:"https://www.freightos.com/",priceSite:"https://www.freightos.com/freight-resources/freight-rate-calculator/",time:"海运 20–40 天，空运 5–10 天，按航线",conv:"在线运费计算器、多家货代比价、在线订舱、追踪、保险",mode:"平台比价 + 货代报价",div:null,price:"免费使用比价工具，实际运费按货代报价（基础运价+附加费+目的港费用），平台不统一定价",note:"Freightos 展示多家货代报价，报价口径有 DDP/DDU、是否含目的港费用之分；下单前需核对计费重、体积、附加费和有效期。",fees:["燃油/旺季附加费","目的港费用","报关与派送费"],d:[3.8,3.8,4.5,4.4,4.4,4.1],pros:["免费快速对比多家货代报价，适合前期摸底","在线工具和英文/中文支持较友好"],cons:["最终履约仍由货代完成，服务质量不统一","低价报价可能不含目的港和关税，需细看条款"],c:["q"],caseD:null,caseX:null},
   {id:"maersk",name:"Maersk",en:"Maersk",g:"plat",sc:"cb",desc:"全球集装箱航运与端到端物流巨头，海运整柜、拼箱、报关和陆运一体化。",site:"https://www.maersk.com/",priceSite:"https://www.maersk.com/",time:"海运 20–40 天，端到端按航线",conv:"在线订舱、即期/长约运价、报关、内陆运输、仓储、冷链、可视化追踪",mode:"询价制（海运/端到端）",div:null,price:"海运按航线、柜型、即期/长约和附加费（燃油、低硫、旺季、码头）计价；端到端另加陆运与报关",note:"整柜按柜计，拼箱按立方/吨取大；海运报价不含目的港费用的情况常见，需确认贸易条款与附加费清单。",fees:["燃油/低硫附加费","旺季附加费（PSS）","码头、报关与内陆运输费"],d:[3.3,3.6,4.2,4.7,3.8,4.8],pros:["船公司一手运力，舱位和班期稳定","端到端物流与可视化能力强，适合整柜大货"],cons:["小批量拼箱和空运不是强项","报价与附加费复杂，需专业操作"],c:["q"],caseD:null,caseX:null},
   {id:"kn",name:"Kuehne+Nagel",en:"Kuehne+Nagel",g:"plat",sc:"cb",desc:"全球头部货代，海运、空运、陆运和合同物流全覆盖，适合 B2B 与品牌供应链。",site:"https://www.kuehne-nagel.com/",priceSite:"https://www.kuehne-nagel.com/",time:"海运 20–40 天，空运 5–10 天，合同物流按项目",conv:"全球网点、客户经理、海运/空运/陆运、报关、仓储合同物流、保险",mode:"询价制（货代/合同物流）",div:null,price:"按航线、柜型/计费重、服务范围和合同量一票一议；合同物流按仓+操作+运输报价",note:"货代费用=基础运价+燃油/安保/旺季附加费+起运港/目的港杂费+报关派送；合同物流另按仓储面积、操作量和 KPI 报价。",fees:["燃油/安保附加费","目的港杂费","仓储与操作费"],d:[3.0,3.7,4.1,4.7,3.6,4.7],pros:["全球网络和合规能力强，适合大型 B2B 供应链","海空运、报关、仓储一站式"],cons:["报价门槛高，小卖家难获得重视和低价","价格透明度低，依赖客户经理"],c:["q"],caseD:null,caseX:null},
@@ -2347,10 +2353,10 @@ const RAW2 = [
   {id:"dpd",name:"DPD",en:"DPD Group",g:"intl",sc:"os",desc:"欧洲领先包裹网络，本土与跨境陆运覆盖广，适合欧洲仓配和 B2C 尾程。",site:"https://www.dpd.com/",priceSite:"https://www.dpd.com/",time:"欧洲本土 1–3 天，跨境 2–5 天",conv:"英国/欧洲本地账号、转运中心、Predict 时段通知、退货服务、API",mode:"按重量/体积 + 分区",div:null,price:"按国家、重量和体积分档，欧洲本土 1–5kg 约 5–12 欧元/件；需本地账号或货代询价",note:"欧洲包裹按实重与体积重取大、分区计价；体积重规则和偏远海岛、住宅、退货、旺季附加费按各国 DPD 公司规则执行。",fees:["偏远地区附加费","超重超尺寸费","退货与旺季附加费"],d:[3.6,3.9,4.0,4.4,3.4,4.2],pros:["欧洲本土网络密集，价格比国际商业快递低","适合欧洲海外仓发货和本地退换货"],cons:["各国由不同子公司运营，价格和服务不统一","需本地账号或货代，个人卖家难直接开户"],c:["q"],caseD:null,caseX:null},
   {id:"gls",name:"GLS",en:"GLS Group",g:"intl",sc:"os",desc:"欧洲老牌包裹网络，覆盖欧盟及周边国家，适合欧洲本地仓配和跨境 B2C。",site:"https://gls-group.com/",priceSite:"https://gls-group.com/",time:"欧洲本土 1–3 天，跨境 2–5 天",conv:"本地账号、GLS One 平台、退货服务、API、包裹店自寄",mode:"按重量/体积 + 分区",div:null,price:"按国家、重量和体积分档，需本地合同或货代报价；欧洲本土 1–5kg 参考约 5–12 欧元/件",note:"按分区、重量和体积重取大计费；偏远地区、超重超尺寸、退货和旺季附加费按各国 GLS 规则另计。",fees:["偏远地区附加费","超重超尺寸费","退货与旺季附加费"],d:[3.5,3.8,3.9,4.4,3.3,4.1],pros:["欧盟网络覆盖广，本地派送价格有优势","适合欧洲海外仓一件代发和退货"],cons:["B2C 时效与追踪体验一般","价格需本地合同，公开信息少"],c:["q"],caseD:null,caseX:null},
   {id:"royalmail",name:"Royal Mail",en:"Royal Mail",g:"intl",sc:"os",desc:"英国皇家邮政，本土信件与小包裹覆盖全英，适合英国海外仓本地尾程。",site:"https://www.royalmail.com/",priceSite:"https://www.royalmail.com/business/prices",time:"英国本土 1–3 个工作日，偏远更长",conv:"英国本地账号、Click & Drop 打单、邮筒/邮局、追踪、退货、企业协议",mode:"按重量分档 + 服务",div:null,price:"英国本土 1kg Tracked 48 约 3–5 英镑、Tracked 24 约 4–7 英镑（协议价更低）；国际件另计",note:"按重量分档和服务等级（1st/2nd/Tracked 24/48）计价，有尺寸和重量上限；超长、超重、特殊品类和旺季附加费另计。",fees:["超长/超重附加费","签收与保价费","旺季与特殊品类附加费"],d:[4.2,3.8,4.1,4.2,4.2,4.1],pros:["英国本土覆盖最广，价格亲民","Tracked 产品适合电商尾程，打单工具成熟"],cons:["仅英国本土为主，不适合从中国直发","时效和理赔体验不如商业快递"],c:["q"],caseD:null,caseX:null},
-  {id:"auspost",name:"Australia Post",en:"Australia Post",g:"intl",sc:"os",desc:"澳大利亚邮政，覆盖全澳及偏远地区，适合澳洲海外仓本地配送。",site:"https://auspost.com.au/",priceSite:"https://auspost.com.au/business/shipping/rates-and-pricing",time:"澳洲主要城市 1–3 天，偏远 3–7 天",conv:"澳洲本地账号、MyPost Business、eParcel、API、追踪、退货、偏远覆盖",mode:"按重量 + 区域",div:null,price:"按重量、尺寸和目的地分区计价，1kg 澳洲本土包裹参考约 10–15 澳元；企业账号有折扣",note:"按重量分档与区域（同城/州内/跨州/偏远）计价，超长超重另收；企业协议价和追踪、签名、保价另计。",fees:["偏远地区附加费","超长超重费","签名与保价费"],d:[3.8,3.6,4.0,4.4,4.0,4.2],pros:["澳洲全境覆盖，偏远地区无盲区","本地账号与电商平台对接成熟"],cons:["价格高于国内快递，跨州时效一般","仅适合澳洲本地尾程，需海外仓配合"],c:["q"],caseD:null,caseX:null},
+  {id:"auspost",name:"Australia Post",en:"Australia Post",g:"intl",sc:"os",desc:"澳大利亚邮政，覆盖全澳及偏远地区，适合澳洲海外仓本地配送。",site:"https://auspost.com.au/",priceSite:"https://auspost.com.au/business/shipping/postage-costs",time:"澳洲主要城市 1–3 天，偏远 3–7 天",conv:"澳洲本地账号、MyPost Business、eParcel、API、追踪、退货、偏远覆盖",mode:"按重量 + 区域",div:null,price:"按重量、尺寸和目的地分区计价，1kg 澳洲本土包裹参考约 10–15 澳元；企业账号有折扣",note:"按重量分档与区域（同城/州内/跨州/偏远）计价，超长超重另收；企业协议价和追踪、签名、保价另计。",fees:["偏远地区附加费","超长超重费","签名与保价费"],d:[3.8,3.6,4.0,4.4,4.0,4.2],pros:["澳洲全境覆盖，偏远地区无盲区","本地账号与电商平台对接成熟"],cons:["价格高于国内快递，跨州时效一般","仅适合澳洲本地尾程，需海外仓配合"],c:["q"],caseD:null,caseX:null},
   {id:"shipstation",name:"ShipStation",en:"ShipStation",g:"soft",sc:"os",desc:"海外常用打单与订单管理平台，聚合承运商折扣面单，适合多平台卖家。",site:"https://www.shipstation.com/",priceSite:"https://www.shipstation.com/pricing/",time:"按所选承运商，美国本土 1–5 天",conv:"多平台订单同步、批量打单、比价、自动规则、库存管理、API、Carrier 折扣",mode:"月费订阅 + 面单费",div:null,price:"月费约 9.99 美元/月起（约 50 单/月档），高单量档 29.99–199.99 美元/月；面单按承运商折扣价另付",note:"费用=月度订阅费（按年发货量分档）+实际面单费；USPS/UPS/FedEx 等折扣费率随承运商和账号变化，超量按附加包裹费计。",fees:["超量包裹费","附加用户/渠道费","承运商附加费"],d:[3.2,4.0,4.6,4.4,4.3,4.3],pros:["多平台订单和打单流程成熟，节省人工","承运商折扣面单集中比价，适合美国本土发货"],cons:["月费和超量费需按月单量算，小卖家可能不如 Pirate Ship 划算","不拥有运力，承运商附加费仍另计"],c:["q"],caseD:null,caseX:null},
   {id:"shippo",name:"Shippo",en:"Shippo",g:"soft",sc:"os",desc:"面向开发者与中小卖家的物流 API 与打单平台，聚合多家承运商折扣价。",site:"https://goshippo.com/",priceSite:"https://goshippo.com/pricing/",time:"按所选承运商，美国本土 1–5 天，国际 3–10 天",conv:"API/SDK、订单打单、比价、追踪、退货、地址校验、批量发货",mode:"免费起 + 订阅费 + 面单费",div:null,price:"基础按量付费可免费开户，付费计划约 10 美元/月起；面单按承运商折扣价另付",note:"费用=平台月费（按单量档）+面单费；API 调用免费额度与超量费按计划不同，承运商附加费另计。",fees:["超量面单/API 费","承运商附加费","退件与地址校验费"],d:[3.7,4.0,4.6,4.4,4.4,4.2],pros:["API 友好，适合自建独立站和开发团队","免费起用门槛低，承运商聚合多"],cons:["高级功能和低面单价需要付费计划","不直接提供运力，服务仍取决于承运商"],c:["q"],caseD:null,caseX:null},
-  {id:"easyship",name:"Easyship",en:"Easyship",g:"soft",sc:"os",desc:"跨境卖家物流平台，聚合国际快递与专线，支持税费估算和 DDP 选项。",site:"https://www.easyship.com/",priceSite:"https://www.easyship.com/pricing",time:"国际 3–12 天，按承运商与线路",conv:"订单同步、运费与关税估算、比价、DDP 完税选项、追踪、退货、API",mode:"免费档 + 月费 + 面单费",div:null,price:"免费版可用，付费计划约 29 美元/月起；面单按承运商折扣价另付，国际商业快递另加燃油与偏远",note:"费用=平台月费（按单量）+面单费；国际件报价可能含税/不含税（DDP/DDU），需在下单前核对关税、燃油和住宅附加费。",fees:["超量订单费","承运商燃油/偏远费","关税与清关费"],d:[3.3,3.9,4.5,4.5,4.2,4.1],pros:["跨境税费和 DDP 估算清楚，适合独立站卖家","聚合国际快递与专线，比价方便"],cons:["月费对小卖家有门槛，免费版功能受限","国际附加费和关税仍可能让实付高于预估"],c:["q"],caseD:null,caseX:null},
+  {id:"easyship",name:"Easyship",en:"Easyship",g:"soft",sc:"os",desc:"跨境卖家物流平台，聚合国际快递与专线，支持税费估算和 DDP 选项。",site:"https://www.easyship.com/",priceSite:"https://www.easyship.com/plans",time:"国际 3–12 天，按承运商与线路",conv:"订单同步、运费与关税估算、比价、DDP 完税选项、追踪、退货、API",mode:"免费档 + 月费 + 面单费",div:null,price:"免费版可用，付费计划约 29 美元/月起；面单按承运商折扣价另付，国际商业快递另加燃油与偏远",note:"费用=平台月费（按单量）+面单费；国际件报价可能含税/不含税（DDP/DDU），需在下单前核对关税、燃油和住宅附加费。",fees:["超量订单费","承运商燃油/偏远费","关税与清关费"],d:[3.3,3.9,4.5,4.5,4.2,4.1],pros:["跨境税费和 DDP 估算清楚，适合独立站卖家","聚合国际快递与专线，比价方便"],cons:["月费对小卖家有门槛，免费版功能受限","国际附加费和关税仍可能让实付高于预估"],c:["q"],caseD:null,caseX:null},
   {id:"pirateship",name:"Pirate Ship",en:"Pirate Ship",g:"soft",sc:"os",desc:"美国免费打单平台，无月费，主打 USPS 与 UPS 折扣面单，适合美国本土小卖家。",site:"https://www.pirateship.com/",priceSite:"https://www.pirateship.com/rates",time:"美国本土 1–5 天，按 USPS/UPS 服务",conv:"免费开户、批量打单、地址校验、USPS/UPS 折扣价、追踪、保险、报表",mode:"无月费 + 面单差价",div:null,price:"无月费和订阅费，按面单实际费用支付；USPS Ground Advantage 等折扣价通常低于邮局零售价",note:"平台通过批量邮资折扣赚取面单差价，用户看到的是含折扣的总面单价；超重、超尺寸、签名和保险等按 USPS/UPS 规则另计。",fees:["超重超尺寸费","签名/保险附加费","承运商旺季附加费"],d:[4.7,4.0,4.6,4.0,4.4,4.1],pros:["零月费零订阅，美国本土小卖家成本低","USPS/UPS 折扣面单和操作体验简洁"],cons:["仅支持美国发货，跨境能力弱","只聚合少数承运商，国际和欧洲尾程不适用"],c:["q"],caseD:null,caseX:null},
   {id:"sendcloud",name:"Sendcloud",en:"Sendcloud",g:"soft",sc:"os",desc:"欧洲领先的物流打单平台，聚合欧洲承运商，适合欧盟独立站和本地仓卖家。",site:"https://www.sendcloud.com/",priceSite:"https://www.sendcloud.com/pricing/",time:"欧洲本土 1–4 天，跨境 2–6 天，按承运商",conv:"Shopify/WooCommerce 等集成、批量打单、承运商比价、退货门户、追踪、API",mode:"免费档 + 月费 + 面单费",div:null,price:"免费档可用，付费计划约 9 欧元/月起；面单按承运商协议价另付，DHL/DPD/GLS 等欧洲线路为主",note:"费用=订阅月费（按单量分档）+面单费；欧洲承运商的偏远、超重、住宅和旺季附加费另计，退货门户可能收附加费。",fees:["超量订单费","承运商附加费","退货门户附加费"],d:[3.8,3.9,4.4,4.2,4.2,4.1],pros:["欧洲承运商聚合全，DHL/DPD/GLS 等一站打单","与主流欧洲独立站系统集成成熟"],cons:["主要服务欧洲，美国和亚洲尾程覆盖弱","不同承运商计费规则差异大，需逐国核对"],c:["q"],caseD:null,caseX:null}
 ];
@@ -2561,10 +2567,10 @@ function renderRanking(keepScroll=false){
     const ref = state.scope === "cn" || state.scope === "all"
       ? (d.caseD ? "国内 1kg " + caseText(d.caseD) : (d.caseX ? "跨境 1kg " + caseText(d.caseX) : "按规则询价"))
       : (d.caseX ? "跨境 1kg " + caseText(d.caseX) : "按规则询价");
-    return `<div class="rank-row${selected ? " selected" : ""}" data-id="${d.id}" role="button" tabindex="0" aria-pressed="${selected}">
+    return `<div class="rank-row${selected ? " selected" : ""}" data-id="${d.id}">
       <span class="rank-no">${pad(idx+1)}</span>
       <span class="rank-main">
-        <span class="rank-name"><span>${d.name}</span><span class="rank-en">${d.en}</span></span>
+        <span class="rank-name"><button type="button" class="rank-open" data-id="${d.id}" aria-pressed="${selected}" aria-label="查看 ${esc(d.name)} 详情"><span>${d.name}</span><span class="rank-en">${d.en}</span></button></span>
         <span class="rank-tags">
           <span class="mini-tag region" style="border-left:3px solid ${color}">${cl.name}</span>
           <span class="mini-tag">${SCOPES[d.sc]}</span>
@@ -2597,7 +2603,7 @@ function renderRadar(p){
   const el = $("#radarChart");
   if (!el) return;
   if (!window.echarts){
-    el.innerHTML = `<div style="padding:40px 0;text-align:center;color:rgba(243,238,228,.45);font-size:12px">雷达图组件未加载</div>`;
+    el.innerHTML = `<div style="padding:40px 0;text-align:center;color:rgba(243,238,228,.66);font-size:12px">雷达图组件未加载</div>`;
     return;
   }
   if (!radarChart || radarChart.getDom() !== el){
@@ -3147,7 +3153,8 @@ function selectPlatform(id, openDrawer){
   $$("#rankList .rank-row").forEach(el=>{
     const on = el.dataset.id === id;
     el.classList.toggle("selected", on);
-    el.setAttribute("aria-pressed", on ? "true" : "false");
+    const openBtn = el.querySelector(".rank-open");
+    if (openBtn) openBtn.setAttribute("aria-pressed", on ? "true" : "false");
   });
   $$("#tableBody tr").forEach(el=>el.classList.toggle("selected", el.dataset.id === id));
   $$("#caseBars .rate-row").forEach(el=>el.classList.toggle("selected", el.dataset.id === id));
@@ -3251,14 +3258,6 @@ function bindEvents(){
     if (e.target.closest("a")) return;
     const row = e.target.closest(".rank-row");
     if (row) selectPlatform(row.dataset.id, true);
-  });
-  $("#rankList").addEventListener("keydown", e=>{
-    if (e.key !== "Enter" && e.key !== " ") return;
-    if (e.target.closest("a")) return;
-    const row = e.target.closest(".rank-row");
-    if (!row) return;
-    e.preventDefault();
-    selectPlatform(row.dataset.id, true);
   });
   $("#tableBody").addEventListener("click", e=>{
     if (e.target.closest("a")) return;
@@ -3845,7 +3844,7 @@ a.an-item:hover{background:#f3eadb}
 <div id="atlasNavPanel" role="dialog" aria-label="专题互跳导航" aria-hidden="true">
   <div class="an-head"><div><b>电商学习台 · 专题导航</b><small>11 张专题图谱 + 经营模拟器，随时互相跳转；点空白处或按 Esc 收起。</small></div><button type="button" id="atlasNavClose" aria-label="收起专题导航">×</button></div>
   <div class="an-quick"><a class="an-quick-btn" href="../../" target="_blank" rel="noopener">返回学习台</a><a class="an-quick-btn sim" href="../../simulator/" target="_blank" rel="noopener">打开经营模拟器</a></div>
-  <a class="an-item" href="../issues/" target="_blank" rel="noopener"><span class="an-no">01</span><span class="an-tx"><b>电商全流程问题图谱</b><small>12 站全流程 · 72 个真实问题 · 售后急救</small></span><span class="an-go">→</span></a><a class="an-item" href="../platforms/" target="_blank" rel="noopener"><span class="an-no">02</span><span class="an-tx"><b>全球电商平台图谱</b><small>38 个国内/跨境零售平台</small></span><span class="an-go">→</span></a><a class="an-item" href="../sourcing/" target="_blank" rel="noopener"><span class="an-no">03</span><span class="an-tx"><b>全球货源平台图谱</b><small>36 个供应链与货源平台</small></span><span class="an-go">→</span></a><a class="an-item" href="../tracks/" target="_blank" rel="noopener"><span class="an-no">04</span><span class="an-tx"><b>全球电商赛道图谱</b><small>53 个赛道与需求判断</small></span><span class="an-go">→</span></a><div class="an-item is-cur" aria-current="page"><span class="an-no">05</span><span class="an-tx"><b>全球电商物流图谱</b><small>64 个物流平台与计费规则</small></span><span class="an-now">当前</span></div><a class="an-item" href="../traffic/" target="_blank" rel="noopener"><span class="an-no">06</span><span class="an-tx"><b>全球流量转化图谱</b><small>54 种转化方式与难度</small></span><span class="an-go">→</span></a><a class="an-item" href="../loop/" target="_blank" rel="noopener"><span class="an-no">07</span><span class="an-tx"><b>全链路经营闭环图谱</b><small>从选品到复购的闭环</small></span><span class="an-go">→</span></a><a class="an-item" href="../middle/" target="_blank" rel="noopener"><span class="an-no">08</span><span class="an-tx"><b>电商中台与增长图谱</b><small>中台能力与增长实操</small></span><span class="an-go">→</span></a><a class="an-item" href="../ledger/" target="_blank" rel="noopener"><span class="an-no">09</span><span class="an-tx"><b>经营账本与现金流图谱</b><small>利润、账本与现金流</small></span><span class="an-go">→</span></a><a class="an-item" href="../compliance/" target="_blank" rel="noopener"><span class="an-no">10</span><span class="an-tx"><b>合规与风险防控图谱</b><small>平台规则与合规红线</small></span><span class="an-go">→</span></a><a class="an-item" href="../selection/" target="_blank" rel="noopener"><span class="an-no">11</span><span class="an-tx"><b>选品测款与商品页图谱</b><small>选品测款与详情页转化</small></span><span class="an-go">→</span></a>
+  <a class="an-item" href="../issues/" target="_blank" rel="noopener"><span class="an-no">01</span><span class="an-tx"><b>电商全流程问题图谱</b><small>16 站全流程 · 94 个真实问题 · 售后急救</small></span><span class="an-go">→</span></a><a class="an-item" href="../platforms/" target="_blank" rel="noopener"><span class="an-no">02</span><span class="an-tx"><b>全球电商平台图谱</b><small>38 个国内/跨境零售平台</small></span><span class="an-go">→</span></a><a class="an-item" href="../sourcing/" target="_blank" rel="noopener"><span class="an-no">03</span><span class="an-tx"><b>全球货源平台图谱</b><small>36 个供应链与货源平台</small></span><span class="an-go">→</span></a><a class="an-item" href="../tracks/" target="_blank" rel="noopener"><span class="an-no">04</span><span class="an-tx"><b>全球电商赛道图谱</b><small>53 个赛道与需求判断</small></span><span class="an-go">→</span></a><div class="an-item is-cur" aria-current="page"><span class="an-no">05</span><span class="an-tx"><b>全球电商物流图谱</b><small>64 个物流平台与计费规则</small></span><span class="an-now">当前</span></div><a class="an-item" href="../traffic/" target="_blank" rel="noopener"><span class="an-no">06</span><span class="an-tx"><b>全球流量转化图谱</b><small>54 种转化方式与难度</small></span><span class="an-go">→</span></a><a class="an-item" href="../loop/" target="_blank" rel="noopener"><span class="an-no">07</span><span class="an-tx"><b>全链路经营闭环图谱</b><small>从选品到复购的闭环</small></span><span class="an-go">→</span></a><a class="an-item" href="../middle/" target="_blank" rel="noopener"><span class="an-no">08</span><span class="an-tx"><b>电商中台与增长图谱</b><small>中台能力与增长实操</small></span><span class="an-go">→</span></a><a class="an-item" href="../ledger/" target="_blank" rel="noopener"><span class="an-no">09</span><span class="an-tx"><b>经营账本与现金流图谱</b><small>利润、账本与现金流</small></span><span class="an-go">→</span></a><a class="an-item" href="../compliance/" target="_blank" rel="noopener"><span class="an-no">10</span><span class="an-tx"><b>合规与风险防控图谱</b><small>平台规则与合规红线</small></span><span class="an-go">→</span></a><a class="an-item" href="../selection/" target="_blank" rel="noopener"><span class="an-no">11</span><span class="an-tx"><b>选品测款与商品页图谱</b><small>选品测款与详情页转化</small></span><span class="an-go">→</span></a>
   <div class="an-foot">专题按「问题 → 平台/货源/赛道/物流/流量 → 经营闭环/中台/账本/合规/选品」排列。模拟器里有真实市场季节、竞争与存储卡行情，以及一键批量代发和 AI 买家试买。</div>
 </div>
 </div>
