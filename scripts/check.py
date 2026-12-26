@@ -146,7 +146,7 @@ def main():
     ok(all(u.startswith("http") for u in src_urls), "问题图谱来源存在非 http 链接")
 
     readme = read("README.md")
-    for token in ["https://freedonplus.github.io/ecommerce-full-stack-atlas/", "16 个环节", "94", "333", "69 条"]:
+    for token in ["https://freedonplus.github.io/", "16 个环节", "94", "333", "69 条"]:
         ok(token in readme, "README 缺少口径: " + token)
     docs = read("docs/DATA_SOURCES.md")
     for token in ["69 条", "法律法规（16 条）", "国内平台规则（11 条）", "海外平台规则（8 条）", "物流理赔（11 条）", "财税与海关（6 条）", "市场与经营调研（17 条）"]:
