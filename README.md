@@ -1,8 +1,8 @@
 # 电商全链路实操学习台 2026
 
-线上主入口（豆包）：https://4mtbsuw1daudh.doubao.link/app/app_17mm6ay5xdb
+**在线体验（GitHub Pages）：** https://freedonplus.github.io/
 
-GitHub Pages 静态站入口：https://freedonplus.github.io/ecommerce-full-stack-atlas/
+国内备用入口（豆包）：https://4mtbsuw1daudh.doubao.link/app/app_17mm6ay5xdb
 
 一套面向零基础卖家的中文电商学习台与经营模拟器。内容围绕两条路线展开：**轻库存 · 官方合规代发** 和 **有自有货源**，把平台入驻、货源、赛道、物流、流量转化、全流程问题、账本与合规串成一条可操作的学习路径。
 
@@ -77,7 +77,7 @@ python3 scripts/check.py
 
 平台费率、保证金、物流价格、法律条文、季节系数、NAND 存储卡行情和受众规模等均来自公开资料与公开数据整理，核验截止日期为 **2026-12-25**。完整来源清单、分类统计和估算口径见 [docs/DATA_SOURCES.md](docs/DATA_SOURCES.md)。
 
-- 规则与法律引用只用于学习参考，不构成法律、财税或投资建议。
+- 规则与法律引用仅用于学习参考，不构成法律、财税或投资建议。
 - 模拟器中的售价、报价、销量、竞争度和受众折算属于教学估算或公开数据归一化，不是实时行情，也不代表真实收益承诺。
 - 平台规则和费率会持续变化，实际经营请以平台官方后台和现行法律法规为准。
 
