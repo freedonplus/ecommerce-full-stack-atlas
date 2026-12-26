@@ -20,37 +20,45 @@ jobs:
         run: |
           set -euo pipefail
           mkdir -p scripts
-          curl -fsSL 'https://aka.doubaocdn.com/s/rc2CeEf4l5' -o 'README.md'
+          get() {
+            local url="$1" out="$2"
+            echo "downloading $out"
+            curl -fL --retry 5 --retry-all-errors --retry-delay 2 --connect-timeout 20 --max-time 180 --http1.1 -A 'Mozilla/5.0' "$url" -o "$out" || {
+              echo "curl failed, falling back to wget"
+              wget -q --tries=3 --timeout=30 -O "$out" "$url"
+            }
+          }
+          get 'https://aka.doubaocdn.com/s/rc2CeEf4l5' 'README.md'
           echo 'e8e6a06ef0c02663ade16823636e30fa5a6f9292d73476cdc43548cef7d82b22  README.md' | sha256sum -c -
-          curl -fsSL 'https://aka.doubaocdn.com/s/uFVBtR30z5' -o 'docs/DATA_SOURCES.md'
+          get 'https://aka.doubaocdn.com/s/uFVBtR30z5' 'docs/DATA_SOURCES.md'
           echo '85c39cfb10609830892176270b1109a19909d6bbc0e6ec831739d19a0b2c42ea  docs/DATA_SOURCES.md' | sha256sum -c -
-          curl -fsSL 'https://aka.doubaocdn.com/s/iMN4BZGeR4' -o 'index.html'
+          get 'https://aka.doubaocdn.com/s/iMN4BZGeR4' 'index.html'
           echo '62db9256a4223343b6f957804d9b62fd034fb6bf8668e0ae6cbde44dac7f76f0  index.html' | sha256sum -c -
-          curl -fsSL 'https://aka.doubaocdn.com/s/shyP6zRXkP' -o 'pages/compliance/index.html'
+          get 'https://aka.doubaocdn.com/s/shyP6zRXkP' 'pages/compliance/index.html'
           echo '9627c540f196095d9af647849f77d0f865c73e6bbadf2fa733e6c8e26fd0395c  pages/compliance/index.html' | sha256sum -c -
-          curl -fsSL 'https://aka.doubaocdn.com/s/KVlRMWjVZm' -o 'pages/issues/index.html'
+          get 'https://aka.doubaocdn.com/s/KVlRMWjVZm' 'pages/issues/index.html'
           echo '2c8fe15b21084c6218d9c004b1350dde8153ec9efea59698d830f06dec47400c  pages/issues/index.html' | sha256sum -c -
-          curl -fsSL 'https://aka.doubaocdn.com/s/r2v8QT4A2U' -o 'pages/ledger/index.html'
+          get 'https://aka.doubaocdn.com/s/r2v8QT4A2U' 'pages/ledger/index.html'
           echo '2f0b85c1e33d5c1eb977607a24e61571fccd09e4c7fac6f03d109e35ae056852  pages/ledger/index.html' | sha256sum -c -
-          curl -fsSL 'https://aka.doubaocdn.com/s/hSM7Afrc7y' -o 'pages/logistics/index.html'
+          get 'https://aka.doubaocdn.com/s/hSM7Afrc7y' 'pages/logistics/index.html'
           echo 'ed390c4bbc1d473127a2a5a5bdb400588fd037918cc76090e61ba5176610ab54  pages/logistics/index.html' | sha256sum -c -
-          curl -fsSL 'https://aka.doubaocdn.com/s/aXfJhJ85Y0' -o 'pages/loop/index.html'
+          get 'https://aka.doubaocdn.com/s/aXfJhJ85Y0' 'pages/loop/index.html'
           echo '36e06b9648ea85237ea2adc6dab8970cfca28b3e8dfde95ed6978a1a9d907e5c  pages/loop/index.html' | sha256sum -c -
-          curl -fsSL 'https://aka.doubaocdn.com/s/P3rIxn3XEP' -o 'pages/middle/index.html'
+          get 'https://aka.doubaocdn.com/s/P3rIxn3XEP' 'pages/middle/index.html'
           echo '8fdb24daafe1996321416fdf05b5d50b8a23a33a6c6886143395aee8caf39155  pages/middle/index.html' | sha256sum -c -
-          curl -fsSL 'https://aka.doubaocdn.com/s/EzXU77cXwJ' -o 'pages/platforms/index.html'
+          get 'https://aka.doubaocdn.com/s/EzXU77cXwJ' 'pages/platforms/index.html'
           echo '7046796a4b97a5bc10ea6ea22a72be4aaf9792800f3b335d278b1bb0bcc3c845  pages/platforms/index.html' | sha256sum -c -
-          curl -fsSL 'https://aka.doubaocdn.com/s/ImB2UdjDDZ' -o 'pages/selection/index.html'
+          get 'https://aka.doubaocdn.com/s/ImB2UdjDDZ' 'pages/selection/index.html'
           echo '845ad7bfb93e2cf03faf42b0615868ecdd6cf02ef95e7e35819018b220df1689  pages/selection/index.html' | sha256sum -c -
-          curl -fsSL 'https://aka.doubaocdn.com/s/gUjlROfAT6' -o 'pages/sourcing/index.html'
+          get 'https://aka.doubaocdn.com/s/gUjlROfAT6' 'pages/sourcing/index.html'
           echo '2fc7230fdc90e352eb6bca38972c71cea6826b54569c23bbe1950132c63e5f71  pages/sourcing/index.html' | sha256sum -c -
-          curl -fsSL 'https://aka.doubaocdn.com/s/3HFoVN99rz' -o 'pages/tracks/index.html'
+          get 'https://aka.doubaocdn.com/s/3HFoVN99rz' 'pages/tracks/index.html'
           echo 'c636c539680385c3660afe62a6b067e3c3b4bafb07d94aa399db66fa495d6469  pages/tracks/index.html' | sha256sum -c -
-          curl -fsSL 'https://aka.doubaocdn.com/s/XmuheV4wPf' -o 'pages/traffic/index.html'
+          get 'https://aka.doubaocdn.com/s/XmuheV4wPf' 'pages/traffic/index.html'
           echo '4db506e6ffa8488fa205ecb02f40317c1a0ae40bfd22edff19d8b936e60fc604  pages/traffic/index.html' | sha256sum -c -
-          curl -fsSL 'https://aka.doubaocdn.com/s/VPE9UQuOLq' -o 'simulator/index.html'
+          get 'https://aka.doubaocdn.com/s/VPE9UQuOLq' 'simulator/index.html'
           echo '3a24a29911902ba2a3a6d8fd6f57d71c524288a400ab0f38bc719c1de7ab5db3  simulator/index.html' | sha256sum -c -
-          curl -fsSL 'https://aka.doubaocdn.com/s/XCrCUoRPlG' -o 'scripts/check.py'
+          get 'https://aka.doubaocdn.com/s/XCrCUoRPlG' 'scripts/check.py'
           echo '9183aadc8d3f8fcf35b57555871fd1b0603bde5c91dc2d627125f006aba1a639  scripts/check.py' | sha256sum -c -
       - name: Commit and push synced site
         run: |
